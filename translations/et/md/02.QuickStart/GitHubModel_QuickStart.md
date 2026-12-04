@@ -1,103 +1,73 @@
-## GitHubi mudelid - piiratud avalik beetaversioon
+## GitHub mudelid (loobutud) - Phi Quickstart OpenAI SDK-ga
 
-Tere tulemast [GitHubi mudelitesse](https://github.com/marketplace/models)! Oleme kõik valmis seadistanud, et saaksite uurida Azure AI-s hostitud AI-mudeleid.
-
-![GitHubModel](../../../../imgs/01/02/02/GitHub_ModelCatalog.png)
-
-Lisateabe saamiseks GitHubi mudelites saadaval olevate mudelite kohta vaadake [GitHubi mudelite turgu](https://github.com/marketplace/models).
-
-## Saadaval olevad mudelid
-
-Igal mudelil on oma mänguväljak ja näidiskood.
-
-![Phi-3Model_Github](../../../../imgs/01/02/02/GitHub_ModelPlay.png)
-
-### Phi-3 mudelid GitHubi mudelikataloogis
-
-[Phi-3-Medium-128k-Instruct](https://github.com/marketplace/models/azureml/Phi-3-medium-128k-instruct)
-
-[Phi-3-medium-4k-instruct](https://github.com/marketplace/models/azureml/Phi-3-medium-4k-instruct)
-
-[Phi-3-mini-128k-instruct](https://github.com/marketplace/models/azureml/Phi-3-mini-128k-instruct)
-
-[Phi-3-mini-4k-instruct](https://github.com/marketplace/models/azureml/Phi-3-mini-4k-instruct)
-
-[Phi-3-small-128k-instruct](https://github.com/marketplace/models/azureml/Phi-3-small-128k-instruct)
-
-[Phi-3-small-8k-instruct](https://github.com/marketplace/models/azureml/Phi-3-small-8k-instruct)
-
-## Alustamine
-
-Mõned põhinäited on valmis käivitamiseks. Leiate need näidiste kaustast. Kui soovite kohe alustada oma lemmikprogrammeermiskeelega, leiate näited järgmistest keeltest:
-
-- Python
-- JavaScript
-- cURL
-
-Samuti on olemas spetsiaalne Codespaces'i keskkond näidiste ja mudelite käitamiseks.
-
-![Alustamine](../../../../imgs/01/02/02/GitHub_ModelGetStarted.png)
-
-## Näidiskood
-
-Allpool on näited koodilõikudest mõne kasutusjuhtumi jaoks. Lisateabe saamiseks Azure AI Inference SDK kohta vaadake täielikku dokumentatsiooni ja näidiseid.
+> [!IMPORTANT]
+> **GitHub mudelid loobuti 30. juulil 2026** ([GitHub muudatuste logi](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/)). Playground, mudelikataloog ja järeldamise API ei ole enam saadaval, seega vanad `https://models.inference.ai.azure.com` ja `https://models.github.ai/inference` lõpp-punktid ei tööta enam. Azure AI järeldamise beta SDK (`azure-ai-inference`), mida selle lehekülje varasemad versioonid kasutasid, loobuti samuti [26. augustil 2026](https://learn.microsoft.com/azure/foundry-classic/foundry-models/supported-languages).
+>
+> Alljärgnevad näited kasutavad nüüd [OpenAI SDK-d](https://github.com/openai/openai-python) OpenAI ühilduva lõpp-punkti vastu. Saate kasutada kas:
+> - **Microsoft Foundry** (pilv, nõuab Azure tellimust): paigaldage Phi mudel ja kasutage `https://<resource>.openai.azure.com/openai/v1/`. Vaadake [Sissejuhatust Microsoft Foundryga](./AzureAIFoundry_QuickStart.md) ja [Migratsioon Azure AI järeldamise SDK-st OpenAI SDK-sse](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
+> - **Foundry Local** (töötab teie enda seadmes, ei vaja Azure tellimust): vt [Phi Foundry Localis](../01.Introduction/02/07.FoundryLocal.md).
 
 ## Seadistamine
 
-1. Looge isiklik juurdepääsutoken  
-Te ei pea tokenile mingeid õigusi andma. Pange tähele, et token saadetakse Microsofti teenusele.
+Näited loevad kolm keskkonnamuutujat:
 
-Koodilõikude kasutamiseks looge keskkonnamuutuja, et määrata oma token kliendikoodi võtmena.
+| Muutuja | Microsoft Foundry | Foundry Local |
+| --- | --- | --- |
+| `OPENAI_BASE_URL` | `https://<resource>.openai.azure.com/openai/v1/` | `http://localhost:<port>/v1` (saage port `foundry server status` kaudu) |
+| `OPENAI_API_KEY` | Teie Foundry ressursi API võti | Mingi mitte-tühi väärtus, näiteks `none` |
+| `MODEL` | Teie juurutuse nimi, näiteks `Phi-4-mini-instruct` juurutus | Mudeli ID, mis kuvatakse `foundry model list --loaded --verbose`, pärast mudeli nagu `foundry run phi-4-mini` käivitamist |
 
-Kui kasutate bash'i:  
+Kui kasutate Bashi:
 ```
-export GITHUB_TOKEN="<your-github-token-goes-here>"
+export OPENAI_BASE_URL="https://<resource>.openai.azure.com/openai/v1/"
+export OPENAI_API_KEY="<your-api-key>"
+export MODEL="<your-phi-deployment-name>"
 ```
-  
-Kui kasutate PowerShelli:  
-```
-$Env:GITHUB_TOKEN="<your-github-token-goes-here>"
-```
-  
-Kui kasutate Windowsi käsuviiba:  
-```
-set GITHUB_TOKEN=<your-github-token-goes-here>
-```
-  
+Kui kasutate Powershelli:
 
-## Python näide
+```
+$Env:OPENAI_BASE_URL="https://<resource>.openai.azure.com/openai/v1/"
+$Env:OPENAI_API_KEY="<your-api-key>"
+$Env:MODEL="<your-phi-deployment-name>"
+```
 
-### Paigaldage sõltuvused  
-Paigaldage Azure AI Inference SDK pip-i abil (nõutav: Python >=3.8):  
-```
-pip install azure-ai-inference
-```
-  
+Kui kasutate Windowsi käsurea akent:
 
-### Käivitage lihtne näide  
-See näide demonstreerib lihtsat päringut vestluse lõpetamise API-le. Kasutatakse GitHubi AI mudeli järelduspunkti ja teie GitHubi tokenit. Päring on sünkroonne.  
 ```
+set OPENAI_BASE_URL=https://<resource>.openai.azure.com/openai/v1/
+set OPENAI_API_KEY=<your-api-key>
+set MODEL=<your-phi-deployment-name>
+```
+
+Microsoft Entra ID kasutamiseks API võtme asemel Microsoft Foundryga vaadake [migratsioonijuhendit](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
+
+## Pythoni näide
+
+### Paigaldage sõltuvused
+Paigaldage OpenAI SDK pipi abil:
+
+```
+pip install openai
+```
+### Käivitage lihtne koodinäide
+
+See näide demonstreerib lihtsat kõnet vestluse täitmiste API-le. Kõne on sünkroonne.
+
+```python
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name 
-model_name = "Phi-3-small-8k-instruct"
-token = os.environ["GITHUB_TOKEN"]
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+client = OpenAI(
+    base_url=os.environ["OPENAI_BASE_URL"],
+    api_key=os.environ["OPENAI_API_KEY"],
 )
 
-response = client.complete(
+response = client.chat.completions.create(
     messages=[
-        SystemMessage(content="You are a helpful assistant."),
-        UserMessage(content="What is the capital of France?"),
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": "What is the capital of France?"},
     ],
-    model=model_name,
+    model=os.environ["MODEL"],
     temperature=1.,
     max_tokens=1000,
     top_p=1.
@@ -105,64 +75,52 @@ response = client.complete(
 
 print(response.choices[0].message.content)
 ```
-  
 
-### Käivitage mitme pöördega vestlus  
-See näide demonstreerib mitme pöördega vestlust vestluse lõpetamise API-ga. Kui kasutate mudelit vestlusrakenduses, peate haldama vestluse ajalugu ja saatma mudelile viimased sõnumid.  
-```
+### Käivitage mitu kõnepeatusejärku hõlmav vestlus
+
+See näide demonstreerib mitmetähtsat vestlust vestluse täitmiste API-ga. Mudelit kasutades vestlusrakenduses tuleb teil hallata vestluse ajalugu ja edastada mudelile viimased sõnumid.
+
+```python
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import AssistantMessage, SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-token = os.environ["GITHUB_TOKEN"]
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name
-model_name = "Phi-3-small-8k-instruct"
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+client = OpenAI(
+    base_url=os.environ["OPENAI_BASE_URL"],
+    api_key=os.environ["OPENAI_API_KEY"],
 )
 
 messages = [
-    SystemMessage(content="You are a helpful assistant."),
-    UserMessage(content="What is the capital of France?"),
-    AssistantMessage(content="The capital of France is Paris."),
-    UserMessage(content="What about Spain?"),
+    {"role": "system", "content": "You are a helpful assistant."},
+    {"role": "user", "content": "What is the capital of France?"},
+    {"role": "assistant", "content": "The capital of France is Paris."},
+    {"role": "user", "content": "What about Spain?"},
 ]
 
-response = client.complete(messages=messages, model=model_name)
+response = client.chat.completions.create(messages=messages, model=os.environ["MODEL"])
 
 print(response.choices[0].message.content)
 ```
-  
 
-### Väljundi voogesitus  
-Parema kasutajakogemuse saavutamiseks soovite mudeli vastuse voogesitada, et esimene token ilmuks varakult ja vältiksite pikkade vastuste ootamist.  
-```
+### Voogedastage väljund
+
+Parema kasutajakogemuse jaoks soovite mudeli vastuse voogedastust, nii et esimene token ilmub varakult ja te ei pea pikki vastuseid ootama.
+
+```python
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-token = os.environ["GITHUB_TOKEN"]
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name
-model_name = "Phi-3-small-8k-instruct"
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+client = OpenAI(
+    base_url=os.environ["OPENAI_BASE_URL"],
+    api_key=os.environ["OPENAI_API_KEY"],
 )
 
-response = client.complete(
+response = client.chat.completions.create(
     stream=True,
     messages=[
-        SystemMessage(content="You are a helpful assistant."),
-        UserMessage(content="Give me 5 good reasons why I should exercise every day."),
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": "Give me 5 good reasons why I should exercise every day."},
     ],
-    model=model_name,
+    model=os.environ["MODEL"],
 )
 
 for update in response:
@@ -171,176 +129,106 @@ for update in response:
 
 client.close()
 ```
-  
+## JavaScript 
 
-## JavaScript
+### Paigaldage sõltuvused
 
-### Paigaldage sõltuvused  
-Paigaldage Node.js.  
+Paigaldage Node.js, avage oma kaustas terminal ja käivitage:
 
-Kopeerige järgmised tekstiread ja salvestage need failina package.json oma kausta.  
 ```
-{
-  "type": "module",
-  "dependencies": {
-    "@azure-rest/ai-inference": "latest",
-    "@azure/core-auth": "latest",
-    "@azure/core-sse": "latest"
-  }
-}
+npm install openai
 ```
-  
-Märkus: @azure/core-sse on vajalik ainult siis, kui voogesitate vestluse lõpetamise vastust.  
 
-Avage terminaliaknas see kaust ja käivitage npm install.  
+Alljärgnevate koodilõikude jaoks kopeerige sisu faili sample.mjs ja käivitage node sample.mjs.
 
-Iga allpool oleva koodilõigu jaoks kopeerige sisu faili sample.js ja käivitage see käsuga node sample.js.  
+### Käivitage lihtne koodinäide
 
-### Käivitage lihtne näide  
-See näide demonstreerib lihtsat päringut vestluse lõpetamise API-le. Kasutatakse GitHubi AI mudeli järelduspunkti ja teie GitHubi tokenit. Päring on sünkroonne.  
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
+See näide demonstreerib lihtsat kõnet vestluse täitmiste API-le.
 
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
+```javascript
+import OpenAI from "openai";
 
-export async function main() {
-
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
-        { role:"system", content: "You are a helpful assistant." },
-        { role:"user", content: "What is the capital of France?" }
-      ],
-      model: modelName,
-      temperature: 1.,
-      max_tokens: 1000,
-      top_p: 1.
-    }
-  });
-
-  if (response.status !== "200") {
-    throw response.body.error;
-  }
-  console.log(response.body.choices[0].message.content);
-}
-
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
+const client = new OpenAI({
+  baseURL: process.env["OPENAI_BASE_URL"],
+  apiKey: process.env["OPENAI_API_KEY"],
 });
-```
-  
 
-### Käivitage mitme pöördega vestlus  
-See näide demonstreerib mitme pöördega vestlust vestluse lõpetamise API-ga. Kui kasutate mudelit vestlusrakenduses, peate haldama vestluse ajalugu ja saatma mudelile viimased sõnumid.  
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
-
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
-
-export async function main() {
-
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
-        { role: "system", content: "You are a helpful assistant." },
-        { role: "user", content: "What is the capital of France?" },
-        { role: "assistant", content: "The capital of France is Paris." },
-        { role: "user", content: "What about Spain?" },
-      ],
-      model: modelName,
-    }
-  });
-
-  if (response.status !== "200") {
-    throw response.body.error;
-  }
-
-  for (const choice of response.body.choices) {
-    console.log(choice.message.content);
-  }
-}
-
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
+const response = await client.chat.completions.create({
+  messages: [
+    { role: "system", content: "You are a helpful assistant." },
+    { role: "user", content: "What is the capital of France?" }
+  ],
+  model: process.env["MODEL"],
+  temperature: 1.,
+  max_tokens: 1000,
+  top_p: 1.
 });
+
+console.log(response.choices[0].message.content);
 ```
-  
 
-### Väljundi voogesitus  
-Parema kasutajakogemuse saavutamiseks soovite mudeli vastuse voogesitada, et esimene token ilmuks varakult ja vältiksite pikkade vastuste ootamist.  
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
-import { createSseStream } from "@azure/core-sse";
+### Käivitage mitu kõnepeatusejärku hõlmav vestlus
 
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
+See näide demonstreerib mitmetähtsat vestlust vestluse täitmiste API-ga. Mudelit kasutades vestlusrakenduses tuleb teil hallata vestluse ajalugu ja edastada mudelile viimased sõnumid.
 
-export async function main() {
+```javascript
+import OpenAI from "openai";
 
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
-        { role: "system", content: "You are a helpful assistant." },
-        { role: "user", content: "Give me 5 good reasons why I should exercise every day." },
-      ],
-      model: modelName,
-      stream: true
-    }
-  }).asNodeStream();
-
-  const stream = response.body;
-  if (!stream) {
-    throw new Error("The response stream is undefined");
-  }
-
-  if (response.status !== "200") {
-    stream.destroy();
-    throw new Error(`Failed to get chat completions, http operation failed with ${response.status} code`);
-  }
-
-  const sseStream = createSseStream(stream);
-
-  for await (const event of sseStream) {
-    if (event.data === "[DONE]") {
-      return;
-    }
-    for (const choice of (JSON.parse(event.data)).choices) {
-        process.stdout.write(choice.delta?.content ?? ``);
-    }
-  }
-}
-
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
+const client = new OpenAI({
+  baseURL: process.env["OPENAI_BASE_URL"],
+  apiKey: process.env["OPENAI_API_KEY"],
 });
-```
-  
 
-## REST
+const response = await client.chat.completions.create({
+  messages: [
+    { role: "system", content: "You are a helpful assistant." },
+    { role: "user", content: "What is the capital of France?" },
+    { role: "assistant", content: "The capital of France is Paris." },
+    { role: "user", content: "What about Spain?" },
+  ],
+  model: process.env["MODEL"],
+});
 
-### Käivitage lihtne näide  
-Kopeerige järgmine kood shelli:  
+for (const choice of response.choices) {
+  console.log(choice.message.content);
+}
 ```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
+
+### Voogedastage väljund
+Parema kasutajakogemuse jaoks soovite mudeli vastuse voogedastust, nii et esimene token ilmub varakult ja te ei pea pikki vastuseid ootama.
+
+```javascript
+import OpenAI from "openai";
+
+const client = new OpenAI({
+  baseURL: process.env["OPENAI_BASE_URL"],
+  apiKey: process.env["OPENAI_API_KEY"],
+});
+
+const stream = await client.chat.completions.create({
+  messages: [
+    { role: "system", content: "You are a helpful assistant." },
+    { role: "user", content: "Give me 5 good reasons why I should exercise every day." },
+  ],
+  model: process.env["MODEL"],
+  stream: true
+});
+
+for await (const chunk of stream) {
+  process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
+}
+```
+
+## REST 
+
+### Käivitage lihtne koodinäide
+
+Kleepige järgmine käsuviiba Bashi sisse. Microsoft Foundry loeb võtme `api-key` päisest; Foundry Local ignoreerib seda.
+
+```
+curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
     -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
+    -H "api-key: $OPENAI_API_KEY" \
     -d '{
         "messages": [
             {
@@ -352,17 +240,17 @@ curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
                 "content": "What is the capital of France?"
             }
         ],
-        "model": "Phi-3-small-8k-instruct"
+        "model": "'"$MODEL"'"
     }'
 ```
-  
+### Käivitage mitu kõnepeatusejärku hõlmav vestlus
 
-### Käivitage mitme pöördega vestlus  
-Kutsuge vestluse lõpetamise API ja edastage vestluse ajalugu:  
+Kutsuge vestluse täitmiste API ja edastage vestluse ajalugu:
+
 ```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
+curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
     -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
+    -H "api-key: $OPENAI_API_KEY" \
     -d '{
         "messages": [
             {
@@ -382,17 +270,17 @@ curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
                 "content": "What about Spain?"
             }
         ],
-        "model": "Phi-3-small-8k-instruct"
+        "model": "'"$MODEL"'"
     }'
 ```
-  
+### Voogedastage väljund
 
-### Väljundi voogesitus  
-See on näide järelduspunkti kutsumisest ja vastuse voogesitamisest.  
+See on näide lõpp-punkti kutsumisest ja vastuse voogedastusest.
+
 ```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
+curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
     -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
+    -H "api-key: $OPENAI_API_KEY" \
     -d '{
         "messages": [
             {
@@ -405,28 +293,19 @@ curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
             }
         ],
         "stream": true,
-        "model": "Phi-3-small-8k-instruct"
+        "model": "'"$MODEL"'"
     }'
 ```
-  
-
-## TASUTA kasutamine ja GitHubi mudelite kiiruse piirangud
-
-![Mudelite kataloog](../../../../imgs/01/02/02/GitHub_Model.png)
-
-[Kiiruse piirangud mänguväljakule ja tasuta API kasutamisele](https://docs.github.com/en/github-models/prototyping-with-ai-models#rate-limits) on mõeldud selleks, et aidata teil mudeleid katsetada ja oma AI-rakendust prototüüpida. Kui soovite kasutada mudeleid piirangutest kaugemale ja viia oma rakendus suuremahulisse kasutusse, peate Azure'i kontolt ressursse hankima ja sealt autentima, mitte kasutama oma GitHubi isiklikku juurdepääsutokenit. Te ei pea oma koodis midagi muud muutma. Kasutage seda linki, et teada saada, kuidas ületada tasuta taseme piiranguid Azure AI-s.
 
 ### Avalikustused
 
-Pidage meeles, et mudeliga suheldes katsetate AI-d, seega võivad esineda sisuvigad.
+Pidage meeles, et mudeliga suheldes katsetate te tehisintellekti, seega võivad esineda sisulised vead.
 
-Funktsioonil on mitmesugused piirangud (sealhulgas päringud minutis, päringud päevas, tokenid päringu kohta ja samaaegsed päringud) ning see ei ole mõeldud tootmiskasutuseks.
-
-GitHubi mudelid kasutavad Azure AI sisuturvalisust. Neid filtreid ei saa GitHubi mudelite kasutuskogemuse osana välja lülitada. Kui otsustate mudeleid kasutada tasulise teenuse kaudu, konfigureerige oma sisufiltrid vastavalt oma nõuetele.
-
-See teenus kuulub GitHubi eellansseerimise tingimuste alla.
+Kui kasutate Microsoft Foundryt, konfigureerige oma juurutuse sisufiltrid vastavalt oma nõudmistele.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
