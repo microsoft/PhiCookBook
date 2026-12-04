@@ -1,62 +1,68 @@
-# **Δημιουργήστε τον δικό σας Visual Studio Code Chat Copilot Agent με Phi-3.5 από τα GitHub Models**
+# **Δημιουργήστε τον δικό σας πράκτορα Visual Studio Code Chat Copilot με Phi-3.5 από τα GitHub Models**
 
-Χρησιμοποιείτε το Visual Studio Code Copilot; Ειδικά στο Chat, μπορείτε να χρησιμοποιήσετε διαφορετικούς agents για να βελτιώσετε την ικανότητα δημιουργίας, συγγραφής και συντήρησης έργων στο Visual Studio Code. Το Visual Studio Code παρέχει ένα API που επιτρέπει σε εταιρείες και ιδιώτες να δημιουργήσουν διαφορετικούς agents βασισμένους στην επιχείρησή τους, ώστε να επεκτείνουν τις δυνατότητές τους σε διάφορους εξειδικευμένους τομείς. Σε αυτό το άρθρο, θα εστιάσουμε στα **Phi-3.5-mini-instruct (128k)** και **Phi-3.5-vision-instruct (128k)** των GitHub Models για να δημιουργήσετε τον δικό σας Visual Studio Code Agent.
+> [!IMPORTANT]
+> **Τα GitHub Models αποσύρθηκαν στις 30 Ιουλίου 2026** ([GitHub changelog](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/)), οπότε το `https://models.inference.ai.azure.com` endpoint και τα tokens των GitHub Models που χρησιμοποιούνται σε αυτό το walkthrough δεν λειτουργούν πλέον. Το Azure AI Inference beta SDK, που χρησιμοποιεί η επέκταση μέσω του `@azure-rest/ai-inference`, επίσης [αποσύρθηκε στις 26 Αυγούστου 2026](https://learn.microsoft.com/azure/foundry-classic/foundry-models/supported-languages).
+>
+> Για να ακολουθήσετε αυτό το walkthrough σήμερα, αναπτύξτε ένα μοντέλο Phi στο [Microsoft Foundry](../../../01.Introduction/02/03.AzureAIFoundry.md) ή τρέξτε ένα τοπικά με το [Foundry Local](../../../01.Introduction/02/07.FoundryLocal.md), και καλέστε το με το [OpenAI SDK](https://www.npmjs.com/package/openai) αντί για `ModelClient` (δείτε το [Μετάβαση από Azure AI Inference SDK σε OpenAI SDK](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration)). Τα παραδείγματα Python demo notebooks που συνδέονται παρακάτω έχουν ήδη ενημερωθεί στο OpenAI SDK· ο κώδικας της επέκτασης TypeScript σε αυτή τη σελίδα δεν έχει ακόμα ενημερωθεί.
+
+Χρησιμοποιείτε το Visual Studio Code Copilot; Ιδιαίτερα στο Chat, μπορείτε να χρησιμοποιήσετε διάφορους πράκτορες για να βελτιώσετε την ικανότητα δημιουργίας, γραφής και συντήρησης έργων στο Visual Studio Code. Το Visual Studio Code παρέχει ένα API που επιτρέπει σε εταιρείες και άτομα να δημιουργούν διαφορετικούς πράκτορες βασισμένους στις ανάγκες της επιχείρησής τους, επεκτείνοντας τις δυνατότητες σε διάφορους ιδιόκτητους τομείς. Σε αυτό το άρθρο, θα επικεντρωθούμε στο **Phi-3.5-mini-instruct (128k)** και στο **Phi-3.5-vision-instruct (128k)** από τα GitHub Models για να δημιουργήσουμε τον δικό σας πράκτορα Visual Studio Code.
 
 ## **Σχετικά με το Phi-3.5 στα GitHub Models**
 
-Γνωρίζουμε ότι το Phi-3/3.5-mini-instruct στην οικογένεια Phi-3/3.5 έχει ισχυρές ικανότητες κατανόησης και δημιουργίας κώδικα, και υπερέχει σε σχέση με τα Gemma-2-9b και Mistral-Nemo-12B-instruct-2407.
+Ξέρουμε ότι το Phi-3/3.5-mini-instruct στην οικογένεια Phi-3/3.5 έχει ισχυρές ικανότητες κατανόησης και δημιουργίας κώδικα, και υπερέχει σε σύγκριση με τα Gemma-2-9b και Mistral-Nemo-12B-instruct-2407.
 
 ![codegen](../../../../../../translated_images/el/codegen.53be1150ee54d969.webp)
 
-Τα πιο πρόσφατα GitHub Models παρέχουν ήδη πρόσβαση στα μοντέλα Phi-3.5-mini-instruct (128k) και Phi-3.5-vision-instruct (128k). Οι προγραμματιστές μπορούν να τα προσεγγίσουν μέσω του OpenAI SDK, του Azure AI Inference SDK και του REST API.
+Τα πιο πρόσφατα GitHub Models παρέχουν ήδη πρόσβαση στα μοντέλα Phi-3.5-mini-instruct (128k) και Phi-3.5-vision-instruct (128k). Οι προγραμματιστές μπορούν να έχουν πρόσβαση σε αυτά μέσω του OpenAI SDK, Azure AI Inference SDK και REST API.
 
 ![gh](../../../../../../translated_images/el/gh.459640c7ceba01d5.webp)
 
-***Note: *** Συνιστάται η χρήση του Azure AI Inference SDK εδώ, γιατί μπορεί να εναλλάσσεται καλύτερα με το Azure Model Catalog στο περιβάλλον παραγωγής.
+***Σημείωση:*** Το Azure AI Inference SDK που προτεινόταν στην αρχική έκδοση αυτού του άρθρου έχει αποσυρθεί. Χρησιμοποιήστε την OpenAI SDK με endpoint Microsoft Foundry ή Foundry Local αντί αυτού (δείτε τη σημείωση στην κορυφή αυτής της σελίδας).
 
-Ακολουθούν τα αποτελέσματα των **Phi-3.5-mini-instruct (128k)** και **Phi-3.5-vision-instruct (128k)** στο σενάριο δημιουργίας κώδικα μετά τη σύνδεση με τα GitHub Models, καθώς και προετοιμασία για τα επόμενα παραδείγματα.
+Τα παρακάτω είναι τα αποτελέσματα των **Phi-3.5-mini-instruct (128k)** και **Phi-3.5-vision-instruct (128k)** σε σενάριο δημιουργίας κώδικα μετά τη σύνδεση με τα GitHub Models, και προετοιμάζουν για τα ακόλουθα παραδείγματα
 
-**Demo: GitHub Models Phi-3.5-mini-instruct (128k) δημιουργεί κώδικα από Prompt** ([κάντε κλικ εδώ](../../../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_instruct_demo.ipynb))
+**Demo: GitHub Models Phi-3.5-mini-instruct (128k) δημιουργεί κώδικα από Prompt** ([πατήστε αυτόν τον σύνδεσμο](../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_instruct_demo.ipynb))
 
-**Demo: GitHub Models Phi-3.5-vision-instruct (128k) δημιουργεί κώδικα από Εικόνα** ([κάντε κλικ εδώ](../../../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_vision_demo.ipynb))
+**Demo: GitHub Models Phi-3.5-vision-instruct (128k) δημιουργεί κώδικα από εικόνα** ([πατήστε αυτόν τον σύνδεσμο](../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_vision_demo.ipynb))
 
 
-## **Σχετικά με τον GitHub Copilot Chat Agent**
+## **Σχετικά με τον πράκτορα GitHub Copilot Chat**
 
-Ο GitHub Copilot Chat Agent μπορεί να ολοκληρώσει διάφορες εργασίες σε διαφορετικά σενάρια έργων βασισμένα στον κώδικα. Το σύστημα διαθέτει τέσσερις agents: workspace, github, terminal, vscode
+Ο πράκτορας GitHub Copilot Chat μπορεί να ολοκληρώσει διάφορα έργα σε διαφορετικά σενάρια έργου βασισμένα στον κώδικα. Το σύστημα έχει τέσσερις πράκτορες: workspace, github, terminal, vscode
 
 ![agent](../../../../../../translated_images/el/agent.3dbb06228f9a6189.webp)
 
-Προσθέτοντας το όνομα του agent με ‘@’, μπορείτε να ολοκληρώσετε γρήγορα την αντίστοιχη εργασία. Για επιχειρήσεις, αν προσθέσετε το δικό σας περιεχόμενο σχετικό με την επιχείρηση, όπως απαιτήσεις, κωδικοποίηση, προδιαγραφές δοκιμών και κυκλοφορία, μπορείτε να έχετε πιο ισχυρές ιδιωτικές λειτουργίες για επιχειρήσεις βασισμένες στον GitHub Copilot.
+Προσθέτοντας το όνομα του πράκτορα με ‘@’ μπορείτε να ολοκληρώσετε γρήγορα τη σχετική εργασία. Για εταιρείες, αν προσθέσετε δικό σας περιεχόμενο σχετικό με την επιχείρηση όπως απαιτήσεις, κωδικοποίηση, προδιαγραφές δοκιμών και κυκλοφορία, μπορείτε να έχετε πιο ισχυρές ιδιωτικές λειτουργίες επιχείρησης βασισμένες στο GitHub Copilot.
 
-Ο Visual Studio Code Chat Agent έχει πλέον επίσημα κυκλοφορήσει το API του, επιτρέποντας σε επιχειρήσεις ή προγραμματιστές επιχειρήσεων να αναπτύξουν agents βασισμένους σε διαφορετικά οικοσυστήματα λογισμικού. Βασισμένοι στη μέθοδο ανάπτυξης Visual Studio Code Extension Development, μπορείτε εύκολα να έχετε πρόσβαση στη διεπαφή του Visual Studio Code Chat Agent API. Μπορούμε να αναπτύξουμε με βάση αυτή τη διαδικασία.
+Ο πράκτορας Visual Studio Code Chat έχει πλέον επίσημα κυκλοφορήσει το API του, επιτρέποντας σε επιχειρήσεις ή προγραμματιστές εταιρειών να αναπτύξουν πράκτορες βασισμένους σε διαφορετικά οικοσυστήματα επιχειρηματικού λογισμικού. Βασιζόμενοι στη μέθοδο ανάπτυξης Visual Studio Code Extension Development, μπορείτε εύκολα να έχετε πρόσβαση στο interface του API του Visual Studio Code Chat Agent. Μπορούμε να αναπτύξουμε βάσει αυτής της διαδικασίας
 
 ![diagram](../../../../../../translated_images/el/diagram.ca70d2866762f115.webp)
 
-Το σενάριο ανάπτυξης μπορεί να υποστηρίξει πρόσβαση σε API τρίτων μοντέλων (όπως GitHub Models, Azure Model Catalog και αυτοδημιούργητες υπηρεσίες βασισμένες σε ανοιχτού κώδικα μοντέλα) και μπορεί επίσης να χρησιμοποιήσει τα μοντέλα gpt-35-turbo, gpt-4 και gpt-4o που παρέχονται από τον GitHub Copilot.
+Το σενάριο ανάπτυξης μπορεί να υποστηρίξει πρόσβαση σε API τρίτων μοντέλων (όπως GitHub Models, Azure Model Catalog, και αυτο-κατασκευασμένες υπηρεσίες βασισμένες σε ανοικτά μοντέλα) και μπορεί επίσης να χρησιμοποιήσει τα μοντέλα gpt-35-turbo, gpt-4, και gpt-4o που παρέχονται από το GitHub Copilot.
 
-## **Προσθήκη Agent @phicoding βασισμένου στο Phi-3.5**
+## **Προσθήκη πράκτορα @phicoding βασισμένο στο Phi-3.5**
 
-Προσπαθούμε να ενσωματώσουμε τις προγραμματιστικές δυνατότητες του Phi-3.5 για να ολοκληρώσουμε τη συγγραφή κώδικα, τη δημιουργία κώδικα από εικόνες και άλλες εργασίες. Ολοκληρώνουμε έναν Agent βασισμένο στο Phi-3.5 - @PHI, με τις παρακάτω λειτουργίες:
+Προσπαθούμε να ενσωματώσουμε τις προγραμματιστικές δυνατότητες του Phi-3.5 για να ολοκληρώσουμε τη γραφή κώδικα, τη δημιουργία κώδικα από εικόνα και άλλες εργασίες. Ολοκληρώστε έναν Πράκτορα βασισμένο γύρω από το Phi-3.5 - @PHI, παρακάτω ορισμένες λειτουργίες
 
-1. Δημιουργία αυτοπαρουσίασης βασισμένη στο GPT-4o που παρέχεται από τον GitHub Copilot μέσω της εντολής **@phicoding /help**
+1. Δημιουργία αυτοπαρουσίασης βασισμένης στο GPT-4o που παρέχει το GitHub Copilot μέσω της εντολής **@phicoding /help**
 
-2. Δημιουργία κώδικα για διάφορες γλώσσες προγραμματισμού βασισμένη στο **Phi-3.5-mini-instruct (128k)** μέσω της εντολής **@phicoding /gen**
+2. Δημιουργία κώδικα για διαφορετικές γλώσσες προγραμματισμού βάσει **Phi-3.5-mini-instruct (128k)** μέσω της εντολής **@phicoding /gen**
 
-3. Δημιουργία κώδικα βασισμένη στο **Phi-3.5-vision-instruct (128k)** και ολοκλήρωση εικόνας μέσω της εντολής **@phicoding /image**
+3. Δημιουργία κώδικα βάσει **Phi-3.5-vision-instruct (128k)** και συμπλήρωση εικόνας μέσω της εντολής **@phicoding /image**
 
 ![arch](../../../../../../translated_images/el/arch.5a58a0adfa959a2d.webp)
 
 ## **Σχετικά βήματα**
 
-1. Εγκαταστήστε την υποστήριξη ανάπτυξης Visual Studio Code Extension χρησιμοποιώντας npm
+1. Εγκατάσταση υποστήριξης ανάπτυξης Visual Studio Code Extension με χρήση npm
 
 ```bash
 
 npm install --global yo generator-code 
 
 ```
-2. Δημιουργήστε ένα Visual Studio Code Extension plugin (σε λειτουργία ανάπτυξης Typescript, με όνομα phiext)
+2. Δημιουργία plugin επέκτασης Visual Studio Code (σε τύπο ανάπτυξης Typescript, με όνομα phiext)
+
 
 ```bash
 
@@ -64,7 +70,8 @@ yo code
 
 ```
 
-3. Ανοίξτε το δημιουργημένο έργο και τροποποιήστε το package.json. Εδώ υπάρχουν οι σχετικές οδηγίες και ρυθμίσεις, καθώς και η ρύθμιση για τα GitHub Models. Σημειώστε ότι πρέπει να προσθέσετε εδώ το token των GitHub Models.
+3. Άνοιγμα του δημιουργημένου έργου και τροποποίηση του package.json. Εδώ είναι οι σχετικές οδηγίες και ρυθμίσεις, καθώς και η ρύθμιση για τα GitHub Models. Σημειώστε ότι πρέπει να προσθέσετε το token GitHub Models εδώ.
+
 
 ```json
 
@@ -182,7 +189,8 @@ yo code
 
 ```
 
-4. Τροποποιήστε το src/extension.ts
+4. Τροποποίηση του src/extension.ts
+
 
 ```typescript
 
@@ -365,19 +373,25 @@ export function deactivate() {}
 
 ![agentgen](../../../../../../translated_images/el/agentgen.a16e7735790f764b.webp)
 
+
 ***@phicoding /image***
 
 ![agentimage](../../../../../../translated_images/el/agentimage.f5cb52b45ab7d0d1.webp)
 
-Μπορείτε να κατεβάσετε δείγμα κώδικα: [κλικ εδώ](../../../../../../code/09.UpdateSamples/Aug/vscode)
+
+Μπορείτε να κατεβάσετε δείγμα κώδικα :[πατήστε](../../../../../../code/09.UpdateSamples/Aug/vscode)
 
 ## **Πόροι**
 
-1. Εγγραφείτε στα GitHub Models [https://gh.io/models](https://gh.io/models)
+1. Τα GitHub Models έχουν αποσυρθεί. Χρησιμοποιήστε [Microsoft Foundry](https://ai.azure.com) ή [Foundry Local](https://learn.microsoft.com/azure/foundry-local/) αντ’ αυτού
 
-2. Μάθετε για την ανάπτυξη Visual Studio Code Extension [https://code.visualstudio.com/api/get-started/your-first-extension](https://code.visualstudio.com/api/get-started/your-first-extension)
+2. Μάθετε ανάπτυξη Visual Studio Code Extension [https://code.visualstudio.com/api/get-started/your-first-extension](https://code.visualstudio.com/api/get-started/your-first-extension)
 
 3. Μάθετε για το Visual Studio Code Copilot Chat API [https://code.visualstudio.com/api/extension-guides/chat](https://code.visualstudio.com/api/extension-guides/chat)
 
-**Αποποίηση ευθυνών**:  
-Αυτό το έγγραφο έχει μεταφραστεί χρησιμοποιώντας την υπηρεσία αυτόματης μετάφρασης AI [Co-op Translator](https://github.com/Azure/co-op-translator). Παρόλο που επιδιώκουμε την ακρίβεια, παρακαλούμε να έχετε υπόψη ότι οι αυτόματες μεταφράσεις ενδέχεται να περιέχουν λάθη ή ανακρίβειες. Το πρωτότυπο έγγραφο στη μητρική του γλώσσα πρέπει να θεωρείται η αυθεντική πηγή. Για κρίσιμες πληροφορίες, συνιστάται επαγγελματική ανθρώπινη μετάφραση. Δεν φέρουμε ευθύνη για τυχόν παρεξηγήσεις ή λανθασμένες ερμηνείες που προκύπτουν από τη χρήση αυτής της μετάφρασης.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Αποποίηση ευθυνών**:
+Αυτό το έγγραφο έχει μεταφραστεί χρησιμοποιώντας την υπηρεσία μετάφρασης με τεχνητή νοημοσύνη [Co-op Translator](https://github.com/Azure/co-op-translator). Ενώ επιδιώκουμε την ακρίβεια, παρακαλούμε να έχετε υπόψη ότι οι αυτοματοποιημένες μεταφράσεις ενδέχεται να περιέχουν λάθη ή ανακρίβειες. Το πρωτότυπο έγγραφο στη μητρική του γλώσσα πρέπει να θεωρείται η αυθεντική πηγή. Για κρίσιμες πληροφορίες, συνιστάται επαγγελματική ανθρώπινη μετάφραση. Δεν φέρουμε ευθύνη για τυχόν παρεξηγήσεις ή λανθασμένες ερμηνείες που προκύπτουν από τη χρήση αυτής της μετάφρασης.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

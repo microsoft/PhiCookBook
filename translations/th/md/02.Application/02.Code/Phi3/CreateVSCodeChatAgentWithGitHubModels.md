@@ -1,62 +1,68 @@
-# **สร้าง Visual Studio Code Chat Copilot Agent ของคุณเองด้วย Phi-3.5 จาก GitHub Models**
+# **สร้าง Visual Studio Code Chat Copilot Agent ของคุณเองด้วย Phi-3.5 โดย GitHub Models**
 
-คุณกำลังใช้ Visual Studio Code Copilot อยู่หรือไม่? โดยเฉพาะในส่วนของ Chat คุณสามารถใช้เอเจนต์ต่าง ๆ เพื่อเพิ่มประสิทธิภาพในการสร้าง เขียน และดูแลโครงการใน Visual Studio Code ได้ Visual Studio Code มี API ที่ช่วยให้บริษัทและบุคคลสามารถสร้างเอเจนต์ต่าง ๆ ตามธุรกิจของตนเพื่อขยายขีดความสามารถในสาขาเฉพาะทางต่าง ๆ ในบทความนี้ เราจะเน้นที่ **Phi-3.5-mini-instruct (128k)** และ **Phi-3.5-vision-instruct (128k)** จาก GitHub Models เพื่อสร้าง Visual Studio Code Agent ของคุณเอง
+> [!IMPORTANT]
+> **GitHub Models ถูกยกเลิกในวันที่ 30 กรกฎาคม 2026** ([GitHub changelog](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/)) ดังนั้น endpoint `https://models.inference.ai.azure.com` และโทเค็น GitHub Models ที่ใช้ในบทแนะนำนี้จะไม่สามารถใช้งานได้อีกต่อไป SDK รุ่นเบต้า Azure AI Inference ซึ่งส่วนขยายใช้ผ่าน `@azure-rest/ai-inference` ก็ถูก [ยกเลิกในวันที่ 26 สิงหาคม 2026](https://learn.microsoft.com/azure/foundry-classic/foundry-models/supported-languages) ด้วยเช่นกัน
+>
+> เพื่อทำตามบทแนะนำนี้ได้ในปัจจุบัน ให้ปรับใช้โมเดล Phi ใน [Microsoft Foundry](../../../01.Introduction/02/03.AzureAIFoundry.md) หรือรันบนอุปกรณ์โดยใช้ [Foundry Local](../../../01.Introduction/02/07.FoundryLocal.md) และเรียกใช้ด้วย [OpenAI SDK](https://www.npmjs.com/package/openai) แทน `ModelClient` (ดูที่ [ย้ายจาก Azure AI Inference SDK ไปเป็น OpenAI SDK](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration)) ไฟล์โน้ตบุ๊คตัวอย่าง Python ที่ลิงก์ด้านล่างนี้ได้รับการอัปเดตเป็น OpenAI SDK แล้ว ส่วนโค้ดส่วนขยาย TypeScript บนหน้านี้ยังไม่ได้อัปเดต
+
+คุณใช้ Visual Studio Code Copilot อยู่หรือไม่? โดยเฉพาะใน Chat คุณสามารถใช้เอเจนต์หลายแบบเพื่อเพิ่มความสามารถในการสร้าง เขียน และดูแลรักษาโปรเจกต์ใน Visual Studio Code Visual Studio Code มี API ที่ช่วยให้องค์กรและบุคคลสร้างเอเจนต์ต่าง ๆ ตามธุรกิจของพวกเขาเพื่อขยายความสามารถในสาขาเฉพาะด้านต่าง ๆ ในบทความนี้ เราจะเน้นที่ **Phi-3.5-mini-instruct (128k)** และ **Phi-3.5-vision-instruct (128k)** ของ GitHub Models เพื่อสร้าง Visual Studio Code Agent ของคุณเอง
 
 ## **เกี่ยวกับ Phi-3.5 บน GitHub Models**
 
-เราทราบว่า Phi-3/3.5-mini-instruct ในตระกูล Phi-3/3.5 มีความสามารถในการเข้าใจและสร้างโค้ดที่แข็งแกร่ง และมีข้อได้เปรียบเหนือ Gemma-2-9b และ Mistral-Nemo-12B-instruct-2407
+เราทราบว่า Phi-3/3.5-mini-instruct ในตระกูล Phi-3/3.5 มีความเข้าใจและสร้างโค้ดได้อย่างแข็งแกร่ง และเหนือกว่า Gemma-2-9b และ Mistral-Nemo-12B-instruct-2407
 
 ![codegen](../../../../../../translated_images/th/codegen.53be1150ee54d969.webp)
 
-GitHub Models รุ่นล่าสุดได้เปิดให้เข้าถึงโมเดล Phi-3.5-mini-instruct (128k) และ Phi-3.5-vision-instruct (128k) แล้ว นักพัฒนาสามารถเข้าถึงผ่าน OpenAI SDK, Azure AI Inference SDK และ REST API
+GitHub Models รุ่นล่าสุดเปิดให้เข้าถึงโมเดล Phi-3.5-mini-instruct (128k) และ Phi-3.5-vision-instruct (128k) แล้ว นักพัฒนาสามารถเข้าถึงผ่าน OpenAI SDK, Azure AI Inference SDK, และ REST API
 
 ![gh](../../../../../../translated_images/th/gh.459640c7ceba01d5.webp)
 
-***Note: *** แนะนำให้ใช้ Azure AI Inference SDK ที่นี่ เพราะสามารถสลับกับ Azure Model Catalog ในสภาพแวดล้อมการผลิตได้ดีกว่า
+***หมายเหตุ:*** SDK Azure AI Inference ที่แนะนำในเวอร์ชันเดิมของบทความนี้ถูกยกเลิกแล้ว ให้ใช้ OpenAI SDK ร่วมกับ Microsoft Foundry หรือ Foundry Local แทน (ดูหมายเหตุบนสุดของหน้านี้)
 
-ต่อไปนี้เป็นผลลัพธ์ของ **Phi-3.5-mini-instruct (128k)** และ **Phi-3.5-vision-instruct (128k)** ในสถานการณ์การสร้างโค้ดหลังจากเชื่อมต่อกับ GitHub Models และเตรียมพร้อมสำหรับตัวอย่างต่อไปนี้
+ต่อไปนี้เป็นผลลัพธ์ของ **Phi-3.5-mini-instruct (128k)** และ **Phi-3.5-vision-instruct (128k)** ในสถานการณ์การสร้างโค้ดหลังจากเชื่อมต่อกับ GitHub Models และยังจัดเตรียมสำหรับตัวอย่างต่อไปนี้
 
-**Demo: GitHub Models Phi-3.5-mini-instruct (128k) สร้างโค้ดจาก Prompt** ([คลิกที่นี่](../../../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_instruct_demo.ipynb))
+**สาธิต: GitHub Models Phi-3.5-mini-instruct (128k) สร้างโค้ดจาก Prompt** ([คลิกที่นี่](../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_instruct_demo.ipynb))
 
-**Demo: GitHub Models Phi-3.5-vision-instruct (128k) สร้างโค้ดจากภาพ** ([คลิกที่นี่](../../../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_vision_demo.ipynb))
+**สาธิต: GitHub Models Phi-3.5-vision-instruct (128k) สร้างโค้ดจากรูปภาพ** ([คลิกที่นี่](../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_vision_demo.ipynb))
 
 
 ## **เกี่ยวกับ GitHub Copilot Chat Agent**
 
-GitHub Copilot Chat Agent สามารถทำงานต่าง ๆ ได้ในสถานการณ์โครงการที่แตกต่างกันตามโค้ด ระบบมีเอเจนต์สี่ตัว: workspace, github, terminal, vscode
+GitHub Copilot Chat Agent สามารถทำงานต่าง ๆ ให้สำเร็จตามสถานการณ์โปรเจกต์ที่ต่างกันบนพื้นฐานของโค้ด ระบบมีเอเจนต์สี่ตัว: workspace, github, terminal, vscode
 
 ![agent](../../../../../../translated_images/th/agent.3dbb06228f9a6189.webp)
 
-โดยการเพิ่มชื่อเอเจนต์พร้อม ‘@’ คุณสามารถทำงานที่เกี่ยวข้องได้อย่างรวดเร็ว สำหรับองค์กร หากคุณเพิ่มเนื้อหาที่เกี่ยวข้องกับธุรกิจของคุณ เช่น ความต้องการ การเขียนโค้ด ข้อกำหนดการทดสอบ และการปล่อยงาน คุณจะมีฟังก์ชันส่วนตัวสำหรับองค์กรที่ทรงพลังขึ้นบนพื้นฐานของ GitHub Copilot
+โดยการเพิ่มชื่อเอเจนต์ด้วย ‘@’ คุณสามารถทำงานที่เกี่ยวข้องได้อย่างรวดเร็ว สำหรับองค์กร หากเพิ่มเนื้อหาที่เกี่ยวข้องกับธุรกิจของคุณ เช่น ความต้องการ การเขียนโค้ด ข้อกำหนดการทดสอบ และการปล่อย คุณจะมีฟังก์ชันส่วนตัวแบบองค์กรที่ทรงพลังขึ้นตาม GitHub Copilot
 
-Visual Studio Code Chat Agent ได้ปล่อย API อย่างเป็นทางการแล้ว ทำให้องค์กรหรือผู้พัฒนาขององค์กรสามารถพัฒนาเอเจนต์ตามระบบนิเวศธุรกิจซอฟต์แวร์ที่แตกต่างกันได้ โดยอิงจากวิธีการพัฒนา Visual Studio Code Extension Development คุณสามารถเข้าถึงอินเทอร์เฟซของ Visual Studio Code Chat Agent API ได้อย่างง่ายดาย เราสามารถพัฒนาตามกระบวนการนี้
+Visual Studio Code Chat Agent ได้เปิดตัว API อย่างเป็นทางการแล้ว ทำให้องค์กรหรือผู้พัฒนาระดับองค์กรสามารถพัฒนาเอเจนต์บนระบบนิเวศธุรกิจซอฟต์แวร์ที่แตกต่างกัน ตามวิธีการพัฒนา Visual Studio Code Extension Development คุณสามารถเข้าถึงอินเทอร์เฟซของ Visual Studio Code Chat Agent API ได้อย่างง่ายดาย เราสามารถพัฒนาตามกระบวนการนี้
 
 ![diagram](../../../../../../translated_images/th/diagram.ca70d2866762f115.webp)
 
-สถานการณ์การพัฒนาสามารถรองรับการเข้าถึง API ของโมเดลจากบุคคลที่สาม (เช่น GitHub Models, Azure Model Catalog และบริการที่สร้างขึ้นเองบนพื้นฐานโมเดลโอเพนซอร์ส) และยังสามารถใช้โมเดล gpt-35-turbo, gpt-4 และ gpt-4o ที่ GitHub Copilot ให้บริการได้ด้วย
+สถานการณ์การพัฒนาสามารถรองรับการเข้าถึง API โมเดลของบุคคลที่สาม (เช่น GitHub Models, Azure Model Catalog, และบริการที่สร้างเองบนฐานโมเดลโอเพนซอร์ส) และยังสามารถใช้โมเดล gpt-35-turbo, gpt-4, และ gpt-4o ที่ GitHub Copilot ให้บริการ
 
 ## **เพิ่ม Agent @phicoding บนพื้นฐาน Phi-3.5**
 
-เราพยายามผสานความสามารถในการเขียนโปรแกรมของ Phi-3.5 เพื่อทำงานเขียนโค้ด สร้างโค้ดจากภาพ และงานอื่น ๆ ให้เสร็จสมบูรณ์ สร้าง Agent ที่สร้างขึ้นรอบ ๆ Phi-3.5 - @PHI โดยมีฟังก์ชันดังนี้
+เราพยายามรวมความสามารถการเขียนโปรแกรมของ Phi-3.5 เพื่อทำงานเขียนโค้ด สร้างโค้ดจากภาพ และงานอื่น ๆ ให้สำเร็จ สร้าง Agent ที่อาศัย Phi-3.5 - @PHI ต่อไปนี้เป็นบางฟังก์ชัน
 
-1. สร้างการแนะนำตัวเองโดยใช้ GPT-4o ที่ GitHub Copilot ให้บริการ ผ่านคำสั่ง **@phicoding /help**
+1. สร้างการแนะนำตัวเองตาม GPT-4o ที่ GitHub Copilot ให้บริการ ผ่านคำสั่ง **@phicoding /help**
 
-2. สร้างโค้ดสำหรับภาษาโปรแกรมต่าง ๆ โดยใช้ **Phi-3.5-mini-instruct (128k)** ผ่านคำสั่ง **@phicoding /gen**
+2. สร้างโค้ดสำหรับภาษาโปรแกรมต่าง ๆ ตาม **Phi-3.5-mini-instruct (128k)** ผ่านคำสั่ง **@phicoding /gen**
 
-3. สร้างโค้ดจากภาพโดยใช้ **Phi-3.5-vision-instruct (128k)** และการเติมภาพผ่านคำสั่ง **@phicoding /image**
+3. สร้างโค้ดด้วย **Phi-3.5-vision-instruct (128k)** และการทำงานเสร็จภาพผ่านคำสั่ง **@phicoding /image**
 
 ![arch](../../../../../../translated_images/th/arch.5a58a0adfa959a2d.webp)
 
 ## **ขั้นตอนที่เกี่ยวข้อง**
 
-1. ติดตั้ง Visual Studio Code Extension development support โดยใช้ npm
+1. ติดตั้งเครื่องมือสนับสนุนการพัฒนา Visual Studio Code Extension โดยใช้ npm
 
 ```bash
 
 npm install --global yo generator-code 
 
 ```
-2. สร้างปลั๊กอิน Visual Studio Code Extension (ใช้โหมดพัฒนา Typescript ตั้งชื่อว่า phiext)
+2. สร้างปลั๊กอิน Visual Studio Code Extension (ใช้โหมดพัฒนา Typescript ชื่อ phiext)
+
 
 ```bash
 
@@ -65,6 +71,7 @@ yo code
 ```
 
 3. เปิดโปรเจกต์ที่สร้างขึ้นและแก้ไข package.json นี่คือคำแนะนำและการตั้งค่าที่เกี่ยวข้อง รวมถึงการตั้งค่า GitHub Models โปรดทราบว่าคุณต้องเพิ่มโทเค็น GitHub Models ของคุณที่นี่
+
 
 ```json
 
@@ -183,6 +190,7 @@ yo code
 ```
 
 4. แก้ไข src/extension.ts
+
 
 ```typescript
 
@@ -365,19 +373,25 @@ export function deactivate() {}
 
 ![agentgen](../../../../../../translated_images/th/agentgen.a16e7735790f764b.webp)
 
+
 ***@phicoding /image***
 
 ![agentimage](../../../../../../translated_images/th/agentimage.f5cb52b45ab7d0d1.webp)
+
 
 คุณสามารถดาวน์โหลดโค้ดตัวอย่างได้ที่ :[คลิก](../../../../../../code/09.UpdateSamples/Aug/vscode)
 
 ## **แหล่งข้อมูล**
 
-1. สมัครใช้งาน GitHub Models [https://gh.io/models](https://gh.io/models)
+1. GitHub Models ถูกยกเลิกแล้ว ให้ใช้ [Microsoft Foundry](https://ai.azure.com) หรือ [Foundry Local](https://learn.microsoft.com/azure/foundry-local/) แทน
 
 2. เรียนรู้การพัฒนา Visual Studio Code Extension [https://code.visualstudio.com/api/get-started/your-first-extension](https://code.visualstudio.com/api/get-started/your-first-extension)
 
 3. เรียนรู้เกี่ยวกับ Visual Studio Code Coilot Chat API [https://code.visualstudio.com/api/extension-guides/chat](https://code.visualstudio.com/api/extension-guides/chat)
 
-**ข้อจำกัดความรับผิดชอบ**:  
-เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษาอัตโนมัติ [Co-op Translator](https://github.com/Azure/co-op-translator) แม้เราจะพยายามให้ความถูกต้องสูงสุด แต่โปรดทราบว่าการแปลอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาต้นทางถือเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ ขอแนะนำให้ใช้บริการแปลโดยผู้เชี่ยวชาญมนุษย์ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความผิดใด ๆ ที่เกิดจากการใช้การแปลนี้
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ปฏิเสธความรับผิดชอบ**:
+เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) ขณะที่เราพยายามให้ความถูกต้อง โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาต้นทางควรถูกพิจารณาเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ แนะนำให้ใช้การแปลโดยมนุษย์มืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดที่เกิดขึ้นจากการใช้การแปลนี้
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
