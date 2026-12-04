@@ -1,7 +1,7 @@
 {
   "AGENTS.md": {
-    "original_hash": "0a8abf7e5b23d3dd6d59cf82a4a14514",
-    "translation_date": "2026-04-20T08:17:41+00:00",
+    "original_hash": "95b0fbb738c875689005c1587160d0be",
+    "translation_date": "2026-12-04T19:03:50+00:00",
     "source_file": "AGENTS.md",
     "language_code": "km"
   },
@@ -12,8 +12,8 @@
     "language_code": "km"
   },
   "README.md": {
-    "original_hash": "245156dd266aaf6d51efad3d1731cb2f",
-    "translation_date": "2026-11-16T22:26:35+00:00",
+    "original_hash": "94a25fd81c109f00d3dafce84ed5801d",
+    "translation_date": "2026-12-04T19:01:52+00:00",
     "source_file": "README.md",
     "language_code": "km"
   },
@@ -28,11 +28,11 @@
       "original_hash": "018b5b022ac07791d4217dcd73be6e7d",
       "source_file": "md/01.Introduction/03/Android_Inference.md",
       "language_code": "km",
-      "failure_date": "2026-11-16T22:27:40+00:00",
+      "failure_date": "2026-12-04T19:05:58+00:00",
       "status": "failed",
       "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1 of 'Android_Inference.md', and the chunk could not be split further.",
-      "translator_version": "0.24.0",
+      "error_message": "Markdown translation remained incomplete for chunk 1.2.2.1.1 of 'Android_Inference.md', and the chunk could not be split further.",
+      "translator_version": "0.24.1",
       "failure_policy_version": 1
     }
   },
@@ -175,8 +175,8 @@
     "language_code": "km"
   },
   "code/06.E2E/E2E_Phi-4-RAG-Azure-AI-Search.ipynb": {
-    "original_hash": "11e3f99abd178a635084cdbe5ac07600",
-    "translation_date": "2026-04-20T13:43:58+00:00",
+    "original_hash": "9f97daafad5ef1e1fc337976926acf88",
+    "translation_date": "2026-12-04T18:56:45+00:00",
     "source_file": "code/06.E2E/E2E_Phi-4-RAG-Azure-AI-Search.ipynb",
     "language_code": "km"
   },
@@ -241,14 +241,14 @@
     "language_code": "km"
   },
   "code/09.UpdateSamples/Aug/ghmodel_phi35_instruct_demo.ipynb": {
-    "original_hash": "5941c6c1bc4fa13e04f4a43565218986",
-    "translation_date": "2026-04-20T14:50:04+00:00",
+    "original_hash": "44d8f5ecb183531b0edf0be7d4a60273",
+    "translation_date": "2026-12-04T18:56:56+00:00",
     "source_file": "code/09.UpdateSamples/Aug/ghmodel_phi35_instruct_demo.ipynb",
     "language_code": "km"
   },
   "code/09.UpdateSamples/Aug/ghmodel_phi35_vision_demo.ipynb": {
-    "original_hash": "a7969a0a723377ed66027c205d443372",
-    "translation_date": "2026-04-20T14:47:00+00:00",
+    "original_hash": "73d2d73657c6a2fc05ed6545d2c9ee0a",
+    "translation_date": "2026-12-04T18:56:51+00:00",
     "source_file": "code/09.UpdateSamples/Aug/ghmodel_phi35_vision_demo.ipynb",
     "language_code": "km"
   },
@@ -379,8 +379,8 @@
     "language_code": "km"
   },
   "md/01.Introduction/02/02.GitHubModel.md": {
-    "original_hash": "fb67a08b9fc911a10ed58081fadef416",
-    "translation_date": "2026-04-20T10:05:59+00:00",
+    "original_hash": "17a3844b38172d4f3ea68088484bdbb7",
+    "translation_date": "2026-12-04T19:09:55+00:00",
     "source_file": "md/01.Introduction/02/02.GitHubModel.md",
     "language_code": "km"
   },
@@ -397,8 +397,8 @@
     "language_code": "km"
   },
   "md/01.Introduction/02/05.AITK.md": {
-    "original_hash": "2544cf9df11c315e301d2f3796b63153",
-    "translation_date": "2026-04-20T09:54:42+00:00",
+    "original_hash": "120fcc75cf8881a634dc91543249c88d",
+    "translation_date": "2026-12-04T19:09:42+00:00",
     "source_file": "md/01.Introduction/02/05.AITK.md",
     "language_code": "km"
   },
@@ -607,8 +607,8 @@
     "language_code": "km"
   },
   "md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md": {
-    "original_hash": "35bf81388ac6917277b8d9a0c39bdc70",
-    "translation_date": "2026-04-20T11:26:23+00:00",
+    "original_hash": "572ef5dd5382e3375306b7fcedd1ac48",
+    "translation_date": "2026-12-04T19:04:36+00:00",
     "source_file": "md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md",
     "language_code": "km"
   },
@@ -673,14 +673,14 @@
     "language_code": "km"
   },
   "md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb": {
-    "original_hash": "fcce7b98f4caae511b99cdf0b7ce20a9",
-    "translation_date": "2026-04-20T15:51:43+00:00",
+    "original_hash": "7eca660fd271cc1986c11df50d56f633",
+    "translation_date": "2026-12-04T18:57:32+00:00",
     "source_file": "md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb",
     "language_code": "km"
   },
   "md/02.Application/02.Code/Phi4r/github_models_inference.ipynb": {
-    "original_hash": "5a80dff1e4ea06d5aa9328e96b772110",
-    "translation_date": "2026-04-20T16:04:53+00:00",
+    "original_hash": "353e5130782e5634e22f96f956ffeac0",
+    "translation_date": "2026-12-04T18:58:24+00:00",
     "source_file": "md/02.Application/02.Code/Phi4r/github_models_inference.ipynb",
     "language_code": "km"
   },
@@ -700,6 +700,18 @@
     "original_hash": "9fffb9d2432813be90392fbfab3de223",
     "translation_date": "2026-04-20T16:20:39+00:00",
     "source_file": "md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/olive_ft_phi_4_reasoning_with_medicaldata.ipynb",
+    "language_code": "km"
+  },
+  "md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md": {
+    "original_hash": "e51d674ea34f99137b28e84550ff62a6",
+    "translation_date": "2026-12-04T19:10:44+00:00",
+    "source_file": "md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md",
+    "language_code": "km"
+  },
+  "md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/phi4_logical_reasoning_eval.ipynb": {
+    "original_hash": "6bf1ac1aca597bf605eb07e209429d65",
+    "translation_date": "2026-12-04T19:11:34+00:00",
+    "source_file": "md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/phi4_logical_reasoning_eval.ipynb",
     "language_code": "km"
   },
   "md/02.Application/04.Vision/Phi3/E2E_Nvidia_NIM_Vision.md": {
@@ -823,8 +835,8 @@
     "language_code": "km"
   },
   "md/02.QuickStart/GitHubModel_QuickStart.md": {
-    "original_hash": "5113634b77370af6790f9697d5d7de90",
-    "translation_date": "2026-04-20T08:25:03+00:00",
+    "original_hash": "0c5b7815037f84e03a8839ba6d6b0be4",
+    "translation_date": "2026-12-04T19:04:09+00:00",
     "source_file": "md/02.QuickStart/GitHubModel_QuickStart.md",
     "language_code": "km"
   },
