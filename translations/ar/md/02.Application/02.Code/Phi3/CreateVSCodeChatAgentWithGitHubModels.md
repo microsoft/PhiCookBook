@@ -1,62 +1,68 @@
-# **أنشئ وكيل دردشة خاص بك في Visual Studio Code باستخدام Phi-3.5 من GitHub Models**
+# **أنشئ وكيل دردشة مساعد Visual Studio Code الخاص بك باستخدام Phi-3.5 من نماذج GitHub**
 
-هل تستخدم Visual Studio Code Copilot؟ خاصة في الدردشة، يمكنك استخدام وكلاء مختلفين لتحسين القدرة على إنشاء وكتابة وصيانة المشاريع في Visual Studio Code. يوفر Visual Studio Code واجهة برمجة تطبيقات (API) تتيح للشركات والأفراد إنشاء وكلاء مختلفين بناءً على أعمالهم لتوسيع قدراتهم في مجالات متخصصة مختلفة. في هذه المقالة، سنركز على **Phi-3.5-mini-instruct (128k)** و **Phi-3.5-vision-instruct (128k)** من GitHub Models لإنشاء وكيل Visual Studio Code خاص بك.
+> [!IMPORTANT]
+> **تم إنهاء خدمة GitHub Models في 30 يوليو 2026** ([سجل التغييرات في GitHub](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/))، لذا فإن نقطة النهاية `https://models.inference.ai.azure.com` ورموز GitHub Models المستخدمة في هذا الشرح لم تعد تعمل. كما تم إيقاف بيتا SDK الخاص بـ Azure AI Inference، والذي يستخدمه الامتداد من خلال `@azure-rest/ai-inference`، في [26 أغسطس 2026](https://learn.microsoft.com/azure/foundry-classic/foundry-models/supported-languages).
+>
+> لمتابعة هذا الشرح اليوم، قم بنشر نموذج Phi في [Microsoft Foundry](../../../01.Introduction/02/03.AzureAIFoundry.md) أو تشغيله على الجهاز باستخدام [Foundry Local](../../../01.Introduction/02/07.FoundryLocal.md)، واستدعائه باستخدام [OpenAI SDK](https://www.npmjs.com/package/openai) بدلاً من `ModelClient` (انظر [الترحيل من Azure AI Inference SDK إلى OpenAI SDK](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration)). تم تحديث دفاتر ملاحظات العروض التوضيحية بلغة بايثون المرتبطة أدناه بالفعل إلى OpenAI SDK؛ أما كود الامتداد بلغة TypeScript على هذه الصفحة فلم يتم تحديثه بعد.
 
-## **حول Phi-3.5 في GitHub Models**
+هل تستخدم Visual Studio Code Copilot؟ خاصة في الدردشة، يمكنك استخدام وكلاء مختلفين لتحسين القدرة على إنشاء وكتابة وصيانة المشاريع في Visual Studio Code. توفر Visual Studio Code واجهة برمجة تطبيقات تسمح للشركات والأفراد بإنشاء وكلاء مختلفين بناءً على أعمالهم لتوسيع قدراتهم في مجالات حصرية مختلفة. في هذه المقالة، سنركز على **Phi-3.5-mini-instruct (128k)** و **Phi-3.5-vision-instruct (128k)** من GitHub Models لإنشاء وكيل Visual Studio Code الخاص بك.
 
-نعلم أن Phi-3/3.5-mini-instruct في عائلة Phi-3/3.5 يمتلك قدرات قوية في فهم وتوليد الأكواد، وله مزايا مقارنة بـ Gemma-2-9b و Mistral-Nemo-12B-instruct-2407.
+## **حول Phi-3.5 على GitHub Models**
+
+نعلم أن Phi-3/3.5-mini-instruct في عائلة Phi-3/3.5 يمتلك قدرات قوية في فهم وتوليد الأكواد، وله ميزات مقارنة بـ Gemma-2-9b و Mistral-Nemo-12B-instruct-2407.
 
 ![codegen](../../../../../../translated_images/ar/codegen.53be1150ee54d969.webp)
 
-توفر أحدث نماذج GitHub Models بالفعل إمكانية الوصول إلى نماذج Phi-3.5-mini-instruct (128k) و Phi-3.5-vision-instruct (128k). يمكن للمطورين الوصول إليها من خلال OpenAI SDK، و Azure AI Inference SDK، و REST API.
+توفر أحدث نماذج GitHub بالفعل الوصول إلى نماذج Phi-3.5-mini-instruct (128k) وPhi-3.5-vision-instruct (128k). يمكن للمطورين الوصول إليها من خلال OpenAI SDK وAzure AI Inference SDK وREST API.
 
 ![gh](../../../../../../translated_images/ar/gh.459640c7ceba01d5.webp)
 
-***ملاحظة:*** يُنصح باستخدام Azure AI Inference SDK هنا، لأنه يمكنه التبديل بشكل أفضل مع Azure Model Catalog في بيئة الإنتاج.
+***ملاحظة:*** تم تقاعد Azure AI Inference SDK الموصى به في النسخة الأصلية من هذه المقالة. استخدم OpenAI SDK مع نقطة النهاية Microsoft Foundry أو Foundry Local بدلاً من ذلك (انظر الملاحظة في أعلى هذه الصفحة).
 
-فيما يلي نتائج **Phi-3.5-mini-instruct (128k)** و **Phi-3.5-vision-instruct (128k)** في سيناريو توليد الأكواد بعد الربط مع GitHub Models، وكذلك التحضير للأمثلة التالية.
+فيما يلي نتائج **Phi-3.5-mini-instruct (128k)** و **Phi-3.5-vision-instruct (128k)** في سيناريو توليد الأكواد بعد الربط مع نماذج GitHub، وكذلك التحضير للأمثلة التالية
 
-**عرض توضيحي: توليد كود من Prompt باستخدام GitHub Models Phi-3.5-mini-instruct (128k)** ([اضغط هنا](../../../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_instruct_demo.ipynb))
+**عرض توضيحي: نماذج GitHub Phi-3.5-mini-instruct (128k) تولد الكود من موجه** ([انقر هذا الرابط](../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_instruct_demo.ipynb))
 
-**عرض توضيحي: توليد كود من صورة باستخدام GitHub Models Phi-3.5-vision-instruct (128k)** ([اضغط هنا](../../../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_vision_demo.ipynb))
+**عرض توضيحي: نماذج GitHub Phi-3.5-vision-instruct (128k) تولد الكود من صورة** ([انقر هذا الرابط](../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_vision_demo.ipynb))
 
 
 ## **حول وكيل دردشة GitHub Copilot**
 
-يمكن لوكيل دردشة GitHub Copilot إتمام مهام مختلفة في سيناريوهات مشاريع متنوعة بناءً على الكود. يحتوي النظام على أربعة وكلاء: workspace، github، terminal، vscode
+يمكن لوكيل محادثة GitHub Copilot إكمال مهام مختلفة في سيناريوهات مشاريع مختلفة بناءً على الشفرة. يمتلك النظام أربعة وكلاء: مساحة العمل، github، الطرفية، vscode
 
 ![agent](../../../../../../translated_images/ar/agent.3dbb06228f9a6189.webp)
 
-بإضافة اسم الوكيل مع ‘@’، يمكنك إتمام العمل المقابل بسرعة. بالنسبة للمؤسسات، إذا أضفت محتوى متعلقًا بأعمالك مثل المتطلبات، الترميز، مواصفات الاختبار، والإصدار، يمكنك الحصول على وظائف خاصة أكثر قوة للمؤسسات بناءً على GitHub Copilot.
+بإضافة اسم الوكيل مع ‘@’، يمكنك إكمال العمل المقابل بسرعة. بالنسبة للمؤسسات، إذا أضفت محتوى متعلق بأعمالك مثل المتطلبات، الترميز، مواصفات الاختبار، والإصدار، يمكنك الحصول على وظائف خاصة مؤسسية أكثر قوة بناءً على GitHub Copilot.
 
-تم الآن إصدار واجهة برمجة التطبيقات (API) لوكيل دردشة Visual Studio Code رسميًا، مما يسمح للمؤسسات أو مطوري المؤسسات بتطوير وكلاء بناءً على أنظمة بيئية مختلفة لأعمال البرمجيات. بناءً على طريقة تطوير امتدادات Visual Studio Code، يمكنك بسهولة الوصول إلى واجهة API لوكيل دردشة Visual Studio Code. يمكننا التطوير بناءً على هذه العملية.
+تم الآن إصدار واجهة برمجة التطبيقات لوكيل محادثة Visual Studio Code رسميًا، مما يسمح للمؤسسات أو مطوري المؤسسات بتطوير وكلاء استنادًا إلى أنظمة بيئة الأعمال البرمجية المختلفة. بناءً على طريقة تطوير امتداد Visual Studio Code، يمكنك الوصول بسهولة إلى واجهة تطبيق API لوكيل محادثة Visual Studio Code. يمكننا التطوير اعتمادًا على هذه العملية
 
 ![diagram](../../../../../../translated_images/ar/diagram.ca70d2866762f115.webp)
 
-يمكن لسيناريو التطوير دعم الوصول إلى واجهات برمجة تطبيقات نماذج الطرف الثالث (مثل GitHub Models، Azure Model Catalog، والخدمات المبنية ذاتيًا على نماذج مفتوحة المصدر) ويمكن أيضًا استخدام نماذج gpt-35-turbo، gpt-4، و gpt-4o المقدمة من GitHub Copilot.
+يمكن لسيناريو التطوير دعم الوصول إلى واجهات برمجة تطبيقات نماذج الطرف الثالث (مثل نماذج GitHub، كتالوج نماذج Azure، والخدمات المبنية ذاتيًا استنادًا إلى النماذج مفتوحة المصدر) كما يمكنه أيضًا استخدام نماذج gpt-35-turbo، gpt-4، و gpt-4o المقدمة من GitHub Copilot.
 
-## **إضافة وكيل @phicoding مبني على Phi-3.5**
+## **إضافة وكيل @phicoding بناءً على Phi-3.5**
 
-نحاول دمج قدرات البرمجة لـ Phi-3.5 لإتمام كتابة الأكواد، توليد أكواد من الصور، ومهام أخرى. إكمال وكيل مبني حول Phi-3.5 - @PHI، وفيما يلي بعض الوظائف:
+نحاول دمج قدرات البرمجة لـ Phi-3.5 لإكمال كتابة الشفرة، شفرة توليد الصور، ومهام أخرى. إكمال وكيل مبني حول Phi-3.5 - @PHI، فيما يلي بعض الوظائف
 
-1. توليد مقدمة ذاتية بناءً على GPT-4o المقدم من GitHub Copilot عبر الأمر **@phicoding /help**
+1. توليد مقدمة ذاتية استنادًا إلى GPT-4o المقدمة من GitHub Copilot عبر الأمر **@phicoding /help**
 
-2. توليد كود بلغات برمجة مختلفة بناءً على **Phi-3.5-mini-instruct (128k)** عبر الأمر **@phicoding /gen**
+2. توليد شفرة بلغات برمجة مختلفة استنادًا إلى **Phi-3.5-mini-instruct (128k)** عبر الأمر **@phicoding /gen**
 
-3. توليد كود بناءً على **Phi-3.5-vision-instruct (128k)** وإكمال الصور عبر الأمر **@phicoding /image**
+3. توليد الشفرة استنادًا إلى **Phi-3.5-vision-instruct (128k)** وإكمال الصور عبر الأمر **@phicoding /image**
 
 ![arch](../../../../../../translated_images/ar/arch.5a58a0adfa959a2d.webp)
 
 ## **الخطوات المتعلقة**
 
-1. تثبيت دعم تطوير امتدادات Visual Studio Code باستخدام npm
+1. تثبيت دعم تطوير امتداد Visual Studio Code باستخدام npm
 
 ```bash
 
 npm install --global yo generator-code 
 
 ```
-2. إنشاء إضافة امتداد Visual Studio Code (باستخدام وضع تطوير Typescript، باسم phiext)
+2. إنشاء مكوّن امتداد Visual Studio Code (باستخدام وضع تطوير Typescript، باسم phiext)
+
 
 ```bash
 
@@ -64,7 +70,8 @@ yo code
 
 ```
 
-3. افتح المشروع الذي تم إنشاؤه وعدل package.json. هنا التعليمات والتكوينات المتعلقة، بالإضافة إلى تكوين GitHub Models. لاحظ أنه يجب إضافة رمز GitHub Models الخاص بك هنا.
+3. فتح المشروع الذي تم إنشاؤه وتعديل package.json. هنا توجد التعليمات والتكوينات المتعلقة، بالإضافة إلى تكوين نماذج GitHub. لاحظ أنه يجب إضافة رمز نماذج GitHub الخاص بك هنا.
+
 
 ```json
 
@@ -183,6 +190,7 @@ yo code
 ```
 
 4. تعديل src/extension.ts
+
 
 ```typescript
 
@@ -365,19 +373,25 @@ export function deactivate() {}
 
 ![agentgen](../../../../../../translated_images/ar/agentgen.a16e7735790f764b.webp)
 
+
 ***@phicoding /image***
 
 ![agentimage](../../../../../../translated_images/ar/agentimage.f5cb52b45ab7d0d1.webp)
 
-يمكنك تحميل كود العينة: [اضغط هنا](../../../../../../code/09.UpdateSamples/Aug/vscode)
+
+يمكنك تحميل شفرة النموذج :[انقر](../../../../../../code/09.UpdateSamples/Aug/vscode)
 
 ## **الموارد**
 
-1. سجل في GitHub Models [https://gh.io/models](https://gh.io/models)
+1. تم تقاعد نماذج GitHub. استخدم [Microsoft Foundry](https://ai.azure.com) أو [Foundry Local](https://learn.microsoft.com/azure/foundry-local/) بدلاً من ذلك
 
-2. تعلّم تطوير امتدادات Visual Studio Code [https://code.visualstudio.com/api/get-started/your-first-extension](https://code.visualstudio.com/api/get-started/your-first-extension)
+٢. تعلم تطوير امتدادات Visual Studio Code [https://code.visualstudio.com/api/get-started/your-first-extension](https://code.visualstudio.com/api/get-started/your-first-extension)
 
-3. تعرّف على واجهة برمجة تطبيقات دردشة Visual Studio Code Coilot [https://code.visualstudio.com/api/extension-guides/chat](https://code.visualstudio.com/api/extension-guides/chat)
+٣. تعرّف على واجهة برمجة تطبيقات Visual Studio Code Coilot Chat [https://code.visualstudio.com/api/extension-guides/chat](https://code.visualstudio.com/api/extension-guides/chat)
 
-**إخلاء المسؤولية**:  
-تمت ترجمة هذا المستند باستخدام خدمة الترجمة الآلية [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى لتحقيق الدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الموثوق به. للمعلومات الهامة، يُنصح بالترجمة البشرية المهنية. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

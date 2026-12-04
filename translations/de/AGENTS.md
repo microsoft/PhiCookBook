@@ -2,36 +2,36 @@
 
 ## Projektübersicht
 
-PhiCookBook ist ein umfassendes Repository für Kochbücher mit praxisnahen Beispielen, Tutorials und Dokumentationen für die Arbeit mit der Phi-Familie von Small Language Models (SLMs) von Microsoft. Das Repository demonstriert verschiedene Anwendungsfälle, darunter Inferenz, Feinabstimmung, Quantisierung, RAG-Implementierungen und multimodale Anwendungen auf unterschiedlichen Plattformen und Frameworks.
+PhiCookBook ist ein umfassendes Kochbuch-Repository, das praktische Beispiele, Tutorials und Dokumentationen für die Arbeit mit Microsofts Phi-Familie von Small Language Models (SLMs) enthält. Das Repository zeigt verschiedene Anwendungsfälle, einschließlich Inferenz, Feinabstimmung, Quantisierung, RAG-Implementierungen und multimodale Anwendungen auf verschiedenen Plattformen und Frameworks.
 
-**Wichtige Technologien:**
-- **Programmiersprachen:** Python, C#/.NET, JavaScript/Node.js
+**Schlüsseltechnologien:**
+- **Sprachen:** Python, C#/.NET, JavaScript/Node.js
 - **Frameworks:** ONNX Runtime, PyTorch, Transformers, MLX, OpenVINO, Semantic Kernel
-- **Plattformen:** Microsoft Foundry, GitHub Models, Hugging Face, Ollama
-- **Modelltypen:** Phi-3, Phi-3.5, Phi-4 (Text-, Vision-, multimodale und Reasoning-Varianten)
+- **Plattformen:** Microsoft Foundry, Foundry Local, Hugging Face, Ollama
+- **Modelltypen:** Phi-3, Phi-3.5, Phi-4 (Text-, Vision-, Multimodal- und Reasoning-Varianten)
 
 **Repository-Struktur:**
-- `/code/` - Arbeitscode-Beispiele und Beispielimplementierungen
-- `/md/` - Ausführliche Dokumentation, Tutorials und Anleitungen  
+- `/code/` - Funktionierende Codebeispiele und Beispielimplementierungen
+- `/md/` - Detaillierte Dokumentation, Tutorials und Anleitungen  
 - `/translations/` - Mehrsprachige Übersetzungen (50+ Sprachen über automatisierten Workflow)
 - `/.devcontainer/` - Dev-Container-Konfiguration (Python 3.12 mit Ollama)
 
-## Einrichtung der Entwicklungsumgebung
+## Entwicklungsumgebung einrichten
 
-### Verwendung von GitHub Codespaces oder Dev-Containern (empfohlen)
+### Verwendung von GitHub Codespaces oder Dev Containers (Empfohlen)
 
-1. In GitHub Codespaces öffnen (schnellste Variante):
-   - Klicken Sie auf das "Open in GitHub Codespaces"-Abzeichen in der README
-   - Container wird automatisch mit Python 3.12 und Ollama mit Phi-3 konfiguriert
+1. Öffnen in GitHub Codespaces (am schnellsten):
+   - Klicke auf das "Open in GitHub Codespaces"-Badge in der README
+   - Container konfiguriert sich automatisch mit Python 3.12 und Ollama mit Phi-3
 
-2. In VS Code Dev Containern öffnen:
-   - Verwenden Sie das "Open in Dev Containers"-Abzeichen in der README
-   - Container benötigt mindestens 16 GB Host-Speicher
+2. Öffnen in VS Code Dev Containers:
+   - Nutze das "Open in Dev Containers"-Badge aus der README
+   - Container benötigt mindestens 16 GB Host-RAM
 
 ### Lokale Einrichtung
 
 **Voraussetzungen:**
-- Python 3.12 oder höher
+- Python 3.12 oder neuer
 - .NET 8.0 SDK (für C#-Beispiele)
 - Node.js 18+ und npm (für JavaScript-Beispiele)
 - Mindestens 16 GB RAM empfohlen
@@ -43,10 +43,10 @@ cd PhiCookBook
 ```
 
 **Für Python-Beispiele:**
-Navigieren Sie zu spezifischen Beispielverzeichnissen und installieren Sie Abhängigkeiten:
+Navigiere zu spezifischen Beispielverzeichnissen und installiere Abhängigkeiten:
 ```bash
 cd code/<example-directory>
-pip install -r requirements.txt  # falls requirements.txt existiert
+pip install -r requirements.txt  # if requirements.txt exists
 ```
 
 **Für .NET-Beispiele:**
@@ -60,47 +60,47 @@ dotnet build LabsPhi.sln
 ```bash
 cd code/08.RAG/rag_webgpu_chat
 npm install
-npm run dev  # Entwicklungsserver starten
-npm run build  # Für Produktion bauen
+npm run dev  # Start development server
+npm run build  # Build for production
 ```
 
-## Repository-Organisation
+## Organisationsstruktur des Repositories
 
-### Code-Beispiele (`/code/`)
+### Codebeispiele (`/code/`)
 
-- **01.Introduce/** - Grundlagen und Einstiegsbeispiele
-- **03.Finetuning/** und **04.Finetuning/** - Feinabstimmungsbeispiele mit verschiedenen Methoden
-- **03.Inference/** - Inferenzbeispiele auf unterschiedlichen Hardwareplattformen (AIPC, MLX)
-- **06.E2E/** - End-to-End-Anwendungsbeispiele
+- **01.Introduce/** - Grundlegende Einführungen und Einstiegsmuster
+- **03.Finetuning/** und **04.Finetuning/** - Beispiele für Feinabstimmung mit verschiedenen Methoden
+- **03.Inference/** - Inferenzbeispiele auf unterschiedlicher Hardware (AIPC, MLX)
+- **06.E2E/** - Ende-zu-Ende-Anwendungsbeispiele
 - **07.Lab/** - Labor- und experimentelle Implementierungen
-- **08.RAG/** - Retrieval-Augmented Generation-Beispiele
-- **09.UpdateSamples/** - Neueste aktualisierte Beispiele
+- **08.RAG/** - Beispiele für Retrieval-Augmented Generation
+- **09.UpdateSamples/** - Zuletzt aktualisierte Beispiele
 
 ### Dokumentation (`/md/`)
 
 - **01.Introduction/** - Einführung, Umgebungssetup, Plattformanleitungen
-- **02.Application/** - Anwendungsbeispiele nach Typ organisiert (Text, Code, Vision, Audio etc.)
-- **02.QuickStart/** - Schnellstartanleitungen für Microsoft Foundry und GitHub Models
-- **03.FineTuning/** - Dokumentation und Tutorials zum Fein-Tuning
-- **04.HOL/** - Hands-on-Labs (inkl. .NET-Beispiele)
+- **02.Application/** - Anwendungsbeispiele nach Typ organisiert (Text, Code, Vision, Audio, usw.)
+- **02.QuickStart/** - Schnellstart-Anleitungen für Microsoft Foundry und das OpenAI SDK (`GitHubModel_QuickStart.md` wurde nach der Einstellung von GitHub Models migriert)
+- **03.FineTuning/** - Dokumentation und Tutorials zur Feinabstimmung
+- **04.HOL/** - Hands-on-Labs (inklusive .NET-Beispiele)
 
 ### Dateiformate
 
-- **Jupyter Notebooks (`.ipynb`)** - Interaktive Python-Tutorials, mit 📓 in README markiert
+- **Jupyter Notebooks (`.ipynb`)** - Interaktive Python-Tutorials, im README mit 📓 markiert
 - **Python-Skripte (`.py`)** - Eigenständige Python-Beispiele
-- **C#-Projekte (`.csproj`, `.sln`)** - .NET-Anwendungen und Beispiele
+- **C#-Projekte (`.csproj`, `.sln`)** - .NET-Anwendungen und -Beispiele
 - **JavaScript (`.js`, `package.json`)** - Web- und Node.js-Beispiele
 - **Markdown (`.md`)** - Dokumentation und Anleitungen
 
-## Arbeit mit Beispielen
+## Arbeiten mit Beispielen
 
 ### Ausführen von Jupyter Notebooks
 
-Die meisten Beispiele werden als Jupyter Notebooks bereitgestellt:
+Die meisten Beispiele sind als Jupyter Notebooks verfügbar:
 ```bash
 pip install jupyter notebook
-jupyter notebook  # Öffnet die Browser-Schnittstelle
-# Navigiere zur gewünschten .ipynb-Datei
+jupyter notebook  # Opens browser interface
+# Navigate to desired .ipynb file
 ```
 
 ### Ausführen von Python-Skripten
@@ -118,7 +118,7 @@ cd md/04.HOL/dotnet/src/<project-name>
 dotnet run
 ```
 
-Oder gesamten Lösung bauen:
+Oder komplette Lösung bauen:
 ```bash
 cd md/04.HOL/dotnet/src
 dotnet run --project <project-name>
@@ -129,129 +129,130 @@ dotnet run --project <project-name>
 ```bash
 cd code/08.RAG/rag_webgpu_chat
 npm install
-npm run dev  # Entwicklung mit Hot Reload
+npm run dev  # Development with hot reload
 ```
 
-## Testen
+## Tests
 
 Dieses Repository enthält Beispielcode und Tutorials anstelle eines traditionellen Softwareprojekts mit Unit-Tests. Die Validierung erfolgt typischerweise durch:
 
-1. **Ausführen der Beispiele** – Jedes Beispiel soll fehlerfrei laufen
-2. **Überprüfen der Ausgaben** – Prüfen, ob die Modellantworten angemessen sind
-3. **Befolgen der Tutorials** – Schritt-für-Schritt-Anleitungen sollen wie dokumentiert funktionieren
+1. **Ausführen der Beispiele** - Jedes Beispiel sollte ohne Fehler laufen
+2. **Überprüfen der Ausgaben** - Sicherstellen, dass die Modellantworten geeignet sind
+3. **Folgen der Tutorials** - Schritt-für-Schritt-Anleitungen sollten wie dokumentiert funktionieren
 
-**Üblicher Validierungsansatz:**
-- Testen der Ausführung der Beispiele in der Zielumgebung
-- Überprüfen, ob Abhängigkeiten richtig installiert werden
-- Sicherstellen, dass Modelle erfolgreich heruntergeladen/geladen werden
-- Bestätigen, dass erwartetes Verhalten der Dokumentation entspricht
+**Übliche Validierungsansätze:**
+- Testen der Beispielausführung in der Zielumgebung
+- Überprüfen, ob Abhängigkeiten korrekt installiert wurden
+- Prüfen, ob Modelle korrekt heruntergeladen/geladen werden
+- Bestätigen, dass das erwartete Verhalten der Dokumentation entspricht
 
 ## Code-Stil und Konventionen
 
 ### Allgemeine Richtlinien
 
-- Beispiele sollen klar, gut kommentiert und lehrreich sein
-- Sprachspezifische Konventionen einhalten (PEP 8 für Python, C#-Standards für .NET)
-- Beispiele sollen sich auf spezifische Phi-Modellfähigkeiten konzentrieren
-- Kommentare zu Schlüsselkonzepten und modell-spezifischen Parametern einfügen
+- Beispiele sollten klar, gut kommentiert und lehrreich sein
+- Folge den sprachspezifischen Konventionen (PEP 8 für Python, C#-Standards für .NET)
+- Halte Beispiele darauf fokussiert, spezifische Phi-Modellfähigkeiten zu demonstrieren
+- Füge Kommentare hinzu, die Schlüsselkonzepte und modell-spezifische Parameter erklären
 
 ### Dokumentationsstandards
 
 **URL-Formatierung:**
-- Verwenden Sie das Format `[Text](../../URL)` ohne zusätzliche Leerzeichen
-- Relative Links: `./` für aktuelles Verzeichnis, `../` für übergeordnetes Verzeichnis
-- Keine länderspezifischen URLs (keine `/en-us/` oder `/en/`)
+- Verwende das `[text](../../url)` Format ohne zusätzliche Leerzeichen
+- Relative Links: Nutze `./` für das aktuelle Verzeichnis, `../` für das übergeordnete
+- Keine länderspezifischen Locales in URLs (vermeide `/en-us/`, `/en/`)
 
 **Bilder:**
-- Alle Bilder im Verzeichnis `/imgs/` speichern
-- Beschreibende Namen mit englischen Buchstaben, Zahlen und Bindestrichen verwenden
+- Speichere alle Bilder im `/imgs/` Verzeichnis
+- Nutze beschreibende Namen mit englischen Buchstaben, Zahlen und Bindestrichen
 - Beispiel: `phi-3-architecture.png`
 
 **Markdown-Dateien:**
-- Bezug auf tatsächlich funktionierende Beispiele im Verzeichnis `/code/`
-- Dokumentation mit Änderungen im Code synchron halten
-- Verwenden Sie das 📓-Emoji, um Jupyter Notebook-Links in der README zu kennzeichnen
+- Verweise auf tatsächlich funktionierende Beispiele im `/code/` Verzeichnis
+- Halte Dokumentation synchron zu Codeänderungen
+- Verwende das 📓 Emoji, um Jupyter-Notebook-Links in README zu markieren
 
-### Dateiorganisation
+### Datei-Organisation
 
-- Code-Beispiele in `/code/` nach Themen/Funktionen organisiert
-- Dokumentation in `/md/` spiegelt die Code-Struktur nach Möglichkeit wider
-- Verwandte Dateien (Notebooks, Skripte, Konfigurationen) zusammen in Unterverzeichnissen halten
+- Codebeispiele im `/code/` nach Themen/Features organisiert
+- Dokumentation im `/md/` spiegelt, wenn möglich, die Code-Struktur wider
+- Bewahre zusammengehörige Dateien (Notebooks, Skripte, Konfigurationen) in Unterverzeichnissen auf
 
-## Pull-Request-Richtlinien
+## Richtlinien für Pull Requests
 
 ### Vor dem Einreichen
 
-1. **Forken Sie das Repository** in Ihr Konto
+1. **Repository zu deinem Account forken**
 2. **PRs nach Typ trennen:**
-   - Fehlerbehebungen in einem PR
+   - Bugfixes in einem PR
    - Dokumentationsupdates in einem anderen
    - Neue Beispiele in separaten PRs
    - Tippfehlerkorrekturen können kombiniert werden
 
-3. **Merge-Konflikte behandeln:**
-   - Aktuellen `main`-Branch lokal aktualisieren, bevor Änderungen gemacht werden
-   - Häufig mit Upstream synchronisieren
+3. **Merge-Konflikte bearbeiten:**
+   - Aktualisiere deinen lokalen `main`-Branch vor Änderungen
+   - Synchronisiere häufig mit upstream
 
 4. **Übersetzungs-PRs:**
    - Müssen Übersetzungen für ALLE Dateien im Ordner enthalten
-   - Struktur sollte mit Originalsprache übereinstimmen
+   - Struktur muss konsistent mit der Originalsprache bleiben
 
 ### Erforderliche Prüfungen
 
 PRs führen automatisch GitHub-Workflows zur Validierung aus:
 
-1. **Validierung relativer Pfade** – Alle internen Links müssen funktionieren
-   - Testen Sie Links lokal: Strg+Klick in VS Code
-   - Pfadvorschläge von VS Code verwenden (`./` oder `../`)
+1. **Relative Pfadvalidierung** - Alle internen Links müssen funktionieren
+   - Teste Links lokal: Strg+Klick in VS Code
+   - Verwende Pfadvorschläge von VS Code (`./` oder `../`)
 
-2. **URL-Lokalisierungsprüfun**g – Web-URLs dürfen keine länderspezifischen Codes enthalten
-   - Entfernen Sie `/en-us/`, `/en/` oder andere Sprachcodes
-   - Verwenden Sie generische internationale URLs
+2. **URL-Locale-Prüfung** - Web-URLs dürfen keine Landes-Locale enthalten
+   - Entferne `/en-us/`, `/en/` oder andere Sprachcodes
+   - Verwende generische internationale URLs
 
-3. **Überprüfung auf defekte URLs** – Alle URLs müssen HTTP 200 zurückgeben
-   - Links vor dem Einreichen auf Erreichbarkeit prüfen
-   - Hinweis: Manchmal sind Ausfälle auf Netzwerkeinschränkungen zurückzuführen
+3. **Broken-URL-Prüfung** - Alle URLs müssen einen 200-Status zurückgeben
+   - Überprüfe Links vor dem Einreichen auf Erreichbarkeit
+   - Hinweis: Einige Fehler können durch Netzwerkeinschränkungen verursacht sein
 
-### PR-Titelformat
+### Format des PR-Titels
 
 ```
 [component] Brief description
 ```
 
 Beispiele:
-- `[docs] Anleitung für Phi-4 Inferenz hinzufügen`
-- `[code] ONNX Runtime-Integrationsbeispiel beheben`
-- `[translation] Japanische Übersetzung für Einführungsanleitungen hinzufügen`
+- `[docs] Add Phi-4 inference tutorial`
+- `[code] Fix ONNX Runtime integration example`
+- `[translation] Add Japanese translation for intro guides`
 
-## Häufige Entwicklungs-Muster
+## Häufige Entwicklungsmuster
 
-### Arbeit mit Phi-Modellen
+### Arbeiten mit Phi-Modellen
 
-**Modell-Laden:**
+**Modellladung:**
 - Beispiele verwenden verschiedene Frameworks: Transformers, ONNX Runtime, MLX, OpenVINO
-- Modelle werden typischerweise von Hugging Face, Azure oder GitHub Models heruntergeladen
-- Prüfen Sie die Kompatibilität der Modelle mit Ihrer Hardware (CPU, GPU, NPU)
+- Modelle werden typischerweise von Hugging Face oder Azure heruntergeladen oder lokal mit Foundry Local ausgeführt
+- Prüfe die Modellkompatibilität mit deiner Hardware (CPU, GPU, NPU)
 
 **Inferenzmuster:**
 - Textgenerierung: Die meisten Beispiele verwenden Chat-/Instruct-Varianten
-- Vision: Phi-3-vision und Phi-4-multimodal für Bildverstehen
-- Audio: Phi-4-multimodal unterstützt Audioeingaben
-- Reasoning: Phi-4-reasoning-Varianten für fortgeschrittene Reasoning-Aufgaben
+- Vision: Phi-3-Vision und Phi-4-Multimodal für Bildverstehen
+- Audio: Phi-4-Multimodal unterstützt Audioeingaben
+- Reasoning: Phi-4-Reasoning-Varianten für komplexe logische Aufgaben
 
 ### Plattform-spezifische Hinweise
 
 **Microsoft Foundry:**
-- Benötigt Azure-Abonnement und API-Schlüssel
+- Erfordert Azure-Abonnement und API-Schlüssel
 - Siehe `/md/02.QuickStart/AzureAIFoundry_QuickStart.md`
 
-**GitHub Models:**
-- Kostenlose Stufe verfügbar zum Testen
+**GitHub Models (eingestellt):**
+- GitHub Models wurden am 30. Juli 2026 eingestellt, das `azure-ai-inference` Beta SDK am 26. August 2026; füge keine neuen Beispiele ein, die diese verwenden
+- Nutze stattdessen das `openai` SDK mit einem Microsoft Foundry (`https://<resource>.openai.azure.com/openai/v1/`) oder Foundry Local-Endpunkt
 - Siehe `/md/02.QuickStart/GitHubModel_QuickStart.md`
 
 **Lokale Inferenz:**
-- ONNX Runtime: plattformübergreifend, optimierte Inferenz
-- Ollama: Einfache lokale Modellverwaltung (vorkonfiguriert im Dev-Container)
+- ONNX Runtime: Plattformübergreifend, optimierte Inferenz
+- Ollama: Einfache lokale Modellverwaltung (voreingestellt im Dev-Container)
 - Apple MLX: Optimiert für Apple Silicon
 
 ## Fehlerbehebung
@@ -259,60 +260,60 @@ Beispiele:
 ### Häufige Probleme
 
 **Speicherprobleme:**
-- Phi-Modelle benötigen viel RAM (insbesondere Vision-/multimodale Varianten)
-- Verwenden Sie quantisierte Modelle für ressourcenbeschränkte Umgebungen
+- Phi-Modelle benötigen viel RAM (insbesondere Vision/Multimodal-Varianten)
+- Verwende quantisierte Modelle in ressourcenbeschränkten Umgebungen
 - Siehe `/md/01.Introduction/04/QuantifyingPhi.md`
 
 **Abhängigkeitskonflikte:**
 - Python-Beispiele können spezifische Versionsanforderungen haben
-- Verwenden Sie virtuelle Umgebungen für jedes Beispiel
-- Prüfen Sie die einzelnen `requirements.txt`-Dateien
+- Nutze virtuelle Umgebungen für jedes Beispiel
+- Prüfe individuelle `requirements.txt` Dateien
 
-**Fehler beim Modelldownload:**
-- Große Modelle können bei langsamer Verbindung Timeouts verursachen
-- Verwenden Sie ggf. Cloud-Umgebungen (Codespaces, Azure)
-- Prüfen Sie den Hugging Face Cache: `~/.cache/huggingface/`
+**Fehler beim Modell-Download:**
+- Große Modelle können bei langsamen Verbindungen Timeouts haben
+- Ziehe Cloud-Umgebungen (Codespaces, Azure) in Betracht
+- Prüfe Hugging Face Cache: `~/.cache/huggingface/`
 
 **Probleme mit .NET-Projekten:**
-- Stellen Sie sicher, dass .NET 8.0 SDK installiert ist
-- Verwenden Sie `dotnet restore` vor dem Bauen
+- Stelle sicher, dass das .NET 8.0 SDK installiert ist
+- Nutze `dotnet restore` vor dem Bauen
 - Einige Projekte haben CUDA-spezifische Konfigurationen (Debug_Cuda)
 
 **JavaScript/Web-Beispiele:**
-- Node.js 18+ für Kompatibilität verwenden
-- Löschen Sie `node_modules` und installieren Sie neu bei Problemen
-- Prüfen Sie die Browserkonsole auf WebGPU-Kompatibilitätsprobleme
+- Verwende Node.js 18+ für Kompatibilität
+- Leere `node_modules` und installiere neu, falls Probleme fortbestehen
+- Prüfe die Browserkonsole auf WebGPU-Kompatibilitätsprobleme
 
-### Hilfe erhalten
+### Unterstützung erhalten
 
-- **Discord:** Treten Sie dem Microsoft Foundry Community Discord bei
-- **GitHub Issues:** Melden Sie Fehler und Probleme im Repository
-- **GitHub Discussions:** Stellen Sie Fragen und teilen Sie Wissen
+- **Discord:** Tritt dem Microsoft Foundry Community Discord bei
+- **GitHub Issues:** Melde Bugs und Probleme im Repository
+- **GitHub Discussions:** Stelle Fragen und teile Wissen
 
 ## Zusätzlicher Kontext
 
-### Verantwortungsbewusstes KI-Handeln
+### Verantwortungsbewusste KI
 
-Alle Phi-Modellnutzungen sollten Microsofts Prinzipien für verantwortungsbewusste KI befolgen:
+Die Verwendung aller Phi-Modelle sollte Microsofts Prinzipien für verantwortungsbewusste KI folgen:
 - Fairness, Zuverlässigkeit, Sicherheit
 - Datenschutz und Sicherheit  
 - Inklusivität, Transparenz, Verantwortlichkeit
-- Verwenden Sie Azure AI Content Safety für Produktionsanwendungen
+- Für Produktionsanwendungen Azure AI Content Safety verwenden
 - Siehe `/md/01.Introduction/01/01.AISafety.md`
 
 ### Übersetzungen
 
-- 50+ Sprachen werden über automatisierten GitHub Action Workflow unterstützt
-- Übersetzungen im Verzeichnis `/translations/`
-- Werden vom co-op-translator Workflow gepflegt
+- 50+ unterstützte Sprachen über automatisierte GitHub Action
+- Übersetzungen im `/translations/` Verzeichnis
+- Pflege durch co-op-translator Workflow
 - Bitte übersetzte Dateien nicht manuell bearbeiten (automatisch generiert)
 
 ### Mitwirken
 
-- Folgen Sie den Richtlinien in `CONTRIBUTING.md`
-- Stimmen Sie der Contributor License Agreement (CLA) zu
-- Beachten Sie den Microsoft Open Source Code of Conduct
-- Halten Sie Sicherheit und Zugangsdaten aus Commits heraus
+- Folge den Richtlinien in `CONTRIBUTING.md`
+- Stimme der Contributor License Agreement (CLA) zu
+- Halte dich an den Microsoft Open Source Code of Conduct
+- Halte Sicherheit und Zugangsdaten aus Commits heraus
 
 ### Mehrsprachige Unterstützung
 
@@ -321,11 +322,11 @@ Dies ist ein mehrsprachiges Repository mit Beispielen in:
 - **C#/.NET** - Unternehmensanwendungen, ONNX Runtime Integration
 - **JavaScript** - Webbasierte KI, Browser-Inferenz mit WebGPU
 
-Wählen Sie die Sprache, die für Ihren Anwendungsfall und Ihr Deployment-Ziel am besten geeignet ist.
+Wähle die Sprache, die am besten zu deinem Anwendungsfall und Zielbereitstellung passt.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir auf Genauigkeit achten, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
