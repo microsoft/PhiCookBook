@@ -1,7 +1,7 @@
 """Deductive and abductive reasoning evaluation for Phi models.
 
 Works with any OpenAI-compatible chat endpoint: Foundry Local, Ollama,
-vLLM, GitHub Models or a Microsoft Foundry deployment.
+vLLM or a Microsoft Foundry deployment.
 
 Datasets (both MIT licensed, pulled from their public sources at runtime):
   * PARARULE-Plus  - deductive reasoning, depth 2-5   (Bao et al., 2022)

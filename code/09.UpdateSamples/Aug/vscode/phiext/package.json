@@ -4,24 +4,21 @@
   "description": "",
   "version": "0.0.1",
   "engines": {
-    "vscode": "^1.93.0",
-    "node": ">=20"
+    "vscode": "^1.102.0",
+    "node": ">=22"
   },
   "categories": [
     "AI",
     "Chat"
   ],
   "activationEvents": [],
-  "enabledApiProposals": [
-    "chatVariableResolver"
-  ],
   "main": "./dist/extension.js",
   "contributes": {
     "chatParticipants": [
       {
         "id": "chat.phicoding",
         "name": "phicoding",
-        "description": "Hey! I am Microsoft Phi-3.5, She can help me with coding problems, such as generation code with your natural language, or even generation code about chart from images. Just ask me anything!",
+        "description": "Generate code from your prompt or a chart image with Microsoft Foundry or Foundry Local.",
         "isSticky": true,
         "commands": [
           {
@@ -30,11 +27,11 @@
           },
           {
             "name": "gen",
-            "description": "Generate code for you with Microsoft Phi-3.5-mini-instruct"
+            "description": "Generate code with your configured text model"
           },
           {
             "name": "image",
-            "description": "Generate code for chart from image(png or jpg) with Microsoft Phi-3.5-vision-instruct, please add image url like this : https://ajaytech.co/wp-content/uploads/2019/09/index.png"
+            "description": "Generate chart code with your configured vision model; provide a PNG or JPG image URL"
           }
         ]
       }
@@ -42,39 +39,9 @@
     "commands": [
       {
         "command": "phicoding.namesInEditor",
-        "title": "Use Microsoft Phi 3.5 in Editor"
+        "title": "Use Microsoft Phi in Editor"
       }
-    ],
-    "configuration": {
-      "type": "object",
-      "title": "githubmodels",
-      "properties": {
-        "githubmodels.endpoint": {
-          "type": "string",
-          "default": "https://models.inference.ai.azure.com",
-          "description": "Your GitHub Models Endpoint",
-          "order": 0
-        },
-        "githubmodels.api_key": {
-          "type": "string",
-          "default": "Input Your GitHub Models Token",
-          "description": "Your GitHub Models Token",
-          "order": 1
-        },
-        "githubmodels.phi35instruct": {
-          "type": "string",
-          "default": "Phi-3.5-mini-instruct",
-          "description": "Your Phi-35-Instruct Model",
-          "order": 2
-        },
-        "githubmodels.phi35vision": {
-          "type": "string",
-          "default": "Phi-3.5-vision-instruct",
-          "description": "Your Phi-35-Vision Model",
-          "order": 3
-        }
-      }
-    }
+    ]
   },
   "scripts": {
     "vscode:prepublish": "npm run package",
@@ -85,29 +52,26 @@
     "watch-tests": "tsc -p . -w --outDir out",
     "pretest": "npm run compile-tests && npm run compile && npm run lint",
     "lint": "eslint src",
-    "test": "vscode-test"
+    "test": "vscode-test",
+    "test:unit": "npm run compile-tests && node --test test/*.test.cjs"
   },
   "devDependencies": {
-    "@types/mocha": "^10.0.7",
-    "@types/node": "20.x",
-    "@types/vscode": "^1.93.0",
-    "@typescript-eslint/eslint-plugin": "^8.3.0",
-    "@typescript-eslint/parser": "^8.3.0",
-    "@vscode/test-cli": "^0.0.10",
-    "@vscode/test-electron": "^2.4.1",
-    "eslint": "^9.9.1",
-    "ts-loader": "^9.5.1",
-    "typescript": "^5.5.4",
-    "webpack": "^5.104.1",
-    "webpack-cli": "^5.1.4"
+    "@types/mocha": "10.0.8",
+    "@types/node": "20.16.5",
+    "@types/vscode": "1.93.0",
+    "@typescript-eslint/eslint-plugin": "8.6.0",
+    "@typescript-eslint/parser": "8.6.0",
+    "@vscode/test-cli": "0.0.10",
+    "@vscode/test-electron": "2.4.1",
+    "eslint": "9.39.4",
+    "ts-loader": "9.5.1",
+    "typescript": "5.6.2",
+    "webpack": "5.104.1",
+    "webpack-cli": "5.1.4"
   },
   "dependencies": {
-    "@azure-rest/ai-inference": "latest",
-    "@azure/core-auth": "latest",
-    "@azure/core-sse": "latest",
-    "@types/node-fetch": "^2.6.11",
-    "node-fetch": "^3.3.2",
-    "phiext": "file:"
+    "@azure/identity": "4.13.0",
+    "openai": "7.65.0"
   },
   "overrides": {
     "serialize-javascript": "7.0.5"
