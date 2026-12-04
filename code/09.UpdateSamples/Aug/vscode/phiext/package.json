@@ -70,7 +70,7 @@
     "webpack-cli": "5.1.4"
   },
   "dependencies": {
-    "@azure/identity": "4.13.0",
+    "@azure/identity": "4.14.1",
     "openai": "7.65.0"
   },
   "overrides": {
