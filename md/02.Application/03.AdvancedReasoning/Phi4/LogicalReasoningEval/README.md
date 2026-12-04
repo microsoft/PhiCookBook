@@ -7,7 +7,7 @@ This sample measures how well Phi-4-mini-reasoning handles **logical** reasoning
 | **Deductive** | Given facts and rules, is a statement True or False? | [PARARULE-Plus](https://huggingface.co/datasets/qbao775/PARARULE-Plus), depth 2-5 (MIT) |
 | **Abductive** | Given facts, rules and an observation that does not follow, which single missing fact explains it? | [AbductionRules](https://github.com/Strong-AI-Lab/AbductionRules), *Simple* split (MIT) |
 
-The evaluation code talks to any **OpenAI-compatible endpoint**, so it runs unchanged against [Foundry Local](https://github.com/microsoft/Foundry-Local), Ollama, vLLM, GitHub Models or a Microsoft Foundry deployment.
+The evaluation code talks to any **OpenAI-compatible endpoint**, so it runs unchanged against [Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli), Ollama, vLLM or a Microsoft Foundry deployment.
 
 ## Files
 

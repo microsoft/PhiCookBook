@@ -1,0 +1,2 @@
+openai==3.60.0
+azure-identity==1.27.1

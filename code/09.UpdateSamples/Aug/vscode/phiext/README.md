@@ -1,71 +1,59 @@
-# phiext README
+# Phi coding assistant for Visual Studio Code
 
-This is the README for your extension "phiext". After writing up a brief description, we recommend including the following sections.
+Create a Copilot Chat participant that generates code from text or a chart image. Microsoft Foundry Models is the default provider; Microsoft Foundry Local is the optional on-device provider.
 
-## Features
+This sample previously used GitHub Models, which was retired in July 2026.
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+## Prerequisites
 
-For example if there is an image subfolder under your extension project workspace:
+Install Node.js 22 LTS, npm and Visual Studio Code 1.102 or later with GitHub Copilot Chat access. The pinned SDKs require Node.js 22, including in the extension host. The `/help` command uses a Copilot model; the `/gen` and `/image` commands use your selected Foundry provider.
 
-\!\[feature X\]\(images/feature-x.png\)
+For cloud inference, you need an Azure subscription, a Foundry resource and project, compatible text and vision model deployments, the Azure CLI, and **Cognitive Services OpenAI User** access on the resource. Follow the [shared Foundry setup](../../../../README-foundry.md) for deployment, RBAC, Entra ID authentication, model mappings, local installation, hardware and Codespaces instructions.
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+## Configure and run
 
-## Requirements
+1. In a terminal, open this folder from your checkout:
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+   ```powershell
+   cd .\code\09.UpdateSamples\Aug\vscode\phiext
+   npm ci
+   Copy-Item .env.sample .env
+   ```
 
-## Extension Settings
+2. Edit `.env` with your resource endpoint and deployment names. Keep `MODEL_PROVIDER=foundry` and `FOUNDRY_AUTH=entra`. Sign in with `az login` in this environment. The debugger reads `.env`; keys aren't stored in VS Code settings. The v1 endpoint doesn't require a dated API-version setting.
+3. Open this folder in VS Code. Run `npm run compile`, then press **F5** to launch the Extension Development Host.
+4. In the new window, open Copilot Chat and try `@phicoding /help`, `@phicoding /gen Write a Python sorting function`, and `@phicoding /image https://YOUR-HOST/chart.png`. Use a reachable PNG or JPG URL containing non-sensitive sample data.
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+For key authentication only when required, explicitly set `FOUNDRY_AUTH=api-key` and `FOUNDRY_API_KEY` in your ignored `.env`. Never commit the file.
 
-For example:
+## Use Foundry Local
 
-This extension contributes the following settings:
+Install the CLI and inspect the catalogue as described in the [local setup](../../../../README-foundry.md#set-up-local-inference). Run `foundry server start`, `foundry model load phi-4-mini`, `foundry server status`, and `foundry model list --loaded --verbose`. Update `.env`:
 
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
+```dotenv
+MODEL_PROVIDER=foundry-local
+FOUNDRY_LOCAL_ENDPOINT=http://127.0.0.1:PORT/v1/
+FOUNDRY_LOCAL_MODEL=YOUR-LOADED-MODEL-ID
+```
 
-## Known Issues
+Replace `PORT` and the model ID with the CLI output, then restart the Extension Development Host. Phi-4-mini is text-only. For `/image`, load a model whose `foundry model info` output confirms vision support, for example `qwen3.5-9b` where available, and set `FOUNDRY_LOCAL_VISION_MODEL` to its full loaded ID. Without it, the command reports a missing configuration instead of sending images to a text model or the cloud.
 
-Calling out known issues can help limit users opening duplicate issues against your extension.
+## Check the sample
 
-## Release Notes
+```powershell
+npm run test:unit
+npm run lint
+npm run package
+```
 
-Users appreciate release notes as you update your extension.
+The unit tests exercise the factory and all three command handlers with a mock local HTTP endpoint and a mock VS Code API. They aren't evidence of real model inference or a real Copilot session. Manually run all three commands above against your deployments and local models to check generated output. `/gen` and `/image` return code; they don't execute generated functions.
 
-### 1.0.0
+[SCREENSHOT NEEDED: Entra-authenticated Foundry configuration and /gen output.]
 
-Initial release of ...
+[SCREENSHOT NEEDED: Foundry Local vision model configuration and /image output.]
 
-### 1.0.1
+## Implementation and references
 
-Fixed issue #.
+[extension.ts](./src/extension.ts) retains the commands and prompts. [modelClient.ts](./src/modelClient.ts) centralises provider selection, credentials and model names. The old token settings have been removed.
 
-### 1.1.0
-
-Added features X, Y, and Z.
-
----
-
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+See the [OpenAI SDK migration guide](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration), [v1 authentication reference](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle), [Foundry Local CLI reference](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli) and [VS Code Chat API](https://code.visualstudio.com/api/extension-guides/chat).
