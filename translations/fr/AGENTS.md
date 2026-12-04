@@ -7,7 +7,7 @@ PhiCookBook est un dépôt complet de livres de cuisine contenant des exemples p
 **Technologies clés :**
 - **Langages :** Python, C#/.NET, JavaScript/Node.js
 - **Frameworks :** ONNX Runtime, PyTorch, Transformers, MLX, OpenVINO, Semantic Kernel
-- **Plateformes :** Microsoft Foundry, GitHub Models, Hugging Face, Ollama
+- **Plateformes :** Microsoft Foundry, Foundry Local, Hugging Face, Ollama
 - **Types de modèles :** Phi-3, Phi-3.5, Phi-4 (variantes texte, vision, multimodal, raisonnement)
 
 **Structure du dépôt :**
@@ -78,11 +78,11 @@ npm run build  # Construire pour la production
 
 ### Documentation (`/md/`)
 
-- **01.Introduction/** - Guides d’introduction, configuration de l’environnement, guides plateforme
-- **02.Application/** - Exemples d’applications organisés par type (Texte, Code, Vision, Audio, etc.)
-- **02.QuickStart/** - Guides de démarrage rapide pour Microsoft Foundry et GitHub Models
-- **03.FineTuning/** - Documentation et tutoriels d’affinage
-- **04.HOL/** - Laboratoires pratiques (inclut exemples .NET)
+- **01.Introduction/** - Guides d'introduction, configuration de l'environnement, guides de plateforme
+- **02.Application/** - Exemples d'applications organisés par type (Texte, Code, Vision, Audio, etc.)
+- **02.QuickStart/** - Guides de démarrage rapide pour Microsoft Foundry et le SDK OpenAI (`GitHubModel_QuickStart.md` a été migré après la retraite des Modèles GitHub)
+- **03.FineTuning/** - Documentation et tutoriels de fine-tuning
+- **04.HOL/** - Ateliers pratiques (comprend des exemples .NET)
 
 ### Formats de fichiers
 
@@ -230,8 +230,8 @@ Exemples :
 
 **Chargement de modèles :**
 - Les exemples utilisent divers frameworks : Transformers, ONNX Runtime, MLX, OpenVINO
-- Les modèles sont généralement téléchargés depuis Hugging Face, Azure ou GitHub Models
-- Vérifier la compatibilité du modèle avec votre matériel (CPU, GPU, NPU)
+- Les modèles sont généralement téléchargés depuis Hugging Face ou Azure, ou exécutés localement avec Foundry Local
+- Vérifiez la compatibilité du modèle avec votre matériel (CPU, GPU, NPU)
 
 **Modèles d’inférence :**
 - Génération de texte : la plupart des exemples utilisent les variantes chat/instruct
@@ -245,8 +245,9 @@ Exemples :
 - Nécessite un abonnement Azure et des clés API
 - Voir `/md/02.QuickStart/AzureAIFoundry_QuickStart.md`
 
-**GitHub Models :**
-- Niveau gratuit disponible pour tests
+**Modèles GitHub (abandonnés) :**
+- GitHub Models a été retiré le 30 juillet 2026, et le SDK bêta `azure-ai-inference` le 26 août 2026 ; ne pas ajouter de nouveaux exemples qui les utilisent
+- Utilisez le SDK `openai` avec un Microsoft Foundry (`https://<resource>.openai.azure.com/openai/v1/`) ou un point de terminaison Foundry Local à la place
 - Voir `/md/02.QuickStart/GitHubModel_QuickStart.md`
 
 **Inference locale :**
@@ -326,6 +327,6 @@ Choisissez le langage qui correspond le mieux à votre cas d’usage et cible de
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Avertissement** :  
-Ce document a été traduit à l’aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçons d’assurer l’exactitude, veuillez noter que les traductions automatiques peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source officielle. Pour les informations critiques, une traduction professionnelle humaine est recommandée. Nous déclinons toute responsabilité en cas de malentendus ou de mauvaises interprétations résultant de l’utilisation de cette traduction.
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
