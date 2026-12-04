@@ -1,104 +1,73 @@
-## GitHub Models - Phiên bản Beta Công khai Giới hạn
+## Mô hình GitHub (đã ngừng) - Phi Quickstart với OpenAI SDK
 
-Chào mừng bạn đến với [GitHub Models](https://github.com/marketplace/models)! Chúng tôi đã chuẩn bị sẵn sàng để bạn khám phá các Mô hình AI được lưu trữ trên Azure AI.
-
-![GitHubModel](../../../../translated_images/vi/GitHub_ModelCatalog.aa43c51c36454747.webp)
-
-Để biết thêm thông tin về các Mô hình có trên GitHub Models, hãy xem tại [GitHub Model Marketplace](https://github.com/marketplace/models)
-
-## Các Mô hình Có sẵn
-
-Mỗi mô hình đều có một khu vực thử nghiệm riêng và mã mẫu đi kèm
-
-![Phi-3Model_Github](../../../../imgs/01/02/02/GitHub_ModelPlay.png)
-
-### Các Mô hình Phi-3 trong Danh mục Mô hình GitHub
-
-[Phi-3-Medium-128k-Instruct](https://github.com/marketplace/models/azureml/Phi-3-medium-128k-instruct)
-
-[Phi-3-medium-4k-instruct](https://github.com/marketplace/models/azureml/Phi-3-medium-4k-instruct)
-
-[Phi-3-mini-128k-instruct](https://github.com/marketplace/models/azureml/Phi-3-mini-128k-instruct)
-
-[Phi-3-mini-4k-instruct](https://github.com/marketplace/models/azureml/Phi-3-mini-4k-instruct)
-
-[Phi-3-small-128k-instruct](https://github.com/marketplace/models/azureml/Phi-3-small-128k-instruct)
-
-[Phi-3-small-8k-instruct](https://github.com/marketplace/models/azureml/Phi-3-small-8k-instruct)
-
-## Bắt đầu
-
-Có một vài ví dụ cơ bản sẵn sàng để bạn chạy thử. Bạn có thể tìm thấy chúng trong thư mục samples. Nếu bạn muốn đi thẳng đến ngôn ngữ yêu thích, các ví dụ có sẵn cho các ngôn ngữ sau:
-
-- Python
-- JavaScript
-- cURL
-
-Ngoài ra còn có một môi trường Codespaces riêng để chạy các mẫu và mô hình.
-
-![Getting Started](../../../../translated_images/vi/GitHub_ModelGetStarted.150220a802da6fb6.webp)
-
-## Mã Mẫu
-
-Dưới đây là các đoạn mã ví dụ cho một số trường hợp sử dụng. Để biết thêm thông tin về Azure AI Inference SDK, xem tài liệu đầy đủ và các mẫu.
+> [!IMPORTANT]
+> **Mô hình GitHub đã ngừng vào ngày 30 tháng 7 năm 2026** ([GitHub changelog](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/)). Playground, danh mục mô hình và API suy luận không còn khả dụng, vì vậy các điểm cuối `https://models.inference.ai.azure.com` và `https://models.github.ai/inference` cũ không còn hoạt động. SDK Azure AI Inference beta (`azure-ai-inference`) mà các phiên bản trước của trang này sử dụng cũng đã [ngừng vào ngày 26 tháng 8 năm 2026](https://learn.microsoft.com/azure/foundry-classic/foundry-models/supported-languages).
+>
+> Các ví dụ dưới đây hiện sử dụng [OpenAI SDK](https://github.com/openai/openai-python) với điểm cuối tương thích OpenAI. Bạn có thể sử dụng:
+> - **Microsoft Foundry** (đám mây, yêu cầu đăng ký Azure): triển khai một mô hình Phi và sử dụng `https://<resource>.openai.azure.com/openai/v1/`. Xem [Bắt đầu với Microsoft Foundry](./AzureAIFoundry_QuickStart.md) và [Chuyển từ Azure AI Inference SDK sang OpenAI SDK](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
+> - **Foundry Local** (chạy trên thiết bị của bạn, không cần đăng ký Azure): xem [Phi trong Foundry Local](../01.Introduction/02/07.FoundryLocal.md).
 
 ## Thiết lập
 
-1. Tạo một personal access token  
-Bạn không cần cấp quyền nào cho token này. Lưu ý rằng token sẽ được gửi đến một dịch vụ của Microsoft.
+Các ví dụ đọc ba biến môi trường:
 
-Để sử dụng các đoạn mã dưới đây, hãy tạo một biến môi trường để đặt token của bạn làm khóa cho mã client.
+| Biến | Microsoft Foundry | Foundry Local |
+| --- | --- | --- |
+| `OPENAI_BASE_URL` | `https://<resource>.openai.azure.com/openai/v1/` | `http://localhost:<port>/v1` (lấy cổng từ `foundry server status`) |
+| `OPENAI_API_KEY` | Khóa API của tài nguyên Foundry của bạn | Bất kỳ giá trị không rỗng nào, ví dụ `none` |
+| `MODEL` | Tên triển khai của bạn, ví dụ một triển khai của `Phi-4-mini-instruct` | ID mô hình hiển thị bởi `foundry model list --loaded --verbose`, sau khi bạn khởi động mô hình như `foundry run phi-4-mini` |
 
-Nếu bạn dùng bash:  
+Nếu bạn dùng bash:
 ```
-export GITHUB_TOKEN="<your-github-token-goes-here>"
-```  
-Nếu bạn dùng powershell:  
-
+export OPENAI_BASE_URL="https://<resource>.openai.azure.com/openai/v1/"
+export OPENAI_API_KEY="<your-api-key>"
+export MODEL="<your-phi-deployment-name>"
 ```
-$Env:GITHUB_TOKEN="<your-github-token-goes-here>"
-```  
-
-Nếu bạn dùng Windows command prompt:  
-
-```
-set GITHUB_TOKEN=<your-github-token-goes-here>
-```  
-
-## Mẫu Python
-
-### Cài đặt phụ thuộc  
-Cài đặt Azure AI Inference SDK bằng pip (Yêu cầu: Python >=3.8):
+Nếu bạn dùng powershell:
 
 ```
-pip install azure-ai-inference
-```  
+$Env:OPENAI_BASE_URL="https://<resource>.openai.azure.com/openai/v1/"
+$Env:OPENAI_API_KEY="<your-api-key>"
+$Env:MODEL="<your-phi-deployment-name>"
+```
+
+Nếu bạn dùng command prompt Windows:
+
+```
+set OPENAI_BASE_URL=https://<resource>.openai.azure.com/openai/v1/
+set OPENAI_API_KEY=<your-api-key>
+set MODEL=<your-phi-deployment-name>
+```
+
+Để sử dụng Microsoft Entra ID thay cho khóa API với Microsoft Foundry, xem [hướng dẫn chuyển đổi](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
+
+## Ví dụ Python
+
+### Cài đặt phụ thuộc
+Cài đặt OpenAI SDK bằng pip:
+
+```
+pip install openai
+```
 ### Chạy ví dụ mã cơ bản
 
-Ví dụ này minh họa một cuộc gọi cơ bản đến API chat completion. Nó sử dụng endpoint suy luận mô hình AI của GitHub và token GitHub của bạn. Cuộc gọi là đồng bộ.
+Ví dụ này minh họa gọi cơ bản đến API hoàn thiện trò chuyện. Cuộc gọi là đồng bộ.
 
-```
+```python
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name 
-model_name = "Phi-3-small-8k-instruct"
-token = os.environ["GITHUB_TOKEN"]
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+client = OpenAI(
+    base_url=os.environ["OPENAI_BASE_URL"],
+    api_key=os.environ["OPENAI_API_KEY"],
 )
 
-response = client.complete(
+response = client.chat.completions.create(
     messages=[
-        SystemMessage(content="You are a helpful assistant."),
-        UserMessage(content="What is the capital of France?"),
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": "What is the capital of France?"},
     ],
-    model=model_name,
+    model=os.environ["MODEL"],
     temperature=1.,
     max_tokens=1000,
     top_p=1.
@@ -107,65 +76,51 @@ response = client.complete(
 print(response.choices[0].message.content)
 ```
 
-### Chạy hội thoại đa lượt
+### Chạy cuộc trò chuyện nhiều lượt
 
-Ví dụ này minh họa một cuộc hội thoại đa lượt với API chat completion. Khi sử dụng mô hình cho ứng dụng chat, bạn cần quản lý lịch sử cuộc hội thoại và gửi các tin nhắn mới nhất đến mô hình.
+Ví dụ này minh họa cuộc trò chuyện nhiều lượt với API hoàn thiện trò chuyện. Khi dùng mô hình cho ứng dụng trò chuyện, bạn cần quản lý lịch sử cuộc trò chuyện đó và gửi các tin nhắn mới nhất đến mô hình.
 
-```
+```python
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import AssistantMessage, SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-token = os.environ["GITHUB_TOKEN"]
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name
-model_name = "Phi-3-small-8k-instruct"
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+client = OpenAI(
+    base_url=os.environ["OPENAI_BASE_URL"],
+    api_key=os.environ["OPENAI_API_KEY"],
 )
 
 messages = [
-    SystemMessage(content="You are a helpful assistant."),
-    UserMessage(content="What is the capital of France?"),
-    AssistantMessage(content="The capital of France is Paris."),
-    UserMessage(content="What about Spain?"),
+    {"role": "system", "content": "You are a helpful assistant."},
+    {"role": "user", "content": "What is the capital of France?"},
+    {"role": "assistant", "content": "The capital of France is Paris."},
+    {"role": "user", "content": "What about Spain?"},
 ]
 
-response = client.complete(messages=messages, model=model_name)
+response = client.chat.completions.create(messages=messages, model=os.environ["MODEL"])
 
 print(response.choices[0].message.content)
 ```
 
-### Truyền dữ liệu đầu ra theo luồng
+### Phát luồng đầu ra
 
-Để cải thiện trải nghiệm người dùng, bạn sẽ muốn truyền dữ liệu phản hồi của mô hình theo luồng để token đầu tiên xuất hiện sớm và tránh phải chờ đợi phản hồi dài.
+Để có trải nghiệm người dùng tốt hơn, bạn muốn phát luồng phản hồi của mô hình để token đầu tiên xuất hiện sớm và tránh chờ đợi phản hồi lâu.
 
-```
+```python
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-token = os.environ["GITHUB_TOKEN"]
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name
-model_name = "Phi-3-small-8k-instruct"
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+client = OpenAI(
+    base_url=os.environ["OPENAI_BASE_URL"],
+    api_key=os.environ["OPENAI_API_KEY"],
 )
 
-response = client.complete(
+response = client.chat.completions.create(
     stream=True,
     messages=[
-        SystemMessage(content="You are a helpful assistant."),
-        UserMessage(content="Give me 5 good reasons why I should exercise every day."),
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": "Give me 5 good reasons why I should exercise every day."},
     ],
-    model=model_name,
+    model=os.environ["MODEL"],
 )
 
 for update in response:
@@ -174,182 +129,106 @@ for update in response:
 
 client.close()
 ```
-
-## JavaScript
+## JavaScript 
 
 ### Cài đặt phụ thuộc
 
-Cài đặt Node.js.
-
-Sao chép các dòng sau và lưu thành file package.json trong thư mục của bạn.
+Cài đặt Node.js, sau đó mở terminal trong thư mục của bạn và chạy:
 
 ```
-{
-  "type": "module",
-  "dependencies": {
-    "@azure-rest/ai-inference": "latest",
-    "@azure/core-auth": "latest",
-    "@azure/core-sse": "latest"
-  }
-}
+npm install openai
 ```
 
-Lưu ý: @azure/core-sse chỉ cần khi bạn truyền dữ liệu phản hồi chat completion theo luồng.
-
-Mở cửa sổ terminal trong thư mục này và chạy npm install.
-
-Với mỗi đoạn mã dưới đây, sao chép nội dung vào file sample.js và chạy bằng lệnh node sample.js.
+Với mỗi đoạn mã dưới đây, sao chép nội dung vào tệp sample.mjs và chạy bằng node sample.mjs.
 
 ### Chạy ví dụ mã cơ bản
 
-Ví dụ này minh họa một cuộc gọi cơ bản đến API chat completion. Nó sử dụng endpoint suy luận mô hình AI của GitHub và token GitHub của bạn. Cuộc gọi là đồng bộ.
+Ví dụ này minh họa gọi cơ bản đến API hoàn thiện trò chuyện.
 
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
+```javascript
+import OpenAI from "openai";
 
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
-
-export async function main() {
-
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
-        { role:"system", content: "You are a helpful assistant." },
-        { role:"user", content: "What is the capital of France?" }
-      ],
-      model: modelName,
-      temperature: 1.,
-      max_tokens: 1000,
-      top_p: 1.
-    }
-  });
-
-  if (response.status !== "200") {
-    throw response.body.error;
-  }
-  console.log(response.body.choices[0].message.content);
-}
-
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
+const client = new OpenAI({
+  baseURL: process.env["OPENAI_BASE_URL"],
+  apiKey: process.env["OPENAI_API_KEY"],
 });
-```
 
-### Chạy hội thoại đa lượt
-
-Ví dụ này minh họa một cuộc hội thoại đa lượt với API chat completion. Khi sử dụng mô hình cho ứng dụng chat, bạn cần quản lý lịch sử cuộc hội thoại và gửi các tin nhắn mới nhất đến mô hình.
-
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
-
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
-
-export async function main() {
-
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
-        { role: "system", content: "You are a helpful assistant." },
-        { role: "user", content: "What is the capital of France?" },
-        { role: "assistant", content: "The capital of France is Paris." },
-        { role: "user", content: "What about Spain?" },
-      ],
-      model: modelName,
-    }
-  });
-
-  if (response.status !== "200") {
-    throw response.body.error;
-  }
-
-  for (const choice of response.body.choices) {
-    console.log(choice.message.content);
-  }
-}
-
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
+const response = await client.chat.completions.create({
+  messages: [
+    { role: "system", content: "You are a helpful assistant." },
+    { role: "user", content: "What is the capital of France?" }
+  ],
+  model: process.env["MODEL"],
+  temperature: 1.,
+  max_tokens: 1000,
+  top_p: 1.
 });
+
+console.log(response.choices[0].message.content);
 ```
 
-### Truyền dữ liệu đầu ra theo luồng
+### Chạy cuộc trò chuyện nhiều lượt
 
-Để cải thiện trải nghiệm người dùng, bạn sẽ muốn truyền dữ liệu phản hồi của mô hình theo luồng để token đầu tiên xuất hiện sớm và tránh phải chờ đợi phản hồi dài.
+Ví dụ này minh họa cuộc trò chuyện nhiều lượt với API hoàn thiện trò chuyện. Khi dùng mô hình cho ứng dụng trò chuyện, bạn cần quản lý lịch sử cuộc trò chuyện đó và gửi các tin nhắn mới nhất đến mô hình.
 
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
-import { createSseStream } from "@azure/core-sse";
+```javascript
+import OpenAI from "openai";
 
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
-
-export async function main() {
-
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
-        { role: "system", content: "You are a helpful assistant." },
-        { role: "user", content: "Give me 5 good reasons why I should exercise every day." },
-      ],
-      model: modelName,
-      stream: true
-    }
-  }).asNodeStream();
-
-  const stream = response.body;
-  if (!stream) {
-    throw new Error("The response stream is undefined");
-  }
-
-  if (response.status !== "200") {
-    stream.destroy();
-    throw new Error(`Failed to get chat completions, http operation failed with ${response.status} code`);
-  }
-
-  const sseStream = createSseStream(stream);
-
-  for await (const event of sseStream) {
-    if (event.data === "[DONE]") {
-      return;
-    }
-    for (const choice of (JSON.parse(event.data)).choices) {
-        process.stdout.write(choice.delta?.content ?? ``);
-    }
-  }
-}
-
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
+const client = new OpenAI({
+  baseURL: process.env["OPENAI_BASE_URL"],
+  apiKey: process.env["OPENAI_API_KEY"],
 });
+
+const response = await client.chat.completions.create({
+  messages: [
+    { role: "system", content: "You are a helpful assistant." },
+    { role: "user", content: "What is the capital of France?" },
+    { role: "assistant", content: "The capital of France is Paris." },
+    { role: "user", content: "What about Spain?" },
+  ],
+  model: process.env["MODEL"],
+});
+
+for (const choice of response.choices) {
+  console.log(choice.message.content);
+}
 ```
 
-## REST
+### Phát luồng đầu ra
+Để có trải nghiệm người dùng tốt hơn, bạn muốn phát luồng phản hồi của mô hình để token đầu tiên xuất hiện sớm và tránh chờ đợi phản hồi lâu.
+
+```javascript
+import OpenAI from "openai";
+
+const client = new OpenAI({
+  baseURL: process.env["OPENAI_BASE_URL"],
+  apiKey: process.env["OPENAI_API_KEY"],
+});
+
+const stream = await client.chat.completions.create({
+  messages: [
+    { role: "system", content: "You are a helpful assistant." },
+    { role: "user", content: "Give me 5 good reasons why I should exercise every day." },
+  ],
+  model: process.env["MODEL"],
+  stream: true
+});
+
+for await (const chunk of stream) {
+  process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
+}
+```
+
+## REST 
 
 ### Chạy ví dụ mã cơ bản
 
-Dán đoạn sau vào shell:
+Dán đoạn sau vào shell bash. Microsoft Foundry đọc khóa từ header `api-key`; Foundry Local bỏ qua nó.
 
 ```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
+curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
     -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
+    -H "api-key: $OPENAI_API_KEY" \
     -d '{
         "messages": [
             {
@@ -361,18 +240,17 @@ curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
                 "content": "What is the capital of France?"
             }
         ],
-        "model": "Phi-3-small-8k-instruct"
+        "model": "'"$MODEL"'"
     }'
 ```
+### Chạy cuộc trò chuyện nhiều lượt
 
-### Chạy hội thoại đa lượt
-
-Gọi API chat completion và truyền lịch sử cuộc hội thoại:
+Gọi API hoàn thiện trò chuyện và truyền lịch sử trò chuyện:
 
 ```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
+curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
     -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
+    -H "api-key: $OPENAI_API_KEY" \
     -d '{
         "messages": [
             {
@@ -392,18 +270,17 @@ curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
                 "content": "What about Spain?"
             }
         ],
-        "model": "Phi-3-small-8k-instruct"
+        "model": "'"$MODEL"'"
     }'
 ```
+### Phát luồng đầu ra
 
-### Truyền dữ liệu đầu ra theo luồng
-
-Đây là ví dụ gọi endpoint và truyền dữ liệu phản hồi theo luồng.
+Đây là ví dụ gọi điểm cuối và phát luồng phản hồi.
 
 ```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
+curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
     -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
+    -H "api-key: $OPENAI_API_KEY" \
     -d '{
         "messages": [
             {
@@ -416,25 +293,19 @@ curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
             }
         ],
         "stream": true,
-        "model": "Phi-3-small-8k-instruct"
+        "model": "'"$MODEL"'"
     }'
 ```
 
-## Sử dụng MIỄN PHÍ và Giới hạn tốc độ cho GitHub Models
-
-![Model Catalog](../../../../translated_images/vi/GitHub_Model.ca6c125cb3117d0e.webp)
-
-[Giới hạn tốc độ cho khu vực thử nghiệm và sử dụng API miễn phí](https://docs.github.com/en/github-models/prototyping-with-ai-models#rate-limits) được thiết kế để giúp bạn thử nghiệm các mô hình và tạo nguyên mẫu ứng dụng AI. Để sử dụng vượt quá các giới hạn này và mở rộng ứng dụng của bạn, bạn cần cấp phát tài nguyên từ tài khoản Azure và xác thực từ đó thay vì dùng personal access token của GitHub. Bạn không cần thay đổi gì khác trong mã của mình. Sử dụng liên kết này để tìm hiểu cách vượt qua giới hạn tầng miễn phí trong Azure AI.
-
 ### Thông báo
 
-Hãy nhớ rằng khi tương tác với mô hình, bạn đang thử nghiệm AI, nên có thể xảy ra sai sót về nội dung.
+Hãy nhớ khi tương tác với mô hình là bạn đang thử nghiệm với AI, nên có thể có sai sót nội dung.
 
-Tính năng này có các giới hạn khác nhau (bao gồm số yêu cầu mỗi phút, số yêu cầu mỗi ngày, số token mỗi yêu cầu và số yêu cầu đồng thời) và không được thiết kế cho các trường hợp sử dụng sản xuất.
+Nếu bạn sử dụng Microsoft Foundry, cấu hình bộ lọc nội dung cho triển khai của bạn phù hợp với yêu cầu của bạn.
 
-GitHub Models sử dụng Azure AI Content Safety. Các bộ lọc này không thể tắt trong trải nghiệm GitHub Models. Nếu bạn quyết định sử dụng mô hình qua dịch vụ trả phí, vui lòng cấu hình bộ lọc nội dung phù hợp với yêu cầu của bạn.
+---
 
-Dịch vụ này đang trong điều khoản Pre-release của GitHub.
-
-**Tuyên bố từ chối trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ gốc của nó nên được coi là nguồn chính xác và đáng tin cậy. Đối với các thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp do con người thực hiện. Chúng tôi không chịu trách nhiệm về bất kỳ sự hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
