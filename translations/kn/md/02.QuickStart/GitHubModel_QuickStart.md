@@ -1,105 +1,73 @@
-## GitHub Models - ಸೀಮಿತ ಸಾರ್ವಜನಿಕ ಬೇಟಾ
+## GitHub ಮಾದರಿಗಳು (ನಿರ್ಗಮಿಸಲಾಗಿದೆ) - OpenAI SDK ಜೊತೆಗೆ Phi ತ್ವರಿತ ಪ್ರಾರಂಭ
 
-Welcome to [GitHub Models](https://github.com/marketplace/models)! ನಾವು ಎಲ್ಲವೂ ಸಿದ್ಧಪಡಿಸಿದ್ದೇವೆ ಮತ್ತು ನೀವು Azure AI ನಲ್ಲಿ ಹೋಸ್ಟ್ ಮಾಡಲಾಗಿರುವ AI ಮಾದರಿಗಳನ್ನು ಅನ್ವೇಷಿಸಲು ಸಿದ್ದರಾಗಿದ್ದೇವೆ.
+> [!IMPORTANT]
+> **GitHub ಮಾದರಿಗಳನ್ನು ಜುಲೈ 30, 2026 ರಂದು ನಿವೃತ್ತಿ ಹೊಂದಿಸಲಾಗಿದೆ** ([GitHub ಚರಿತ್ರೆ](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/)). ಪ್ಲೇಗ್ರೌಂಡ್, ಮಾದರಿ ಕ್ಯಾತಲಾಗ್ ಮತ್ತು ಇನ್ಫರೆನ್ಸ್ API ಲಭ್ಯವಿಲ್ಲ, ಹೀಗಾಗಿ ಹಳೆಯ `https://models.inference.ai.azure.com` ಮತ್ತು `https://models.github.ai/inference` ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗಳು ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ. ಈ ಪುಟದ ಮೊದಲ ಆವೃತ್ತಿಗಳು ಬಳಸಿದ Azure AI ಇನ್ಫರೆನ್ಸ್ ಬೇಟಾ SDK (`azure-ai-inference`) ಕೂಡ [ಆಗಸ್ಟ್ 26, 2026 ರಂದು ನಿವೃತ್ತಿ ಹೊಂದಿದೆ](https://learn.microsoft.com/azure/foundry-classic/foundry-models/supported-languages).
+>
+> ಕೆಳಗಿನ ಉದಾಹರಣೆಗಳು ಈಗ [OpenAI SDK](https://github.com/openai/openai-python) ಅನ್ನು OpenAI-ಅನುಕೂಲ ಎಂಡ್‌ಪಾಯಿಂಟ್ ವಿರುದ್ಧ ಬಳಸುತ್ತವೆ. ನೀವು ಕೆಳಗಿನlardan yotlleyeeri:
+> - **Microsoft Foundry** (ಮೇಘ, Azure ಚಂದಾದಾರಿಕೆ ಅಗತ್ಯವಿದೆ): Phi ಮಾದರಿಯನ್ನು ನಿಯೋಜಿಸಿ ಮತ್ತು `https://<resource>.openai.azure.com/openai/v1/` ಅನ್ನು ಬಳಸಿ. [Microsoft Foundry ಜೊತೆ ಪ್ರಾರಂಭಿಸುವುದು](./AzureAIFoundry_QuickStart.md) ಮತ್ತು [Azure AI ಇನ್ಫರೆನ್ಸ್ SDK ನಿಂದ OpenAI SDK ಗೆ ಸ್ಥಳಾಂತರಿಸುವುದು](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration) ಅನ್ನು ನೋಡಿ.
+> - **Foundry Local** (ನಿಮ್ಮ ಸ್ವಂತ ಸಾಧನದಲ್ಲಿ ರನ್ ಆಗುತ್ತದೆ, Azure ಚಂದಾದಾರಿಕೆ ಅಗತ್ಯವಿಲ್ಲ): [Foundry Local ನಲ್ಲಿ Phi](../01.Introduction/02/07.FoundryLocal.md) ಅನ್ನು ನೋಡಿ.
 
-![GitHubಮಾದರಿ](../../../../translated_images/kn/GitHub_ModelCatalog.aa43c51c36454747.webp)
+## ಸೆಟಪ್
 
-GitHub Models ನಲ್ಲಿ ಲಭ್ಯವಿರುವ ಮಾದರಿಗಳ ಬಗ್ಗೆ ಹೆಚ್ಚಿನ ಮಾಹಿತಿಗಾಗಿ, [GitHub Model Marketplace](https://github.com/marketplace/models) ಅನ್ನು ಪರಿಶೀಲಿಸಿ
+ಉದಾಹರಣೆಗಳು ಮೂರು ಪರಿಸರ ಬದಲಾಯಿಸುವಿಕೆಯನ್ನೂ ಓದುತ್ತವೆ:
 
-## ಲಭ್ಯವಿರುವ ಮಾದರಿಗಳು
+| ಬದಲಾಯಿಸುವಿಕೆ | Microsoft Foundry | Foundry Local |
+| --- | --- | --- |
+| `OPENAI_BASE_URL` | `https://<resource>.openai.azure.com/openai/v1/` | `http://localhost:<port>/v1` (ಪೋರ್ಟ್ ಅನ್ನು `foundry server status`ಿಂದ ಪಡೆಯಿರಿ) |
+| `OPENAI_API_KEY` | ನಿಮ್ಮ Foundry ಸಂಪನ್ಮೂಲದ API ಕೀ | ಯಾವುದೇ ಖಾಲಿ ಇಲ್ಲದ ಮೌಲ್ಯ, ಉದಾಹರಣೆಗೆ `none` |
+| `MODEL` | ನಿಮ್ಮ ನಿಯೋಜನೆಯ ಹೆಸರು, ಉದಾಹರಣೆಗೆ `Phi-4-mini-instruct` ನಿಯೋಜನೆಯು | ಮಾದರಿ ID `foundry model list --loaded --verbose`ಗೋಡೆ ನೋಡಬಹುದಾದದು, ನೀವು `foundry run phi-4-mini` ಮಾದರಿಯನ್ನು ಪ್ರಾರಂಭಿಸಿದ ನಂತರ |
 
-प्रತಿಯೊಂದು ಮಾದರಿಗೆ ಸಮರ್ಪಿತ ಪ್ಲೇಗ್ರೌಂಡ್ ಮತ್ತು ಉದಾಹರಣೆ ಕೋಡ್ ಇದೆ
-
-![Phi-3 ಮಾದರಿ_Github](../../../../imgs/01/02/02/GitHub_ModelPlay.png)
-
-### GitHub Model Catalog ನಲ್ಲಿ Phi-3 ಮಾದರಿಗಳು
-
-[Phi-3-Medium-128k-Instruct](https://github.com/marketplace/models/azureml/Phi-3-medium-128k-instruct)
-
-[Phi-3-medium-4k-instruct](https://github.com/marketplace/models/azureml/Phi-3-medium-4k-instruct)
-
-[Phi-3-mini-128k-instruct](https://github.com/marketplace/models/azureml/Phi-3-mini-128k-instruct)
-
-[Phi-3-mini-4k-instruct](https://github.com/marketplace/models/azureml/Phi-3-mini-4k-instruct)
-
-[Phi-3-small-128k-instruct](https://github.com/marketplace/models/azureml/Phi-3-small-128k-instruct)
-
-[Phi-3-small-8k-instruct](https://github.com/marketplace/models/azureml/Phi-3-small-8k-instruct)
-
-## ಪ್ರಾರಂಭಿಸುವುದು
-
-ನಡೆಗತ್ತಲು ಸಿದ್ಧವಾಗಿರುವ ಕೆಲವು ಮೂಲ ಉದಾಹರಣೆಗಳಿವೆ. ಅವುಗಳನ್ನು samples directory ನಲ್ಲಿ ನೀವು ಕಾಣಬಹುದು. ನೀವು ನೇರವಾಗಿ ನಿಮ್ಮ ಮೆಚ್ಚಿನ ಭಾಷೆಗೆ ಹೋಗಲು ಬಯಸಿದರೆ, ಕೆಳಗಿನ ಭಾಷೆಗಳಲ್ಲಿ ಉದಾಹರಣೆಗಳನ್ನು ಕಾಣಬಹುದು:
-
-- Python
-- JavaScript
-- cURL
-
-ಉದಾಹರಣೆಗಳು ಮತ್ತು ಮಾದರಿಗಳನ್ನು ನಿರ್ವಹಿಸಲು ಒಂದು ಸಮರ್ಪಿತ Codespaces ಪರಿಸರವೂ ಇದೆ. 
-
-![ಪ್ರಾರಂಭಿಸಿ](../../../../translated_images/kn/GitHub_ModelGetStarted.150220a802da6fb6.webp)
-
-
-## ಉದಾಹರಣಾ ಕೋಡ್ 
-
-ಕೆಳಗಿನವು ಕೆಲವು ಬಳಕೆಯ ಪ್ರಕರಣಗಳಿಗಾಗಿ ಉದಾಹರಣಾ ಕೋಡ್ ಸ್ನಿಪೆಟ್‌ಗಳು. Azure AI Inference SDK ಬಗ್ಗೆ ಹೆಚ್ಚಿನ ಮಾಹಿತಿಗೆ, ಪೂರ್ಣ ಡಾಕ್ಯುಮೆಂಟೇಶನ್ ಮತ್ತು samples ಅನ್ನು ನೋಡಿ.
-
-## ಸಿದ್ಧತೆ 
-
-1. ವೈಯಕ್ತಿಕ ಪ್ರವೇಶ ಟೋಕನ್ ರಚಿಸಿ
-ಟೋಕನ್‌ಗೆ ಯಾವುದೇ ಅನುಮತಿಗಳನ್ನು ನೀಡಬೇಕಿಲ್ಲ. ಟೋಕನ್ ಅನ್ನು ಒಂದು Microsoft ಸೇವೆಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ ಎಂದು ಗಮನಿಸಿ.
-
-ಕೆಳಗಿನ ಕೋಡ್ ಸ್ನಿಪೆಟ್‌ಗಳನ್ನು ಬಳಸಲು, ನಿಮ್ಮ ಟೋಕನ್ ಅನ್ನು ಕ್ಲೈಂಟ್ ಕೋಡ್‌ನ ಕೀ ಆಗಿ ಹೊಂದಿಸಲು ಒಂದು ಪರಿಸರ ಚರ (environment variable) ರಚಿಸಿ.
-
-If you're using bash:
+ನೀವು ಬ್ಯಾಶ್ ಬಳИспользуйте:
 ```
-export GITHUB_TOKEN="<your-github-token-goes-here>"
+export OPENAI_BASE_URL="https://<resource>.openai.azure.com/openai/v1/"
+export OPENAI_API_KEY="<your-api-key>"
+export MODEL="<your-phi-deployment-name>"
 ```
-If you're in powershell:
+ನೀವು ಪವರ್‌ಶೆಲ್ ಬಳИспользуйте:
 
 ```
-$Env:GITHUB_TOKEN="<your-github-token-goes-here>"
+$Env:OPENAI_BASE_URL="https://<resource>.openai.azure.com/openai/v1/"
+$Env:OPENAI_API_KEY="<your-api-key>"
+$Env:MODEL="<your-phi-deployment-name>"
 ```
 
-If you're using Windows command prompt:
+ನೀವು ವಿಂಡೋಸ್ ಆಜ್ಞೆ ಪ್ರಾಂಪ್ಟ್ ಬಳИспользуйте:
 
 ```
-set GITHUB_TOKEN=<your-github-token-goes-here>
+set OPENAI_BASE_URL=https://<resource>.openai.azure.com/openai/v1/
+set OPENAI_API_KEY=<your-api-key>
+set MODEL=<your-phi-deployment-name>
 ```
 
-## Python Sample
+Microsoft Foundry ಜೊತೆಗೆ API ಕೀ ಬದಲು Microsoft Entra ID ಬಳಸಲು, [ಸ್ಥಳಾಂತರ ಮಾರ್ಗದರ್ಶನ](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration) ಅನ್ನು ನೋಡಿ.
 
-### Install dependencies
-pip ಬಳಸಿಸಿ Azure AI Inference SDK ಅನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ (ಅವಶ್ಯಕತೆ: Python >=3.8):
+## ಪೈಥಾನ್ ಉದಾಹರಣೆ
 
-```
-pip install azure-ai-inference
-```
-### Run a basic code sample
-
-ಈ ಉದಾಹರಣೆ ಚಾಟ್ ಪೂರ್ಣಗೊಳಿಸುವ API ಗೆ ಮೂಲ ಕರೆ ಹೇಗೆ ಮಾಡಬಹುದು ಎಂಬುದನ್ನು ತೋರಿಸುತ್ತದೆ. ಇದು GitHub AI ಮಾದರಿ ಇನ್ಫರೆನ್ಸ್ ಎಂಡ್ಪಾಯಿಂಟ್ ಮತ್ತು ನಿಮ್ಮ GitHub ಟೋಕನ್ ಅನ್ನು ಬಳಸುತ್ತದೆ. ಕರೆ ಸಮಕಾಲೀನವಾಗಿದೆ.
+### ನಿರ್ಭರತೆಗಳನ್ನು_INSTalled
+OpenAI SDK ಅನ್ನು ಪಿಪ್‌ ಬಳಸಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ:
 
 ```
+pip install openai
+```
+### ಮೂಲ ಕೋಡ್ ಉದಾಹರಣೆ ಚಲಾಯಿಸಿ
+
+ಈ ಉದಾಹರಣೆ ಚಾಟ್ ಪೂರ್ಣತೆ API ಗೆ ಒಂದು ಮೂಲ ಕರೆಯನ್ನು ಪ್ರದರ್ಶಿಸುತ್ತದೆ. ಕರೆ ಸಿಂಕ್ರೋನಸ್ ಆಗಿದೆ.
+
+```python
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name 
-model_name = "Phi-3-small-8k-instruct"
-token = os.environ["GITHUB_TOKEN"]
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+client = OpenAI(
+    base_url=os.environ["OPENAI_BASE_URL"],
+    api_key=os.environ["OPENAI_API_KEY"],
 )
 
-response = client.complete(
+response = client.chat.completions.create(
     messages=[
-        SystemMessage(content="You are a helpful assistant."),
-        UserMessage(content="What is the capital of France?"),
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": "What is the capital of France?"},
     ],
-    model=model_name,
+    model=os.environ["MODEL"],
     temperature=1.,
     max_tokens=1000,
     top_p=1.
@@ -108,65 +76,51 @@ response = client.complete(
 print(response.choices[0].message.content)
 ```
 
-### Run a multi-turn conversation
+### ಬಹು-ಮುತ್ತು ಸಂಭಾಷಣೆ ನಡೆಸಿ
 
-ಈ ಉದಾಹರಣೆ ಚಾಟ್ ಪೂರ್ಣಗೊಳಿಸುವ API ಮೂಲಕ ಬಹು-ಚರಣ ಸಂಭಾಷಣೆಯನ್ನು ತೋರಿಸುತ್ತದೆ. ಚಾಟ್ ಅಪ್ಲಿಕೇಶನ್‌ಗಾಗಿ ಮಾದರಿಯನ್ನು ಬಳಸುವಾಗ, ಆ ಸಂಭಾಷಣೆಯ ಇತಿಹಾಸವನ್ನು ನಿರ್ವಹಿಸಿ ಮತ್ತು ಇತ್ತೀಚಿನ ಸಂದೇಶಗಳನ್ನು ಮಾದರಿಗೆ ಕಳುಹಿಸುವ ಅಗತ್ಯವಿರುತ್ತದೆ.
+ಈ ಉದಾಹರಣೆ ಚಾಟ್ ಪೂರ್ಣತೆ API ವನ್ನು ಬಳಸಿ ಬಹು-ಮುತ್ತು ಸಂಭಾಷಣೆಯನ್ನು ಪ್ರದರ್ಶಿಸುತ್ತದೆ. ಚಾಟ್ ಅಪ್ಲಿಕೇಶನ್‌ಗಾಗಿ ಮಾದರಿಯನ್ನು ಬಳಸುವಾಗ, ನೀವು ಆ ಸಂಭಾಷಣೆಯ ಇತಿಹಾಸವನ್ನು ನಿರ್ವಹಿಸಬೇಕು ಮತ್ತು ಹೊಸ ಸಂದೇಶಗಳನ್ನು ಮಾದರಿಗೆ ಕಳುಹಿಸಬೇಕು.
 
-```
+```python
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import AssistantMessage, SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-token = os.environ["GITHUB_TOKEN"]
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name
-model_name = "Phi-3-small-8k-instruct"
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+client = OpenAI(
+    base_url=os.environ["OPENAI_BASE_URL"],
+    api_key=os.environ["OPENAI_API_KEY"],
 )
 
 messages = [
-    SystemMessage(content="You are a helpful assistant."),
-    UserMessage(content="What is the capital of France?"),
-    AssistantMessage(content="The capital of France is Paris."),
-    UserMessage(content="What about Spain?"),
+    {"role": "system", "content": "You are a helpful assistant."},
+    {"role": "user", "content": "What is the capital of France?"},
+    {"role": "assistant", "content": "The capital of France is Paris."},
+    {"role": "user", "content": "What about Spain?"},
 ]
 
-response = client.complete(messages=messages, model=model_name)
+response = client.chat.completions.create(messages=messages, model=os.environ["MODEL"])
 
 print(response.choices[0].message.content)
 ```
 
-### Stream the output
+### ಔಟ್ಪುಟ್ ಅನಿಲಿಸುವುದು (ಸ್ಟ್ರೀಮ್)
 
-ಉತ್ತಮ ಬಳಕೆದಾರ ಅನುಭವಕ್ಕಾಗಿ, ಮೊದಲ ಟೋಕನ್ ಬೇಗ ಕಾಣುವಂತೆ ಮತ್ತು ದೀರ್ಘ ಪ್ರತಿಕ್ರಿಯೆಗಾಗಿ ನಿರೀಕ್ಷಿಸುವ ಅಗತ್ಯವನ್ನು ಕಡಿಮೆ ಮಾಡಿಕೊಳ್ಳಲು, ಮಾದರಿಯ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಸ್ಟ್ರೀಮ್ ಮಾಡಬೇಕು.
+ಉತ್ತಮ ಬಳಕೆದಾರ ಅನುಭವಕ್ಕಾಗಿ, ಮೊದಲ ಟೋಕನ್ ತಡವಾಗದೆ ಕಾಣಿಸಲು ಮತ್ತು ದೀರ್ಘ ಪ್ರತ್ಯುತ್ತರಗಳಿಗಾಗಿ ಕಾಯದಿರುವುದಕ್ಕೆ ನೀವು ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಸ್ಟ್ರೀಮಿಂಗ್ ಮಾಡಬೇಕು.
 
-```
+```python
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-token = os.environ["GITHUB_TOKEN"]
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name
-model_name = "Phi-3-small-8k-instruct"
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+client = OpenAI(
+    base_url=os.environ["OPENAI_BASE_URL"],
+    api_key=os.environ["OPENAI_API_KEY"],
 )
 
-response = client.complete(
+response = client.chat.completions.create(
     stream=True,
     messages=[
-        SystemMessage(content="You are a helpful assistant."),
-        UserMessage(content="Give me 5 good reasons why I should exercise every day."),
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": "Give me 5 good reasons why I should exercise every day."},
     ],
-    model=model_name,
+    model=os.environ["MODEL"],
 )
 
 for update in response:
@@ -175,180 +129,106 @@ for update in response:
 
 client.close()
 ```
-## JavaScript 
+## ಜಾವಾಸ್ಕ್ರಿಪ್ಟ್ 
 
-### Install dependencies
+### ನಿರ್ಭರತೆಗಳನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ
 
-Node.js ಅನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ.
-
-ಕೆಳಗಿನ ಸಾಲುಗಳನ್ನು ನಕಲಿಸಿ ಮತ್ತು ನಿಮ್ಮ ಫೋಲ್ಡರಿನ ಒಳಗೆ package.json ಎಂಬ ಫೈಲ್ ಆಗಿ ಉಳಿಸಿ.
+Node.js ಅನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ, ನಂತರ ನಿಮ್ಮ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಟರ್ಮಿನಲ್ ತೆರೆಯಿರಿ ಮತ್ತು ಚಲಾಯಿಸಿ:
 
 ```
-{
-  "type": "module",
-  "dependencies": {
-    "@azure-rest/ai-inference": "latest",
-    "@azure/core-auth": "latest",
-    "@azure/core-sse": "latest"
-  }
-}
+npm install openai
 ```
 
-Note: @azure/core-sse is only needed when you stream the chat completions response.
+ಕೆಳಗಿನ ಪ್ರತಿಯೊಂದು ಕೋಡ್ ತುಣುಕುಗಳನ್ನು sample.mjs ಫೈಲ್‌ಗೆ ನಕಲಿಸಿ ನಂತರ node sample.mjs ಜೊತೆ ಚಲಾಯಿಸಿ.
 
-ಈ ಫೋಲ್ಡರಿನಲ್ಲಿ ಟೆರ್ಮಿನಲ್ ವಿಂಡೋ ಓಪನ್ ಮಾಡಿ ಮತ್ತು npm install ರನ್ ಮಾಡಿ.
+### ಮೂಲ ಕೋಡ್ ಉದಾಹರಣೆ ಚಲಾಯಿಸಿ
 
-ಕೆಳಗಿನ ಪ್ರತಿಯೊಂದು ಕೋಡ್ ಸ್ನಿಪೆಟ್‌ಗಾಗಿ, ವಿಷಯವನ್ನು sample.js ಎಂಬ ಫೈಲಿಗೆ ನಕಲಿಸಿ ಮತ್ತು node sample.js ಮೂಲಕ ರನ್ ಮಾಡಿ.
+ಈ ಉದಾಹರಣೆ ಚಾಟ್ ಪೂರ್ಣತೆ API ಗೆ ಒಂದು ಮೂಲ ಕರೆಯನ್ನು ಪ್ರದರ್ಶಿಸುತ್ತದೆ.
 
-### Run a basic code sample
+```javascript
+import OpenAI from "openai";
 
-ಈ ಉದಾಹರಣೆ ಚಾಟ್ ಪೂರ್ಣಗೊಳಿಸುವ API ಗೆ ಮೂಲ ಕರೆ ಹೇಗೆ ಮಾಡಬಹುದು ಎಂಬುದನ್ನು ತೋರಿಸುತ್ತದೆ. ಇದು GitHub AI ಮಾದರಿ ಇನ್ಫರೆನ್ಸ್ ಎಂಡ್ಪಾಯಿಂಟ್ ಮತ್ತು ನಿಮ್ಮ GitHub ಟೋಕನ್ ಅನ್ನು ಬಳಸುತ್ತದೆ. ಕರೆ ಸಮಕಾಲೀನವಾಗಿದೆ.
-
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
-
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
-
-export async function main() {
-
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
-        { role:"system", content: "You are a helpful assistant." },
-        { role:"user", content: "What is the capital of France?" }
-      ],
-      model: modelName,
-      temperature: 1.,
-      max_tokens: 1000,
-      top_p: 1.
-    }
-  });
-
-  if (response.status !== "200") {
-    throw response.body.error;
-  }
-  console.log(response.body.choices[0].message.content);
-}
-
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
+const client = new OpenAI({
+  baseURL: process.env["OPENAI_BASE_URL"],
+  apiKey: process.env["OPENAI_API_KEY"],
 });
-```
 
-### Run a multi-turn conversation
-
-ಈ ಉದಾಹರಣೆ ಚಾಟ್ ಪೂರ್ಣಗೊಳಿಸುವ API ಮೂಲಕ ಬಹು-ಚರಣ ಸಂಭಾಷಣೆಯನ್ನು ತೋರಿಸುತ್ತದೆ. ಚಾಟ್ ಅಪ್ಲಿಕೇಶನ್‌ಗಾಗಿ ಮಾದರಿಯನ್ನು ಬಳಸುವಾಗ, ಆ ಸಂಭಾಷಣೆಯ ಇತಿಹಾಸವನ್ನು ನಿರ್ವಹಿಸಿ ಮತ್ತು ಇತ್ತೀಚಿನ ಸಂದೇಶಗಳನ್ನು ಮಾದರಿಗೆ ಕಳುಹಿಸುವ ಅಗತ್ಯವಿರುತ್ತದೆ.
-
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
-
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
-
-export async function main() {
-
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
-        { role: "system", content: "You are a helpful assistant." },
-        { role: "user", content: "What is the capital of France?" },
-        { role: "assistant", content: "The capital of France is Paris." },
-        { role: "user", content: "What about Spain?" },
-      ],
-      model: modelName,
-    }
-  });
-
-  if (response.status !== "200") {
-    throw response.body.error;
-  }
-
-  for (const choice of response.body.choices) {
-    console.log(choice.message.content);
-  }
-}
-
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
+const response = await client.chat.completions.create({
+  messages: [
+    { role: "system", content: "You are a helpful assistant." },
+    { role: "user", content: "What is the capital of France?" }
+  ],
+  model: process.env["MODEL"],
+  temperature: 1.,
+  max_tokens: 1000,
+  top_p: 1.
 });
+
+console.log(response.choices[0].message.content);
 ```
 
-### Stream the output
-ಉತ್ತಮ ಬಳಕೆದಾರ ಅನುಭವಕ್ಕಾಗಿ, ಮೊದಲ ಟೋಕನ್ ಬೇಗ ಕಾಣುವಂತೆ ಮತ್ತು ದೀರ್ಘ ಪ್ರತಿಕ್ರಿಯೆಗಾಗಿ ನಿರೀಕ್ಷಿಸುವ ಅಗತ್ಯವನ್ನು ಕಡಿಮೆ ಮಾಡಿಕೊಳ್ಳಲು, ಮಾದರಿಯ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಸ್ಟ್ರೀಮ್ ಮಾಡಬೇಕು.
+### ಬಹು-ಮುತ್ತು ಸಂಭಾಷಣೆ ನಡೆಸಿ
 
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
-import { createSseStream } from "@azure/core-sse";
+ಈ ಉದಾಹರಣೆ ಚಾಟ್ ಪೂರ್ಣತೆ API ಮೂಲಕ ಬಹು-ಮುತ್ತು ಸಂಭಾಷಣೆಯನ್ನು ಪ್ರದರ್ಶಿಸುತ್ತದೆ. ಚಾಟ್ ಅಪ್ಲಿಕೇಶನ್‌ಗಾಗಿ ಮಾದರಿಯನ್ನು ಬಳಸುವಾಗ, ನೀವು ಆ ಸಂಭಾಷಣೆಯ ಇತಿಹಾಸ ನಿರ್ವಹಣೆಯನ್ನು ಮಾಡಬೇಕು ಮತ್ತು ಹೊಸ ಸಂದೇಶಗಳನ್ನು ಮಾದರಿಗೆ ಕಳುಹಿಸಬೇಕು.
 
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
+```javascript
+import OpenAI from "openai";
 
-export async function main() {
-
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
-        { role: "system", content: "You are a helpful assistant." },
-        { role: "user", content: "Give me 5 good reasons why I should exercise every day." },
-      ],
-      model: modelName,
-      stream: true
-    }
-  }).asNodeStream();
-
-  const stream = response.body;
-  if (!stream) {
-    throw new Error("The response stream is undefined");
-  }
-
-  if (response.status !== "200") {
-    stream.destroy();
-    throw new Error(`Failed to get chat completions, http operation failed with ${response.status} code`);
-  }
-
-  const sseStream = createSseStream(stream);
-
-  for await (const event of sseStream) {
-    if (event.data === "[DONE]") {
-      return;
-    }
-    for (const choice of (JSON.parse(event.data)).choices) {
-        process.stdout.write(choice.delta?.content ?? ``);
-    }
-  }
-}
-
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
+const client = new OpenAI({
+  baseURL: process.env["OPENAI_BASE_URL"],
+  apiKey: process.env["OPENAI_API_KEY"],
 });
+
+const response = await client.chat.completions.create({
+  messages: [
+    { role: "system", content: "You are a helpful assistant." },
+    { role: "user", content: "What is the capital of France?" },
+    { role: "assistant", content: "The capital of France is Paris." },
+    { role: "user", content: "What about Spain?" },
+  ],
+  model: process.env["MODEL"],
+});
+
+for (const choice of response.choices) {
+  console.log(choice.message.content);
+}
+```
+
+### ಔಟ್ಪುಟ್ ಸ್ಟ್ರೀಮ್ ಮಾಡಿ
+ಉತ್ತಮ ಬಳಕೆದಾರ ಅನುಭವಕ್ಕಾಗಿ, ಮೊದಲ ಟೋಕನ್ ತಡವಾಗದೆ ಕಾಣಿಸಲು ಮತ್ತು ದೀರ್ಘ ಪ್ರತ್ಯುತ್ತರಗಳಿಗಾಗಿ ಕಾಯದಿರುವುದಕ್ಕೆ ನೀವು ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಸ್ಟ್ರೀಮಿಂಗ್ ಮಾಡಬೇಕು.
+
+```javascript
+import OpenAI from "openai";
+
+const client = new OpenAI({
+  baseURL: process.env["OPENAI_BASE_URL"],
+  apiKey: process.env["OPENAI_API_KEY"],
+});
+
+const stream = await client.chat.completions.create({
+  messages: [
+    { role: "system", content: "You are a helpful assistant." },
+    { role: "user", content: "Give me 5 good reasons why I should exercise every day." },
+  ],
+  model: process.env["MODEL"],
+  stream: true
+});
+
+for await (const chunk of stream) {
+  process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
+}
 ```
 
 ## REST 
 
-### Run a basic code sample
+### ಮೂಲ ಕೋಡ್ ಉದಾಹರಣೆ ಚಲಾಯಿಸಿ
 
-ಕೆಳಗಿನುದನ್ನು ಒಂದು ಶೆಲ್‌ಗೆ ಪೇಸ್ಟ್ ಮಾಡಿ:
+ಕೆಳಕಂಡದನ್ನು ಬ್ಯಾಶ್ ಶೆಲ್‌ನಲ್ಲಿ ಪೇಸ್ಟ್ ಮಾಡಿ. Microsoft Foundry ಕೀ ಅನ್ನು `api-key` ಹೆಡರ್‌ನಿಂದ ಓದುತ್ತದೆ; Foundry Local ಅದನ್ನು ಗಮನಿಸುವುದಿಲ್ಲ.
 
 ```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
+curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
     -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
+    -H "api-key: $OPENAI_API_KEY" \
     -d '{
         "messages": [
             {
@@ -360,17 +240,17 @@ curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
                 "content": "What is the capital of France?"
             }
         ],
-        "model": "Phi-3-small-8k-instruct"
+        "model": "'"$MODEL"'"
     }'
 ```
-### Run a multi-turn conversation
+### ಬಹು-ಮುತ್ತು ಸಂಭಾಷಣೆ ನಡೆಸಿ
 
-ಚಾಟ್ ಪೂರ್ಣಗೊಳಿಸುವ API ಅನ್ನು ಕರೆ ಮಾಡಿ ಮತ್ತು ಚಾಟ್ ಇತಿಹಾಸವನ್ನು ಕಳುಹಿಸಿ:
+ಚಾಟ್ ಪೂರ್ಣತೆ API ಗೆ ಕರೆ ಮಾಡಿ ಮತ್ತು ಚಾಟ್ ಇತಿಹಾಸವನ್ನು ಹಸ್ತಾಂತರಿಸಿ:
 
 ```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
+curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
     -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
+    -H "api-key: $OPENAI_API_KEY" \
     -d '{
         "messages": [
             {
@@ -390,17 +270,17 @@ curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
                 "content": "What about Spain?"
             }
         ],
-        "model": "Phi-3-small-8k-instruct"
+        "model": "'"$MODEL"'"
     }'
 ```
-### Stream the output
+### ಔಟ್ಪುಟ್ ಸ್ಟ್ರೀಮ್ ಮಾಡಿ
 
-ಇದು ಎಂಡ್ಪಾಯಿಂಟ್ ಅನ್ನು ಕರೆಮಾಡಿ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಸ್ಟ್ರೀಮ್ ಮಾಡುವ ಉದಾಹರಣೆ.
+ಇದು ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗೆ ಕರೆಮಾಡುವ ಹಾಗೂ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಸ್ಟ್ರೀಮಿಂಗ್ ಮಾಡುವ ಉದಾಹರಣೆ.
 
 ```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
+curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
     -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
+    -H "api-key: $OPENAI_API_KEY" \
     -d '{
         "messages": [
             {
@@ -413,31 +293,19 @@ curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
             }
         ],
         "stream": true,
-        "model": "Phi-3-small-8k-instruct"
+        "model": "'"$MODEL"'"
     }'
 ```
 
-## GitHub Models ಗಾಗಿ ಉಚಿತ ಬಳಕೆ ಮತ್ತು ರೇಟ್ ಮಿತಿಗಳು
+### ಪ್ರಕಟಣೆಗಳು
 
-![ಮಾದರಿ ಕ್ಯಾಟಲಾಗ್](../../../../translated_images/kn/GitHub_Model.ca6c125cb3117d0e.webp)
+ನೀವು ಮಾದರಿಯೊಂದಿಗೆ ಸಂವಹನ ಮಾಡುವಾಗ ನೀವು AIನೊಂದಿಗೆ ಪ್ರಯೋಗಮಾಡುತ್ತೀರಿ, ಆದ್ದರಿಂದ ವಿಷಯದಲ್ಲಿ ತಪ್ಪುಗಳಾಗಬಹುದು ಎಂದು ನೆನಪಿಡಿ.
 
-[playground ಮತ್ತು ಉಚಿತ API ಬಳಕೆಯ ರೇಟ್ ಮಿತಿಗಳು](https://docs.github.com/en/github-models/prototyping-with-ai-models#rate-limits) ನಿಮಗೆ ಮಾದರಿಗಳೊಂದಿಗೆ ಪ್ರಯೋಗ ಮಾಡಲು ಮತ್ತು ನಿಮ್ಮ AI ಅಪ್ಲಿಕೇಶನ್‌ನ ಪ್ರೋಟೋಟೈಪ್ ರಚಿಸಲು ಸಹಾಯ ಮಾಡುವ ಉದ್ದೇಶಕ್ಕಾಗಿ ಇರುವುವು. ಆ ಮಿತಿಗಳನ್ನು ಮೀರಿ ಬಳಕೆ ಮಾಡಲು ಮತ್ತು ನಿಮ್ಮ ಅಪ್ಲಿಕೇಶನನ್ನು ಅಳೆತಿಟ್ಟು ದೊಡ್ಡ ಮಟ್ಟಕ್ಕೆ ತರುವುದಕ್ಕಾಗಿ, ನೀವು Azure ಖಾತೆಯಿಂದ ಸಂಪನ್ಮೂಲಗಳನ್ನು ಒದಗಿಸಬೇಕು ಮತ್ತು ಅಲ್ಲಿ GitHub ವೈಯಕ್ತಿಕ ಪ್ರವೇಶ ಟೋಕನ್ ಬದಲಾಗಿಸಿ ಅಲ್ಲಿ ಪ್ರಾಮಾಣೀಕರಣ ಮಾಡಬೇಕು. ನಿಮ್ಮ ಕೋಡ್‌ನಲ್ಲಿ ಬೇರೆ ಯಾವುದನ್ನು ಬದಲಾಯಿಸುವ ಅಗತ್ಯವಿಲ್ಲ. Azure AIನಲ್ಲಿ ಉಚಿತ ಶ್ರೇಣಿ ಮಿತಿಗಳನ್ನು ಮೀರೆದು ಹೇಗೆ ಮುಂದುವರಿಯುವುದನ್ನು ಕಂಡುಹಿಡಿಯಲು ಈ ಲಿಂಕ್ ಅನ್ನು ಬಳಸಿರಿ.
-
-
-### ಬಹಿರಂಗಪಡಣೆಗಳು
-
-ಮಾದರಿಯೊಂದರೊಂದಿಗೆ ಮಾತುಕತೆ ನಡೆಸುವಾಗ ನೀವು AI ಯೊಂದಿಗೆ ಪ್ರಯೋಗ ಮಾಡುತ್ತಿದ್ದೀರಿ ಎಂದು ನೆನಪಿರಲಿ, ಆದ್ದರಿಂದ ವಿಷಯದ ತಪ್ಪುಗಳಾಗುವ ಸಾಧ್ಯತೆ ಇದೆ.
-
-ಈ ವೈಶಿಷ್ಟ್ಯವು ವಿವಿಧ ಮಿತಿಗಳಿಗೆ ಒಳಪಡುತ್ತದೆ (ಪ್ರತಿ ನಿಮಿಷಕ್ಕೆ ಕೋರಿಕೆಗಳು, ಪ್ರತಿ ದಿನಕ್ಕೆ ಕೋರಿಕೆಗಳು, ಪ್ರತಿ ಕೋರಿಕೆಗೆ ಟೋಕನ್ಸ್, ಮತ್ತು ಸಮಕಾಲೀನ ಕೋರಿಕೆಗಳು ಸೇರಿ) ಮತ್ತು ಉತ್ಪಾದನಾ ಬಳಕೆಯ ಸಂದರ್ಭಗಳಿಗೆ ರೂಪುಗೊಂಡದ್ದು ಅಲ್ಲ.
-
-GitHub Models Azure AI Content Safety ಅನ್ನು ಬಳಸುತ್ತದೆ. GitHub Models ಅನುಭವದ ಭಾಗವಾಗಿ ಈ ಫಿಲ್ಟರ್‌ಗಳನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗುವುದಿಲ್ಲ. ನೀವು ಪಾವತಿಸಬಹುದಾದ ಸೇವೆಯ ಮೂಲಕ ಮಾದರಿಗಳನ್ನು ಉದ್ಯೋಗದಲ್ಲಿ ಬಳಸಲು ನಿರ್ಧರಿಸಿದರೆ, ದಯವಿಟ್ಟು ನಿಮ್ಮ ಅವಶ್ಯಕತೆಗಳನ್ನು ಪೂರೈಸಲು ನಿಮ್ಮ ವಿಷಯ ಫಿಲ್ಟರ್‌ಗಳನ್ನು ಸಂರಚಿಸಿ.
-
-ಈ ಸೇವೆ GitHub ನ ಪೂರ್ವ-ರಿಲೀಸ್ ನಿಯಮಗಳ ಅಡಿ ಬರುತ್ತದೆ.
+ನೀವು Microsoft Foundry ಬಳಿಸುತ್ತಿದ್ದರೆ, ನಿಮ್ಮ ನಿಯೋಜನೆಯ ವಿಷಯ ಶೋಧಕಗಳನ್ನು ನಿಮ್ಮ ಅಗತ್ಯಗಳಿಗೆ ಹೊಂದಿಸಿ.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-ಅಸ್ವೀಕರಣ:
-
-ಈ ದಸ್ತಾವೇಜನ್ನು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ಶುದ್ಧತೆಯತ್ತ ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ ಸಹ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಸಮತ್ಯತೆಗಳು থাকতে ಸಾಧ್ಯವೆನನ್ನು ದಯವಿಟ್ಟು ಗಮನಿಸಿ. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜನ್ನು ಅಧಿಕಾರಪ್ರದ ಮತ್ತು ಪ್ರಾಮಾಣಿಕ ಮೂಲವಾಗಿ ಪರಿಗಣಿಸಬೇಕು. ನಿರ್ಣಾಯಕ ಮಾಹಿತಿಗಾಗಿ ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸುಿಸಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದದ ಬಳಕೆಯಿಂದ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಗರ್ಭಿತತೆಗಳು ಅಥವಾ ದೋಷಭ್ರಮೆಗಳಿಗಾಗಿ ನಾವು ಹೊಣೆಗಾರರಾಗಿರುವುದಿಲ್ಲ.
+**ಅಸ್ವೀಕಾರ**:
+ಈ ದಸ್ತಾವೇಜು AI ಅನುವಾದ ಸೇವೆ [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ಅನುವಾದಿಸಲಾಗಿದೆ. ನಾವು ನಿಖರತೆಯನ್ನು ಸಾಧಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೂ, ದಯವಿಟ್ಟು ಗಮನಿಸಿ, ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದಗಳಲ್ಲಿ ದೋಷಗಳು ಅಥವಾ ಅಸಡ್ಡೆಗಳು ಇರಬಹುದು. ಮೂಲ ಭಾಷೆಯಲ್ಲಿರುವ ಮೂಲ ದಸ್ತಾವೇಜು ಪ್ರಾಮಾಣಿಕ ಮೂಲವೆಂದು ಪರಿಗಣಿಸಬೇಕು. ಪ್ರಮುಖ ಮಾಹಿತಿಗಾಗಿ, ವೃತ್ತಿಪರ ಮಾನವ ಅನುವಾದವನ್ನು ಶಿಫಾರಸು ಮಾಡಲಾಗುತ್ತದೆ. ಈ ಅನುವಾದವನ್ನು ಬಳಸುವ ಮೂಲಕ ಉಂಟಾಗುವ ಯಾವುದೇ ತಪ್ಪು ಅರ್ಥಗಳ ಅಥವಾ ತಪ್ಪು ವ್ಯಾಖ್ಯಾನಗಳ ಬಗ್ಗೆ ನಾವು ಹೊಣೆಗಾರರಲ್ಲ.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

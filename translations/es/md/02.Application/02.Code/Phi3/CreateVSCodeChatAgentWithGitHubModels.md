@@ -1,49 +1,54 @@
-# **Crea tu propio agente Visual Studio Code Chat Copilot con Phi-3.5 de GitHub Models**
+# **Crea tu propio Agente Copiloto de Chat para Visual Studio Code con Phi-3.5 de GitHub Models**
 
-¿Usas Visual Studio Code Copilot? Especialmente en Chat, puedes utilizar diferentes agentes para mejorar la capacidad de crear, escribir y mantener proyectos en Visual Studio Code. Visual Studio Code ofrece una API que permite a empresas e individuos crear distintos agentes basados en su negocio para ampliar sus capacidades en diferentes campos propietarios. En este artículo, nos centraremos en **Phi-3.5-mini-instruct (128k)** y **Phi-3.5-vision-instruct (128k)** de GitHub Models para crear tu propio agente de Visual Studio Code.
+> [!IMPORTANT]
+> **GitHub Models fue retirado el 30 de julio de 2026** ([registro de cambios de GitHub](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/)), por lo que el endpoint `https://models.inference.ai.azure.com` y los tokens de GitHub Models usados en esta guía ya no funcionan. El SDK beta de Azure AI Inference, que utiliza la extensión a través de `@azure-rest/ai-inference`, también fue [retirado el 26 de agosto de 2026](https://learn.microsoft.com/azure/foundry-classic/foundry-models/supported-languages).
+>
+> Para seguir esta guía hoy, despliega un modelo Phi en [Microsoft Foundry](../../../01.Introduction/02/03.AzureAIFoundry.md) o ejecútalo localmente con [Foundry Local](../../../01.Introduction/02/07.FoundryLocal.md), y llámalo con el [SDK de OpenAI](https://www.npmjs.com/package/openai) en lugar de `ModelClient` (consulta [Migrar de Azure AI Inference SDK a OpenAI SDK](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration)). Los notebooks de demostración en Python enlazados más abajo ya han sido actualizados al SDK de OpenAI; el código de la extensión en TypeScript en esta página aún no ha sido actualizado.
+
+¿Estás usando el Copiloto de Visual Studio Code? Especialmente en Chat, puedes usar diferentes agentes para mejorar la capacidad de crear, escribir y mantener proyectos en Visual Studio Code. Visual Studio Code ofrece una API que permite a empresas e individuos crear diferentes agentes basados en su negocio para ampliar sus capacidades en distintos campos propietarios. En este artículo, nos enfocaremos en **Phi-3.5-mini-instruct (128k)** y **Phi-3.5-vision-instruct (128k)** de GitHub Models para crear tu propio Agente para Visual Studio Code.
 
 ## **Acerca de Phi-3.5 en GitHub Models**
 
-Sabemos que Phi-3/3.5-mini-instruct en la familia Phi-3/3.5 tiene fuertes capacidades de comprensión y generación de código, y presenta ventajas sobre Gemma-2-9b y Mistral-Nemo-12B-instruct-2407.
+Sabemos que Phi-3/3.5-mini-instruct de la familia Phi-3/3.5 tiene fuertes capacidades de comprensión y generación de código, y presenta ventajas sobre Gemma-2-9b y Mistral-Nemo-12B-instruct-2407.
 
 ![codegen](../../../../../../translated_images/es/codegen.53be1150ee54d969.webp)
 
-Los últimos GitHub Models ya ofrecen acceso a los modelos Phi-3.5-mini-instruct (128k) y Phi-3.5-vision-instruct (128k). Los desarrolladores pueden acceder a ellos a través del OpenAI SDK, Azure AI Inference SDK y REST API.
+Los últimos GitHub Models ya ofrecen acceso a los modelos Phi-3.5-mini-instruct (128k) y Phi-3.5-vision-instruct (128k). Los desarrolladores pueden acceder a ellos a través del SDK de OpenAI, SDK de Azure AI Inference y la API REST.
 
 ![gh](../../../../../../translated_images/es/gh.459640c7ceba01d5.webp)
 
-***Nota:*** Se recomienda usar Azure AI Inference SDK aquí, porque permite una mejor integración con el Azure Model Catalog en entornos de producción.
+***Nota:*** El SDK de Azure AI Inference recomendado en la versión original de este artículo ha sido retirado. Usa el SDK de OpenAI con un endpoint de Microsoft Foundry o Foundry Local en su lugar (ver la nota al inicio de esta página).
 
-A continuación, se muestran los resultados de **Phi-3.5-mini-instruct (128k)** y **Phi-3.5-vision-instruct (128k)** en el escenario de generación de código tras integrarse con GitHub Models, y también se preparan para los siguientes ejemplos.
+A continuación se presentan los resultados de **Phi-3.5-mini-instruct (128k)** y **Phi-3.5-vision-instruct (128k)** en el escenario de generación de código tras integrarse con GitHub Models, y también se preparan para los siguientes ejemplos.
 
-**Demo: GitHub Models Phi-3.5-mini-instruct (128k) genera código a partir de un Prompt** ([haz clic en este enlace](../../../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_instruct_demo.ipynb))
+**Demostración: GitHub Models Phi-3.5-mini-instruct (128k) genera código desde un Prompt** ([clic en este enlace](../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_instruct_demo.ipynb))
 
-**Demo: GitHub Models Phi-3.5-vision-instruct (128k) genera código a partir de una imagen** ([haz clic en este enlace](../../../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_vision_demo.ipynb))
+**Demostración: GitHub Models Phi-3.5-vision-instruct (128k) genera código a partir de una Imagen** ([clic en este enlace](../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_vision_demo.ipynb))
 
 
-## **Acerca del agente GitHub Copilot Chat**
+## **Acerca del Agente de Chat de GitHub Copilot**
 
-El agente GitHub Copilot Chat puede completar diferentes tareas en distintos escenarios de proyecto basándose en el código. El sistema cuenta con cuatro agentes: workspace, github, terminal, vscode.
+El Agente de Chat de GitHub Copilot puede completar diferentes tareas en distintos escenarios de proyecto basándose en el código. El sistema tiene cuatro agentes: workspace, github, terminal, vscode.
 
 ![agent](../../../../../../translated_images/es/agent.3dbb06228f9a6189.webp)
 
-Al añadir el nombre del agente con ‘@’, puedes completar rápidamente el trabajo correspondiente. Para empresas, si añades contenido relacionado con tu negocio como requerimientos, codificación, especificaciones de prueba y despliegue, puedes contar con funciones privadas empresariales más potentes basadas en GitHub Copilot.
+Al añadir el nombre del agente con ‘@’, puedes completar rápidamente el trabajo correspondiente. Para empresas, si añades contenidos relacionados con tu negocio como requerimientos, codificación, especificaciones de prueba y despliegue, puedes tener funciones privadas empresariales más potentes basadas en GitHub Copilot.
 
-El agente Visual Studio Code Chat ha lanzado oficialmente su API, permitiendo a empresas o desarrolladores empresariales crear agentes basados en diferentes ecosistemas de software empresarial. Basándonos en el método de desarrollo de extensiones de Visual Studio Code, puedes acceder fácilmente a la interfaz de la API del agente Visual Studio Code Chat. Podemos desarrollar siguiendo este proceso.
+El Agente de Chat de Visual Studio Code ha lanzado oficialmente su API, permitiendo que empresas o desarrolladores empresariales desarrollen agentes basados en diferentes ecosistemas de software. Basado en el método de desarrollo de Visual Studio Code Extension, puedes acceder fácilmente a la interfaz de la API del Agente de Chat de Visual Studio Code. Podemos desarrollar siguiendo este proceso.
 
 ![diagram](../../../../../../translated_images/es/diagram.ca70d2866762f115.webp)
 
-El escenario de desarrollo puede soportar acceso a APIs de modelos de terceros (como GitHub Models, Azure Model Catalog y servicios propios basados en modelos open source) y también puede usar los modelos gpt-35-turbo, gpt-4 y gpt-4o proporcionados por GitHub Copilot.
+El escenario de desarrollo puede soportar acceso a APIs de modelos de terceros (como GitHub Models, Azure Model Catalog y servicios propios basados en modelos de código abierto), y también puede usar los modelos gpt-35-turbo, gpt-4 y gpt-4o provistos por GitHub Copilot.
 
-## **Añadir un agente @phicoding basado en Phi-3.5**
+## **Añadir un Agente @phicoding basado en Phi-3.5**
 
-Intentamos integrar las capacidades de programación de Phi-3.5 para completar tareas como escritura de código, generación de código a partir de imágenes y otras. Completa un agente construido alrededor de Phi-3.5 - @PHI, con las siguientes funciones:
+Intentamos integrar las capacidades de programación de Phi-3.5 para completar tareas de escritura de código, generación de código a partir de imágenes y otras. Crear un Agente construido en torno a Phi-3.5 - @PHI, las siguientes son algunas funciones:
 
-1. Generar una auto-presentación basada en GPT-4o proporcionado por GitHub Copilot mediante el comando **@phicoding /help**
+1. Generar una auto-presentación con base en GPT-4o provisto por GitHub Copilot a través del comando **@phicoding /help**
 
 2. Generar código para diferentes lenguajes de programación basado en **Phi-3.5-mini-instruct (128k)** mediante el comando **@phicoding /gen**
 
-3. Generar código basado en **Phi-3.5-vision-instruct (128k)** y completar a partir de imágenes mediante el comando **@phicoding /image**
+3. Generar código y completarlo basándose en imágenes y **Phi-3.5-vision-instruct (128k)** por medio del comando **@phicoding /image**
 
 ![arch](../../../../../../translated_images/es/arch.5a58a0adfa959a2d.webp)
 
@@ -56,7 +61,8 @@ Intentamos integrar las capacidades de programación de Phi-3.5 para completar t
 npm install --global yo generator-code 
 
 ```
-2. Crear un plugin de extensión para Visual Studio Code (usando modo de desarrollo Typescript, llamado phiext)
+2. Crear un plugin de extensión para Visual Studio Code (usando modo de desarrollo en Typescript, llamado phiext)
+
 
 ```bash
 
@@ -64,7 +70,8 @@ yo code
 
 ```
 
-3. Abrir el proyecto creado y modificar package.json. Aquí están las instrucciones y configuraciones relacionadas, así como la configuración de GitHub Models. Ten en cuenta que debes añadir tu token de GitHub Models aquí.
+3. Abrir el proyecto creado y modificar package.json. Aquí están las instrucciones y configuraciones relacionadas, así como la configuración de GitHub Models. Nota que debes añadir tu token de GitHub Models aquí.
+
 
 ```json
 
@@ -183,6 +190,7 @@ yo code
 ```
 
 4. Modificar src/extension.ts
+
 
 ```typescript
 
@@ -365,19 +373,25 @@ export function deactivate() {}
 
 ![agentgen](../../../../../../translated_images/es/agentgen.a16e7735790f764b.webp)
 
+
 ***@phicoding /image***
 
 ![agentimage](../../../../../../translated_images/es/agentimage.f5cb52b45ab7d0d1.webp)
 
-Puedes descargar el código de ejemplo: [haz clic aquí](../../../../../../code/09.UpdateSamples/Aug/vscode)
+
+Puedes descargar el código de ejemplo :[clic aquí](../../../../../../code/09.UpdateSamples/Aug/vscode)
 
 ## **Recursos**
 
-1. Regístrate en GitHub Models [https://gh.io/models](https://gh.io/models)
+1. GitHub Models ha sido retirado. Usa [Microsoft Foundry](https://ai.azure.com) o [Foundry Local](https://learn.microsoft.com/azure/foundry-local/) en su lugar
 
-2. Aprende desarrollo de extensiones para Visual Studio Code [https://code.visualstudio.com/api/get-started/your-first-extension](https://code.visualstudio.com/api/get-started/your-first-extension)
+2. Aprende Desarrollo de Extensiones para Visual Studio Code [https://code.visualstudio.com/api/get-started/your-first-extension](https://code.visualstudio.com/api/get-started/your-first-extension)
 
 3. Aprende sobre la API de Visual Studio Code Copilot Chat [https://code.visualstudio.com/api/extension-guides/chat](https://code.visualstudio.com/api/extension-guides/chat)
 
-**Aviso legal**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda la traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas derivadas del uso de esta traducción.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

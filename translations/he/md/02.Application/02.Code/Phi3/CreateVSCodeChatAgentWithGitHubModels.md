@@ -1,10 +1,15 @@
 # **צור סוכן Visual Studio Code Chat Copilot משלך עם Phi-3.5 של GitHub Models**
 
-האם אתה משתמש ב-Visual Studio Code Copilot? במיוחד בצ'אט, ניתן להשתמש בסוכנים שונים כדי לשפר את היכולת ליצור, לכתוב ולתחזק פרויקטים ב-Visual Studio Code. Visual Studio Code מספק API שמאפשר לחברות ויחידים ליצור סוכנים שונים בהתבסס על העסק שלהם כדי להרחיב את היכולות בתחומים קנייניים שונים. במאמר זה נתמקד ב-**Phi-3.5-mini-instruct (128k)** ו-**Phi-3.5-vision-instruct (128k)** של GitHub Models כדי ליצור את סוכן Visual Studio Code משלך.
+> [!IMPORTANT]
+> **GitHub Models יצא משימוש ב-30 ביולי 2026** ([יומן שינויים של GitHub](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/)), לכן נקודת הקצה `https://models.inference.ai.azure.com` והאסימונים של GitHub Models שהשתמשנו בהם במדריך זה כבר לא פעילים. SDK של Azure AI Inference בבטא, שההרחבה משתמשת בו דרך `@azure-rest/ai-inference`, גם הוא [יצא משימוש ב-26 באוגוסט 2026](https://learn.microsoft.com/azure/foundry-classic/foundry-models/supported-languages).
+>
+> כדי לעקוב אחרי המדריך היום, פרוס מודל Phi ב-[Microsoft Foundry](../../../01.Introduction/02/03.AzureAIFoundry.md) או הרץ אותו במכשיר המקומי עם [Foundry Local](../../../01.Introduction/02/07.FoundryLocal.md), וקרא לו דרך [OpenAI SDK](https://www.npmjs.com/package/openai) במקום `ModelClient` (ראה [מעבר מ-SDK של Azure AI Inference ל-SDK של OpenAI](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration)). מחברות הדמו בפייתון שמקושרות למטה עודכנו כבר ל-SDK של OpenAI; קוד ההרחבה ב-TypeScript בדף זה עדיין לא עודכן.
+
+האם אתה משתמש ב-Copilot של Visual Studio Code? במיוחד בצ'אט, אפשר להשתמש בסוכנים שונים כדי לשפר את היכולת ליצור, לכתוב ולתחזק פרויקטים ב-Visual Studio Code. Visual Studio Code מספק API המאפשר לחברות ואנשים פרטיים ליצור סוכנים שונים המבוססים על עסקיהם להרחבת היכולות בתחומים קנייניים שונים. במאמר זה נתמקד ב-**Phi-3.5-mini-instruct (128k)** ו-**Phi-3.5-vision-instruct (128k)** של GitHub Models ליצירת סוכן Visual Studio Code משלך.
 
 ## **על Phi-3.5 ב-GitHub Models**
 
-ידוע כי Phi-3/3.5-mini-instruct במשפחת Phi-3/3.5 מציג יכולות חזקות של הבנת קוד ויצירתו, ויש לו יתרונות על פני Gemma-2-9b ו-Mistral-Nemo-12B-instruct-2407.
+ידוע כי Phi-3/3.5-mini-instruct במשפחת Phi-3/3.5 בעל יכולות חזקות להבנה וליצירת קוד, ויש לו יתרונות על פני Gemma-2-9b ו-Mistral-Nemo-12B-instruct-2407.
 
 ![codegen](../../../../../../translated_images/he/codegen.53be1150ee54d969.webp)
 
@@ -12,51 +17,52 @@
 
 ![gh](../../../../../../translated_images/he/gh.459640c7ceba01d5.webp)
 
-***Note:*** מומלץ להשתמש ב-Azure AI Inference SDK כאן, מכיוון שהוא מאפשר החלפה טובה יותר עם Azure Model Catalog בסביבת הייצור
+***הערה:*** SDK של Azure AI Inference שהומלץ בגרסה המקורית של המאמר יצא משימוש. השתמש ב-OpenAI SDK עם נקודת קצה של Microsoft Foundry או Foundry Local במקום זאת (ראה ההערה בראש העמוד).
 
-להלן תוצאות של **Phi-3.5-mini-instruct (128k)** ו-**Phi-3.5-vision-instruct (128k)** בתרחיש יצירת קוד לאחר חיבור ל-GitHub Models, וכן הכנה לדוגמאות הבאות
+להלן תוצאות של **Phi-3.5-mini-instruct (128k)** ו-**Phi-3.5-vision-instruct (128k)** בתרחיש יצירת קוד לאחר חיבור ל-GitHub Models, והן גם מוכנות לדוגמאות הבאות
 
-**Demo: GitHub Models Phi-3.5-mini-instruct (128k) מייצר קוד מתוך Prompt** ([לחץ כאן](../../../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_instruct_demo.ipynb))
+**דמו: GitHub Models Phi-3.5-mini-instruct (128k) יצירת קוד מפורום** ([לחץ כאן](../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_instruct_demo.ipynb))
 
-**Demo: GitHub Models Phi-3.5-vision-instruct (128k) מייצר קוד מתוך תמונה** ([לחץ כאן](../../../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_vision_demo.ipynb))
+**דמו: GitHub Models Phi-3.5-vision-instruct (128k) יצירת קוד מתמונה** ([לחץ כאן](../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_vision_demo.ipynb))
 
 
-## **על סוכן GitHub Copilot Chat**
+## **על סוכן צ'אט של GitHub Copilot**
 
-סוכן GitHub Copilot Chat יכול להשלים משימות שונות בתרחישי פרויקטים מגוונים בהתבסס על הקוד. המערכת כוללת ארבעה סוכנים: workspace, github, terminal, vscode
+סוכן צ'אט של GitHub Copilot יכול להשלים משימות שונות בתרחישי פרויקטים שונים על בסיס הקוד. במערכת קיימים ארבעה סוכנים: workspace, github, terminal, vscode
 
 ![agent](../../../../../../translated_images/he/agent.3dbb06228f9a6189.webp)
 
-על ידי הוספת שם הסוכן עם ‘@’, ניתן להשלים במהירות את העבודה המתאימה. עבור ארגונים, אם תוסיפו תוכן עסקי משלכם כמו דרישות, קידוד, מפרטי בדיקה ושחרור, תוכלו לקבל פונקציות פרטיות ארגוניות חזקות יותר בהתבסס על GitHub Copilot.
+על ידי הוספת שם הסוכן עם '@', ניתן להשלים במהירות את העבודה המתאימה. עבור חברות, אם מוסיפים תוכן עסקי כגון דרישות, קידוד, מפרטי בדיקה ושחרור, ניתן לקבל פונקציות פרטיות ארגוניות מתקדמות יותר מבוססות GitHub Copilot.
 
-סוכן Visual Studio Code Chat שוחרר כעת רשמית עם API, המאפשר לארגונים או למפתחים ארגוניים לפתח סוכנים בהתבסס על אקוסיסטמים עסקיים שונים של תוכנה. בהתבסס על שיטת הפיתוח של Visual Studio Code Extension Development, ניתן לגשת בקלות לממשק ה-API של סוכן Visual Studio Code Chat. ניתן לפתח בהתבסס על תהליך זה
+סוכן הצ'אט של Visual Studio Code הוציא עכשיו רשמית את ה-API שלו, ומאפשר לחברות או מפתחי ארגונים לפתח סוכנים המבוססים על אקוסיסטמות עסקיות תוכנה שונות. בהתבסס על שיטת פיתוח הרחבות Visual Studio Code, ניתן לגשת בקלות לממשק ה-API של סוכן הצ'אט של Visual Studio Code. ניתן לפתח בהתבסס על תהליך זה
 
 ![diagram](../../../../../../translated_images/he/diagram.ca70d2866762f115.webp)
 
-תרחיש הפיתוח תומך בגישה ל-API של מודלים צד שלישי (כגון GitHub Models, Azure Model Catalog, ושירותים עצמאיים המבוססים על מודלים בקוד פתוח) וניתן גם להשתמש במודלים gpt-35-turbo, gpt-4, ו-gpt-4o המסופקים על ידי GitHub Copilot.
+תרחיש הפיתוח תומך בגישה לממשקי API של מודלים צד שלישי (כגון GitHub Models, Azure Model Catalog, ושירותים עצמאיים המבוססים על מודלים בקוד פתוח) וכן בשימוש במודלים gpt-35-turbo, gpt-4 ו-gpt-4o המוצעים על ידי GitHub Copilot.
 
-## **הוספת סוכן @phicoding מבוסס Phi-3.5**
+## **הוסף סוכן @phicoding מבוסס Phi-3.5**
 
-ננסה לשלב את יכולות התכנות של Phi-3.5 כדי להשלים כתיבת קוד, יצירת קוד מתמונה ומשימות נוספות. נבנה סוכן סביב Phi-3.5 - @PHI, להלן כמה פונקציות
+אנו מנסים לשלב את יכולות התכנות של Phi-3.5 להשלים כתיבת קוד, יצירת קוד מתמונה ומשימות נוספות. השלם סוכן המבוסס על Phi-3.5 - @PHI, להלן חלק מהפונקציות
 
-1. יצירת הצגה עצמית בהתבסס על GPT-4o המסופק על ידי GitHub Copilot באמצעות הפקודה **@phicoding /help**
+1. יצירת הצגת עצמי מבוססת על GPT-4o שמספק GitHub Copilot דרך הפקודה **@phicoding /help**
 
-2. יצירת קוד בשפות תכנות שונות בהתבסס על **Phi-3.5-mini-instruct (128k)** באמצעות הפקודה **@phicoding /gen**
+2. יצירת קוד לשפות תכנות שונות מבוסס על **Phi-3.5-mini-instruct (128k)** דרך הפקודה **@phicoding /gen**
 
-3. יצירת קוד בהתבסס על **Phi-3.5-vision-instruct (128k)** והשלמת תמונה באמצעות הפקודה **@phicoding /image**
+3. יצירת קוד מבוסס על **Phi-3.5-vision-instruct (128k)** והשלמת תמונה דרך הפקודה **@phicoding /image**
 
 ![arch](../../../../../../translated_images/he/arch.5a58a0adfa959a2d.webp)
 
 ## **שלבים קשורים**
 
-1. התקנת תמיכה בפיתוח Visual Studio Code Extension באמצעות npm
+1. התקן את תמיכת הפיתוח של Visual Studio Code Extension באמצעות npm
 
 ```bash
 
 npm install --global yo generator-code 
 
 ```
-2. יצירת תוסף Visual Studio Code Extension (בשיטת פיתוח Typescript, בשם phiext)
+2. צור תוסף Visual Studio Code Extension (בשיטת פיתוח TypeScript, בשם phiext)
+
 
 ```bash
 
@@ -64,7 +70,8 @@ yo code
 
 ```
 
-3. פתיחת הפרויקט שנוצר ושינוי package.json. כאן נמצאות ההוראות וההגדרות הרלוונטיות, וכן הגדרת GitHub Models. שים לב שיש להוסיף כאן את הטוקן של GitHub Models שלך.
+3. פתח את הפרויקט שנוצר ושנה את package.json. להלן ההנחיות וההגדרות הקשורות, וכן הגדרת GitHub Models. שים לב שצריך להוסיף כאן את אסימון GitHub Models שלך.
+
 
 ```json
 
@@ -182,7 +189,8 @@ yo code
 
 ```
 
-4. שינוי הקובץ src/extension.ts
+4. שנה את src/extension.ts
+
 
 ```typescript
 
@@ -365,19 +373,25 @@ export function deactivate() {}
 
 ![agentgen](../../../../../../translated_images/he/agentgen.a16e7735790f764b.webp)
 
+
 ***@phicoding /image***
 
 ![agentimage](../../../../../../translated_images/he/agentimage.f5cb52b45ab7d0d1.webp)
 
-ניתן להוריד קוד לדוגמה: [לחץ כאן](../../../../../../code/09.UpdateSamples/Aug/vscode)
+
+ניתן להוריד דוגמאות קוד: [לחץ כאן](../../../../../../code/09.UpdateSamples/Aug/vscode)
 
 ## **משאבים**
 
-1. הרשמה ל-GitHub Models [https://gh.io/models](https://gh.io/models)
+1. דגמי GitHub הוסרו משימוש. השתמש ב-[Microsoft Foundry](https://ai.azure.com) או ב-[Foundry Local](https://learn.microsoft.com/azure/foundry-local/) במקום
 
-2. למידה על פיתוח Visual Studio Code Extension [https://code.visualstudio.com/api/get-started/your-first-extension](https://code.visualstudio.com/api/get-started/your-first-extension)
+2. למדו פיתוח הרחבות ל-Visual Studio Code [https://code.visualstudio.com/api/get-started/your-first-extension](https://code.visualstudio.com/api/get-started/your-first-extension)
 
-3. למידה על Visual Studio Code Coilot Chat API [https://code.visualstudio.com/api/extension-guides/chat](https://code.visualstudio.com/api/extension-guides/chat)
+3. למדו על ממשק ה-API של Visual Studio Code Coilot Chat [https://code.visualstudio.com/api/extension-guides/chat](https://code.visualstudio.com/api/extension-guides/chat)
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון כי תרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. המסמך המקורי בשפת המקור שלו נחשב למקור הסמכותי. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי אדם. אנו לא נושאים באחריות לכל אי-הבנה או פרשנות שגויה הנובעת משימוש בתרגום זה.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

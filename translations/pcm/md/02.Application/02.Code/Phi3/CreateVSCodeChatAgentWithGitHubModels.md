@@ -1,20 +1,25 @@
-# **Make your own Visual Studio Code Chat Copilot Agent wit Phi-3.5 wey dey from GitHub Models**
+# **Krijat Your Own Visual Studio Code Chat Copilot Agent Wit Phi-3.5 by GitHub Models**
 
-You dey use Visual Studio Code Copilot? Especially for Chat, you fit use different agents to improve how you dey create, write, and maintain projects for Visual Studio Code. Visual Studio Code get API wey allow companies and individuals create different agents based on their business to expand their power for different private fields. For this article, we go focus on **Phi-3.5-mini-instruct (128k)** and **Phi-3.5-vision-instruct (128k)** from GitHub Models to make your own Visual Studio Code Agent.
+> [!IMPORTANT]
+> **GitHub Models don stop for July 30, 2026** ([GitHub changelog](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/)), so dat `https://models.inference.ai.azure.com` endpoint and GitHub Models tokens wey we dey use for dis walkthrough no dey work again. The Azure AI Inference beta SDK, wey di extension dey use thru `@azure-rest/ai-inference`, e too don [stop for August 26, 2026](https://learn.microsoft.com/azure/foundry-classic/foundry-models/supported-languages).
+>
+> If you wan follow dis walkthrough today, you fit deploy Phi model for [Microsoft Foundry](../../../01.Introduction/02/03.AzureAIFoundry.md) or run am for your device wit [Foundry Local](../../../01.Introduction/02/07.FoundryLocal.md), then call am wit the [OpenAI SDK](https://www.npmjs.com/package/openai) instead of `ModelClient` (see [Migrate from Azure AI Inference SDK to OpenAI SDK](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration)). The Python demo notebooks wey dey linked below don already change to OpenAI SDK; but di TypeScript extension code for dis page never update yet.
 
-## **About Phi-3.5 on GitHub Models**
+You dey use Visual Studio Code Copilot? Especially for Chat, you fit use different agents to make your ability to create, write, and maintain projects for Visual Studio Code beta well well. Visual Studio Code get API wey companies and individuals fit use to create different agents based on their business so them fit expand their powers for different special fields. For dis article, we go focus on **Phi-3.5-mini-instruct (128k)** and **Phi-3.5-vision-instruct (128k)** of GitHub Models to help you create your own Visual Studio Code Agent.
 
-We sabi say Phi-3/3.5-mini-instruct for the Phi-3/3.5 Family get strong ability to understand and generate code, and e get advantages pass Gemma-2-9b and Mistral-Nemo-12B-instruct-2407.
+## **About Phi-3.5 for GitHub Models**
 
-![kod jen](../../../../../../translated_images/codegen.53be1150ee54d969.pcm.png)
+We sabi sey Phi-3/3.5-mini-instruct for Phi-3/3.5 Family get strong power for understanding code and also to create code, and e dey pass Gemma-2-9b and Mistral-Nemo-12B-instruct-2407 for some areas.
 
-The latest GitHub Models don already give access to Phi-3.5-mini-instruct (128k) and Phi-3.5-vision-instruct (128k) models. Developers fit access dem through OpenAI SDK, Azure AI Inference SDK, and REST API.
+![codegen](../../../../../../translated_images/pcm/codegen.53be1150ee54d969.webp)
 
-![gh models](../../../../../../translated_images/gh.459640c7ceba01d5.pcm.png)
+Di latest GitHub Models don already give us access to Phi-3.5-mini-instruct (128k) and Phi-3.5-vision-instruct (128k) models. Developers fit reach dem thru OpenAI SDK, Azure AI Inference SDK, and REST API.
 
-***Note: *** Dem recommend make you use Azure AI Inference SDK for here, because e fit switch better with Azure Model Catalog for production environment
+![gh](../../../../../../translated_images/pcm/gh.459640c7ceba01d5.webp)
 
-Below na the results wey **Phi-3.5-mini-instruct (128k)** and **Phi-3.5-vision-instruct (128k)** give for code generation scenario after we connect dem to GitHub Models, and e ready for the examples we go show later
+***Note: *** The Azure AI Inference SDK wey dem recommend for original article don stop. Use OpenAI SDK wit Microsoft Foundry or Foundry Local endpoint instead (see di note for top of dis page).
+
+Here na di results for **Phi-3.5-mini-instruct (128k)** and **Phi-3.5-vision-instruct (128k)** for code generation after dem join di GitHub Models, plus e go help wit di example wey follow.
 
 **Demo: GitHub Models Phi-3.5-mini-instruct (128k) generate code from Prompt** ([click dis link](../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_instruct_demo.ipynb))
 
@@ -23,29 +28,29 @@ Below na the results wey **Phi-3.5-mini-instruct (128k)** and **Phi-3.5-vision-i
 
 ## **About GitHub Copilot Chat Agent**
 
-GitHub Copilot Chat Agent fit complete all kinds tasks for different project scenarios based on the code. The system get four agents: workspace, github, terminal, vscode
+GitHub Copilot Chat Agent fit finish different work for different project scenario based on di code. Di system get four agents: workspace, github, terminal, vscode
 
-![agent picture](../../../../../../translated_images/agent.3dbb06228f9a6189.pcm.png)
+![agent](../../../../../../translated_images/pcm/agent.3dbb06228f9a6189.webp)
 
-If you add the agent name with ‘@’, you go quickly finish the work wey dey relevant. For companies, if you add your business-related content like requirements, coding, test specifications, and release, you fit get more powerful private enterprise features based on GitHub Copilot.
+If you add di name of di agent wit '@', you fit quickly complete di work wey e suppose do. For companies, if you add your own business content like requirements, coding, test specs, and release, your company fit get more powerful private functions based on GitHub Copilot.
 
-Visual Studio Code Chat Agent don officially release im API, so companies or enterprise developers fit build agents based on different software business ecosystems. Based on how you dey develop Visual Studio Code Extensions, you fit easily access the Visual Studio Code Chat Agent API. We fit develop following this process
+Visual Studio Code Chat Agent don officially release im API so companies or developers for companies fit develop agents based on different software business systems. Based on how dem dey develop Visual Studio Code Extension, e easy to use Visual Studio Code Chat Agent API. We fit dey build based on dis process
 
-![diagram](../../../../../../translated_images/diagram.ca70d2866762f115.pcm.png)
+![diagram](../../../../../../translated_images/pcm/diagram.ca70d2866762f115.webp)
 
-This development scenario fit support third-party model APIs (like GitHub Models, Azure Model Catalog, and self-built services wey base on open source models) and e fit also use gpt-35-turbo, gpt-4, and gpt-4o models wey GitHub Copilot provide.
+Di development fit support access to third-party model APIs (like GitHub Models, Azure Model Catalog, and self-built services wey dey use open source models) and fit also use gpt-35-turbo, gpt-4, and gpt-4o models wey GitHub Copilot provide.
 
-## **Add an Agent @phicoding based on Phi-3.5**
+## **Add Agent @phicoding based on Phi-3.5**
 
-We dey try join the programming power of Phi-3.5 to finish code writing, image generation code and other tasks. Make an Agent wey build around Phi-3.5 - @PHI, below na some functions
+We try to put together programming skills of Phi-3.5 to finish code writing, image generation code and other work. We complete one Agent about Phi-3.5 - @PHI, below na some functions
 
-1. Generate a self-introduction based on GPT-4o wey GitHub Copilot provide through the **@phicoding /help** command
+1. Generate self-introduction based on GPT-4o wey GitHub Copilot provide using **@phicoding /help** command
 
-2. Generate code for different programming languages based on **Phi-3.5-mini-instruct (128k)** through the **@phicoding /gen** command
+2. Generate code for different programming languages based on **Phi-3.5-mini-instruct (128k)** using **@phicoding /gen** command
 
-3. Generate code based on **Phi-3.5-vision-instruct (128k)** and do image completion through the **@phicoding /image** command
+3. Generate code using **Phi-3.5-vision-instruct (128k)** and image complete work thru **@phicoding /image** command
 
-![architecture](../../../../../../translated_images/arch.5a58a0adfa959a2d.pcm.png)
+![arch](../../../../../../translated_images/pcm/arch.5a58a0adfa959a2d.webp)
 
 ## **Related steps**
 
@@ -56,7 +61,7 @@ We dey try join the programming power of Phi-3.5 to finish code writing, image g
 npm install --global yo generator-code 
 
 ```
-2. Create a Visual Studio Code Extension plugin (using Typescript development mode, named phiext)
+2. Create Visual Studio Code Extension plugin (use Typescript development mode, name na phiext)
 
 
 ```bash
@@ -65,7 +70,7 @@ yo code
 
 ```
 
-3. Open the created project and modify package.json. Here na the instructions and configurations wey related, plus the configuration for GitHub Models. Remember say you need to add your GitHub Models token here.
+3. Open the project wey you create and change package.json. Here na instructions and configurations wey relate, plus configuration for GitHub Models. Make sure say you add your GitHub Models token here.
 
 
 ```json
@@ -184,13 +189,13 @@ yo code
 
 ```
 
-4. Modify src/extension.ts
+4. Change src/extension.ts
 
 
 ```typescript
 
-// Di module 'vscode' get di VS Code extensibility API
-// Import di module den reference am wit di alias vscode for your code wey dey below
+// The module 'vscode' contains the VS Code extensibility API
+// Import the module and reference it with the alias vscode in your code below
 import * as vscode from 'vscode';
 import ModelClient from "@azure-rest/ai-inference";
 import { AzureKeyCredential } from "@azure/core-auth";
@@ -211,8 +216,8 @@ function isValidImageUrl(url: string): boolean {
 }
   
 
-// Dis method dey call wen your extension activate
-// Your extension go activate di very first time wey di command run
+// This method is called when your extension is activated
+// Your extension is activated the very first time the command is executed
 export function activate(context: vscode.ExtensionContext) {
 
     const codinghandler: vscode.ChatRequestHandler = async (request: vscode.ChatRequest, context: vscode.ChatContext, stream: vscode.ChatResponseStream, token: vscode.CancellationToken): Promise<IPhiChatResult> => {
@@ -348,37 +353,37 @@ export function activate(context: vscode.ExtensionContext) {
     context.subscriptions.push(phi_ext);
 }
 
-// Dis method dey call wen your extension deactivate
+// This method is called when your extension is deactivated
 export function deactivate() {}
 
 
 ```
 
-6. Running
+6. To run am
 
 ***/help***
 
-![help screenshot](../../../../../../translated_images/help.04c134d2bf9a9541.pcm.png)
+![help](../../../../../../translated_images/pcm/help.04c134d2bf9a9541.webp)
 
 ***@phicoding /help***
 
-![agent help screenshot](../../../../../../translated_images/agenthelp.60c68767c941a3fe.pcm.png)
+![agenthelp](../../../../../../translated_images/pcm/agenthelp.60c68767c941a3fe.webp)
 
 ***@phicoding /gen***
 
-![agent gen screenshot](../../../../../../translated_images/agentgen.a16e7735790f764b.pcm.png)
+![agentgen](../../../../../../translated_images/pcm/agentgen.a16e7735790f764b.webp)
 
 
 ***@phicoding /image***
 
-![agent image screenshot](../../../../../../translated_images/agentimage.f5cb52b45ab7d0d1.pcm.png)
+![agentimage](../../../../../../translated_images/pcm/agentimage.f5cb52b45ab7d0d1.webp)
 
 
 You fit download sample code :[click](../../../../../../code/09.UpdateSamples/Aug/vscode)
 
 ## **Resources**
 
-1. Sign up GitHub Models [https://gh.io/models](https://gh.io/models)
+1. GitHub Models don stop. Use [Microsoft Foundry](https://ai.azure.com) or [Foundry Local](https://learn.microsoft.com/azure/foundry-local/) instead
 
 2. Learn Visual Studio Code Extension Development [https://code.visualstudio.com/api/get-started/your-first-extension](https://code.visualstudio.com/api/get-started/your-first-extension)
 
@@ -387,6 +392,6 @@ You fit download sample code :[click](../../../../../../code/09.UpdateSamples/Au
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Disclaimer:
-Dis document don translate by AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even though we dey try make am correct, make you sabi say automatic translations fit get mistakes or wrong tins. Di original document for im original language na di official/authoritative source. If na important information, better make you use professional human translator. We no go responsible for any misunderstanding or wrong interpretation wey fit comot from using dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

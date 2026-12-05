@@ -1,104 +1,73 @@
-## GitHub Models – Begrenzte öffentliche Beta
+## GitHub-Modelle (eingestellt) - Phi Schnellstart mit dem OpenAI SDK
 
-Willkommen bei [GitHub Models](https://github.com/marketplace/models)! Wir haben alles startklar gemacht, damit du die auf Azure AI gehosteten KI-Modelle erkunden kannst.
-
-![GitHubModel](../../../../translated_images/de/GitHub_ModelCatalog.aa43c51c36454747.webp)
-
-Weitere Informationen zu den auf GitHub Models verfügbaren Modellen findest du im [GitHub Model Marketplace](https://github.com/marketplace/models).
-
-## Verfügbare Modelle
-
-Jedes Modell verfügt über eine eigene Spielwiese und Beispielcode.
-
-![Phi-3Model_Github](../../../../imgs/01/02/02/GitHub_ModelPlay.png)
-
-### Phi-3 Modelle im GitHub Modelkatalog
-
-[Phi-3-Medium-128k-Instruct](https://github.com/marketplace/models/azureml/Phi-3-medium-128k-instruct)
-
-[Phi-3-medium-4k-instruct](https://github.com/marketplace/models/azureml/Phi-3-medium-4k-instruct)
-
-[Phi-3-mini-128k-instruct](https://github.com/marketplace/models/azureml/Phi-3-mini-128k-instruct)
-
-[Phi-3-mini-4k-instruct](https://github.com/marketplace/models/azureml/Phi-3-mini-4k-instruct)
-
-[Phi-3-small-128k-instruct](https://github.com/marketplace/models/azureml/Phi-3-small-128k-instruct)
-
-[Phi-3-small-8k-instruct](https://github.com/marketplace/models/azureml/Phi-3-small-8k-instruct)
-
-## Erste Schritte
-
-Es gibt einige grundlegende Beispiele, die du direkt ausführen kannst. Du findest sie im Verzeichnis samples. Wenn du direkt zu deiner bevorzugten Programmiersprache springen möchtest, findest du die Beispiele in den folgenden Sprachen:
-
-- Python
-- JavaScript
-- cURL
-
-Es gibt außerdem eine spezielle Codespaces-Umgebung zum Ausführen der Beispiele und Modelle.
-
-![Getting Started](../../../../translated_images/de/GitHub_ModelGetStarted.150220a802da6fb6.webp)
-
-## Beispielcode
-
-Nachfolgend findest du Beispielcode-Snippets für einige Anwendungsfälle. Für weitere Informationen zum Azure AI Inference SDK siehe die vollständige Dokumentation und Beispiele.
+> [!IMPORTANT]
+> **GitHub-Modelle wurden am 30. Juli 2026 eingestellt** ([GitHub-Changelog](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/)). Der Playground, der Modellkatalog und die Inferenz-API sind nicht mehr verfügbar, sodass die alten `https://models.inference.ai.azure.com` und `https://models.github.ai/inference` Endpunkte nicht mehr funktionieren. Das Azure AI Inference Beta SDK (`azure-ai-inference`), das frühere Versionen dieser Seite verwendeten, wurde ebenfalls [am 26. August 2026 eingestellt](https://learn.microsoft.com/azure/foundry-classic/foundry-models/supported-languages).
+>
+> Die untenstehenden Beispiele verwenden jetzt das [OpenAI SDK](https://github.com/openai/openai-python) gegen einen OpenAI-kompatiblen Endpunkt. Sie können entweder Folgendes verwenden:
+> - **Microsoft Foundry** (Cloud, erfordert ein Azure-Abonnement): Stellen Sie ein Phi-Modell bereit und verwenden Sie `https://<resource>.openai.azure.com/openai/v1/`. Siehe [Erste Schritte mit Microsoft Foundry](./AzureAIFoundry_QuickStart.md) und [Migration vom Azure AI Inference SDK zum OpenAI SDK](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
+> - **Foundry Local** (läuft auf Ihrem eigenen Gerät, kein Azure-Abonnement erforderlich): siehe [Phi in Foundry Local](../01.Introduction/02/07.FoundryLocal.md).
 
 ## Einrichtung
 
-1. Erstelle ein persönliches Zugriffstoken  
-Du musst dem Token keine Berechtigungen zuweisen. Beachte, dass das Token an einen Microsoft-Dienst gesendet wird.
+Die Beispiele lesen drei Umgebungsvariablen:
 
-Um die untenstehenden Codebeispiele zu verwenden, erstelle eine Umgebungsvariable, in der du dein Token als Schlüssel für den Client-Code festlegst.
+| Variable | Microsoft Foundry | Foundry Local |
+| --- | --- | --- |
+| `OPENAI_BASE_URL` | `https://<resource>.openai.azure.com/openai/v1/` | `http://localhost:<port>/v1` (holen Sie den Port von `foundry server status`) |
+| `OPENAI_API_KEY` | Der API-Schlüssel Ihrer Foundry-Ressource | Jeder nicht-leere Wert, zum Beispiel `none` |
+| `MODEL` | Ihr Bereitstellungsname, zum Beispiel eine Bereitstellung von `Phi-4-mini-instruct` | Die Modell-ID, die von `foundry model list --loaded --verbose` angezeigt wird, nachdem Sie ein Modell wie `foundry run phi-4-mini` gestartet haben |
 
-Wenn du bash verwendest:  
+Wenn Sie bash verwenden:
 ```
-export GITHUB_TOKEN="<your-github-token-goes-here>"
-```  
-Wenn du PowerShell nutzt:  
+export OPENAI_BASE_URL="https://<resource>.openai.azure.com/openai/v1/"
+export OPENAI_API_KEY="<your-api-key>"
+export MODEL="<your-phi-deployment-name>"
+```
+Wenn Sie PowerShell verwenden:
 
 ```
-$Env:GITHUB_TOKEN="<your-github-token-goes-here>"
-```  
+$Env:OPENAI_BASE_URL="https://<resource>.openai.azure.com/openai/v1/"
+$Env:OPENAI_API_KEY="<your-api-key>"
+$Env:MODEL="<your-phi-deployment-name>"
+```
 
-Wenn du die Windows-Eingabeaufforderung verwendest:  
+Wenn Sie die Eingabeaufforderung von Windows verwenden:
 
 ```
-set GITHUB_TOKEN=<your-github-token-goes-here>
-```  
+set OPENAI_BASE_URL=https://<resource>.openai.azure.com/openai/v1/
+set OPENAI_API_KEY=<your-api-key>
+set MODEL=<your-phi-deployment-name>
+```
+
+Um Microsoft Entra ID anstelle eines API-Schlüssels mit Microsoft Foundry zu verwenden, siehe die [Migrationsanleitung](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
 
 ## Python-Beispiel
 
-### Abhängigkeiten installieren  
-Installiere das Azure AI Inference SDK mit pip (Voraussetzung: Python >=3.8):
+### Abhängigkeiten installieren
+Installieren Sie das OpenAI SDK mit pip:
 
 ```
-pip install azure-ai-inference
-```  
-### Einfaches Beispiel ausführen
-
-Dieses Beispiel zeigt einen einfachen Aufruf der Chat Completion API. Es nutzt den GitHub AI Model Inference Endpoint und dein GitHub-Token. Der Aufruf erfolgt synchron.
-
+pip install openai
 ```
+### Führen Sie ein einfaches Code-Beispiel aus
+
+Dieses Beispiel zeigt einen einfachen Aufruf der Chat Completion API. Der Aufruf ist synchron.
+
+```python
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name 
-model_name = "Phi-3-small-8k-instruct"
-token = os.environ["GITHUB_TOKEN"]
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+client = OpenAI(
+    base_url=os.environ["OPENAI_BASE_URL"],
+    api_key=os.environ["OPENAI_API_KEY"],
 )
 
-response = client.complete(
+response = client.chat.completions.create(
     messages=[
-        SystemMessage(content="You are a helpful assistant."),
-        UserMessage(content="What is the capital of France?"),
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": "What is the capital of France?"},
     ],
-    model=model_name,
+    model=os.environ["MODEL"],
     temperature=1.,
     max_tokens=1000,
     top_p=1.
@@ -107,65 +76,51 @@ response = client.complete(
 print(response.choices[0].message.content)
 ```
 
-### Mehrstufige Unterhaltung führen
+### Führen Sie ein mehrstufiges Gespräch
 
-Dieses Beispiel zeigt eine mehrstufige Unterhaltung mit der Chat Completion API. Wenn du das Modell für eine Chat-Anwendung nutzt, musst du den Verlauf der Unterhaltung verwalten und die neuesten Nachrichten an das Modell senden.
+Dieses Beispiel zeigt ein mehrstufiges Gespräch mit der Chat Completion API. Wenn Sie das Modell für eine Chat-Anwendung verwenden, müssen Sie den Verlauf dieses Gesprächs verwalten und die neuesten Nachrichten an das Modell senden.
 
-```
+```python
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import AssistantMessage, SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-token = os.environ["GITHUB_TOKEN"]
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name
-model_name = "Phi-3-small-8k-instruct"
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+client = OpenAI(
+    base_url=os.environ["OPENAI_BASE_URL"],
+    api_key=os.environ["OPENAI_API_KEY"],
 )
 
 messages = [
-    SystemMessage(content="You are a helpful assistant."),
-    UserMessage(content="What is the capital of France?"),
-    AssistantMessage(content="The capital of France is Paris."),
-    UserMessage(content="What about Spain?"),
+    {"role": "system", "content": "You are a helpful assistant."},
+    {"role": "user", "content": "What is the capital of France?"},
+    {"role": "assistant", "content": "The capital of France is Paris."},
+    {"role": "user", "content": "What about Spain?"},
 ]
 
-response = client.complete(messages=messages, model=model_name)
+response = client.chat.completions.create(messages=messages, model=os.environ["MODEL"])
 
 print(response.choices[0].message.content)
 ```
 
-### Ausgabe streamen
+### Streamen Sie die Ausgabe
 
-Für eine bessere Nutzererfahrung möchtest du die Antwort des Modells streamen, damit das erste Token früh angezeigt wird und du nicht lange auf die Antwort warten musst.
+Für ein besseres Benutzererlebnis möchten Sie die Antwort des Modells streamen, damit das erste Token früh erscheint und Sie nicht auf lange Antworten warten müssen.
 
-```
+```python
 import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
+from openai import OpenAI
 
-token = os.environ["GITHUB_TOKEN"]
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name
-model_name = "Phi-3-small-8k-instruct"
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
+client = OpenAI(
+    base_url=os.environ["OPENAI_BASE_URL"],
+    api_key=os.environ["OPENAI_API_KEY"],
 )
 
-response = client.complete(
+response = client.chat.completions.create(
     stream=True,
     messages=[
-        SystemMessage(content="You are a helpful assistant."),
-        UserMessage(content="Give me 5 good reasons why I should exercise every day."),
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": "Give me 5 good reasons why I should exercise every day."},
     ],
-    model=model_name,
+    model=os.environ["MODEL"],
 )
 
 for update in response:
@@ -173,182 +128,107 @@ for update in response:
         print(update.choices[0].delta.content or "", end="")
 
 client.close()
-```  
-## JavaScript
+```
+## JavaScript 
 
 ### Abhängigkeiten installieren
 
-Installiere Node.js.
-
-Kopiere die folgenden Zeilen und speichere sie als Datei package.json in deinem Ordner.
+Installieren Sie Node.js, öffnen Sie dann ein Terminal in Ihrem Ordner und führen Sie aus:
 
 ```
-{
-  "type": "module",
-  "dependencies": {
-    "@azure-rest/ai-inference": "latest",
-    "@azure/core-auth": "latest",
-    "@azure/core-sse": "latest"
-  }
-}
+npm install openai
 ```
 
-Hinweis: @azure/core-sse wird nur benötigt, wenn du die Chat Completion-Antwort streamst.
+Kopieren Sie für jeden der folgenden Codeausschnitte den Inhalt in eine Datei sample.mjs und führen Sie diese mit node sample.mjs aus.
 
-Öffne ein Terminal in diesem Ordner und führe npm install aus.
+### Führen Sie ein einfaches Code-Beispiel aus
 
-Für jedes der untenstehenden Codebeispiele kopiere den Inhalt in eine Datei sample.js und führe sie mit node sample.js aus.
+Dieses Beispiel zeigt einen einfachen Aufruf der Chat Completion API.
 
-### Einfaches Beispiel ausführen
+```javascript
+import OpenAI from "openai";
 
-Dieses Beispiel zeigt einen einfachen Aufruf der Chat Completion API. Es nutzt den GitHub AI Model Inference Endpoint und dein GitHub-Token. Der Aufruf erfolgt synchron.
-
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
-
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
-
-export async function main() {
-
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
-        { role:"system", content: "You are a helpful assistant." },
-        { role:"user", content: "What is the capital of France?" }
-      ],
-      model: modelName,
-      temperature: 1.,
-      max_tokens: 1000,
-      top_p: 1.
-    }
-  });
-
-  if (response.status !== "200") {
-    throw response.body.error;
-  }
-  console.log(response.body.choices[0].message.content);
-}
-
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
+const client = new OpenAI({
+  baseURL: process.env["OPENAI_BASE_URL"],
+  apiKey: process.env["OPENAI_API_KEY"],
 });
-```
 
-### Mehrstufige Unterhaltung führen
-
-Dieses Beispiel zeigt eine mehrstufige Unterhaltung mit der Chat Completion API. Wenn du das Modell für eine Chat-Anwendung nutzt, musst du den Verlauf der Unterhaltung verwalten und die neuesten Nachrichten an das Modell senden.
-
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
-
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
-
-export async function main() {
-
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
-        { role: "system", content: "You are a helpful assistant." },
-        { role: "user", content: "What is the capital of France?" },
-        { role: "assistant", content: "The capital of France is Paris." },
-        { role: "user", content: "What about Spain?" },
-      ],
-      model: modelName,
-    }
-  });
-
-  if (response.status !== "200") {
-    throw response.body.error;
-  }
-
-  for (const choice of response.body.choices) {
-    console.log(choice.message.content);
-  }
-}
-
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
+const response = await client.chat.completions.create({
+  messages: [
+    { role: "system", content: "You are a helpful assistant." },
+    { role: "user", content: "What is the capital of France?" }
+  ],
+  model: process.env["MODEL"],
+  temperature: 1.,
+  max_tokens: 1000,
+  top_p: 1.
 });
+
+console.log(response.choices[0].message.content);
 ```
 
-### Ausgabe streamen
+### Führen Sie ein mehrstufiges Gespräch
 
-Für eine bessere Nutzererfahrung möchtest du die Antwort des Modells streamen, damit das erste Token früh angezeigt wird und du nicht lange auf die Antwort warten musst.
+Dieses Beispiel zeigt ein mehrstufiges Gespräch mit der Chat Completion API. Wenn Sie das Modell für eine Chat-Anwendung verwenden, müssen Sie den Verlauf dieses Gesprächs verwalten und die neuesten Nachrichten an das Modell senden.
 
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
-import { createSseStream } from "@azure/core-sse";
+```javascript
+import OpenAI from "openai";
 
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
-
-export async function main() {
-
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
-        { role: "system", content: "You are a helpful assistant." },
-        { role: "user", content: "Give me 5 good reasons why I should exercise every day." },
-      ],
-      model: modelName,
-      stream: true
-    }
-  }).asNodeStream();
-
-  const stream = response.body;
-  if (!stream) {
-    throw new Error("The response stream is undefined");
-  }
-
-  if (response.status !== "200") {
-    stream.destroy();
-    throw new Error(`Failed to get chat completions, http operation failed with ${response.status} code`);
-  }
-
-  const sseStream = createSseStream(stream);
-
-  for await (const event of sseStream) {
-    if (event.data === "[DONE]") {
-      return;
-    }
-    for (const choice of (JSON.parse(event.data)).choices) {
-        process.stdout.write(choice.delta?.content ?? ``);
-    }
-  }
-}
-
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
+const client = new OpenAI({
+  baseURL: process.env["OPENAI_BASE_URL"],
+  apiKey: process.env["OPENAI_API_KEY"],
 });
+
+const response = await client.chat.completions.create({
+  messages: [
+    { role: "system", content: "You are a helpful assistant." },
+    { role: "user", content: "What is the capital of France?" },
+    { role: "assistant", content: "The capital of France is Paris." },
+    { role: "user", content: "What about Spain?" },
+  ],
+  model: process.env["MODEL"],
+});
+
+for (const choice of response.choices) {
+  console.log(choice.message.content);
+}
 ```
 
-## REST
+### Streamen Sie die Ausgabe
+Für ein besseres Benutzererlebnis möchten Sie die Antwort des Modells streamen, damit das erste Token früh erscheint und Sie nicht auf lange Antworten warten müssen.
 
-### Einfaches Beispiel ausführen
+```javascript
+import OpenAI from "openai";
 
-Füge Folgendes in eine Shell ein:
+const client = new OpenAI({
+  baseURL: process.env["OPENAI_BASE_URL"],
+  apiKey: process.env["OPENAI_API_KEY"],
+});
+
+const stream = await client.chat.completions.create({
+  messages: [
+    { role: "system", content: "You are a helpful assistant." },
+    { role: "user", content: "Give me 5 good reasons why I should exercise every day." },
+  ],
+  model: process.env["MODEL"],
+  stream: true
+});
+
+for await (const chunk of stream) {
+  process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
+}
+```
+
+## REST 
+
+### Führen Sie ein einfaches Code-Beispiel aus
+
+Fügen Sie Folgendes in eine Bash-Shell ein. Microsoft Foundry liest den Schlüssel aus dem `api-key`-Header; Foundry Local ignoriert ihn.
 
 ```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
+curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
     -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
+    -H "api-key: $OPENAI_API_KEY" \
     -d '{
         "messages": [
             {
@@ -360,17 +240,17 @@ curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
                 "content": "What is the capital of France?"
             }
         ],
-        "model": "Phi-3-small-8k-instruct"
+        "model": "'"$MODEL"'"
     }'
-```  
-### Mehrstufige Unterhaltung führen
+```
+### Führen Sie ein mehrstufiges Gespräch
 
-Rufe die Chat Completion API auf und übergebe den Chat-Verlauf:
+Rufen Sie die Chat Completion API auf und übergeben Sie den Chat-Verlauf:
 
 ```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
+curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
     -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
+    -H "api-key: $OPENAI_API_KEY" \
     -d '{
         "messages": [
             {
@@ -390,17 +270,17 @@ curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
                 "content": "What about Spain?"
             }
         ],
-        "model": "Phi-3-small-8k-instruct"
+        "model": "'"$MODEL"'"
     }'
-```  
-### Ausgabe streamen
+```
+### Streamen Sie die Ausgabe
 
-Dies ist ein Beispiel für den Aufruf des Endpunkts mit Streaming der Antwort.
+Dies ist ein Beispiel für einen Aufruf des Endpunkts und das Streamen der Antwort.
 
 ```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
+curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
     -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
+    -H "api-key: $OPENAI_API_KEY" \
     -d '{
         "messages": [
             {
@@ -413,25 +293,19 @@ curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
             }
         ],
         "stream": true,
-        "model": "Phi-3-small-8k-instruct"
+        "model": "'"$MODEL"'"
     }'
 ```
 
-## KOSTENLOSE Nutzung und Ratenbegrenzungen für GitHub Models
-
-![Model Catalog](../../../../translated_images/de/GitHub_Model.ca6c125cb3117d0e.webp)
-
-Die [Ratenbegrenzungen für die Spielwiese und die kostenlose API-Nutzung](https://docs.github.com/en/github-models/prototyping-with-ai-models#rate-limits) sollen dir helfen, Modelle auszuprobieren und deine KI-Anwendung zu prototypisieren. Für die Nutzung über diese Limits hinaus und um deine Anwendung zu skalieren, musst du Ressourcen über ein Azure-Konto bereitstellen und dich dort authentifizieren, anstatt dein persönliches GitHub-Zugriffstoken zu verwenden. Du musst sonst nichts an deinem Code ändern. Nutze diesen Link, um zu erfahren, wie du die kostenlosen Kontingente in Azure AI überschreiten kannst.
-
 ### Hinweise
 
-Beachte, dass du beim Interagieren mit einem Modell mit KI experimentierst, weshalb Fehler im Inhalt möglich sind.
+Denken Sie daran, dass Sie bei der Interaktion mit einem Modell mit KI experimentieren und deshalb Inhaltsfehler möglich sind.
 
-Die Funktion unterliegt verschiedenen Beschränkungen (einschließlich Anfragen pro Minute, Anfragen pro Tag, Tokens pro Anfrage und gleichzeitigen Anfragen) und ist nicht für den produktiven Einsatz gedacht.
+Wenn Sie Microsoft Foundry verwenden, konfigurieren Sie die Inhaltsfilter Ihrer Bereitstellung entsprechend Ihren Anforderungen.
 
-GitHub Models verwendet Azure AI Content Safety. Diese Filter können im Rahmen der GitHub Models-Erfahrung nicht deaktiviert werden. Wenn du Modelle über einen kostenpflichtigen Dienst nutzt, konfiguriere bitte deine Inhaltsfilter entsprechend deinen Anforderungen.
+---
 
-Dieser Dienst unterliegt den Pre-Release-Bedingungen von GitHub.
-
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache ist als maßgebliche Quelle zu betrachten. Für wichtige Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Nutzung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

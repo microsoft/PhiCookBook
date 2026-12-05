@@ -1,62 +1,67 @@
-# **បង្កើតភ្នាក់ងារ Visual Studio Code Chat Copilot របស់អ្នកដោយប្រើ Phi-3.5 នៃ GitHub Models**
+# **បង្កើតភ្នាក់ងារជជែក Visual Studio Code របស់អ្នកផ្ទាល់ជាមួយ Phi-3.5 ដោយ GitHub Models**
 
-តើអ្នកកំពុងប្រើ Visual Studio Code Copilot មែនទេ? ជាពិសេសនៅក្នុង Chat អ្នកអាចប្រើភ្នាក់ងារផ្សេងៗដើម្បីបង្កើនសមត្ថភាពក្នុងការបង្កើត សរសេរ និងថែរក្សាគម្រោងនៅក្នុង Visual Studio Code។ Visual Studio Code ផ្ដល់ API ដែលអនុញ្ញាតឱ្យក្រុមហ៊ុន និងបុគ្គលបង្កើតភ្នាក់ងារផ្សេងៗដែលផ្អែកលើអាជីវកម្មរបស់ពួកគេ ដើម្បីពង្រីកសមត្ថភាពក្នុងវិស័យប្តិចប្ដៅផ្សេងៗ។ នៅក្នុងអត្ថបទនេះ យើងនឹងផ្តោតលើ **Phi-3.5-mini-instruct (128k)** និង **Phi-3.5-vision-instruct (128k)** របស់ GitHub Models ដើម្បីបង្កើតភ្នាក់ងារ Visual Studio Code របស់អ្នក។
+> [!IMPORTANT]
+> **GitHub Models ត្រូវបានបញ្ឈប់នៅថ្ងៃទី ៣០ ខែកក្កដាឆ្នាំ ២០២៦** ([GitHub changelog](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/)) ដូច្នេះចំណុចបញ្ចប់ `https://models.inference.ai.azure.com` និងស្លាបព្រិល GitHub Models ដែលបានប្រើក្នុងការបង្ហាញនេះមិនដំណើរការលើស។ កម្មវិធី Azure AI Inference beta SDK ដែលកំពុងត្រូវបានពង្រីកតាម `@azure-rest/ai-inference` ក៏ត្រូវបាន [បញ្ឈប់នៅថ្ងៃទី ២៦ ខែសីហា ឆ្នាំ ២០២៦](https://learn.microsoft.com/azure/foundry-classic/foundry-models/supported-languages) ផងដែរ។
+>
+> ដើម្បីអនុវត្តតាមការបង្ហាញនេះឡើងវិញ បើកម៉ូឌែល Phi ក្នុង [Microsoft Foundry](../../../01.Introduction/02/03.AzureAIFoundry.md) ឬដំណើរការតាមឧបករណ៍ដោយ [Foundry Local](../../../01.Introduction/02/07.FoundryLocal.md) ហើយហៅវាតាម [OpenAI SDK](https://www.npmjs.com/package/openai) ជំនួស `ModelClient` (មើល [ផ្លាស់ប្តូរពី Azure AI Inference SDK ទៅ OpenAI SDK](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration))។ សៀវភៅ Python ដែលភ្ជាប់ខាងក្រោមនេះបានបច្ចុប្បន្នភាពទៅ OpenAI SDK រួចហើយ ខណៈពេលកូដបន្ថែម TypeScript នៅទំព័រនេះមិនទាន់បានបច្ចុប្បន្នភាពទេ។
+
+តើអ្នកកំពុងប្រើ Visual Studio Code Copilot ទេ? ជាក់尤其 នៅក្នុងជជែក អ្នកអាចប្រើភ្នាក់ងារផ្សេងៗដើម្បីធ្វើឱ្យជំនាញបង្កើត សរសេរ និងថែរក្សា​គម្រោងនៅក្នុង Visual Studio Code បណ្ដើរកាន់តែប្រសើរ។ Visual Studio Code ផ្តល់ API ដែលអនុញ្ញាតឱ្យក្រុមហ៊ុននិងបុគ្គលបង្កើតភ្នាក់ងារផ្សេងៗផ្អែកលើអាជីវកម្មរបស់ពួកគេ ដើម្បីពង្រីកសមត្ថភាពក្នុងវិស័យផ្ទាល់ខ្លួនជាច្រើន។ ក្នុងអត្ថបទនេះ យើងនឹងផ្តោតលើ **Phi-3.5-mini-instruct (128k)** និង **Phi-3.5-vision-instruct (128k)** របស់ GitHub Models ដើម្បីបង្កើតភ្នាក់ងារ Visual Studio Code របស់អ្នកផ្ទាល់។
 
 ## **អំពី Phi-3.5 លើ GitHub Models**
 
-យើងជ្រាបថា Phi-3/3.5-mini-instruct ក្នុងក្រុម Phi-3/3.5 មានសមត្ថភាពយល់ដឹង និងបង្កើតកូដខ្លាំង ហើយមានអធិការសិទ្ធិលើ Gemma-2-9b និង Mistral-Nemo-12B-instruct-2407។
+យើងដឹងថា Phi-3/3.5-mini-instruct ក្នុងគ្រួសារប្រភេទ Phi-3/3.5 មានសមត្ថភាពយល់ដឹងនិងបង្កើតកូដបានខ្ពស់ ហើយមានអត្ថប្រយោជន៍លើ Gemma-2-9b និង Mistral-Nemo-12B-instruct-2407។
 
-![បង្កើតកូដ](../../../../../../translated_images/km/codegen.53be1150ee54d969.webp)
+![codegen](../../../../../../translated_images/km/codegen.53be1150ee54d969.webp)
 
-ម៉ូដែល GitHub ថ្មីៗបានផ្ដល់ការចូលដំណើរការ Phi-3.5-mini-instruct (128k) និង Phi-3.5-vision-instruct (128k)។ អ្នកអភិវឌ្ឍអាចចូលដំណើរការពួកវាមាតាម OpenAI SDK, Azure AI Inference SDK, និង REST API។
+GitHub Models ថ្មីៗ បានផ្តល់សមត្ថភាពចូលដំណើរការម៉ូឌែល Phi-3.5-mini-instruct (128k) និង Phi-3.5-vision-instruct (128k) រួច។ អ្នកអភិវឌ្ឍន៍អាចចូលប្រើតាម OpenAI SDK, Azure AI Inference SDK, និង REST API។
 
-![ម៉ូដែល GitHub](../../../../../../translated_images/km/gh.459640c7ceba01d5.webp)
+![gh](../../../../../../translated_images/km/gh.459640c7ceba01d5.webp)
 
-***ចំណាំ:*** ណែនាំឱ្យប្រើ Azure AI Inference SDK នៅទីនេះ ពីព្រោះវាអាចប្តូរជាមួយ Azure Model Catalog ក្នុងបរិបទផលិតកម្មបានល្អជាង
+***សម្គាល់:*** Azure AI Inference SDK ដែលបានផ្តល់អនុសាសន៍ក្នុងការបោះពុម្ពដើមនៃអត្ថបទនេះ ត្រូវបានបញ្ឈប់រួចហើយ។ សូមប្រើ OpenAI SDK ជាមួយ Microsoft Foundry ឬ Foundry Local ជំនួស (មើលសម្គាល់នៅចំនុចខាងលើ)។
 
-ខាងក្រោមជាផលលទ្ធផលនៃ **Phi-3.5-mini-instruct (128k)** និង **Phi-3.5-vision-instruct (128k)** ក្នុងឈុតសេណារីយ៉ូការបង្កើតកូដ បន្ទាប់ពីដាក់ភ្ជាប់ជាមួយ GitHub Models ហើយក៏ឆ្លpreparedសម្រាប់ឧទាហរណ៍ដូចខាងក្រោម
+ខាងក្រោមនេះគឺជាលទ្ធផលនៃ **Phi-3.5-mini-instruct (128k)** និង **Phi-3.5-vision-instruct (128k)** ក្នុងសេណារីយ៉ូបង្កើតកូដ បន្ទាប់ពីភ្ជាប់ជាមួយ GitHub Models ហើយរក្សាសម្រាប់ឧទាហរណ៍ខាងក្រោម
 
-**Demo: GitHub Models Phi-3.5-mini-instruct (128k) ដើម្បីបង្កើតកូដពី Prompt** ([ចុចតំណនេះ](../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_instruct_demo.ipynb))
+**ដេមូ៖ GitHub Models Phi-3.5-mini-instruct (128k) បង្កើតកូដពី Prompt** ([ចុចតំណនេះ](../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_instruct_demo.ipynb))
 
-**Demo: GitHub Models Phi-3.5-vision-instruct (128k) ដើម្បីបង្កើតកូដពីរូបភាព** ([ចុចតំណនេះ](../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_vision_demo.ipynb))
+**ដេមូ៖ GitHub Models Phi-3.5-vision-instruct (128k) បង្កើតកូដពីរូបភាព** ([ចុចតំណនេះ](../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_vision_demo.ipynb))
 
 
 ## **អំពី GitHub Copilot Chat Agent**
 
-GitHub Copilot Chat Agent អាចបញ្ចប់កាតព្វកិច្ចដូចជា ក្នុងសេណារីយ៉ូគំរោងផ្សេងៗដោយផ្អែកលើកូដ។ ប្រព័ន្ធមានភ្នាក់ងារ​បួនប្រភេទ: workspace, github, terminal, vscode
+GitHub Copilot Chat Agent អាចបញ្ចប់ភារកិច្ចផ្សេងៗក្នុងសេណារីយ៉ូគម្រោងផ្សេងៗដោយផ្អែកលើកូដ។ ប្រព័ន្ធមានភ្នាក់ងារបួនប្រភេទ: workspace, github, terminal, vscode
 
-![ភ្នាក់ងារ](../../../../../../translated_images/km/agent.3dbb06228f9a6189.webp)
+![agent](../../../../../../translated_images/km/agent.3dbb06228f9a6189.webp)
 
-ដោយបន្ថែមឈ្មោះភ្នាក់ងារជាមួយ ‘@’ អ្នកអាចបញ្ចប់ការងារត្រូវបានភ្ជាប់បានយ៉ាងលឿន សម្រាប់សហគ្រាស ប្រសិនបើអ្នកបន្ថែមមាតិកាសម្រាប់អាជីវកម្មរបស់អ្នកដូចជា តម្រូវការ កូដ ស្បក្ថានតេស្ត និងការបញ្ជាក់ផ្សាយចេញ អ្នកអាចមានមុខងារលឿនឯកជនសម្រាប់សហគ្រាសដោយផ្អែកលើ GitHub Copilot។
+តាមការបន្ថែមឈ្មោះភ្នាក់ងារជាមួយ ‘@’ អ្នកអាចបញ្ចប់ការងារផ្នែកទាក់ទងបានយ៉ាងរហ័ស។ សម្រាប់ក្រុមហ៊ុន ប្រសិនបើអ្នកបន្ថែមមាតិការពាក់ព័ន្ធអាជីវកម្មរបស់អ្នកដូចជា ចំណាំ លេខកូដ បញ្ជាក់ការធ្វើតេស្ត និងការចេញផ្សាយ អ្នកអាចមានមុខងារឯកជនសម្បទានៅលើ GitHub Copilot ដែលមានសមត្ថភាពខ្លាំងជាង។
 
-Visua Studio Code Chat Agent ឥឡូវនេះបានចេញផ្សាយ API ជារដ្ឋប្រហែល ដើម្បីអនុញ្ញាតឱ្យសហគ្រាស ឬអ្នកអភិវឌ្ឍន៍សហគ្រាសអភិវឌ្ឍភ្នាក់ងារ ដើម្បីផ្អែកលើអេកូស៊ីស្តង់អាជីវកម្មកម្មវិធីផ្សេងៗ។ ដោយផ្អែកលើវិធានការអភិវឌ្ឍន៍ Visual Studio Code Extension Development អ្នកអាចចូលដំណើរការជាសង្វាក់ដល់ចំណុចប្រទាក់ Visual Studio Code Chat Agent API បានយ៉ាងងាយស្រ្តី។ យើងអាចអភិវឌ្ឍបានដោយផ្អែកលើដំណើរការ​នេះ
+Visual Studio Code Chat Agent បានចេញផ្សាយ API ផ្លូវការហើយ បង្កើតឱកាសឱ្យក្រុមហ៊ុនឬអ្នកអភិវឌ្ឍន៍ក្រុមហ៊ុនអភិវឌ្ឍភ្នាក់ងារតាមប្រព័ន្ធអាជីវកម្មកម្មវិធីផ្សេងៗគ្នា។ ដោយផ្អែកលើវិធីអភិវឌ្ឍ Visual Studio Code Extension Development អ្នកអាចចូលប្រើផ្ទៃមុខ API Visual Studio Code Chat Agent បានយ៉ាងងាយស្រួល។ យើងអាចអភិវឌ្ឍតាមដំណើរនេះ
 
-![គំនូស](../../../../../../translated_images/km/diagram.ca70d2866762f115.webp)
+![diagram](../../../../../../translated_images/km/diagram.ca70d2866762f115.webp)
 
-សេណារីយ៉ូអភិវឌ្ឍអាចគាំទ្រការចូលដំណើរការ API ម៉ូឌែលភាគីទីបី (ដូចជា GitHub Models, Azure Model Catalog, និងសេវាកម្មដែលបង្កើតដោយខ្លួនឯងផ្អែកលើម៉ូឌែលសូម្បី) ហើយក៏អាចប្រើម៉ូឌែល gpt-35-turbo, gpt-4, និង gpt-4o ដែលផ្ដល់ដោយ GitHub Copilot។
+សេណារីយ៉ូអភិវឌ្ឍន៍អាចគាំទ្រការចូលប្រើ API ម៉ូឌែលបីភាគី (ដូចជា GitHub Models, Azure Model Catalog, និងសេវាកម្មសាងសង់ផ្ទាល់ខ្លួនដោយផ្អែកលើម៉ូឌែលអង្គការសាជីវកម្មទាំងមូល) និងអាចប្រើម៉ូឌែល gpt-35-turbo, gpt-4 និង gpt-4o ដែលផ្តល់ដោយ GitHub Copilot ផងដែរ។
 
 ## **បន្ថែមភ្នាក់ងារ @phicoding ដោយផ្អែកលើ Phi-3.5**
 
-យើងព្យាយាមបញ្ចូលសមត្ថភាពកម្មវិធីនៃ Phi-3.5 ដើម្បីបំពេញការសរសេរកូដ កូដបង្កើតរូបភាព និងការងារផ្សេងទៀត។ បញ្ចប់ការបង្កើតភ្នាក់ងារមួយដែលផ្តោតជុំវិញ Phi-3.5 - @PHI ខាងក្រោមជាមុខងារមួយចំនួន
+យើងព្យាយាមបញ្ចូលសមត្ថភាពកម្មវិធីរបស់ Phi-3.5 ដើម្បីបញ្ចប់ការសរសេរកូដ កូដបង្កើតរូបភាព និងភារកិច្ចផ្សេងៗ។ បញ្ចប់ភ្នាក់ងារដែលបានផលិតជុំវិញ Phi-3.5 - @PHI នៅខាងក្រោមជាអនុគមន៍ខ្លះៗ
 
-1. បង្កើតការណែនាំខ្លួនឯងដោយផ្អែកលើ GPT-4o ដែលផ្ដល់ដោយ GitHub Copilot តាមរយៈពាក្យបញ្ជា **@phicoding /help**
+1. បង្កើតការណែនាំខ្លួនដោយផ្អែកលើ GPT-4o ដែលផ្តល់ដោយ GitHub Copilot តាមរយៈពាក្យបញ្ជា **@phicoding /help**
 
-2. បង្កើតកូដសម្រាប់ភាសា​កម្មវិធីផ្សេងៗ ដោយផ្អែកលើ **Phi-3.5-mini-instruct (128k)** តាមរយៈពាក្យបញ្ជា **@phicoding /gen**
+2. បង្កើតកូដសម្រាប់ភាសាកម្មវិធីផ្សេងៗដោយផ្អែកលើ **Phi-3.5-mini-instruct (128k)** តាមរយៈពាក្យបញ្ជា **@phicoding /gen**
 
-3. បង្កើតកូដដោយផ្អែកលើ **Phi-3.5-vision-instruct (128k)** និងបំពេញរូបភាព តាមរយៈពាក្យបញ្ជា **@phicoding /image**
+3. បង្កើតកូដដោយផ្អែកលើ **Phi-3.5-vision-instruct (128k)** និងបញ្ចប់រូបភាពតាមរយៈពាក្យបញ្ជា **@phicoding /image**
 
-![ស្ថាបត្យកម្ម](../../../../../../translated_images/km/arch.5a58a0adfa959a2d.webp)
+![arch](../../../../../../translated_images/km/arch.5a58a0adfa959a2d.webp)
 
 ## **ជំហានដែលទាក់ទង**
 
-1. Install Visual Studio Code Extension development support using npm
+1. ដំឡើងការគាំទ្រអភិវឌ្ឍ Visual Studio Code Extension ដោយប្រើ npm
 
 ```bash
 
 npm install --global yo generator-code 
 
 ```
-2. Create a Visual Studio Code Extension plugin (using Typescript development mode, named phiext)
+2. បង្កើត plugin Visual Studio Code Extension (ប្រើម៉ូដអភិវឌ្ឍ Typescript, ឈ្មោះភ្លៀវ phiext)
 
 
 ```bash
@@ -65,7 +70,7 @@ yo code
 
 ```
 
-3. Open the created project and modify package.json. Here are the related instructions and configurations, as well as the configuration of GitHub Models. Note that you need to add your GitHub Models token here.
+3. បើកគម្រោងដែលបានបង្កើតហើយកែប្រែ package.json។ នៅទីនេះមានកម្មវិធីនិងការកំណត់ទាក់ទង ដូចជាការកំណត់ GitHub Models។ សូមចំណាំថា អ្នកត្រូវបន្ថែមស្លាបព្រិល GitHub Models របស់អ្នកនៅទីនេះ។
 
 
 ```json
@@ -189,8 +194,8 @@ yo code
 
 ```typescript
 
-// ម៉ូឌុល 'vscode' មាន API សម្រាប់ពង្រីករបស់ VS Code
-// នាំចូលម៉ូឌុល និងយោងវាជាឈ្មោះជំនួស vscode ក្នុងកូដខាងក្រោម
+// The module 'vscode' contains the VS Code extensibility API
+// Import the module and reference it with the alias vscode in your code below
 import * as vscode from 'vscode';
 import ModelClient from "@azure-rest/ai-inference";
 import { AzureKeyCredential } from "@azure/core-auth";
@@ -211,8 +216,8 @@ function isValidImageUrl(url: string): boolean {
 }
   
 
-// វិធីសាស្ត្រនេះត្រូវបានហៅនៅពេលផ្នែកបន្ថែមរបស់អ្នកត្រូវបានចាប់ផ្ដើម
-// ផ្នែកបន្ថែមរបស់អ្នកត្រូវបានចាប់ផ្ដើមជាលើកដំបូងតែម្ដង នៅពេលពាក្យបញ្ជាត្រូវបានអនុវត្ត
+// This method is called when your extension is activated
+// Your extension is activated the very first time the command is executed
 export function activate(context: vscode.ExtensionContext) {
 
     const codinghandler: vscode.ChatRequestHandler = async (request: vscode.ChatRequest, context: vscode.ChatContext, stream: vscode.ChatResponseStream, token: vscode.CancellationToken): Promise<IPhiChatResult> => {
@@ -348,45 +353,45 @@ export function activate(context: vscode.ExtensionContext) {
     context.subscriptions.push(phi_ext);
 }
 
-// វិធីសាស្ត្រនេះត្រូវបានហៅនៅពេលផ្នែកបន្ថែមរបស់អ្នកត្រូវបានផ្អាក
+// This method is called when your extension is deactivated
 export function deactivate() {}
 
 
 ```
 
-6. រត់
+6. ដំណើរការ
 
 ***/help***
 
-![ជំនួយ](../../../../../../translated_images/km/help.04c134d2bf9a9541.webp)
+![help](../../../../../../translated_images/km/help.04c134d2bf9a9541.webp)
 
 ***@phicoding /help***
 
-![ជំនួយភ្នាក់ងារ](../../../../../../translated_images/km/agenthelp.60c68767c941a3fe.webp)
+![agenthelp](../../../../../../translated_images/km/agenthelp.60c68767c941a3fe.webp)
 
 ***@phicoding /gen***
 
-![បង្កើតភ្នាក់ងារ](../../../../../../translated_images/km/agentgen.a16e7735790f764b.webp)
+![agentgen](../../../../../../translated_images/km/agentgen.a16e7735790f764b.webp)
 
 
 ***@phicoding /image***
 
-![រូបភាពភ្នាក់ងារ](../../../../../../translated_images/km/agentimage.f5cb52b45ab7d0d1.webp)
+![agentimage](../../../../../../translated_images/km/agentimage.f5cb52b45ab7d0d1.webp)
 
 
-អ្នកអាចទាញយកកូដគំរូ៖[ចុច](../../../../../../code/09.UpdateSamples/Aug/vscode)
+អ្នកអាចទាញយកកូដគំរូ៖ [ចុច](../../../../../../code/09.UpdateSamples/Aug/vscode)
 
 ## **ធនធាន**
 
-1. ចុះឈ្មោះសម្រាប់ GitHub Models [https://gh.io/models]
+1. GitHub Models ត្រូវបានបញ្ឈប់។ សូមប្រើ [Microsoft Foundry](https://ai.azure.com) ឬ [Foundry Local](https://learn.microsoft.com/azure/foundry-local/) ជំនួស
 
-2. រៀន Visual Studio Code Extension Development [https://code.visualstudio.com/api/get-started/your-first-extension]
+2. រៀនអភិវឌ្ឍ Visual Studio Code Extension [https://code.visualstudio.com/api/get-started/your-first-extension](https://code.visualstudio.com/api/get-started/your-first-extension)
 
-3. រៀនអំពី Visual Studio Code Coilot Chat API [https://code.visualstudio.com/api/extension-guides/chat]
+3. រៀនអំពី Visual Studio Code Coilot Chat API [https://code.visualstudio.com/api/extension-guides/chat](https://code.visualstudio.com/api/extension-guides/chat)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:
-ឯកសារនេះត្រូវបានបកប្រែដោយប្រើសេវាបកប្រែAI [Co-op Translator](https://github.com/Azure/co-op-translator)। ខណៈពេលដែលយើងខំប្រឹងក្នុងការធ្វើឱ្យបានត្រឹមត្រូវ សូមចំណាំថាការបកប្រែដោយស្វ័យប្រវត្តិអាចមានកំហុស ឬមិនត្រឹមត្រូវ។ ឯកសារដើមក្នុងភាសាដើមគួរត្រូវបានចាត់ទុកជាប្រភពដែលមានសុពលភាព។ សម្រាប់ព័ត៌មានដែលមានសារៈសំខាន់ សូមពិចារណាការបកប្រែដោយអ្នកបកប្រែវិជ្ជាជីវៈ។ យើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកប្រែខុសៗណាមួយដែលកើតឡើងពីការប្រើប្រាស់ការបកប្រែនេះទេ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
