@@ -1,8 +1,7 @@
 // The module 'vscode' contains the VS Code extensibility API
 // Import the module and reference it with the alias vscode in your code below
 import * as vscode from 'vscode';
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
+import { createModelClient } from './modelClient';
 
 
 interface IPhiChatResult extends vscode.ChatResult {
@@ -12,7 +11,7 @@ interface IPhiChatResult extends vscode.ChatResult {
 }
 
 
-const MODEL_SELECTOR: vscode.LanguageModelChatSelector = { vendor: 'copilot', family: 'gpt-4o' };
+const MODEL_SELECTOR: vscode.LanguageModelChatSelector = { vendor: 'copilot' };
 
 function isValidImageUrl(url: string): boolean {
     const regex = /^(https?:\/\/.*\.(?:png|jpg))$/i;
@@ -27,15 +26,9 @@ export function activate(context: vscode.ExtensionContext) {
 	const codinghandler: vscode.ChatRequestHandler = async (request: vscode.ChatRequest, context: vscode.ChatContext, stream: vscode.ChatResponseStream, token: vscode.CancellationToken): Promise<IPhiChatResult> => {
 
 
-		const config : any = vscode.workspace.getConfiguration('githubmodels');
-		const endPoint: string = config.get('endpoint');
-		const apiKey: string = config.get('api_key');
-		const phi35instruct: string = config.get('phi35instruct');
-		const phi35vision: string = config.get('phi35vision');
-		
 		if (request.command === 'help') {
 
-			const content = "Welcome to Coding assistant with Microsoft Phi-3.5"; 
+			const content = "Welcome to Coding assistant with Microsoft Phi";
 			stream.progress(content);
 
 
@@ -49,9 +42,11 @@ export function activate(context: vscode.ExtensionContext) {
                     for await (const fragment of chatResponse.text) {
                         stream.markdown(fragment);
                     }
+                } else {
+                    throw new Error('No matching Copilot model is available. Check your Copilot access.');
                 }
             } catch(err) {
-				console.log(err);
+                throw new Error('Copilot could not introduce the assistant. Check your Copilot access and selected model.');
             }
 
 
@@ -62,26 +57,28 @@ export function activate(context: vscode.ExtensionContext) {
 		
 		if (request.command === 'gen') {
 
-			const content = "Welcome to use phi-3.5 to generate code";
+			const content = "Welcome to use your configured model to generate code";
 
 			stream.progress(content);
 
-			const client = new ModelClient(endPoint, new AzureKeyCredential(apiKey));
+			const { client, model } = createModelClient();
 
-			const response = await client.path("/chat/completions").post({
-			  body: {
+			const response = await client.chat.completions.create({
 				messages: [
 				  { role:"system", content: "You are a coding assistant.Help answer all code generation questions." },
 				  { role:"user", content: request.prompt }
 				],
-				model: phi35instruct,
+				model,
 				temperature: 0.4,
 				max_tokens: 1000,
 				top_p: 1.
-			  }
 			});
 
-            stream.markdown(response.body.choices[0].message.content);
+            const contentText = response.choices[0]?.message.content;
+            if (!contentText) {
+                throw new Error('The model returned no generated code.');
+            }
+            stream.markdown(contentText);
 
             return { metadata: { command: 'gen' } };
 
@@ -93,7 +90,7 @@ export function activate(context: vscode.ExtensionContext) {
 		if (request.command === 'image') {
 
 
-			const content = "Welcome to use phi-3.5 to generate code from image(png or jpg),image url like this:https://ajaytech.co/wp-content/uploads/2019/09/index.png";
+			const content = "Generate code from a chart image with your configured vision model. Provide a PNG or JPG image URL.";
 
 			stream.progress(content);
 
@@ -104,10 +101,9 @@ export function activate(context: vscode.ExtensionContext) {
 			else
 			{
 
-				const client = new ModelClient(endPoint, new AzureKeyCredential(apiKey));
+				const { client, model } = createModelClient(true);
 	
-				const response = await client.path("/chat/completions").post({
-					body: {
+				const response = await client.chat.completions.create({
 					  messages: [
 						{ role: "system", content: "You are a helpful assistant that describes images in details." },
 						{ role: "user", content: [
@@ -117,15 +113,18 @@ export function activate(context: vscode.ExtensionContext) {
 						  ]
 						}
 					  ],
-					  model: phi35vision,
+					  model,
 					  temperature: 0.4,
 					  max_tokens: 2048,
 					  top_p: 1.
-					}
 				  });
 	
 				
-				stream.markdown(response.body.choices[0].message.content);
+                const contentText = response.choices[0]?.message.content;
+                if (!contentText) {
+                    throw new Error('The model returned no generated code for the image.');
+                }
+				stream.markdown(contentText);
 	
 				return { metadata: { command: 'image' } };
 			}
@@ -148,8 +147,8 @@ export function activate(context: vscode.ExtensionContext) {
     phi_ext.followupProvider = {
         provideFollowups(result: IPhiChatResult, context: vscode.ChatContext, token: vscode.CancellationToken) {
             return [{
-                prompt: 'Let us coding with Phi-3.5 😋😋😋😋',
-                label: vscode.l10n.t('Enjoy coding with Phi-3.5'),
+                prompt: 'Let us code with Phi 😋😋😋😋',
+                label: vscode.l10n.t('Enjoy coding with Phi'),
                 command: 'help'
             } satisfies vscode.ChatFollowup];
         }
