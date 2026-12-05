@@ -1,436 +1,152 @@
-## GitHub Models - Begrenset offentlig beta
+# Phi rask start med Microsoft Foundry og OpenAI SDK
 
-Velkommen til [GitHub Models](https://github.com/marketplace/models)! Vi har alt klart for at du skal utforske AI-modeller som hostes på Azure AI.
+Lag grunnleggende, flere turer og strømmende chatteforespørsler med Microsoft Foundry-modeller, eller bruk Microsoft Foundry Local på din enhet.
 
-![GitHubModel](../../../../translated_images/no/GitHub_ModelCatalog.aa43c51c36454747.webp)
+Disse eksemplene brukte tidligere GitHub-modeller, som ble avviklet i juli 2026.
 
-For mer informasjon om modellene som er tilgjengelige på GitHub Models, se [GitHub Model Marketplace](https://github.com/marketplace/models)
+## Sett opp leverandøren
 
-## Tilgjengelige modeller
+Fullfør først [delt Foundry-oppsett](../../code/README-foundry.md). Det dekker forutsetninger for Azure-abonnement og prosjekt, distribusjoner, **Cognitive Services OpenAI User** RBAC, `az login`, lokal installasjon og maskinvare. Sett `MODEL_PROVIDER`, `FOUNDRY_ENDPOINT` og distribusjonsvariablene i prosessmiljøet før du starter eksemplene.
 
-Hver modell har en egen lekeplass og eksempel-kode
+Bruk `/openai/v1/` ressursendepunktet for skyinferenz. Denne API-versjonen er en del av URL-en; ikke legg til en datert `api-version` spørringsparameter. For lokal inferens, kopier det offentlige `/v1/` endepunktet og full lastet modell-ID fra CLI.
 
-![Phi-3Model_Github](../../../../imgs/01/02/02/GitHub_ModelPlay.png)
+## Python
 
-### Phi-3-modeller i GitHub Model Catalog
+Fra repository-roten, installer de fastlåste avhengighetene og gjør den delte hjelpefunksjonen importbar:
 
-[Phi-3-Medium-128k-Instruct](https://github.com/marketplace/models/azureml/Phi-3-medium-128k-instruct)
-
-[Phi-3-medium-4k-instruct](https://github.com/marketplace/models/azureml/Phi-3-medium-4k-instruct)
-
-[Phi-3-mini-128k-instruct](https://github.com/marketplace/models/azureml/Phi-3-mini-128k-instruct)
-
-[Phi-3-mini-4k-instruct](https://github.com/marketplace/models/azureml/Phi-3-mini-4k-instruct)
-
-[Phi-3-small-128k-instruct](https://github.com/marketplace/models/azureml/Phi-3-small-128k-instruct)
-
-[Phi-3-small-8k-instruct](https://github.com/marketplace/models/azureml/Phi-3-small-8k-instruct)
-
-## Kom i gang
-
-Det finnes noen grunnleggende eksempler klare til å kjøre. Du finner dem i samples-mappen. Hvis du vil hoppe rett til ditt favorittspråk, finner du eksemplene i følgende språk:
-
-- Python
-- JavaScript
-- cURL
-
-Det finnes også et dedikert Codespaces-miljø for å kjøre eksemplene og modellene.
-
-![Getting Started](../../../../translated_images/no/GitHub_ModelGetStarted.150220a802da6fb6.webp)
-
-## Eksempel-kode
-
-Nedenfor er kodeeksempler for noen brukstilfeller. For mer informasjon om Azure AI Inference SDK, se full dokumentasjon og eksempler.
-
-## Oppsett
-
-1. Lag en personlig tilgangstoken  
-Du trenger ikke gi noen spesielle tillatelser til tokenet. Merk at tokenet vil bli sendt til en Microsoft-tjeneste.
-
-For å bruke kodeeksemplene nedenfor, opprett en miljøvariabel for å sette tokenet som nøkkel for klientkoden.
-
-Hvis du bruker bash:  
+```powershell
+python -m pip install -r .\code\requirements-foundry.txt
+$env:PYTHONPATH = (Resolve-Path .\code).Path
 ```
-export GITHUB_TOKEN="<your-github-token-goes-here>"
-```  
-Hvis du bruker powershell:  
 
-```
-$Env:GITHUB_TOKEN="<your-github-token-goes-here>"
-```  
+I bash, bruk `export PYTHONPATH="$PWD/code"`. Lagre hver kodebit som `sample.py` og kjør `python sample.py` fra dette terminalvinduet.
 
-Hvis du bruker Windows kommandoprompt:  
+### Lag en grunnleggende forespørsel
 
-```
-set GITHUB_TOKEN=<your-github-token-goes-here>
-```  
+```python
+from foundry_client import create_model_client
 
-## Python-eksempel
-
-### Installer avhengigheter  
-Installer Azure AI Inference SDK med pip (krever: Python >=3.8):
-
-```
-pip install azure-ai-inference
-```  
-### Kjør et grunnleggende kodeeksempel
-
-Dette eksempelet viser et enkelt kall til chat completion API. Det bruker GitHub AI-modellens inferanse-endepunkt og din GitHub-token. Kallet er synkront.
-
-```
-import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
-
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name 
-model_name = "Phi-3-small-8k-instruct"
-token = os.environ["GITHUB_TOKEN"]
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
-)
-
-response = client.complete(
+client, model = create_model_client()
+response = client.chat.completions.create(
+    model=model,
     messages=[
-        SystemMessage(content="You are a helpful assistant."),
-        UserMessage(content="What is the capital of France?"),
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": "What is the capital of France?"},
     ],
-    model=model_name,
-    temperature=1.,
+    temperature=1.0,
     max_tokens=1000,
-    top_p=1.
+    top_p=1.0,
 )
-
 print(response.choices[0].message.content)
+client.close()
 ```
 
-### Kjør en samtale med flere runder
+### Fortsett en samtale
 
-Dette eksempelet viser en samtale med flere runder med chat completion API. Når du bruker modellen i en chatteapplikasjon, må du håndtere samtalehistorikken og sende de siste meldingene til modellen.
+```python
+from foundry_client import create_model_client
 
-```
-import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import AssistantMessage, SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
-
-token = os.environ["GITHUB_TOKEN"]
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name
-model_name = "Phi-3-small-8k-instruct"
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
-)
-
+client, model = create_model_client()
 messages = [
-    SystemMessage(content="You are a helpful assistant."),
-    UserMessage(content="What is the capital of France?"),
-    AssistantMessage(content="The capital of France is Paris."),
-    UserMessage(content="What about Spain?"),
+    {"role": "system", "content": "You are a helpful assistant."},
+    {"role": "user", "content": "What is the capital of France?"},
+    {"role": "assistant", "content": "The capital of France is Paris."},
+    {"role": "user", "content": "What about Spain?"},
 ]
-
-response = client.complete(messages=messages, model=model_name)
-
+response = client.chat.completions.create(model=model, messages=messages)
 print(response.choices[0].message.content)
+client.close()
 ```
 
-### Strøm utdata
+### Strøm et svar
 
-For en bedre brukeropplevelse vil du strømme modellens respons slik at det første tokenet vises tidlig, og du slipper å vente på lange svar.
+```python
+from foundry_client import create_model_client
 
-```
-import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
-
-token = os.environ["GITHUB_TOKEN"]
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name
-model_name = "Phi-3-small-8k-instruct"
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
-)
-
-response = client.complete(
+client, model = create_model_client()
+response = client.chat.completions.create(
+    model=model,
     stream=True,
-    messages=[
-        SystemMessage(content="You are a helpful assistant."),
-        UserMessage(content="Give me 5 good reasons why I should exercise every day."),
-    ],
-    model=model_name,
+    messages=[{"role": "user", "content": "Give me 5 good reasons why I should exercise every day."}],
 )
-
 for update in response:
     if update.choices:
         print(update.choices[0].delta.content or "", end="")
-
 client.close()
-```  
-## JavaScript
-
-### Installer avhengigheter
-
-Installer Node.js.
-
-Kopier følgende tekstlinjer og lagre dem som en fil package.json i mappen din.
-
-```
-{
-  "type": "module",
-  "dependencies": {
-    "@azure-rest/ai-inference": "latest",
-    "@azure/core-auth": "latest",
-    "@azure/core-sse": "latest"
-  }
-}
 ```
 
-Merk: @azure/core-sse trengs kun når du strømmer chat completion-responsen.
+## JavaScript og TypeScript
 
-Åpne et terminalvindu i denne mappen og kjør npm install.
+Bruk den testede [TypeScript-klientfabrikken](../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) for samme leverandørvalg og autentisering. I [utvidelsesmappen](../../../../code/09.UpdateSamples/Aug/vscode/phiext), kjør:
 
-For hvert av kodeeksemplene nedenfor, kopier innholdet til en fil sample.js og kjør med node sample.js.
-
-### Kjør et grunnleggende kodeeksempel
-
-Dette eksempelet viser et enkelt kall til chat completion API. Det bruker GitHub AI-modellens inferanse-endepunkt og din GitHub-token. Kallet er synkront.
-
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
-
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
-
-export async function main() {
-
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
-        { role:"system", content: "You are a helpful assistant." },
-        { role:"user", content: "What is the capital of France?" }
-      ],
-      model: modelName,
-      temperature: 1.,
-      max_tokens: 1000,
-      top_p: 1.
-    }
-  });
-
-  if (response.status !== "200") {
-    throw response.body.error;
-  }
-  console.log(response.body.choices[0].message.content);
-}
-
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
-});
+```powershell
+npm ci
+npm run compile-tests
 ```
 
-### Kjør en samtale med flere runder
+Lagre dette JavaScript-eksempelet som `sample.cjs` i den mappen og kjør `node sample.cjs` fra terminalen der du har konfigurert miljøvariablene:
 
-Dette eksempelet viser en samtale med flere runder med chat completion API. Når du bruker modellen i en chatteapplikasjon, må du håndtere samtalehistorikken og sende de siste meldingene til modellen.
+```javascript
+const { createModelClient } = require("./out/modelClient.js");
 
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
-
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
-
-export async function main() {
-
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
+async function main() {
+    const { client, model } = createModelClient();
+    const messages = [
         { role: "system", content: "You are a helpful assistant." },
         { role: "user", content: "What is the capital of France?" },
-        { role: "assistant", content: "The capital of France is Paris." },
-        { role: "user", content: "What about Spain?" },
-      ],
-      model: modelName,
+    ];
+    const response = await client.chat.completions.create({ model, messages });
+    const answer = response.choices[0]?.message.content;
+    if (!answer) {
+        throw new Error("The model returned no answer.");
     }
-  });
+    console.log(answer);
 
-  if (response.status !== "200") {
-    throw response.body.error;
-  }
-
-  for (const choice of response.body.choices) {
-    console.log(choice.message.content);
-  }
+    messages.push({ role: "assistant", content: answer });
+    messages.push({ role: "user", content: "What about Spain?" });
+    const stream = await client.chat.completions.create({ model, messages, stream: true });
+    for await (const chunk of stream) {
+        process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
+    }
 }
 
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
+main().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
 });
 ```
 
-### Strøm utdata  
-For en bedre brukeropplevelse vil du strømme modellens respons slik at det første tokenet vises tidlig, og du slipper å vente på lange svar.
-
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
-import { createSseStream } from "@azure/core-sse";
-
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
-
-export async function main() {
-
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
-        { role: "system", content: "You are a helpful assistant." },
-        { role: "user", content: "Give me 5 good reasons why I should exercise every day." },
-      ],
-      model: modelName,
-      stream: true
-    }
-  }).asNodeStream();
-
-  const stream = response.body;
-  if (!stream) {
-    throw new Error("The response stream is undefined");
-  }
-
-  if (response.status !== "200") {
-    stream.destroy();
-    throw new Error(`Failed to get chat completions, http operation failed with ${response.status} code`);
-  }
-
-  const sseStream = createSseStream(stream);
-
-  for await (const event of sseStream) {
-    if (event.data === "[DONE]") {
-      return;
-    }
-    for (const choice of (JSON.parse(event.data)).choices) {
-        process.stdout.write(choice.delta?.content ?? ``);
-    }
-  }
-}
-
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
-});
-```
+Fabrikken bruker de fastlåste `openai` og `@azure/identity` pakkene. Den laster ikke automatisk `.env` utenfor VS Code-debuggeren. Se [utvidelsens README](../../code/09.UpdateSamples/Aug/vscode/phiext/README.md) for å kjøre den fullstendige Copilot Chat-deltakeren.
 
 ## REST
 
-### Kjør et grunnleggende kodeeksempel
+For skyinferenz, bruk en kortvarig Entra-token som standard. I bash med Azure CLI installert og innlogget:
 
-Lim inn følgende i en shell:
-
-```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
+```bash
+TOKEN="$(az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv)"
+curl --fail-with-body "${FOUNDRY_ENDPOINT%/}/chat/completions" \
     -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            }
-        ],
-        "model": "Phi-3-small-8k-instruct"
-    }'
-```  
-### Kjør en samtale med flere runder
-
-Kall chat completion API og send med samtalehistorikken:
-
-```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            },
-            {
-                "role": "assistant",
-                "content": "The capital of France is Paris."
-            },
-            {
-                "role": "user",
-                "content": "What about Spain?"
-            }
-        ],
-        "model": "Phi-3-small-8k-instruct"
-    }'
-```  
-### Strøm utdata
-
-Dette er et eksempel på å kalle endepunktet og strømme responsen.
-
-```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "Give me 5 good reasons why I should exercise every day."
-            }
-        ],
-        "stream": true,
-        "model": "Phi-3-small-8k-instruct"
-    }'
+    -H "Authorization: Bearer $TOKEN" \
+    -d "{\"model\":\"$FOUNDRY_MODEL_DEPLOYMENT\",\"messages\":[{\"role\":\"user\",\"content\":\"What is the capital of France?\"}]}"
+unset TOKEN
 ```
 
-## GRATIS bruk og begrensninger for GitHub Models
+For multi-turn chat, send samtalens bruker- og assistentmeldinger som vist i Python-eksemplet. For å strømme, legg til `"stream": true` til JSON-kroppen og bruk `curl --no-buffer`.
 
-![Model Catalog](../../../../translated_images/no/GitHub_Model.ca6c125cb3117d0e.webp)
+For eksplisitt API-nøkkelfall-back, bytt ut bærerheaderen med `-H "api-key: $FOUNDRY_API_KEY"`. Ikke skriv ut tokens eller aktiver shell-sporing. For lokal inferens, bruk `FOUNDRY_LOCAL_ENDPOINT` og `FOUNDRY_LOCAL_MODEL`, og utelat autentiseringsheaderen helt.
 
-[Begrensningene for lekeplassen og gratis API-bruk](https://docs.github.com/en/github-models/prototyping-with-ai-models#rate-limits) er ment for at du skal kunne eksperimentere med modeller og prototype AI-applikasjonen din. For bruk utover disse grensene, og for å skalere applikasjonen, må du sette opp ressurser fra en Azure-konto og autentisere derfra i stedet for med din personlige GitHub-token. Du trenger ikke å endre noe annet i koden din. Bruk denne lenken for å finne ut hvordan du kan gå utover gratisnivåets begrensninger i Azure AI.
+## Ansvarlig bruk og referanser
 
-### Ansvarsfraskrivelser
+Modellutdata kan være feil. Gå gjennom generert innhold og konfigurer innholdsfiltrene for skyutplasseringen etter dine behov.
 
-Husk at når du interagerer med en modell, eksperimenterer du med AI, så innholdet kan inneholde feil.
+- [Gjeldende OpenAI SDK migrasjonsmønstre](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
+- [Endepunkt, versjonering, token-omfang og RBAC](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle).
+- [Azure CLI token-kommando](https://learn.microsoft.com/cli/azure/account#az-account-get-access-token).
+- [Foundry Local-kommandoer](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli).
 
-Funksjonen er underlagt ulike begrensninger (inkludert forespørsler per minutt, forespørsler per dag, tokens per forespørsel og samtidige forespørsler) og er ikke laget for produksjonsbruk.
+---
 
-GitHub Models bruker Azure AI Content Safety. Disse filtrene kan ikke slås av som en del av GitHub Models-opplevelsen. Hvis du velger å bruke modeller gjennom en betalt tjeneste, må du konfigurere innholdsfiltrene dine i henhold til dine behov.
-
-Denne tjenesten er underlagt GitHubs vilkår for forhåndsutgivelse.
-
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vennligst vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
