@@ -2,39 +2,39 @@
 
 ## Pregled projekta
 
-PhiCookBook je obsežen repozitorij kuharske knjige, ki vsebuje praktične primere, vodiče in dokumentacijo za delo z družino majhnih jezikovnih modelov (SLM) podjetja Microsoft. Repozitorij prikazuje različne primere uporabe, vključno z inferenco, fino nastavitvijo, kvantizacijo, implementacijami RAG in multimodalnimi aplikacijami na različnih platformah in ogrodjih.
+PhiCookBook je obsežen repozitorij kuharskih receptov, ki vsebuje praktične primere, vadnice in dokumentacijo za delo z Microsoftovo družino majhnih jezikovnih modelov (SLM) Phi. Repozitorij prikazuje različne načine uporabe, vključno z izvajanjem sklepanja, natančnim prilagajanjem, kvantizacijo, implementacijami RAG in multimodalnimi aplikacijami na različnih platformah in v različnih ogrodjih.
 
 **Ključne tehnologije:**
 - **Jeziki:** Python, C#/.NET, JavaScript/Node.js
 - **Ogrodja:** ONNX Runtime, PyTorch, Transformers, MLX, OpenVINO, Semantic Kernel
-- **Platforme:** Microsoft Foundry, GitHub Models, Hugging Face, Ollama
-- **Vrste modelov:** Phi-3, Phi-3.5, Phi-4 (besedilo, vid, multimodalni, različice za sklepanja)
+- **Platforme:** Microsoft Foundry, Foundry Local, Hugging Face, Ollama
+- **Vrste modelov:** Phi-3, Phi-3.5, Phi-4 (besedilne, vidne, multimodalne različice in različice za sklepanje)
 
 **Struktura repozitorija:**
 - `/code/` - Delujoči primeri kode in vzorčne implementacije
-- `/md/` - Podrobna dokumentacija, vodiči in navodila  
-- `/translations/` - Večjezični prevodi (50+ jezikov prek avtomatiziranega poteka)
-- `/.devcontainer/` - Konfiguracija razvojnega kontejnerja (Python 3.12 z Ollama)
+- `/md/` - Podrobna dokumentacija, vadnice in vodniki z navodili  
+- `/translations/` - Večjezični prevodi (več kot 50 jezikov prek avtomatiziranega poteka dela)
+- `/.devcontainer/` - Konfiguracija razvojnega vsebnika (Python 3.12 z Ollama)
 
-## Namestitev razvojnega okolja
+## Nastavitev razvojnega okolja
 
-### Uporaba GitHub Codespaces ali razvojnih kontejnerjev (priporočeno)
+### Uporaba GitHub Codespaces ali razvojnih vsebnikov (priporočeno)
 
-1. Odpri v GitHub Codespaces (najhitreje):
-   - Klikni na značko "Open in GitHub Codespaces" v README
-   - Kontejner se samodejno konfigurira s Python 3.12 in Ollama ter Phi-3
+1. Odprite v GitHub Codespaces (najhitrejša možnost):
+   - Kliknite značko »Open in GitHub Codespaces« v datoteki README
+   - Vsebnik se samodejno konfigurira s Pythonom 3.12 in Ollama s Phi-3
 
-2. Odpri v VS Code razvojnem kontejnerju:
-   - Uporabi značko "Open in Dev Containers" v README
-   - Kontejner zahteva vsaj 16 GB pomnilnika gostitelja
+2. Odprite v razvojnih vsebnikih VS Code:
+   - Uporabite značko »Open in Dev Containers« v datoteki README
+   - Vsebnik zahteva najmanj 16 GB pomnilnika gostitelja
 
-### Lokalna namestitev
+### Lokalna nastavitev
 
-**Zahteve:**
+**Predpogoji:**
 - Python 3.12 ali novejši
-- .NET 8.0 SDK (za C# primere)
-- Node.js 18+ in npm (za JavaScript primere)
-- Priporočen je najmanj 16 GB RAM
+- .NET 8.0 SDK (za primere v C#)
+- Node.js 18+ in npm (za primere v JavaScriptu)
+- Priporočeno najmanj 16 GB RAM-a
 
 **Namestitev:**
 ```bash
@@ -42,68 +42,68 @@ git clone https://github.com/microsoft/PhiCookBook.git
 cd PhiCookBook
 ```
 
-**Za Python primere:**
-Pomaknite se do posameznih map primerov in namestite odvisnosti:
+**Za primere v Pythonu:**
+Pomaknite se do imenikov posameznih primerov in namestite odvisnosti:
 ```bash
 cd code/<example-directory>
-pip install -r requirements.txt  # če datoteka requirements.txt obstaja
+pip install -r requirements.txt  # if requirements.txt exists
 ```
 
-**Za .NET primere:**
+**Za primere v .NET:**
 ```bash
 cd md/04.HOL/dotnet/src
 dotnet restore LabsPhi.sln
 dotnet build LabsPhi.sln
 ```
 
-**Za JavaScript/Web primere:**
+**Za primere v JavaScriptu/spletu:**
 ```bash
 cd code/08.RAG/rag_webgpu_chat
 npm install
-npm run dev  # Zaženi razvojni strežnik
-npm run build  # Zgradi za produkcijo
+npm run dev  # Start development server
+npm run build  # Build for production
 ```
 
 ## Organizacija repozitorija
 
 ### Primeri kode (`/code/`)
 
-- **01.Introduce/** - Osnovni uvodni in prvi vzorci
-- **03.Finetuning/** in **04.Finetuning/** - Primeri fine tuninga z raznimi metodami
-- **03.Inference/** - Primeri inferenc na različnih strojnih platformah (AIPC, MLX)
-- **06.E2E/** - Vzorci celostnih aplikacij
+- **01.Introduce/** - Osnovne predstavitve in vzorčni primeri za začetek
+- **03.Finetuning/** in **04.Finetuning/** - Primeri natančnega prilagajanja z različnimi metodami
+- **03.Inference/** - Primeri sklepanja na različni strojni opremi (AIPC, MLX)
+- **06.E2E/** - Vzorčne aplikacije od začetka do konca
 - **07.Lab/** - Laboratorijske/eksperimentalne implementacije
-- **08.RAG/** - Primeri generiranja z nadgradnjo pridobivanja (RAG)
-- **09.UpdateSamples/** - Najnovejši posodobljeni primeri
+- **08.RAG/** - Vzorčni primeri generiranja z dopolnjevanjem z iskanjem
+- **09.UpdateSamples/** - Najnovejši posodobljeni vzorčni primeri
 
 ### Dokumentacija (`/md/`)
 
-- **01.Introduction/** - Uvodni vodiči, namestitev okolja, vodniki za platforme
-- **02.Application/** - Primeri aplikacij, organizirani po vrstah (Besedilo, Koda, Vid, Zvok itd.)
-- **02.QuickStart/** - Hitri začetni vodiči za Microsoft Foundry in GitHub Models
-- **03.FineTuning/** - Dokumentacija in tutoriali za fine tuning
-- **04.HOL/** - Hands-on laboratoriji (vključuje .NET primere)
+- **01.Introduction/** - Uvodni vodniki, nastavitev okolja, vodniki za platforme
+- **02.Application/** - Vzorčne aplikacije, razvrščene po vrsti (besedilo, koda, vid, zvok itd.)
+- **02.QuickStart/** - Vodniki za hiter začetek uporabe Microsoft Foundry in OpenAI SDK (`GitHubModel_QuickStart.md` je bil preseljen po ukinitvi GitHub Models)
+- **03.FineTuning/** - Dokumentacija in vadnice za natančno prilagajanje
+- **04.HOL/** - Praktične vaje (vključujejo primere za .NET)
 
-### Formati datotek
+### Oblike datotek
 
-- **Jupyter zvezki (`.ipynb`)** - Interaktivni Python tutoriali označeni z 📓 v README
-- **Python skripte (`.py`)** - Samostojni Python primeri
-- **C# projekti (`.csproj`, `.sln`)** - .NET aplikacije in primeri
-- **JavaScript (`.js`, `package.json`)** - Spletni in Node.js primeri
-- **Markdown (`.md`)** - Dokumentacija in vodiči
+- **Beležnice Jupyter (`.ipynb`)** - Interaktivne vadnice za Python, v datoteki README označene z 📓
+- **Skripte Python (`.py`)** - Samostojni primeri v Pythonu
+- **Projekti C# (`.csproj`, `.sln`)** - Aplikacije in vzorčni primeri za .NET
+- **JavaScript (`.js`, `package.json`)** - Spletni primeri in primeri za Node.js
+- **Markdown (`.md`)** - Dokumentacija in vodniki
 
 ## Delo s primeri
 
-### Zagon Jupyter zvezkov
+### Zagon beležnic Jupyter
 
-Večina primerov je na voljo kot Jupyter zvezki:
+Večina primerov je na voljo v obliki beležnic Jupyter:
 ```bash
 pip install jupyter notebook
-jupyter notebook  # Odpre brskalniški vmesnik
-# Premakni se do želene .ipynb datoteke
+jupyter notebook  # Opens browser interface
+# Navigate to desired .ipynb file
 ```
 
-### Zagon Python skript
+### Zagon skript Python
 
 ```bash
 cd code/<example-directory>
@@ -111,221 +111,222 @@ pip install -r requirements.txt
 python <script-name>.py
 ```
 
-### Zagon .NET primerov
+### Zagon primerov za .NET
 
 ```bash
 cd md/04.HOL/dotnet/src/<project-name>
 dotnet run
 ```
 
-Ali zgradi celotno rešitev:
+Ali pa zgradite celotno rešitev:
 ```bash
 cd md/04.HOL/dotnet/src
 dotnet run --project <project-name>
 ```
 
-### Zagon JavaScript/Web primerov
+### Zagon primerov za JavaScript/splet
 
 ```bash
 cd code/08.RAG/rag_webgpu_chat
 npm install
-npm run dev  # Razvoj s hkratnim nalaganjem sprememb
+npm run dev  # Development with hot reload
 ```
 
 ## Testiranje
 
-Repozitorij vsebuje primere kode in vodiče namesto tradicionalnega programska projekta z enotnimi testi. Validacija običajno poteka z:
+Ta repozitorij vsebuje vzorčno kodo in vadnice, ne pa tradicionalnega programskega projekta s testi enot. Preverjanje se običajno izvaja tako:
 
-1. **Zagon primerov** - Vsak primer mora teči brez napak
-2. **Preverjanjem izhodov** - Preveri, da so odzivi modela ustrezni
-3. **Sledenjem tutorialom** - Korak-po-korak vodiči morajo delovati kot opisano
+1. **Zagon primerov** - Vsak primer bi se moral izvesti brez napak
+2. **Preverjanje izhodnih rezultatov** - Preverite, ali so odgovori modela ustrezni
+3. **Sledenje vadnicam** - Navodila po korakih bi morala delovati tako, kot je opisano
 
-**Pogosti pristop validacije:**
-- Testiranje delovanja primerov v ciljnem okolju
-- Preverjanje pravilne namestitve odvisnosti
-- Preverjanje, da se modeli uspešno prenesejo/naložijo
-- Potrditev, da pričakovano vedenje ustreza dokumentaciji
+**Običajen pristop k preverjanju:**
+- Preizkusite izvajanje primera v ciljnem okolju
+- Preverite, ali se odvisnosti pravilno namestijo
+- Preverite, ali se modeli uspešno prenesejo/naložijo
+- Potrdite, da se pričakovano delovanje ujema z dokumentacijo
 
 ## Slog kode in konvencije
 
-### Splošna navodila
+### Splošne smernice
 
-- Primeri naj bodo jasni, dobro komentirani in izobraževalni
-- Sledi jezikovno specifičnim konvencijam (PEP 8 za Python, C# standardi za .NET)
-- Primeri naj se osredotočijo na predstavitev specifičnih zmogljivosti Phi modelov
-- Vključi komentarje, ki pojasnjujejo ključne koncepte in parametre modela
+- Primeri naj bodo jasni, dobro komentirani in poučni
+- Upoštevajte konvencije za posamezne jezike (PEP 8 za Python, standardi C# za .NET)
+- Primeri naj bodo osredotočeni na prikaz specifičnih zmožnosti modelov Phi
+- Dodajte komentarje, ki pojasnjujejo ključne koncepte in parametre, specifične za model
 
 ### Standardi dokumentacije
 
-**Formatiranje URL-jev:**
-- Uporabljaj format `[text](../../url)` brez dodatnih presledkov
-- Relativne povezave: uporabljaj `./` za trenutno mapo, `../` za nadrejeno
-- Brez državnih lokal za URL-je (izogibaj se `/en-us/`, `/en/`)
+**Oblikovanje URL-jev:**
+- Uporabljajte obliko `[text](../../url)` brez dodatnih presledkov
+- Relativne povezave: uporabite `./` za trenutni imenik, `../` za nadrejeni imenik
+- V URL-jih ne uporabljajte lokalnih oznak za posamezne države (izogibajte se `/en-us/`, `/en/`)
 
 **Slike:**
-- Shranjuj vse slike v mapo `/imgs/`
-- Imeti morajo opisna imena z angleškimi znaki, številkami in pomišljaji
+- Vse slike shranjujte v imeniku `/imgs/`
+- Uporabljajte opisna imena z angleškimi črkami, številkami in vezaji
 - Primer: `phi-3-architecture.png`
 
-**Markdown datoteke:**
-- Navajaj dejanske delujoče primere v mapi `/code/`
-- Dokumentacijo vzdržuj usklajeno s spremembami kode
-- Uporabi emoji 📓 za označitev povezav do Jupyter zvezkov v README
+**Datoteke Markdown:**
+- Sklicujte se na dejanske delujoče primere v imeniku `/code/`
+- Dokumentacijo vzdržujte usklajeno s spremembami kode
+- Za označevanje povezav do beležnic Jupyter v datoteki README uporabite emoji 📓
 
 ### Organizacija datotek
 
-- Primeri kode v `/code/` organizirani po temah/funkcijah
-- Dokumentacija v `/md/` zrcali strukturo kode, kjer je to mogoče
-- Sorodne datoteke (zvezki, skripte, konfiguracije) naj bodo skupaj v podmapah
+- Primeri kode v `/code/` so organizirani po temah/zmožnostih
+- Dokumentacija v `/md/` po potrebi odraža strukturo kode
+- Povezane datoteke (beležnice, skripte, konfiguracije) hranite skupaj v podimenikih
 
-## Navodila za pull requeste
+## Smernice za zahteve za povlečenje
 
 ### Pred oddajo
 
-1. **Razvij fork repozitorija** na svoj račun
-2. **Loči PR-je po tipu:**
-   - Popravki napak v enem PR-ju
-   - Posodobitve dokumentacije v drugem
-   - Novi primeri v ločenih PR-jih
-   - Popravki tipk so lahko združeni
+1. **Ustvarite razcep repozitorija** v svojem računu
+2. **Ločite zahteve za povlečenje glede na vrsto:**
+   - Popravke napak vključite v eno zahtevo za povlečenje
+   - Posodobitve dokumentacije vključite v drugo
+   - Nove primere vključite v ločene zahteve za povlečenje
+   - Popravke tipkarskih napak lahko združite
 
-3. **Reševanje konfliktov združevanja:**
-   - Posodobi lokalno vejo `main` pred spremembami
-   - Pogosto sinhroniziraj z zgornjim repozitorijem
+3. **Reševanje sporov pri združevanju:**
+   - Pred spremembami posodobite lokalno vejo `main`
+   - Pogosto sinhronizirajte z izvornim repozitorijem
 
-4. **Prevajalski PR-ji:**
-   - Morajo vključevati prevode za VSE datoteke v mapi
-   - Ohrani dosledno strukturo z izvirnim jezikom
+4. **Zahteve za povlečenje s prevodi:**
+   - Vključevati morajo prevode VSEH datotek v mapi
+   - Ohranite dosledno strukturo glede na izvirni jezik
 
-### Zahtevane kontrole
+### Zahtevana preverjanja
 
-PR-ji samodejno zaženeta GitHub delovne procese, ki preverjajo:
+Zahteve za povlečenje samodejno sprožijo poteke dela GitHub za preverjanje:
 
-1. **Validacija relativnih poti** - Vse notranje povezave morajo delovati
-   - Testiraj povezave lokalno: Ctrl+Click v VS Code
-   - Uporabi predloge poti iz VS Code (`./` ali `../`)
+1. **Preverjanje relativnih poti** - Vse notranje povezave morajo delovati
+   - Povezave preverite lokalno: Ctrl+klik v VS Code
+   - Uporabite predloge poti v VS Code (`./` ali `../`)
 
-2. **Preverjanje jezika v URL-jih** - Spletne URL povezave naj ne vsebujejo državnih lokalizacij
-   - Odstrani `/en-us/`, `/en/` ali druge jezikovne kode
-   - Uporabljaj generične mednarodne URL-je
+2. **Preverjanje lokalnih oznak v URL-jih** - Spletni URL-ji ne smejo vsebovati lokalnih oznak za posamezne države
+   - Odstranite `/en-us/`, `/en/` ali druge jezikovne kode
+   - Uporabljajte splošne mednarodne URL-je
 
-3. **Preverjanje pokvarjenih URL-jev** - Vsi URL-ji morajo vračati status 200
-   - Pred oddajo preveri dostopnost povezav
+3. **Preverjanje nedelujočih URL-jev** - Vsi URL-ji morajo vrniti status 200
+   - Pred oddajo preverite, ali so povezave dostopne
    - Opomba: Nekatere napake so lahko posledica omrežnih omejitev
 
-### Format naslova PR
+### Oblika naslova zahteve za povlečenje
 
 ```
 [component] Brief description
 ```
 
 Primeri:
-- `[docs] Dodaj tutorial za inferenco Phi-4`
-- `[code] Popravi primer integracije ONNX Runtime`
-- `[translation] Dodaj japonski prevod uvodnih vodičev`
+- `[docs] Add Phi-4 inference tutorial`
+- `[code] Fix ONNX Runtime integration example`
+- `[translation] Add Japanese translation for intro guides`
 
 ## Pogosti razvojni vzorci
 
-### Delo s Phi modeli
+### Delo z modeli Phi
 
 **Nalaganje modelov:**
 - Primeri uporabljajo različna ogrodja: Transformers, ONNX Runtime, MLX, OpenVINO
-- Modeli so ponavadi preneseni z Hugging Face, Azure ali GitHub Models
-- Preveri združljivost modela s tvojim strojno-opremo (CPU, GPU, NPU)
+- Modele običajno prenesemo s platform Hugging Face ali Azure oziroma jih izvajamo lokalno s Foundry Local
+- Preverite združljivost modela s svojo strojno opremo (CPU, GPU, NPU)
 
-**Vzorce inferenc:**
-- Generiranje besedila: Večina primerov uporablja klepet/instruction variante
+**Vzorci sklepanja:**
+- Generiranje besedila: Večina primerov uporablja različice chat/instruct
 - Vid: Phi-3-vision in Phi-4-multimodal za razumevanje slik
-- Zvok: Phi-4-multimodal podpira avdio vhode
-- Sklepanje: Phi-4-reasoning različice za napredne naloge sklepanja
+- Zvok: Phi-4-multimodal podpira zvočne vhode
+- Sklepanje: Različice Phi-4-reasoning za zahtevna opravila sklepanja
 
-### Platformno specifične opombe
+### Opombe za posamezne platforme
 
 **Microsoft Foundry:**
-- Zahteva Azure naročnino in API ključe
-- Glej `/md/02.QuickStart/AzureAIFoundry_QuickStart.md`
+- Zahteva naročnino na Azure in ključe API
+- Glejte `/md/02.QuickStart/AzureAIFoundry_QuickStart.md`
 
-**GitHub Models:**
-- Brezplačni sloj za testiranje
-- Glej `/md/02.QuickStart/GitHubModel_QuickStart.md`
+**GitHub Models (ukinjeno):**
+- GitHub Models je bil ukinjen 30. julija 2026, beta SDK `azure-ai-inference` pa 26. avgusta 2026; ne dodajajte novih vzorčnih primerov, ki ju uporabljajo
+- Namesto tega uporabite SDK `openai` s končno točko Microsoft Foundry (`https://<resource>.openai.azure.com/openai/v1/`) ali Foundry Local
+- Glejte `/md/02.QuickStart/GitHubModel_QuickStart.md`
 
-**Lokalna inferenca:**
-- ONNX Runtime: večplatformska, optimizirana inferenca
-- Ollama: enostavno lokalno upravljanje modelov (prednastavljeno v razvojnem kontejnerju)
-- Apple MLX: optimizirano za Apple Silicon
+**Lokalno sklepanje:**
+- ONNX Runtime: Večplatformno, optimizirano sklepanje
+- Ollama: Preprosto lokalno upravljanje modelov (vnaprej konfigurirano v razvojnem vsebniku)
+- Apple MLX: Optimizirano za Apple Silicon
 
 ## Odpravljanje težav
 
 ### Pogoste težave
 
 **Težave s pomnilnikom:**
-- Phi modeli zahtevajo veliko RAM-a (še posebej vid/multimodalne različice)
-- Uporabi kvantizirane modele za okolja z omejenimi viri
-- Glej `/md/01.Introduction/04/QuantifyingPhi.md`
+- Modeli Phi zahtevajo precej RAM-a (zlasti vidne/multimodalne različice)
+- V okoljih z omejenimi viri uporabite kvantizirane modele
+- Glejte `/md/01.Introduction/04/QuantifyingPhi.md`
 
-**Konflikti odvisnosti:**
-- Python primeri imajo lahko specifične zahteve po različicah
-- Uporabljaj virtualna okolja za vsak primer posebej
-- Preveri posamezne datoteke `requirements.txt`
+**Spori med odvisnostmi:**
+- Primeri v Pythonu imajo lahko specifične zahteve glede različic
+- Za vsak primer uporabite navidezno okolje
+- Preverite posamezne datoteke `requirements.txt`
 
-**Napake pri prenosu modela:**
-- Veliki modeli se lahko zaradi počasne povezave prekinejo
-- Razmisli o uporabi oblačnih okolij (Codespaces, Azure)
-- Preveri predpomnilnik Hugging Face: `~/.cache/huggingface/`
+**Napake pri prenosu modelov:**
+- Pri počasnih povezavah lahko prenos velikih modelov poteče
+- Razmislite o uporabi oblačnih okolij (Codespaces, Azure)
+- Preverite predpomnilnik Hugging Face: `~/.cache/huggingface/`
 
-**Težave s .NET projekti:**
-- Poskrbi, da je nameščen .NET 8.0 SDK
-- Uporabi `dotnet restore` pred gradnjo
-- Nekateri projekti imajo konfiguracije specifične za CUDA (Debug_Cuda)
+**Težave s projekti .NET:**
+- Prepričajte se, da je nameščen .NET 8.0 SDK
+- Pred gradnjo uporabite `dotnet restore`
+- Nekateri projekti imajo konfiguracije, specifične za CUDA (Debug_Cuda)
 
-**JavaScript/Web primeri:**
-- Za kompatibilnost uporabljaj Node.js 18+
-- Počisti `node_modules` in ponovno namesti, če težave obstajajo
-- Preveri konzolo brskalnika za težave z WebGPU
+**Primeri za JavaScript/splet:**
+- Za združljivost uporabite Node.js 18+
+- Če težave ne izginejo, počistite `node_modules` in znova namestite
+- V konzoli brskalnika preverite težave z združljivostjo z WebGPU
 
-### Iskanje pomoči
+### Pridobivanje pomoči
 
-- **Discord:** Pridruži se Microsoft Foundry Community Discordu
-- **GitHub Issues:** Prijavljaj napake in težave v repozitorij
-- **GitHub Discussions:** Postavljaj vprašanja in deli znanje
+- **Discord:** Pridružite se strežniku Discord skupnosti Microsoft Foundry
+- **Težave GitHub:** Prijavite napake in težave v repozitoriju
+- **Razprave GitHub:** Postavljajte vprašanja in delite znanje
 
 ## Dodatni kontekst
 
-### Odgovorna AI
+### Odgovorna umetna inteligenca
 
-Vsa uporaba Phi modelov naj sledi načelom odgovorne umetne inteligence podjetja Microsoft:
-- Poštenost, zanesljivost, varnost
-- Zasebnost in varovanje podatkov  
+Pri uporabi vseh modelov Phi je treba upoštevati Microsoftova načela odgovorne umetne inteligence:
+- Pravičnost, zanesljivost, varnost
+- Zasebnost in zaščita  
 - Vključenost, preglednost, odgovornost
-- Za produkcijske aplikacije uporabljaj Azure AI Content Safety
-- Glej `/md/01.Introduction/01/01.AISafety.md`
+- Za produkcijske aplikacije uporabite Azure AI Content Safety
+- Glejte `/md/01.Introduction/01/01.AISafety.md`
 
 ### Prevodi
 
-- Podprto več kot 50 jezikov prek avtomatiziranega GitHub Action
-- Prevodi v mapi `/translations/`
-- Vzdržujejo jih v delovnem toku co-op-translator
-- Ne urejaj ročno prevedenih datotek (samodejno generirane)
+- Samodejno dejanje GitHub podpira več kot 50 jezikov
+- Prevodi so v imeniku `/translations/`
+- Vzdržuje jih potek dela co-op-translator
+- Prevedenih datotek ne urejajte ročno (ustvarijo se samodejno)
 
-### Prispevki
+### Prispevanje
 
-- Sledi navodilom v `CONTRIBUTING.md`
-- Strinjaj se s Pogodbo o licenciranju prispevkov (CLA)
-- Drži se Microsoftovega kodeksa ravnanja za odprtokodno kodo
-- Vključi varnost in poverilnice izključno zunaj commitov
+- Upoštevajte smernice v `CONTRIBUTING.md`
+- Sprejmite pogodbo o licenci za prispevke (CLA)
+- Upoštevajte Microsoftov kodeks ravnanja za odprto kodo
+- V objave ne vključujte varnostnih podatkov in poverilnic
 
 ### Podpora za več jezikov
 
-To je poliglotski repozitorij z vzorci v:
-- **Python** - ML/AI poteki, Jupyter zvezki, fine tuning
-- **C#/.NET** - Podjetniške aplikacije, integracija ONNX Runtime
-- **JavaScript** - Spletna umetna inteligenca, inferenca v brskalniku z WebGPU
+To je večjezični repozitorij s primeri v naslednjih jezikih:
+- **Python** - Poteki dela ML/AI, beležnice Jupyter, natančno prilagajanje
+- **C#/.NET** - Poslovne aplikacije, integracija z ONNX Runtime
+- **JavaScript** - Spletna umetna inteligenca, sklepanje v brskalniku z WebGPU
 
-Izberi jezik, ki najbolj ustreza tvojemu primeru uporabe in ciljni implementaciji.
+Izberite jezik, ki najbolj ustreza vašemu primeru uporabe in ciljnemu okolju za uvedbo.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Opozorilo**:  
-Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, upoštevajte, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v maternem jeziku velja za avtoritativni vir. Za ključne informacije priporočamo strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
