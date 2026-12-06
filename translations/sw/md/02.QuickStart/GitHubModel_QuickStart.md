@@ -1,436 +1,153 @@
-## GitHub Models - Beta ya Umma Iliyopunguzwa
+# Kuanzisha haraka kwa Phi na Microsoft Foundry na OpenAI SDK
 
-Karibu kwenye [GitHub Models](https://github.com/marketplace/models)! Tumeandaa kila kitu tayari kwa ajili yako kuchunguza Modeli za AI zinazohudumiwa kwenye Azure AI.
+Fanya ombi za mazungumzo za msingi, zenye mizunguko mingi na mfululizo kwa kutumia Modeli za Microsoft Foundry, au tumia Microsoft Foundry Local kwenye kifaa chako.
 
-![GitHubModel](../../../../translated_images/sw/GitHub_ModelCatalog.aa43c51c36454747.webp)
+Mifano hii ilitumia awali Modeli za GitHub, ambazo zilisitishwa mwezi Julai 2026.
 
-Kwa maelezo zaidi kuhusu Modeli zinazopatikana kwenye GitHub Models, angalia [GitHub Model Marketplace](https://github.com/marketplace/models)
+## Sanidi mtoa huduma
 
-## Modeli Zinazopatikana
+Kamilisha kwanza [usanidi wa pamoja wa Foundry](../../code/README-foundry.md). Inashughulikia mahitaji ya usajili wa Azure na mradi, uenezaji, **Cognitive Services OpenAI User** RBAC, `az login`, usakinishaji wa ndani na vifaa. Weka `MODEL_PROVIDER`, `FOUNDRY_ENDPOINT` na vigezo vya uenezaji katika mazingira ya mchakato kabla ya kuanza mifano.
 
-Kila modeli ina eneo la majaribio na mifano ya msimbo
+Tumia kiunganishi cha rasilimali cha `/openai/v1/` kwa uamuzi wa wingu. Toleo hili la API ni sehemu ya URL; usiongeze kigezo cha taarifu `api-version`. Kwa uamuzi wa ndani, nakili kiunganishi cha umma cha `/v1/` na kitambulisho kamili cha mfano uliopakuliwa kutoka kwa CLI.
 
-![Phi-3Model_Github](../../../../imgs/01/02/02/GitHub_ModelPlay.png)
+## Python
 
-### Modeli za Phi-3 katika Katalogi ya Modeli ya GitHub
+Kutoka kwenye mizizi ya hifadhidata, sanikisha utegemezi zilizo na matamko magumu na wezesha kuingiza msaidizi wa pamoja:
 
-[Phi-3-Medium-128k-Instruct](https://github.com/marketplace/models/azureml/Phi-3-medium-128k-instruct)
-
-[Phi-3-medium-4k-instruct](https://github.com/marketplace/models/azureml/Phi-3-medium-4k-instruct)
-
-[Phi-3-mini-128k-instruct](https://github.com/marketplace/models/azureml/Phi-3-mini-128k-instruct)
-
-[Phi-3-mini-4k-instruct](https://github.com/marketplace/models/azureml/Phi-3-mini-4k-instruct)
-
-[Phi-3-small-128k-instruct](https://github.com/marketplace/models/azureml/Phi-3-small-128k-instruct)
-
-[Phi-3-small-8k-instruct](https://github.com/marketplace/models/azureml/Phi-3-small-8k-instruct)
-
-## Kuanzia
-
-Kuna mifano michache ya msingi tayari kwa ajili yako kuendesha. Unaweza kuipata kwenye saraka ya samples. Ikiwa unataka kwenda moja kwa moja kwenye lugha unayopenda, unaweza kupata mifano katika Lugha zifuatazo:
-
-- Python
-- JavaScript
-- cURL
-
-Pia kuna Mazingira maalum ya Codespaces kwa ajili ya kuendesha mifano na modeli.
-
-![Getting Started](../../../../translated_images/sw/GitHub_ModelGetStarted.150220a802da6fb6.webp)
-
-## Mifano ya Msimbo
-
-Hapa chini ni vipande vya msimbo kwa baadhi ya matumizi. Kwa maelezo zaidi kuhusu Azure AI Inference SDK, angalia nyaraka kamili na mifano.
-
-## Usanidi
-
-1. Tengeneza tokeni ya upatikanaji binafsi  
-Huhitaji kutoa ruhusa yoyote kwa tokeni. Kumbuka tokeni itatumwa kwa huduma ya Microsoft.
-
-Ili kutumia vipande vya msimbo hapa chini, tengeneza variable ya mazingira kuweka tokeni yako kama ufunguo kwa msimbo wa mteja.
-
-Ikiwa unatumia bash:  
+```powershell
+python -m pip install -r .\code\requirements-foundry.txt
+$env:PYTHONPATH = (Resolve-Path .\code).Path
 ```
-export GITHUB_TOKEN="<your-github-token-goes-here>"
-```  
-Ikiwa uko kwenye powershell:  
 
-```
-$Env:GITHUB_TOKEN="<your-github-token-goes-here>"
-```  
+Katika bash, tumia `export PYTHONPATH="$PWD/code"`. Hifadhi kila kipande kama `sample.py` na endesha `python sample.py` kutoka kwenye terminal hii.
 
-Ikiwa unatumia Windows command prompt:  
+### Fanya ombi la msingi
 
-```
-set GITHUB_TOKEN=<your-github-token-goes-here>
-```  
+```python
+from foundry_client import create_model_client
 
-## Mfano wa Python
-
-### Sakinisha utegemezi  
-Sakinisha Azure AI Inference SDK kwa kutumia pip (Inahitaji: Python >=3.8):  
-
-```
-pip install azure-ai-inference
-```  
-### Endesha mfano wa msimbo wa msingi
-
-Mfano huu unaonyesha wito wa msingi kwa API ya chat completion. Unatumia kiungo cha modeli ya AI ya GitHub na tokeni yako ya GitHub. Wito ni wa moja kwa moja (synchronous).
-
-```
-import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
-
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name 
-model_name = "Phi-3-small-8k-instruct"
-token = os.environ["GITHUB_TOKEN"]
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
-)
-
-response = client.complete(
+client, model = create_model_client()
+response = client.chat.completions.create(
+    model=model,
     messages=[
-        SystemMessage(content="You are a helpful assistant."),
-        UserMessage(content="What is the capital of France?"),
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": "What is the capital of France?"},
     ],
-    model=model_name,
-    temperature=1.,
+    temperature=1.0,
     max_tokens=1000,
-    top_p=1.
+    top_p=1.0,
 )
-
 print(response.choices[0].message.content)
+client.close()
 ```
 
-### Endesha mazungumzo ya mizunguko mingi
+### Endelea mazungumzo
 
-Mfano huu unaonyesha mazungumzo ya mizunguko mingi na API ya chat completion. Unapotumia modeli kwa programu ya mazungumzo, utahitaji kusimamia historia ya mazungumzo hayo na kutuma ujumbe wa hivi karibuni kwa modeli.
+```python
+from foundry_client import create_model_client
 
-```
-import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import AssistantMessage, SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
-
-token = os.environ["GITHUB_TOKEN"]
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name
-model_name = "Phi-3-small-8k-instruct"
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
-)
-
+client, model = create_model_client()
 messages = [
-    SystemMessage(content="You are a helpful assistant."),
-    UserMessage(content="What is the capital of France?"),
-    AssistantMessage(content="The capital of France is Paris."),
-    UserMessage(content="What about Spain?"),
+    {"role": "system", "content": "You are a helpful assistant."},
+    {"role": "user", "content": "What is the capital of France?"},
+    {"role": "assistant", "content": "The capital of France is Paris."},
+    {"role": "user", "content": "What about Spain?"},
 ]
-
-response = client.complete(messages=messages, model=model_name)
-
+response = client.chat.completions.create(model=model, messages=messages)
 print(response.choices[0].message.content)
+client.close()
 ```
 
-### Pitia matokeo kwa mtiririko
+### Peleka jibu kwa mtiririko
 
-Kwa uzoefu bora wa mtumiaji, utataka kupitisha majibu ya modeli kwa mtiririko ili tokeni ya kwanza ionekane mapema na kuepuka kusubiri majibu marefu.
+```python
+from foundry_client import create_model_client
 
-```
-import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
-
-token = os.environ["GITHUB_TOKEN"]
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name
-model_name = "Phi-3-small-8k-instruct"
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
-)
-
-response = client.complete(
+client, model = create_model_client()
+response = client.chat.completions.create(
+    model=model,
     stream=True,
-    messages=[
-        SystemMessage(content="You are a helpful assistant."),
-        UserMessage(content="Give me 5 good reasons why I should exercise every day."),
-    ],
-    model=model_name,
+    messages=[{"role": "user", "content": "Give me 5 good reasons why I should exercise every day."}],
 )
-
 for update in response:
     if update.choices:
         print(update.choices[0].delta.content or "", end="")
-
 client.close()
-```  
-## JavaScript
-
-### Sakinisha utegemezi
-
-Sakinisha Node.js.
-
-Nakili mistari ifuatayo ya maandishi na uiweke kama faili package.json ndani ya folda yako.
-
-```
-{
-  "type": "module",
-  "dependencies": {
-    "@azure-rest/ai-inference": "latest",
-    "@azure/core-auth": "latest",
-    "@azure/core-sse": "latest"
-  }
-}
 ```
 
-Kumbuka: @azure/core-sse inahitajika tu wakati unapitisha majibu ya chat completions kwa mtiririko.
+## JavaScript na TypeScript
 
-Fungua dirisha la terminal katika folda hii na endesha npm install.
+Tumia [kiwanda cha mteja cha TypeScript kilichojaribiwa](../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) kwa uteuzi uleule wa mtoa huduma na uthibitishaji. Katika [folda ya kiendelezi](../../../../code/09.UpdateSamples/Aug/vscode/phiext/), endesha:
 
-Kwa kila kipande cha msimbo hapa chini, nakili yaliyomo kwenye faili sample.js na uendeshe kwa node sample.js.
-
-### Endesha mfano wa msimbo wa msingi
-
-Mfano huu unaonyesha wito wa msingi kwa API ya chat completion. Unatumia kiungo cha modeli ya AI ya GitHub na tokeni yako ya GitHub. Wito ni wa moja kwa moja (synchronous).
-
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
-
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
-
-export async function main() {
-
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
-        { role:"system", content: "You are a helpful assistant." },
-        { role:"user", content: "What is the capital of France?" }
-      ],
-      model: modelName,
-      temperature: 1.,
-      max_tokens: 1000,
-      top_p: 1.
-    }
-  });
-
-  if (response.status !== "200") {
-    throw response.body.error;
-  }
-  console.log(response.body.choices[0].message.content);
-}
-
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
-});
+```powershell
+npm ci
+npm run compile-tests
 ```
 
-### Endesha mazungumzo ya mizunguko mingi
+Hifadhi mfano huu wa JavaScript kama `sample.cjs` kwenye folda hiyo na endesha `node sample.cjs` kutoka kwenye terminal uliyoweka vigezo vya mazingira:
 
-Mfano huu unaonyesha mazungumzo ya mizunguko mingi na API ya chat completion. Unapotumia modeli kwa programu ya mazungumzo, utahitaji kusimamia historia ya mazungumzo hayo na kutuma ujumbe wa hivi karibuni kwa modeli.
+```javascript
+const { createModelClient } = require("./out/modelClient.js");
 
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
-
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
-
-export async function main() {
-
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
+async function main() {
+    const { client, model } = createModelClient();
+    const messages = [
         { role: "system", content: "You are a helpful assistant." },
         { role: "user", content: "What is the capital of France?" },
-        { role: "assistant", content: "The capital of France is Paris." },
-        { role: "user", content: "What about Spain?" },
-      ],
-      model: modelName,
+    ];
+    const response = await client.chat.completions.create({ model, messages });
+    const answer = response.choices[0]?.message.content;
+    if (!answer) {
+        throw new Error("The model returned no answer.");
     }
-  });
+    console.log(answer);
 
-  if (response.status !== "200") {
-    throw response.body.error;
-  }
-
-  for (const choice of response.body.choices) {
-    console.log(choice.message.content);
-  }
+    messages.push({ role: "assistant", content: answer });
+    messages.push({ role: "user", content: "What about Spain?" });
+    const stream = await client.chat.completions.create({ model, messages, stream: true });
+    for await (const chunk of stream) {
+        process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
+    }
 }
 
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
+main().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
 });
 ```
 
-### Pitia matokeo kwa mtiririko  
-Kwa uzoefu bora wa mtumiaji, utataka kupitisha majibu ya modeli kwa mtiririko ili tokeni ya kwanza ionekane mapema na kuepuka kusubiri majibu marefu.
-
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
-import { createSseStream } from "@azure/core-sse";
-
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
-
-export async function main() {
-
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
-        { role: "system", content: "You are a helpful assistant." },
-        { role: "user", content: "Give me 5 good reasons why I should exercise every day." },
-      ],
-      model: modelName,
-      stream: true
-    }
-  }).asNodeStream();
-
-  const stream = response.body;
-  if (!stream) {
-    throw new Error("The response stream is undefined");
-  }
-
-  if (response.status !== "200") {
-    stream.destroy();
-    throw new Error(`Failed to get chat completions, http operation failed with ${response.status} code`);
-  }
-
-  const sseStream = createSseStream(stream);
-
-  for await (const event of sseStream) {
-    if (event.data === "[DONE]") {
-      return;
-    }
-    for (const choice of (JSON.parse(event.data)).choices) {
-        process.stdout.write(choice.delta?.content ?? ``);
-    }
-  }
-}
-
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
-});
-```
+Kiwanda hutumia vifurushi vilivyo na matamko magumu vya `openai` na `@azure/identity`. Hakipaki `.env` moja kwa moja nje ya mdhibiti wa VS Code. Tazama [README ya ugani](../../code/09.UpdateSamples/Aug/vscode/phiext/README.md) kuendesha mshiriki kamili wa Copilot Chat.
 
 ## REST
 
-### Endesha mfano wa msimbo wa msingi
+Kwa uamuzi wa wingu, tumia tokeni ya Entra yenye maisha mafupi kwa chaguo-msingi. Katika bash ukiwa na Azure CLI imewekwa na umeingia:
 
-Bandika yafuatayo kwenye shell:
-
-```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
+```bash
+TOKEN="$(az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv)"
+curl --fail-with-body "${FOUNDRY_ENDPOINT%/}/chat/completions" \
     -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            }
-        ],
-        "model": "Phi-3-small-8k-instruct"
-    }'
-```  
-### Endesha mazungumzo ya mizunguko mingi
-
-Piga API ya chat completion na tuma historia ya mazungumzo:
-
-```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            },
-            {
-                "role": "assistant",
-                "content": "The capital of France is Paris."
-            },
-            {
-                "role": "user",
-                "content": "What about Spain?"
-            }
-        ],
-        "model": "Phi-3-small-8k-instruct"
-    }'
-```  
-### Pitia matokeo kwa mtiririko
-
-Huu ni mfano wa kupiga kiungo na kupitisha majibu kwa mtiririko.
-
-```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "Give me 5 good reasons why I should exercise every day."
-            }
-        ],
-        "stream": true,
-        "model": "Phi-3-small-8k-instruct"
-    }'
+    -H "Authorization: Bearer $TOKEN" \
+    -d "{\"model\":\"$FOUNDRY_MODEL_DEPLOYMENT\",\"messages\":[{\"role\":\"user\",\"content\":\"What is the capital of France?\"}]}"
+unset TOKEN
 ```
 
-## Matumizi ya BURE na Mipaka ya Kiwango kwa GitHub Models
+Kwa mazungumzo yenye mizunguko mingi, tuma ujumbe wa mtumiaji na msaidizi wa mazungumzo kama inavyoonyeshwa kwenye mfano wa Python. Ili kupitisha mfululizo, ongeza `"stream": true` kwenye mwili wa JSON na tumia `curl --no-buffer`.
 
-![Model Catalog](../../../../translated_images/sw/GitHub_Model.ca6c125cb3117d0e.webp)
+Kwa mbadala wa wazi wa API-key, badilisha kichwa cha bearer na `-H "api-key: $FOUNDRY_API_KEY"`. Usichapishe tokeni au uwezeshe ufuatiliaji wa shell. Kwa uamuzi wa ndani, tumia `FOUNDRY_LOCAL_ENDPOINT` na `FOUNDRY_LOCAL_MODEL`, na rudisha kichwa cha uthibitishaji kabisa.
 
-[Mipaka ya kiwango kwa eneo la majaribio na matumizi ya bure ya API](https://docs.github.com/en/github-models/prototyping-with-ai-models#rate-limits) yamekusudiwa kusaidia kujaribu modeli na kuunda mfano wa programu yako ya AI. Kwa matumizi zaidi ya mipaka hiyo, na kupeleka programu yako kwa kiwango kikubwa, lazima upange rasilimali kutoka kwa akaunti ya Azure, na uthibitishe kutoka hapo badala ya tokeni yako ya upatikanaji binafsi ya GitHub. Huhitaji kubadilisha kitu kingine chochote kwenye msimbo wako. Tumia kiungo hiki kujifunza jinsi ya kupita mipaka ya kiwango cha bure katika Azure AI.
+## Matumizi yanayowajibika na marejeleo
 
-### Maelezo ya Onyo
+Matokeo ya mfano yanaweza kuwa si sahihi. Pitia yaliyotengenezwa na usanidi vichujio vya maudhui vya uenezaji wa wingu kulingana na mahitaji yako.
 
-Kumbuka unapoingiliana na modeli, unajaribu AI, hivyo makosa ya maudhui yanawezekana.
+- [Mifumo ya sasa ya uhamishaji wa OpenAI SDK](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
+- [Kiunganishi, utoleo, wigo wa tokeni na RBAC](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle).
+- [Amri za tokeni za Azure CLI](https://learn.microsoft.com/cli/azure/account#az-account-get-access-token).
+- [Amri za Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli).
 
-Kipengele hiki kina mipaka mbalimbali (ikiwa ni pamoja na maombi kwa dakika, maombi kwa siku, tokeni kwa ombi, na maombi yanayofanyika kwa wakati mmoja) na hakijatengenezwa kwa matumizi ya uzalishaji.
 
-GitHub Models hutumia Azure AI Content Safety. Vichujio hivi haviwezi kuzimwa kama sehemu ya uzoefu wa GitHub Models. Ikiwa utaamua kutumia modeli kupitia huduma ya kulipwa, tafadhali sanidi vichujio vyako vya maudhui ili kukidhi mahitaji yako.
+---
 
-Huduma hii iko chini ya Masharti ya Awali ya Kutolewa ya GitHub.
-
-**Kiarifu cha Kutotegemea**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake ya asili inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatubebei dhamana kwa kutoelewana au tafsiri potofu zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

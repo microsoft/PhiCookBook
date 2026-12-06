@@ -1,74 +1,66 @@
-# phiext README
+# Asistent kódovania Phi pre Visual Studio Code
 
-Toto je README pre vaše rozšírenie "phiext". Po stručnom popise odporúčame zahrnúť nasledujúce sekcie.
+Vytvorte účastníka Copilot Chat, ktorý generuje kód z textu alebo obrázka diagramu. Predvoleným poskytovateľom je Microsoft Foundry Models; voliteľným poskytovateľom na zariadení je Microsoft Foundry Local.
 
-## Funkcie
-
-Popíšte konkrétne funkcie vášho rozšírenia vrátane snímok obrazovky, ktoré ukazujú rozšírenie v akcii. Cesty k obrázkom sú relatívne k tomuto README súboru.
-
-Napríklad, ak máte v pracovnom priestore projektu rozšírenia podadresár s obrázkami:
-
-\!\[feature X\]\(images/feature-x.png\)
-
-> Tip: Mnoho populárnych rozšírení využíva animácie. Je to skvelý spôsob, ako ukázať vaše rozšírenie! Odporúčame krátke, zamerané animácie, ktoré sa ľahko sledujú.
+Tento príklad predtým používal GitHub Models, ktoré bolo ukončené v júli 2026.
 
 ## Požiadavky
 
-Ak máte nejaké požiadavky alebo závislosti, pridajte sekciu, ktorá ich popisuje a vysvetľuje, ako ich nainštalovať a nakonfigurovať.
+Nainštalujte Node.js 22 LTS, npm a Visual Studio Code 1.102 alebo novší s prístupom GitHub Copilot Chat. Pripnuté SDK vyžadujú Node.js 22, vrátane rozšíreného hostiteľa. Príkaz `/help` používa model Copilot; príkazy `/gen` a `/image` používajú váš vybraný poskytovateľ Foundry.
 
-## Nastavenia rozšírenia
+Pre cloudovú inferenciu potrebujete predplatné Azure, Foundry zdroj a projekt, kompatibilné nasadenia textových a vizionárskych modelov, Azure CLI a prístup **Cognitive Services OpenAI User** k zdroju. Postupujte podľa [zdieľanej konfigurácie Foundry](../../../../README-foundry.md) pre nasadenie, RBAC, Entra ID overovanie, mapovanie modelov, lokálnu inštaláciu, hardvér a pokyny Codespaces.
 
-Zahrňte túto sekciu, ak vaše rozšírenie pridáva nejaké nastavenia do VS Code cez `contributes.configuration`.
+## Konfigurácia a spustenie
 
-Napríklad:
+1. V termináli otvorte túto zložku zo svojho checkoutu:
 
-Toto rozšírenie pridáva nasledujúce nastavenia:
+   ```powershell
+   cd .\code\09.UpdateSamples\Aug\vscode\phiext
+   npm ci
+   Copy-Item .env.sample .env
+   ```
 
-* `myExtension.enable`: Zapnúť/vypnúť toto rozšírenie.
-* `myExtension.thing`: Nastavte na `blah` pre vykonanie niečoho.
+2. Upravte `.env` s koncovým bodom a názvami nasadení vašich zdrojov. Zachovajte `MODEL_PROVIDER=foundry` a `FOUNDRY_AUTH=entra`. Prihláste sa cez `az login` v tomto prostredí. Ladič číta `.env`; kľúče sa neukladajú v nastaveniach VS Code. Koncový bod v1 nevyžaduje nastavenie dátovanej verzie API.
+3. Otvorte túto zložku v VS Code. Spustite `npm run compile` a potom stlačte **F5**, čím spustíte Extension Development Host.
+4. V novom okne otvorte Copilot Chat a vyskúšajte `@phicoding /help`, `@phicoding /gen Write a Python sorting function` a `@phicoding /image https://YOUR-HOST/chart.png`. Použite dostupnú PNG alebo JPG URL obsahujúcu nesenzitívne vzorové dáta.
 
-## Známé problémy
+Pre autentifikáciu kľúčom iba keď je to potrebné, explicitne nastavte `FOUNDRY_AUTH=api-key` a `FOUNDRY_API_KEY` vo vašom ignorovanom `.env`. Nikdy tento súbor nezverejňujte.
 
-Upozornenie na známe problémy môže pomôcť zabrániť tomu, aby používatelia otvárali duplicitné problémy týkajúce sa vášho rozšírenia.
+## Použitie Foundry Local
 
-## Poznámky k vydaniu
+Nainštalujte CLI a prezrite si katalóg podľa [lokálnej konfigurácie](../../../../README-foundry.md#nastavenie-lokálnej-inferencie). Spustite `foundry server start`, `foundry model load phi-4-mini`, `foundry server status` a `foundry model list --loaded --verbose`. Aktualizujte `.env`:
 
-Používatelia oceňujú poznámky k vydaniu pri aktualizácii rozšírenia.
+```dotenv
+MODEL_PROVIDER=foundry-local
+FOUNDRY_LOCAL_ENDPOINT=http://127.0.0.1:PORT/v1/
+FOUNDRY_LOCAL_MODEL=YOUR-LOADED-MODEL-ID
+```
 
-### 1.0.0
+Nahraďte `PORT` a ID modelu výstupom CLI, potom reštartujte Extension Development Host. Phi-4-mini je len textové. Pre `/image` načítajte model, ktorého výstup `foundry model info` potvrdzuje podporu vízie, napríklad `qwen3.5-9b` kde je dostupný, a nastavte `FOUNDRY_LOCAL_VISION_MODEL` na jeho plné načítané ID. Bez toho príkaz oznámi chýbajúcu konfiguráciu namiesto odoslania obrázkov do textového modelu alebo cloudu.
 
-Počiatočné vydanie ...
+## Skontrolujte príklad
 
-### 1.0.1
+```powershell
+npm run test:unit
+npm run lint
+npm run package
+```
 
-Opravený problém #.
+Jednotkové testy testujú fabriku a všetky tri spracovateľov príkazov s lokálnym HTTP koncovým bodom a simulovaným API VS Code. Nie sú dôkazom reálnej inferencie modelu ani skutočnej relácie Copilot. Ručne spustite všetky tri príkazy voči vašim nasadeniam a lokálnym modelom, aby ste skontrolovali generovaný výstup. `/gen` a `/image` vracajú kód; nevykonávajú generované funkcie.
 
-### 1.1.0
+[POTREBNÝ SNÍMOK OBRAZOVKY: Konfigurácia Foundry overená cez Entra a výstup /gen.]
 
-Pridané funkcie X, Y a Z.
+[POTREBNÝ SNÍMOK OBRAZOVKY: Konfigurácia víziového modelu Foundry Local a výstup /image.]
+
+## Implementácia a odkazy
+
+[extension.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/extension.ts) uchováva príkazy a výzvy. [modelClient.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) centralizuje výber poskytovateľa, poverenia a názvy modelov. Staré nastavenia tokenov boli odstránené.
+
+Pozrite si [sprievodcu migráciou OpenAI SDK](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration), [referenciu autentifikácie v1](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle), [referenciu CLI Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli) a [API rozhovoru vo VS Code](https://code.visualstudio.com/api/extension-guides/chat).
 
 ---
 
-## Dodržiavanie pokynov pre rozšírenia
-
-Uistite sa, že ste si prečítali pokyny pre rozšírenia a dodržiavate najlepšie postupy pri tvorbe vášho rozšírenia.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Práca s Markdownom
-
-README môžete vytvárať vo Visual Studio Code. Tu je niekoľko užitočných klávesových skratiek editora:
-
-* Rozdelenie editora (`Cmd+\` na macOS alebo `Ctrl+\` na Windows a Linux).
-* Prepnutie náhľadu (`Shift+Cmd+V` na macOS alebo `Shift+Ctrl+V` na Windows a Linux).
-* Stlačte `Ctrl+Space` (Windows, Linux, macOS) pre zobrazenie zoznamu Markdown snippetov.
-
-## Pre viac informácií
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Užite si to!**
-
-**Vyhlásenie o zodpovednosti**:  
-Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, prosím, majte na pamäti, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
