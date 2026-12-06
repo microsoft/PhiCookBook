@@ -157,6 +157,15 @@ independent tasks. Neither demonstrates a general model-quality improvement.
 Do not tune this workflow using these held-out results and then report the same
 tasks as a fresh evaluation.
 
+The [frozen experiment source](https://github.com/yezhengli-Mr9/PhiCookBook/blob/a19ce0c7454cfda125df1b13002ddeacbe1358d0/code/06.E2E/Phi4MiniCodeRepair/code_repair.py)
+is retained separately from the subsequent image-pinning fix. Its SHA-256 is
+`9ef1b55dc419cccb2dee2ed7fc8671545033e1e6ea76d7c00149e5f320dc230c` with
+Windows CRLF endings, or
+`0d0bad1ccb2366352db5ee8bcf2fff6c2d60341822c0b9829dc8124f3cf98853` with
+Git's normalized LF endings. The follow-up changes only checker image pinning,
+not prompting, sampling, budgets, or selection. Fixture runs recorded the image
+ID at startup; public-subset runs explicitly passed the immutable image ID.
+
 Each JSONL record retains candidate code, visible and hidden verdicts, prompt
 and output token counts, generation limits, seeds, and elapsed generation plus
 visible-evaluation time. Configuration includes the declared model revision,
@@ -194,6 +203,9 @@ read-only root filesystem, 256 MB RAM, one CPU, 32 processes, 16 MB temporary
 storage, and a ten-second execution timeout. Output files are limited to 64 KB.
 The container is removed in `finally`, including timeout paths. Docker and
 runtime infrastructure errors fail the run rather than becoming passing scores.
+The CLI resolves a pre-pulled image to its immutable ID before inference and
+uses that ID for every container. Container creation never implicitly pulls an
+image; missing images fail explicitly.
 
 This is a bounded research sandbox, not a claim that Docker alone is sufficient
 for adversarial public submissions. Do not use it to execute deliberately hostile
@@ -209,6 +221,6 @@ Pop-Location
 ```
 
 The focused tests cover token accounting, hidden-test isolation, candidate
-selection, safe benchmark conversion, and real sandbox
+selection, immutable checker-image use, safe benchmark conversion, and real sandbox
 success/error/timeout/output-limit paths. Without
 `PHI_RUN_DOCKER_TESTS=1`, the Docker integration case is skipped.

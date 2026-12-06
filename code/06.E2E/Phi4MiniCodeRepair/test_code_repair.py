@@ -1,10 +1,12 @@
 import json
 import os
 import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
-from code_repair import Generation, docker_check, solve
+from code_repair import Generation, docker_check, main, solve
 from prepare_mbpp import UnsupportedTest, parse_test, select_tasks
 
 
@@ -74,6 +76,40 @@ class RepairTest(unittest.TestCase):
         result = solve(self.task, FakeEngine(), check, "feedback", 40, 8, 2, 7)
         self.assertEqual(result["selected_code"], result["attempts"][0]["code"])
         self.assertTrue(all(tests is self.task["visible_tests"] for tests in calls))
+
+    def test_cli_checks_with_inspected_image_id_instead_of_mutable_tag(self):
+        image_id = "sha256:" + "1" * 64
+
+        def check(code, name, tests, image, timeout):
+            self.assertEqual(image, image_id)
+            return {"passed": len(tests), "total": len(tests)}
+
+        with tempfile.TemporaryDirectory() as directory:
+            task_path = Path(directory) / "tasks.jsonl"
+            task_path.write_text(json.dumps({**self.task, "split": "heldout"}) + "\n",
+                                 encoding="utf-8")
+            output = Path(directory) / "results.jsonl"
+            argv = [
+                "code_repair", "--model-path", "unused", "--model-revision", "test",
+                "--tasks", str(task_path), "--split", "heldout",
+                "--output", str(output), "--image", "changing-tag:latest",
+                "--policy", "baseline",
+            ]
+            inspected = subprocess.CompletedProcess(
+                [], 0, stdout=json.dumps([{"Id": image_id}]).encode(),
+            )
+            with (
+                patch("sys.argv", argv),
+                patch("code_repair.subprocess.run", return_value=inspected),
+                patch("code_repair.PhiEngine", return_value=FakeEngine()),
+                patch("code_repair.docker_check", side_effect=check) as checker,
+                patch("code_repair.importlib.metadata.version", return_value="test"),
+                patch("builtins.print"),
+            ):
+                main()
+            self.assertEqual(checker.call_count, 2)
+            result = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(result["configuration"]["image_id"], image_id)
 
     @unittest.skipUnless(os.environ.get("PHI_RUN_DOCKER_TESTS") == "1",
                          "Set PHI_RUN_DOCKER_TESTS=1 for the real Linux sandbox")

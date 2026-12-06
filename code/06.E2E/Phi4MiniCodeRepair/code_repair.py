@@ -113,7 +113,7 @@ with open("/tmp/verdict.json", "w") as output:
                 "total": len(data["tests"]), "details": results}}, output)
 """
     created = subprocess.run([
-        "docker", "create", "-i", "--network", "none", "--read-only",
+        "docker", "create", "--pull", "never", "-i", "--network", "none", "--read-only",
         "--label", "org.phicookbook.sample=code-repair",
         "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
         "--user", "65534:65534", "--log-driver", "none",
@@ -298,19 +298,20 @@ def main():
     # Require a pre-pulled image; evaluation never downloads images implicitly.
     image = subprocess.run(["docker", "image", "inspect", args.image],
                            check=True, capture_output=True)
+    image_id = json.loads(image.stdout)[0]["Id"]
     configuration = {
         "model_path": str(args.model_path), "model_revision": args.model_revision,
         "runtime_version": importlib.metadata.version("onnxruntime-genai"),
         "tasks_sha256": hashlib.sha256(task_bytes).hexdigest(),
         "implementation_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-        "image_id": json.loads(image.stdout)[0]["Id"], "sampling": SAMPLING,
+        "image_id": image_id, "sampling": SAMPLING,
         "attempt_limit": args.attempts, "max_new_tokens": args.max_new_tokens,
         "threads": args.threads,
     }
     engine = PhiEngine(args.model_path, args.threads)
 
     def checker(code, entry_point, tests):
-        return docker_check(code, entry_point, tests, args.image, 10)
+        return docker_check(code, entry_point, tests, image_id, 10)
 
     policies = ["baseline", "feedback"] if args.policy == "both" else [args.policy]
     with args.output.open("x", encoding="utf-8") as output:
