@@ -69,7 +69,7 @@ Sundin ang mga hakbang na ito upang makapagsimula sa paggamit ng mga mapagkukuna
 
 - Pagsubok ng Phi sa iba't ibang kapaligiran
     -  [Hugging face](./md/01.Introduction/02/01.HF.md)
-    -  [GitHub Models (nailipat na)](./md/01.Introduction/02/02.GitHubModel.md)
+    -  [Phi gamit ang OpenAI SDK at Microsoft Foundry](./md/01.Introduction/02/02.GitHubModel.md)
     -  [Microsoft Foundry Model Catalog](./md/01.Introduction/02/03.AzureAIFoundry.md)
     -  [Ollama](./md/01.Introduction/02/04.Ollama.md)
     -  [AI Toolkit VSCode (AITK)](./md/01.Introduction/02/05.AITK.md)
@@ -131,14 +131,14 @@ Sundin ang mga hakbang na ito upang makapagsimula sa paggamit ng mga mapagkukuna
       - [📓] [Gumawa ng project code gamit ang Phi-4-multimodal](./md/02.Application/02.Code/Phi4/GenProjectCode/README.md)
     - Mga Halimbawa ng Phi-3 / 3.5
       - [Bumuo ng sarili mong Visual Studio Code GitHub Copilot Chat gamit ang Microsoft Phi-3 Family](./md/02.Application/02.Code/Phi3/VSCodeExt/README.md)
-      - [Gumawa ng sarili mong Visual Studio Code Chat Copilot Agent gamit ang Phi-3.5 sa pamamagitan ng GitHub Models (nailipat na)](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
+      - [Gumawa ng Visual Studio Code Copilot Chat agent gamit ang Phi at Microsoft Foundry](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
 
   - Mga Advanced na Halimbawa ng Pangangatwiran
     - Mga Halimbawa ng Phi-4 
       - [📓] [Mga halimbawa ng Phi-4-mini-reasoning o Phi-4-reasoning](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/README.md)
       - [📓] [Fine-tuning Phi-4-mini-reasoning gamit ang Microsoft Olive](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/olive_ft_phi_4_reasoning_with_medicaldata.ipynb)
       - [📓] [Fine-tuning Phi-4-mini-reasoning gamit ang Apple MLX](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/mlx_ft_phi_4_reasoning_with_medicaldata.ipynb)
-      - [📓] [Phi-4-mini-reasoning gamit ang OpenAI SDK (dati ay GitHub Models)](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
+      - [📓] [Phi-4-mini-reasoning gamit ang OpenAI SDK at Microsoft Foundry](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
       - [📓] [Phi-4-mini-reasoning gamit ang Microsoft Foundry Models](./md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb)
       - [📓] [Pagsusuri ng deductive at abductive reasoning gamit ang Phi-4-mini-reasoning](./md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md)
   - Mga Demo
@@ -225,6 +225,8 @@ Sundin ang mga hakbang na ito upang makapagsimula sa paggamit ng mga mapagkukuna
 
 ## Paggamit ng Phi Models
 
+<a id="phi-on-microsoft-foundry" name="phi-on-microsoft-foundry"></a>
+
 ### Phi sa Microsoft Foundry
 
 Maaari mong matutunan kung paano gamitin ang Microsoft Phi at kung paano bumuo ng E2E solutions sa iyong iba't ibang hardware devices. Upang maranasan ang Phi para sa iyong sarili, magsimula sa paglalaro gamit ang mga modelo at pag-customize ng Phi para sa iyong mga senaryo gamit ang [Microsoft Foundry Azure AI Model Catalog](https://aka.ms/phi3-azure-ai) at maaari kang matuto pa sa Getting Started with [Microsoft Foundry](/md/02.QuickStart/AzureAIFoundry_QuickStart.md)
@@ -232,9 +234,9 @@ Maaari mong matutunan kung paano gamitin ang Microsoft Phi at kung paano bumuo n
 **Palaruan**
 Bawat modelo ay may dedikadong palaruan upang subukan ang modelo [Azure AI Playground](https://aka.ms/try-phi3).
 
-### Phi sa GitHub Models (hindi na ginagamit)
+### Phi gamit ang OpenAI SDK
 
-Ang GitHub Models ay [hindi na ginagamit simula Hulyo 30, 2026](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/). Upang subukan ang mga Phi models, gamitin ang [Microsoft Foundry](#phi-on-microsoft-foundry) o patakbuhin ang mga ito sa iyong sariling device gamit ang [Foundry Local](./md/01.Introduction/02/07.FoundryLocal.md). Ang dating GitHub Models [quickstart](/md/02.QuickStart/GitHubModel_QuickStart.md) ay na-update upang gamitin ang OpenAI SDK gamit ang mga endpoints na ito.
+Dati, GitHub Models ang gamit ng mga sample na ito, ngunit itinigil ito noong Hulyo 2026. Gamitin ang [quickstart ng OpenAI SDK](/md/02.QuickStart/GitHubModel_QuickStart.md) kasama ng [Microsoft Foundry](#phi-on-microsoft-foundry) o [Foundry Local](md/01.Introduction/02/07.FoundryLocal.md). Sinasaklaw ng [nakabahaging setup](code/README-foundry.md) ang Entra ID authentication at lokal na configuration.
 
 ### Phi sa Hugging Face
 

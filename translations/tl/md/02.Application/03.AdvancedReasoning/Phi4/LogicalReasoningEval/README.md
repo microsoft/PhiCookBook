@@ -7,7 +7,7 @@ Sinusukat ng sample na ito kung gaano kahusay ang Phi-4-mini-reasoning sa paghaw
 | **Deduktibo** | Ibinigay ang mga katotohanan at mga alituntunin, Totoo ba o Mali ang isang pahayag? | [PARARULE-Plus](https://huggingface.co/datasets/qbao775/PARARULE-Plus), lalim 2-5 (MIT) |
 | **Abductive** | Ibinigay ang mga katotohanan, alituntunin at isang obserbasyon na hindi sumusunod, aling nag-iisang nawawalang katotohanan ang nagpapaliwanag nito? | [AbductionRules](https://github.com/Strong-AI-Lab/AbductionRules), *Simple* na hati (MIT) |
 
-Nakikipag-usap ang evaluation code sa anumang **OpenAI-compatible endpoint**, kaya tumatakbo ito nang hindi binabago laban sa [Foundry Local](https://github.com/microsoft/Foundry-Local), Ollama, vLLM, GitHub Models o isang Microsoft Foundry deployment.
+Nakikipag-ugnayan ang evaluation code sa anumang **endpoint na compatible sa OpenAI**, kaya tumatakbo ito nang walang pagbabago laban sa [Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli), Ollama, vLLM o isang Microsoft Foundry deployment.
 
 ## Mga File
 
@@ -18,6 +18,8 @@ Nakikipag-usap ang evaluation code sa anumang **OpenAI-compatible endpoint**, ka
 | [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) | `openai`, `pandas` |
 
 ## Mabilis na pagsisimula
+
+Patakbuhin ang quick start mula sa canonical source folder ng repository na `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval`. Naglalaman ito ng `reasoning_eval.py` at `requirements.txt`. Gamitin ang folder na iyon bilang working directory ng localized na notebook kernel.
 
 ```bash
 pip install -r requirements.txt

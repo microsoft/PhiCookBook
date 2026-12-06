@@ -1,74 +1,65 @@
-# phiext README
+# Phi coding assistant para sa Visual Studio Code
 
-Ito ang README para sa iyong extension na "phiext". Pagkatapos magsulat ng maikling paglalarawan, inirerekomenda naming isama ang mga sumusunod na seksyon.
+Gumawa ng Copilot Chat participant na bumubuo ng code mula sa text o larawan ng chart. Ang Microsoft Foundry Models ang default na provider; ang Microsoft Foundry Local ang opsyonal na provider sa device.
 
-## Mga Tampok
+Dati, GitHub Models ang gamit ng sample na ito, ngunit itinigil ito noong Hulyo 2026.
 
-Ilarawan ang mga partikular na tampok ng iyong extension kasama ang mga screenshot ng iyong extension habang ginagamit. Ang mga landas ng larawan ay kaugnay sa README file na ito.
+## Mga kinakailangan
 
-Halimbawa, kung mayroong subfolder na larawan sa ilalim ng workspace ng iyong proyekto ng extension:
+I-install ang Node.js 22 LTS, npm at Visual Studio Code 1.102 o mas bago na may access sa GitHub Copilot Chat. Kinakailangan ng mga naka-pin na SDK ang Node.js 22, kasama na sa extension host. Gumagamit ang command na `/help` ng Copilot model; ginagamit naman ng mga command na `/gen` at `/image` ang napili mong Foundry provider.
 
-\!\[feature X\]\(images/feature-x.png\)
+Para sa cloud inference, kailangan mo ng Azure subscription, Foundry resource at project, mga compatible na text at vision model deployment, ang Azure CLI, at access sa **Cognitive Services OpenAI User** sa resource. Sundin ang [nakabahaging Foundry setup](../../../../README-foundry.md) para sa mga tagubilin sa deployment, RBAC, Entra ID authentication, model mapping, lokal na installation, hardware at Codespaces.
 
-> Tip: Maraming sikat na extension ang gumagamit ng mga animasyon. Isa itong mahusay na paraan para ipakita ang iyong extension! Inirerekomenda namin ang maiikling, nakatuon na animasyon na madaling sundan.
+## I-configure at patakbuhin
 
-## Mga Kinakailangan
+1. Sa isang terminal, buksan ang folder na ito mula sa iyong checkout:
 
-Kung mayroon kang mga kinakailangan o dependencies, magdagdag ng seksyon na naglalarawan ng mga iyon at kung paano i-install at i-configure ang mga ito.
+   ```powershell
+   cd .\code\09.UpdateSamples\Aug\vscode\phiext
+   npm ci
+   Copy-Item .env.sample .env
+   ```
 
-## Mga Setting ng Extension
+2. I-edit ang `.env` gamit ang endpoint ng iyong resource at mga pangalan ng deployment. Panatilihin ang `MODEL_PROVIDER=foundry` at `FOUNDRY_AUTH=entra`. Mag-sign in gamit ang `az login` sa environment na ito. Binabasa ng debugger ang `.env`; hindi iniimbak ang mga key sa mga setting ng VS Code. Hindi kailangan ng v1 endpoint ang setting ng API version na may petsa.
+3. Buksan ang folder na ito sa VS Code. Patakbuhin ang `npm run compile`, pagkatapos ay pindutin ang **F5** para ilunsad ang Extension Development Host.
+4. Sa bagong window, buksan ang Copilot Chat at subukan ang `@phicoding /help`, `@phicoding /gen Write a Python sorting function`, at `@phicoding /image https://YOUR-HOST/chart.png`. Gumamit ng naaabot na PNG o JPG URL na may sample na data na hindi sensitibo.
 
-Isama ito kung ang iyong extension ay nagdadagdag ng anumang mga setting sa VS Code sa pamamagitan ng `contributes.configuration` extension point.
+Para lamang sa key authentication kapag kinakailangan, tahasang itakda ang `FOUNDRY_AUTH=api-key` at `FOUNDRY_API_KEY` sa iyong naka-ignore na `.env`. Huwag kailanman i-commit ang file.
 
-Halimbawa:
+## Gamitin ang Foundry Local
 
-Ang extension na ito ay nag-aambag ng mga sumusunod na setting:
+I-install ang CLI at suriin ang catalog gaya ng inilalarawan sa [lokal na setup](../../../../README-foundry.md#set-up-local-inference). Patakbuhin ang `foundry server start`, `foundry model load phi-4-mini`, `foundry server status`, at `foundry model list --loaded --verbose`. I-update ang `.env`:
 
-* `myExtension.enable`: Paganahin/huwag paganahin ang extension na ito.
-* `myExtension.thing`: Itakda sa `blah` upang gawin ang isang bagay.
+```dotenv
+MODEL_PROVIDER=foundry-local
+FOUNDRY_LOCAL_ENDPOINT=http://127.0.0.1:PORT/v1/
+FOUNDRY_LOCAL_MODEL=YOUR-LOADED-MODEL-ID
+```
 
-## Kilalang Mga Isyu
+Palitan ang `PORT` at ang model ID gamit ang output ng CLI, pagkatapos ay i-restart ang Extension Development Host. Para lamang sa text ang Phi-4-mini. Para sa `/image`, mag-load ng model na ang output ng `foundry model info` ay nagpapatunay na suportado nito ang vision, halimbawa ang `qwen3.5-9b` kung available, at itakda ang `FOUNDRY_LOCAL_VISION_MODEL` sa buong ID nito matapos i-load. Kung wala ito, mag-uulat ang command ng kulang na configuration sa halip na magpadala ng mga larawan sa text model o sa cloud.
 
-Ang pagtukoy sa mga kilalang isyu ay makakatulong upang maiwasan ang mga gumagamit na magbukas ng mga duplicate na isyu laban sa iyong extension.
+## Suriin ang sample
 
-## Mga Tala sa Paglabas
+```powershell
+npm run test:unit
+npm run lint
+npm run package
+```
 
-Pinahahalagahan ng mga gumagamit ang mga tala sa paglabas habang ina-update mo ang iyong extension.
+Sinusubukan ng mga unit test ang factory at lahat ng tatlong command handler gamit ang mock na lokal na HTTP endpoint at mock na VS Code API. Hindi ito patunay ng aktuwal na model inference o tunay na Copilot session. Manu-manong patakbuhin ang lahat ng tatlong command sa itaas laban sa iyong mga deployment at lokal na model upang suriin ang nabuong output. Code ang ibinabalik ng `/gen` at `/image`; hindi nila pinapatakbo ang mga nabuong function.
 
-### 1.0.0
+[KINAKAILANGAN NG SCREENSHOT: Foundry configuration na gumagamit ng Entra authentication at output ng /gen.]
 
-Unang paglabas ng ...
+[KINAKAILANGAN NG SCREENSHOT: Configuration ng vision model sa Foundry Local at output ng /image.]
 
-### 1.0.1
+## Implementation at mga reference
 
-Naayos ang isyu #.
+Nananatili sa [extension.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/extension.ts) ang mga command at prompt. Sentralisado sa [modelClient.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) ang pagpili ng provider, mga credential at pangalan ng model. Inalis na ang mga lumang setting ng token.
 
-### 1.1.0
-
-Nagdagdag ng mga tampok na X, Y, at Z.
+Tingnan ang [gabay sa paglipat sa OpenAI SDK](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration), [reference sa v1 authentication](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle), [reference sa Foundry Local CLI](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli) at [VS Code Chat API](https://code.visualstudio.com/api/extension-guides/chat).
 
 ---
 
-## Pagsunod sa mga patnubay ng extension
-
-Tiyaking nabasa mo ang mga patnubay ng extension at sundin ang mga pinakamahusay na kasanayan sa paggawa ng iyong extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Paggamit ng Markdown
-
-Maaari kang gumawa ng iyong README gamit ang Visual Studio Code. Narito ang ilang kapaki-pakinabang na keyboard shortcut ng editor:
-
-* Hatiin ang editor (`Cmd+\` sa macOS o `Ctrl+\` sa Windows at Linux).
-* I-toggle ang preview (`Shift+Cmd+V` sa macOS o `Shift+Ctrl+V` sa Windows at Linux).
-* Pindutin ang `Ctrl+Space` (Windows, Linux, macOS) upang makita ang listahan ng mga Markdown snippet.
-
-## Para sa karagdagang impormasyon
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Mag-enjoy!**
-
-**Paalala**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagamat nagsusumikap kami para sa katumpakan, pakatandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o di-tumpak na impormasyon. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**: Inihanda ang saling ito sa tulong ng AI. Kung may pagkakaiba, sumangguni sa orihinal na dokumento sa Ingles.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

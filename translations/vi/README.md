@@ -69,7 +69,7 @@ Làm theo các bước sau để bắt đầu sử dụng các tài nguyên này
 
 - Triển khai Phi trong các môi trường khác nhau
     -  [Hugging face](./md/01.Introduction/02/01.HF.md)
-    -  [Các mô hình GitHub (đã nghỉ)](./md/01.Introduction/02/02.GitHubModel.md)
+    -  [Phi với OpenAI SDK và Microsoft Foundry](./md/01.Introduction/02/02.GitHubModel.md)
     -  [Danh mục mô hình Microsoft Foundry](./md/01.Introduction/02/03.AzureAIFoundry.md)
     -  [Ollama](./md/01.Introduction/02/04.Ollama.md)
     -  [Bộ công cụ AI VSCode (AITK)](./md/01.Introduction/02/05.AITK.md)
@@ -131,14 +131,14 @@ Làm theo các bước sau để bắt đầu sử dụng các tài nguyên này
       - [📓] [Tạo mã dự án sử dụng Phi-4-multimodal](./md/02.Application/02.Code/Phi4/GenProjectCode/README.md)
     - Mẫu Phi-3 / 3.5
       - [Xây dựng GitHub Copilot Chat trong Visual Studio Code của riêng bạn với Microsoft Phi-3 Family](./md/02.Application/02.Code/Phi3/VSCodeExt/README.md)
-      - [Tạo tác vụ Chat Copilot trong Visual Studio Code của riêng bạn với Phi-3.5 bằng Mô hình GitHub (đã nghỉ)](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
+      - [Tạo tác tử Visual Studio Code Copilot Chat với Phi và Microsoft Foundry](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
 
   - Mẫu Suy luận Nâng cao
     - Mẫu Phi-4 
       - [📓] [Mẫu Phi-4-mini-reasoning hoặc Phi-4-reasoning](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/README.md)
       - [📓] [Tinh chỉnh Phi-4-mini-reasoning với Microsoft Olive](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/olive_ft_phi_4_reasoning_with_medicaldata.ipynb)
       - [📓] [Tinh chỉnh Phi-4-mini-reasoning với Apple MLX](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/mlx_ft_phi_4_reasoning_with_medicaldata.ipynb)
-      - [📓] [Phi-4-mini-reasoning với OpenAI SDK (trước đây là GitHub Models)](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
+      - [📓] [Phi-4-mini-reasoning với OpenAI SDK và Microsoft Foundry](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
       - [📓] [Phi-4-mini-reasoning với Microsoft Foundry Models](./md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb)
       - [📓] [Đánh giá suy luận diễn dịch và suy luận quy nạp với Phi-4-mini-reasoning](./md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md)
   - Trình diễn
@@ -225,6 +225,8 @@ Làm theo các bước sau để bắt đầu sử dụng các tài nguyên này
 
 ## Sử dụng Mô hình Phi
 
+<a id="phi-on-microsoft-foundry" name="phi-on-microsoft-foundry"></a>
+
 ### Phi trên Microsoft Foundry
 
 Bạn có thể học cách sử dụng Microsoft Phi và cách xây dựng các giải pháp E2E trên các thiết bị phần cứng khác nhau của bạn. Để trải nghiệm Phi, hãy bắt đầu chơi với các mô hình và tùy chỉnh Phi cho các kịch bản của bạn sử dụng [Danh mục Mô hình AI Microsoft Foundry Azure](https://aka.ms/phi3-azure-ai) bạn có thể tìm hiểu thêm tại Bắt đầu với [Microsoft Foundry](/md/02.QuickStart/AzureAIFoundry_QuickStart.md)
@@ -232,9 +234,9 @@ Bạn có thể học cách sử dụng Microsoft Phi và cách xây dựng các
 **Khu vực Thử nghiệm**
 Mỗi mô hình có khu vực thử nghiệm riêng để kiểm tra mô hình [Azure AI Playground](https://aka.ms/try-phi3).
 
-### Phi trên GitHub Models (đã ngừng)
+### Phi với OpenAI SDK
 
-GitHub Models đã [ngừng hoạt động vào ngày 30 tháng 7 năm 2026](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/). Để thử các mô hình Phi, sử dụng [Microsoft Foundry](#phi-on-microsoft-foundry) hoặc chạy trên thiết bị của bạn với [Foundry Local](./md/01.Introduction/02/07.FoundryLocal.md). Hướng dẫn [bắt đầu nhanh](/md/02.QuickStart/GitHubModel_QuickStart.md) trước đây của GitHub Models đã được cập nhật sử dụng OpenAI SDK với các điểm cuối này.
+Các mẫu này trước đây sử dụng GitHub Models, dịch vụ đã ngừng hoạt động vào tháng 7 năm 2026. Hãy dùng [hướng dẫn bắt đầu nhanh với OpenAI SDK](/md/02.QuickStart/GitHubModel_QuickStart.md) cùng [Microsoft Foundry](#phi-on-microsoft-foundry) hoặc [Foundry Local](md/01.Introduction/02/07.FoundryLocal.md). Phần [thiết lập chung](code/README-foundry.md) hướng dẫn xác thực bằng Entra ID và cấu hình cục bộ.
 
 ### Phi trên Hugging Face
 

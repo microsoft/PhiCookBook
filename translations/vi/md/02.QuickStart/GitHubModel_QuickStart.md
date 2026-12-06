@@ -1,307 +1,148 @@
-## Mô hình GitHub (đã ngừng) - Phi Quickstart với OpenAI SDK
+# Bắt đầu nhanh với Phi, Microsoft Foundry và OpenAI SDK
 
-> [!IMPORTANT]
-> **Mô hình GitHub đã ngừng vào ngày 30 tháng 7 năm 2026** ([GitHub changelog](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/)). Playground, danh mục mô hình và API suy luận không còn khả dụng, vì vậy các điểm cuối `https://models.inference.ai.azure.com` và `https://models.github.ai/inference` cũ không còn hoạt động. SDK Azure AI Inference beta (`azure-ai-inference`) mà các phiên bản trước của trang này sử dụng cũng đã [ngừng vào ngày 26 tháng 8 năm 2026](https://learn.microsoft.com/azure/foundry-classic/foundry-models/supported-languages).
->
-> Các ví dụ dưới đây hiện sử dụng [OpenAI SDK](https://github.com/openai/openai-python) với điểm cuối tương thích OpenAI. Bạn có thể sử dụng:
-> - **Microsoft Foundry** (đám mây, yêu cầu đăng ký Azure): triển khai một mô hình Phi và sử dụng `https://<resource>.openai.azure.com/openai/v1/`. Xem [Bắt đầu với Microsoft Foundry](./AzureAIFoundry_QuickStart.md) và [Chuyển từ Azure AI Inference SDK sang OpenAI SDK](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
-> - **Foundry Local** (chạy trên thiết bị của bạn, không cần đăng ký Azure): xem [Phi trong Foundry Local](../01.Introduction/02/07.FoundryLocal.md).
+Gửi các yêu cầu trò chuyện cơ bản, nhiều lượt và truyền theo luồng với Microsoft Foundry Models, hoặc sử dụng Microsoft Foundry Local trên thiết bị của bạn.
 
-## Thiết lập
+Các mẫu này trước đây sử dụng GitHub Models, dịch vụ đã ngừng hoạt động vào tháng 7 năm 2026.
 
-Các ví dụ đọc ba biến môi trường:
+## Thiết lập nhà cung cấp
 
-| Biến | Microsoft Foundry | Foundry Local |
-| --- | --- | --- |
-| `OPENAI_BASE_URL` | `https://<resource>.openai.azure.com/openai/v1/` | `http://localhost:<port>/v1` (lấy cổng từ `foundry server status`) |
-| `OPENAI_API_KEY` | Khóa API của tài nguyên Foundry của bạn | Bất kỳ giá trị không rỗng nào, ví dụ `none` |
-| `MODEL` | Tên triển khai của bạn, ví dụ một triển khai của `Phi-4-mini-instruct` | ID mô hình hiển thị bởi `foundry model list --loaded --verbose`, sau khi bạn khởi động mô hình như `foundry run phi-4-mini` |
+Trước tiên, hãy hoàn tất [thiết lập Foundry chung](../../code/README-foundry.md). Hướng dẫn này bao gồm các điều kiện tiên quyết về gói đăng ký và dự án Azure, bản triển khai, RBAC **Cognitive Services OpenAI User**, `az login`, cài đặt cục bộ và phần cứng. Đặt `MODEL_PROVIDER`, `FOUNDRY_ENDPOINT` và các biến bản triển khai trong môi trường của tiến trình trước khi bắt đầu chạy các ví dụ.
 
-Nếu bạn dùng bash:
-```
-export OPENAI_BASE_URL="https://<resource>.openai.azure.com/openai/v1/"
-export OPENAI_API_KEY="<your-api-key>"
-export MODEL="<your-phi-deployment-name>"
-```
-Nếu bạn dùng powershell:
+Sử dụng điểm cuối tài nguyên `/openai/v1/` để suy luận trên đám mây. Phiên bản API này là một phần của URL; không thêm tham số truy vấn `api-version` theo ngày. Để suy luận cục bộ, hãy sao chép điểm cuối `/v1/` công khai và ID đầy đủ của mô hình đã tải từ CLI.
 
-```
-$Env:OPENAI_BASE_URL="https://<resource>.openai.azure.com/openai/v1/"
-$Env:OPENAI_API_KEY="<your-api-key>"
-$Env:MODEL="<your-phi-deployment-name>"
+## Python
+
+Từ thư mục gốc của kho lưu trữ, cài đặt các phần phụ thuộc đã ghim phiên bản và thiết lập để có thể nhập mô-đun hỗ trợ dùng chung:
+
+```powershell
+python -m pip install -r .\code\requirements-foundry.txt
+$env:PYTHONPATH = (Resolve-Path .\code).Path
 ```
 
-Nếu bạn dùng command prompt Windows:
+Trong bash, sử dụng `export PYTHONPATH="$PWD/code"`. Lưu mỗi đoạn mã dưới tên `sample.py` và chạy `python sample.py` từ terminal này.
 
-```
-set OPENAI_BASE_URL=https://<resource>.openai.azure.com/openai/v1/
-set OPENAI_API_KEY=<your-api-key>
-set MODEL=<your-phi-deployment-name>
-```
-
-Để sử dụng Microsoft Entra ID thay cho khóa API với Microsoft Foundry, xem [hướng dẫn chuyển đổi](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
-
-## Ví dụ Python
-
-### Cài đặt phụ thuộc
-Cài đặt OpenAI SDK bằng pip:
-
-```
-pip install openai
-```
-### Chạy ví dụ mã cơ bản
-
-Ví dụ này minh họa gọi cơ bản đến API hoàn thiện trò chuyện. Cuộc gọi là đồng bộ.
+### Gửi yêu cầu cơ bản
 
 ```python
-import os
-from openai import OpenAI
+from foundry_client import create_model_client
 
-client = OpenAI(
-    base_url=os.environ["OPENAI_BASE_URL"],
-    api_key=os.environ["OPENAI_API_KEY"],
-)
-
+client, model = create_model_client()
 response = client.chat.completions.create(
+    model=model,
     messages=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "What is the capital of France?"},
     ],
-    model=os.environ["MODEL"],
-    temperature=1.,
+    temperature=1.0,
     max_tokens=1000,
-    top_p=1.
+    top_p=1.0,
 )
-
 print(response.choices[0].message.content)
+client.close()
 ```
 
-### Chạy cuộc trò chuyện nhiều lượt
-
-Ví dụ này minh họa cuộc trò chuyện nhiều lượt với API hoàn thiện trò chuyện. Khi dùng mô hình cho ứng dụng trò chuyện, bạn cần quản lý lịch sử cuộc trò chuyện đó và gửi các tin nhắn mới nhất đến mô hình.
+### Tiếp tục một cuộc hội thoại
 
 ```python
-import os
-from openai import OpenAI
+from foundry_client import create_model_client
 
-client = OpenAI(
-    base_url=os.environ["OPENAI_BASE_URL"],
-    api_key=os.environ["OPENAI_API_KEY"],
-)
-
+client, model = create_model_client()
 messages = [
     {"role": "system", "content": "You are a helpful assistant."},
     {"role": "user", "content": "What is the capital of France?"},
     {"role": "assistant", "content": "The capital of France is Paris."},
     {"role": "user", "content": "What about Spain?"},
 ]
-
-response = client.chat.completions.create(messages=messages, model=os.environ["MODEL"])
-
+response = client.chat.completions.create(model=model, messages=messages)
 print(response.choices[0].message.content)
+client.close()
 ```
 
-### Phát luồng đầu ra
-
-Để có trải nghiệm người dùng tốt hơn, bạn muốn phát luồng phản hồi của mô hình để token đầu tiên xuất hiện sớm và tránh chờ đợi phản hồi lâu.
+### Nhận phản hồi theo luồng
 
 ```python
-import os
-from openai import OpenAI
+from foundry_client import create_model_client
 
-client = OpenAI(
-    base_url=os.environ["OPENAI_BASE_URL"],
-    api_key=os.environ["OPENAI_API_KEY"],
-)
-
+client, model = create_model_client()
 response = client.chat.completions.create(
+    model=model,
     stream=True,
-    messages=[
-        {"role": "system", "content": "You are a helpful assistant."},
-        {"role": "user", "content": "Give me 5 good reasons why I should exercise every day."},
-    ],
-    model=os.environ["MODEL"],
+    messages=[{"role": "user", "content": "Give me 5 good reasons why I should exercise every day."}],
 )
-
 for update in response:
     if update.choices:
         print(update.choices[0].delta.content or "", end="")
-
 client.close()
 ```
-## JavaScript 
 
-### Cài đặt phụ thuộc
+## JavaScript và TypeScript
 
-Cài đặt Node.js, sau đó mở terminal trong thư mục của bạn và chạy:
+Sử dụng [factory ứng dụng khách TypeScript](../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) đã được kiểm thử để lựa chọn nhà cung cấp và xác thực theo cùng cách. Trong [thư mục tiện ích](../../../../code/09.UpdateSamples/Aug/vscode/phiext/), chạy:
 
+```powershell
+npm ci
+npm run compile-tests
 ```
-npm install openai
-```
 
-Với mỗi đoạn mã dưới đây, sao chép nội dung vào tệp sample.mjs và chạy bằng node sample.mjs.
-
-### Chạy ví dụ mã cơ bản
-
-Ví dụ này minh họa gọi cơ bản đến API hoàn thiện trò chuyện.
+Lưu ví dụ JavaScript này dưới tên `sample.cjs` trong thư mục đó và chạy `node sample.cjs` từ terminal nơi bạn đã cấu hình các biến môi trường:
 
 ```javascript
-import OpenAI from "openai";
+const { createModelClient } = require("./out/modelClient.js");
 
-const client = new OpenAI({
-  baseURL: process.env["OPENAI_BASE_URL"],
-  apiKey: process.env["OPENAI_API_KEY"],
-});
+async function main() {
+    const { client, model } = createModelClient();
+    const messages = [
+        { role: "system", content: "You are a helpful assistant." },
+        { role: "user", content: "What is the capital of France?" },
+    ];
+    const response = await client.chat.completions.create({ model, messages });
+    const answer = response.choices[0]?.message.content;
+    if (!answer) {
+        throw new Error("The model returned no answer.");
+    }
+    console.log(answer);
 
-const response = await client.chat.completions.create({
-  messages: [
-    { role: "system", content: "You are a helpful assistant." },
-    { role: "user", content: "What is the capital of France?" }
-  ],
-  model: process.env["MODEL"],
-  temperature: 1.,
-  max_tokens: 1000,
-  top_p: 1.
-});
-
-console.log(response.choices[0].message.content);
-```
-
-### Chạy cuộc trò chuyện nhiều lượt
-
-Ví dụ này minh họa cuộc trò chuyện nhiều lượt với API hoàn thiện trò chuyện. Khi dùng mô hình cho ứng dụng trò chuyện, bạn cần quản lý lịch sử cuộc trò chuyện đó và gửi các tin nhắn mới nhất đến mô hình.
-
-```javascript
-import OpenAI from "openai";
-
-const client = new OpenAI({
-  baseURL: process.env["OPENAI_BASE_URL"],
-  apiKey: process.env["OPENAI_API_KEY"],
-});
-
-const response = await client.chat.completions.create({
-  messages: [
-    { role: "system", content: "You are a helpful assistant." },
-    { role: "user", content: "What is the capital of France?" },
-    { role: "assistant", content: "The capital of France is Paris." },
-    { role: "user", content: "What about Spain?" },
-  ],
-  model: process.env["MODEL"],
-});
-
-for (const choice of response.choices) {
-  console.log(choice.message.content);
+    messages.push({ role: "assistant", content: answer });
+    messages.push({ role: "user", content: "What about Spain?" });
+    const stream = await client.chat.completions.create({ model, messages, stream: true });
+    for await (const chunk of stream) {
+        process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
+    }
 }
-```
 
-### Phát luồng đầu ra
-Để có trải nghiệm người dùng tốt hơn, bạn muốn phát luồng phản hồi của mô hình để token đầu tiên xuất hiện sớm và tránh chờ đợi phản hồi lâu.
-
-```javascript
-import OpenAI from "openai";
-
-const client = new OpenAI({
-  baseURL: process.env["OPENAI_BASE_URL"],
-  apiKey: process.env["OPENAI_API_KEY"],
+main().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
 });
-
-const stream = await client.chat.completions.create({
-  messages: [
-    { role: "system", content: "You are a helpful assistant." },
-    { role: "user", content: "Give me 5 good reasons why I should exercise every day." },
-  ],
-  model: process.env["MODEL"],
-  stream: true
-});
-
-for await (const chunk of stream) {
-  process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
-}
 ```
 
-## REST 
+Factory sử dụng các gói `openai` và `@azure/identity` đã ghim phiên bản. Factory không tự động tải `.env` ngoài trình gỡ lỗi VS Code. Xem [README của tiện ích](../../code/09.UpdateSamples/Aug/vscode/phiext/README.md) để chạy đầy đủ participant Copilot Chat.
 
-### Chạy ví dụ mã cơ bản
+## REST
 
-Dán đoạn sau vào shell bash. Microsoft Foundry đọc khóa từ header `api-key`; Foundry Local bỏ qua nó.
+Để suy luận trên đám mây, theo mặc định hãy sử dụng token Entra có thời hạn ngắn. Trong bash đã cài đặt Azure CLI và đăng nhập:
 
-```
-curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
+```bash
+TOKEN="$(az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv)"
+curl --fail-with-body "${FOUNDRY_ENDPOINT%/}/chat/completions" \
     -H "Content-Type: application/json" \
-    -H "api-key: $OPENAI_API_KEY" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            }
-        ],
-        "model": "'"$MODEL"'"
-    }'
-```
-### Chạy cuộc trò chuyện nhiều lượt
-
-Gọi API hoàn thiện trò chuyện và truyền lịch sử trò chuyện:
-
-```
-curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "api-key: $OPENAI_API_KEY" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            },
-            {
-                "role": "assistant",
-                "content": "The capital of France is Paris."
-            },
-            {
-                "role": "user",
-                "content": "What about Spain?"
-            }
-        ],
-        "model": "'"$MODEL"'"
-    }'
-```
-### Phát luồng đầu ra
-
-Đây là ví dụ gọi điểm cuối và phát luồng phản hồi.
-
-```
-curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "api-key: $OPENAI_API_KEY" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "Give me 5 good reasons why I should exercise every day."
-            }
-        ],
-        "stream": true,
-        "model": "'"$MODEL"'"
-    }'
+    -H "Authorization: Bearer $TOKEN" \
+    -d "{\"model\":\"$FOUNDRY_MODEL_DEPLOYMENT\",\"messages\":[{\"role\":\"user\",\"content\":\"What is the capital of France?\"}]}"
+unset TOKEN
 ```
 
-### Thông báo
+Đối với hội thoại nhiều lượt, hãy gửi các thông điệp của người dùng và trợ lý trong cuộc hội thoại như ví dụ Python. Để truyền theo luồng, hãy thêm `"stream": true` vào phần thân JSON và sử dụng `curl --no-buffer`.
 
-Hãy nhớ khi tương tác với mô hình là bạn đang thử nghiệm với AI, nên có thể có sai sót nội dung.
+Đối với phương án dự phòng bằng khóa API được chọn rõ ràng, hãy thay header bearer bằng `-H "api-key: $FOUNDRY_API_KEY"`. Không in token hoặc bật chế độ theo dõi lệnh shell. Để suy luận cục bộ, hãy sử dụng `FOUNDRY_LOCAL_ENDPOINT` và `FOUNDRY_LOCAL_MODEL`, đồng thời bỏ hoàn toàn header xác thực.
 
-Nếu bạn sử dụng Microsoft Foundry, cấu hình bộ lọc nội dung cho triển khai của bạn phù hợp với yêu cầu của bạn.
+## Sử dụng có trách nhiệm và tài liệu tham khảo
+
+Kết quả của mô hình có thể không chính xác. Hãy xem xét nội dung được sinh ra và cấu hình bộ lọc nội dung của bản triển khai đám mây theo yêu cầu của bạn.
+
+- [Các cách chuyển đổi sang OpenAI SDK hiện tại](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
+- [Điểm cuối, quản lý phiên bản, phạm vi token và RBAC](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle).
+- [Lệnh lấy token của Azure CLI](https://learn.microsoft.com/cli/azure/account#az-account-get-access-token).
+- [Các lệnh Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli).
 
 ---
 
