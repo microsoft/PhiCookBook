@@ -1,307 +1,148 @@
-## GitHub-modellen (uitgefaseerd) - Phi Quickstart met de OpenAI SDK
+# Phi-quickstart met Microsoft Foundry en de OpenAI SDK
 
-> [!IMPORTANT]
-> **GitHub-modellen werden uitgefaseerd op 30 juli 2026** ([GitHub wijzigingslog](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/)). De playground, modelcatalogus en inference-API zijn niet langer beschikbaar, dus de oude `https://models.inference.ai.azure.com` en `https://models.github.ai/inference` eindpunten werken niet meer. De Azure AI Inference bèta SDK (`azure-ai-inference`) die eerdere versies van deze pagina gebruikten, werd ook [uitgefaseerd op 26 augustus 2026](https://learn.microsoft.com/azure/foundry-classic/foundry-models/supported-languages).
->
-> De onderstaande voorbeelden gebruiken nu de [OpenAI SDK](https://github.com/openai/openai-python) tegen een OpenAI-compatibel eindpunt. Je kunt een van de volgende gebruiken:
-> - **Microsoft Foundry** (cloud, vereist een Azure-abonnement): implementeer een Phi-model en gebruik `https://<resource>.openai.azure.com/openai/v1/`. Zie [Aan de slag met Microsoft Foundry](./AzureAIFoundry_QuickStart.md) en [Migreren van Azure AI Inference SDK naar OpenAI SDK](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
-> - **Foundry Local** (loopt op je eigen apparaat, geen Azure-abonnement vereist): zie [Phi in Foundry Local](../01.Introduction/02/07.FoundryLocal.md).
+Dien basale chatverzoeken, verzoeken voor gesprekken met meerdere beurten en streamingverzoeken in met Microsoft Foundry Models, of gebruik Microsoft Foundry Local op je apparaat.
 
-## Installatie
+Deze voorbeelden gebruikten eerder GitHub Models, dat in juli 2026 is beëindigd.
 
-De voorbeelden lezen drie omgevingsvariabelen:
+## De provider instellen
 
-| Variabele | Microsoft Foundry | Foundry Local |
-| --- | --- | --- |
-| `OPENAI_BASE_URL` | `https://<resource>.openai.azure.com/openai/v1/` | `http://localhost:<port>/v1` (haal de poort op uit `foundry server status`) |
-| `OPENAI_API_KEY` | De API-sleutel van je Foundry-resource | Elke niet-lege waarde, bijvoorbeeld `none` |
-| `MODEL` | Je implementatienaam, bijvoorbeeld een implementatie van `Phi-4-mini-instruct` | De model-ID die getoond wordt door `foundry model list --loaded --verbose`, nadat je een model start zoals `foundry run phi-4-mini` |
+Voltooi eerst de [gedeelde Foundry-installatie](../../code/README-foundry.md). Deze behandelt de vereisten voor een Azure-abonnement en -project, implementaties, **Cognitive Services OpenAI User**-RBAC, `az login`, lokale installatie en hardware. Stel `MODEL_PROVIDER`, `FOUNDRY_ENDPOINT` en de implementatievariabelen in de procesomgeving in voordat je de voorbeelden start.
 
-Als je bash gebruikt:
-```
-export OPENAI_BASE_URL="https://<resource>.openai.azure.com/openai/v1/"
-export OPENAI_API_KEY="<your-api-key>"
-export MODEL="<your-phi-deployment-name>"
-```
-Als je powershell gebruikt:
+Gebruik het resource-eindpunt `/openai/v1/` voor inferentie in de cloud. Deze API-versie maakt deel uit van de URL; voeg geen gedateerde queryparameter `api-version` toe. Kopieer voor lokale inferentie het openbare eindpunt `/v1/` en de volledige ID van het geladen model uit de CLI.
 
-```
-$Env:OPENAI_BASE_URL="https://<resource>.openai.azure.com/openai/v1/"
-$Env:OPENAI_API_KEY="<your-api-key>"
-$Env:MODEL="<your-phi-deployment-name>"
+## Python
+
+Installeer vanuit de hoofdmap van de repository de vastgepinde afhankelijkheden en zorg dat de gedeelde hulpfunctie kan worden geïmporteerd:
+
+```powershell
+python -m pip install -r .\code\requirements-foundry.txt
+$env:PYTHONPATH = (Resolve-Path .\code).Path
 ```
 
-Als je Windows command prompt gebruikt:
+Gebruik in bash `export PYTHONPATH="$PWD/code"`. Sla elk codefragment op als `sample.py` en voer `python sample.py` uit vanuit deze terminal.
 
-```
-set OPENAI_BASE_URL=https://<resource>.openai.azure.com/openai/v1/
-set OPENAI_API_KEY=<your-api-key>
-set MODEL=<your-phi-deployment-name>
-```
-
-Om Microsoft Entra ID te gebruiken in plaats van een API-sleutel met Microsoft Foundry, zie de [migratiehandleiding](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
-
-## Python voorbeeld
-
-### Installeer afhankelijkheden
-Installeer de OpenAI SDK met pip:
-
-```
-pip install openai
-```
-### Voer een basiscodevoorbeeld uit
-
-Dit voorbeeld toont een basale oproep naar de chat completion API. De oproep is synchroon.
+### Een basisverzoek indienen
 
 ```python
-import os
-from openai import OpenAI
+from foundry_client import create_model_client
 
-client = OpenAI(
-    base_url=os.environ["OPENAI_BASE_URL"],
-    api_key=os.environ["OPENAI_API_KEY"],
-)
-
+client, model = create_model_client()
 response = client.chat.completions.create(
+    model=model,
     messages=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "What is the capital of France?"},
     ],
-    model=os.environ["MODEL"],
-    temperature=1.,
+    temperature=1.0,
     max_tokens=1000,
-    top_p=1.
+    top_p=1.0,
 )
-
 print(response.choices[0].message.content)
+client.close()
 ```
 
-### Voer een meer-turn conversatie uit
-
-Dit voorbeeld toont een meer-turn conversatie met de chat completion API. Wanneer je het model gebruikt voor een chatapplicatie, moet je de geschiedenis van die conversatie beheren en de nieuwste berichten naar het model sturen.
+### Een gesprek voortzetten
 
 ```python
-import os
-from openai import OpenAI
+from foundry_client import create_model_client
 
-client = OpenAI(
-    base_url=os.environ["OPENAI_BASE_URL"],
-    api_key=os.environ["OPENAI_API_KEY"],
-)
-
+client, model = create_model_client()
 messages = [
     {"role": "system", "content": "You are a helpful assistant."},
     {"role": "user", "content": "What is the capital of France?"},
     {"role": "assistant", "content": "The capital of France is Paris."},
     {"role": "user", "content": "What about Spain?"},
 ]
-
-response = client.chat.completions.create(messages=messages, model=os.environ["MODEL"])
-
+response = client.chat.completions.create(model=model, messages=messages)
 print(response.choices[0].message.content)
+client.close()
 ```
 
-### Stream de output
-
-Voor een betere gebruikerservaring wil je de respons van het model streamen zodat het eerste token vroeg verschijnt en je niet hoeft te wachten op lange antwoorden.
+### Een antwoord streamen
 
 ```python
-import os
-from openai import OpenAI
+from foundry_client import create_model_client
 
-client = OpenAI(
-    base_url=os.environ["OPENAI_BASE_URL"],
-    api_key=os.environ["OPENAI_API_KEY"],
-)
-
+client, model = create_model_client()
 response = client.chat.completions.create(
+    model=model,
     stream=True,
-    messages=[
-        {"role": "system", "content": "You are a helpful assistant."},
-        {"role": "user", "content": "Give me 5 good reasons why I should exercise every day."},
-    ],
-    model=os.environ["MODEL"],
+    messages=[{"role": "user", "content": "Give me 5 good reasons why I should exercise every day."}],
 )
-
 for update in response:
     if update.choices:
         print(update.choices[0].delta.content or "", end="")
-
 client.close()
 ```
-## JavaScript 
 
-### Installeer afhankelijkheden
+## JavaScript en TypeScript
 
-Installeer Node.js, open vervolgens een terminal in je map en voer uit:
+Gebruik de geteste [TypeScript-clientfactory](../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) voor dezelfde providerselectie en verificatie. Voer in de [extensiemap](../../../../code/09.UpdateSamples/Aug/vscode/phiext/) het volgende uit:
 
+```powershell
+npm ci
+npm run compile-tests
 ```
-npm install openai
-```
 
-Voor elk van de onderstaande codefragmenten, kopieer de inhoud naar een bestand sample.mjs en voer uit met node sample.mjs.
-
-### Voer een basiscodevoorbeeld uit
-
-Dit voorbeeld toont een basale oproep naar de chat completion API.
+Sla dit JavaScript-voorbeeld in die map op als `sample.cjs` en voer `node sample.cjs` uit vanuit de terminal waarin je de omgevingsvariabelen hebt geconfigureerd:
 
 ```javascript
-import OpenAI from "openai";
+const { createModelClient } = require("./out/modelClient.js");
 
-const client = new OpenAI({
-  baseURL: process.env["OPENAI_BASE_URL"],
-  apiKey: process.env["OPENAI_API_KEY"],
-});
+async function main() {
+    const { client, model } = createModelClient();
+    const messages = [
+        { role: "system", content: "You are a helpful assistant." },
+        { role: "user", content: "What is the capital of France?" },
+    ];
+    const response = await client.chat.completions.create({ model, messages });
+    const answer = response.choices[0]?.message.content;
+    if (!answer) {
+        throw new Error("The model returned no answer.");
+    }
+    console.log(answer);
 
-const response = await client.chat.completions.create({
-  messages: [
-    { role: "system", content: "You are a helpful assistant." },
-    { role: "user", content: "What is the capital of France?" }
-  ],
-  model: process.env["MODEL"],
-  temperature: 1.,
-  max_tokens: 1000,
-  top_p: 1.
-});
-
-console.log(response.choices[0].message.content);
-```
-
-### Voer een meer-turn conversatie uit
-
-Dit voorbeeld toont een meer-turn conversatie met de chat completion API. Wanneer je het model gebruikt voor een chatapplicatie, moet je de geschiedenis van die conversatie beheren en de nieuwste berichten naar het model sturen.
-
-```javascript
-import OpenAI from "openai";
-
-const client = new OpenAI({
-  baseURL: process.env["OPENAI_BASE_URL"],
-  apiKey: process.env["OPENAI_API_KEY"],
-});
-
-const response = await client.chat.completions.create({
-  messages: [
-    { role: "system", content: "You are a helpful assistant." },
-    { role: "user", content: "What is the capital of France?" },
-    { role: "assistant", content: "The capital of France is Paris." },
-    { role: "user", content: "What about Spain?" },
-  ],
-  model: process.env["MODEL"],
-});
-
-for (const choice of response.choices) {
-  console.log(choice.message.content);
+    messages.push({ role: "assistant", content: answer });
+    messages.push({ role: "user", content: "What about Spain?" });
+    const stream = await client.chat.completions.create({ model, messages, stream: true });
+    for await (const chunk of stream) {
+        process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
+    }
 }
-```
 
-### Stream de output
-Voor een betere gebruikerservaring wil je de respons van het model streamen zodat het eerste token vroeg verschijnt en je niet hoeft te wachten op lange antwoorden.
-
-```javascript
-import OpenAI from "openai";
-
-const client = new OpenAI({
-  baseURL: process.env["OPENAI_BASE_URL"],
-  apiKey: process.env["OPENAI_API_KEY"],
+main().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
 });
-
-const stream = await client.chat.completions.create({
-  messages: [
-    { role: "system", content: "You are a helpful assistant." },
-    { role: "user", content: "Give me 5 good reasons why I should exercise every day." },
-  ],
-  model: process.env["MODEL"],
-  stream: true
-});
-
-for await (const chunk of stream) {
-  process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
-}
 ```
 
-## REST 
+De factory gebruikt de vastgepinde pakketten `openai` en `@azure/identity`. Buiten de VS Code-debugger laadt deze `.env` niet automatisch. Zie de [README van de extensie](../../code/09.UpdateSamples/Aug/vscode/phiext/README.md) om de volledige Copilot Chat-deelnemer uit te voeren.
 
-### Voer een basiscodevoorbeeld uit
+## REST
 
-Plak het volgende in een bash-shell. Microsoft Foundry leest de sleutel uit de `api-key` header; Foundry Local negeert die.
+Gebruik voor inferentie in de cloud standaard een kort geldig Entra-token. Voer in bash met de Azure CLI geïnstalleerd en aangemeld het volgende uit:
 
-```
-curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
+```bash
+TOKEN="$(az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv)"
+curl --fail-with-body "${FOUNDRY_ENDPOINT%/}/chat/completions" \
     -H "Content-Type: application/json" \
-    -H "api-key: $OPENAI_API_KEY" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            }
-        ],
-        "model": "'"$MODEL"'"
-    }'
-```
-### Voer een meer-turn conversatie uit
-
-Roep de chat completion API aan en geef de chatgeschiedenis door:
-
-```
-curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "api-key: $OPENAI_API_KEY" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            },
-            {
-                "role": "assistant",
-                "content": "The capital of France is Paris."
-            },
-            {
-                "role": "user",
-                "content": "What about Spain?"
-            }
-        ],
-        "model": "'"$MODEL"'"
-    }'
-```
-### Stream de output
-
-Dit is een voorbeeld van het aanroepen van het eindpunt en het streamen van de respons.
-
-```
-curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "api-key: $OPENAI_API_KEY" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "Give me 5 good reasons why I should exercise every day."
-            }
-        ],
-        "stream": true,
-        "model": "'"$MODEL"'"
-    }'
+    -H "Authorization: Bearer $TOKEN" \
+    -d "{\"model\":\"$FOUNDRY_MODEL_DEPLOYMENT\",\"messages\":[{\"role\":\"user\",\"content\":\"What is the capital of France?\"}]}"
+unset TOKEN
 ```
 
-### Vrijgaveverklaring
+Stuur voor een chat met meerdere beurten de gebruikers- en assistentberichten van het gesprek mee, zoals in het Python-voorbeeld. Voeg voor streaming `"stream": true` toe aan de JSON-body en gebruik `curl --no-buffer`.
 
-Bedenk dat je bij interactie met een model experimenteert met AI, dus inhoudelijke fouten mogelijk zijn.
+Vervang voor de expliciete terugval op een API-sleutel de bearer-header door `-H "api-key: $FOUNDRY_API_KEY"`. Druk geen tokens af en schakel shelltracering niet in. Gebruik voor lokale inferentie `FOUNDRY_LOCAL_ENDPOINT` en `FOUNDRY_LOCAL_MODEL` en laat de verificatieheader volledig weg.
 
-Als je Microsoft Foundry gebruikt, configureer dan de contentfilters van je implementatie om aan je eisen te voldoen.
+## Verantwoord gebruik en referenties
+
+Modeluitvoer kan onjuist zijn. Controleer gegenereerde inhoud en configureer de inhoudsfilters van de cloudimplementatie volgens je vereisten.
+
+- [Huidige migratiepatronen voor de OpenAI SDK](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
+- [Eindpunt, versiebeheer, tokenbereik en RBAC](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle).
+- [Azure CLI-opdracht voor tokens](https://learn.microsoft.com/cli/azure/account#az-account-get-access-token).
+- [Foundry Local-opdrachten](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli).
 
 ---
 

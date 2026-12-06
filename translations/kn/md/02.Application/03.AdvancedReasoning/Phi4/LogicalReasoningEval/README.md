@@ -7,7 +7,7 @@
 | **ಉಕ್ತ** | ವಾಸ್ತವಗಳು ಮತ್ತು ನಿಯಮಗಳನ್ನು ನೀಡಿದಾಗ, ಏಕವಾಕ್ಯವು ಸತ್ಯ ಅಥವಾ ಸುಳ್ಳಾಗಿದೆಯೇ? | [PARARULE-Plus](https://huggingface.co/datasets/qbao775/PARARULE-Plus), ಆಳ 2-5 (MIT) |
 | **ಅನುಪಾತಾತ್ಮಕ** | ವಾಸ್ತವಗಳು, ನಿಯಮಗಳು ಮತ್ತು ಅನುಸರಿಸದ ಒಂದು ವೀಕ್ಷಣೆಯನ್ನು ನೀಡಿದಾಗ, ಯಾವಏಕ ಒಂದು ಕಾಣಿಸದ ವಾಸ್ತವ ಅದಕ್ಕೆ ವಿವರಣೆ ನೀಡುತ್ತದೆ? | [AbductionRules](https://github.com/Strong-AI-Lab/AbductionRules), *ಸರಳ* ವಿಭಾಜನೆ (MIT) |
 
-ಮೌಲ್ಯಮಾಪನ ಕೋಡ್ ಯಾವುದೇ **OpenAI-ಅನುಕೂಲಿತ ಅಂತ್ಯಬಿಂಧುವಿಗೆ** ಮೌಖಿಕವಾಗಿ ಮಾತನಾಡುತ್ತದೆ, ಆದಕಾರಣ ಅದು ಬದಲಾವಣೆಗಳಿಲ್ಲದೆ [Foundry Local](https://github.com/microsoft/Foundry-Local), Ollama, vLLM, GitHub ಮಾದರಿಗಳು ಅಥವಾ Microsoft Foundry ನಿಯೋಜನೆಯೊಂದಿಗೆ ಚಲಿಸುತ್ತದೆ.
+ಮೌಲ್ಯಮಾಪನ ಕೋಡ್ ಯಾವುದೇ **OpenAI-ಹೊಂದಾಣಿಕೆಯ ಎಂಡ್‌ಪಾಯಿಂಟ್** ಜೊತೆಗೆ ಸಂವಹನ ನಡೆಸುತ್ತದೆ; ಆದ್ದರಿಂದ ಅದು [Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli), Ollama, vLLM ಅಥವಾ Microsoft Foundry ನಿಯೋಜನೆಯ ವಿರುದ್ಧ ಬದಲಾವಣೆಯಿಲ್ಲದೆ ರನ್ ಆಗುತ್ತದೆ.
 
 ## ಕಡತಗಳು
 
@@ -18,6 +18,8 @@
 | [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) | `openai`, `pandas` |
 
 ## ತ್ವರಿತ ಆರಂಭ
+
+ರೆಪೊಸಿಟರಿಯ ಅಧಿಕೃತ ಮೂಲ ಫೋಲ್ಡರ್ `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval` ನಿಂದ ತ್ವರಿತ ಪ್ರಾರಂಭವನ್ನು ರನ್ ಮಾಡಿ. ಅದರಲ್ಲಿ `reasoning_eval.py` ಮತ್ತು `requirements.txt` ಇವೆ. ಆ ಫೋಲ್ಡರ್ ಅನ್ನು ಸ್ಥಳೀಕರಿಸಿದ ನೋಟ್‌ಬುಕ್ ಕರ್ನಲ್‌ನ ಕಾರ್ಯ ಡೈರೆಕ್ಟರಿಯಾಗಿ ಬಳಸಿ.
 
 ```bash
 pip install -r requirements.txt

@@ -69,7 +69,7 @@ Ikuti langkah-langkah ini untuk memulai menggunakan sumber daya ini:
 
 - Inferensi Phi di lingkungan berbeda
     -  [Hugging face](./md/01.Introduction/02/01.HF.md)
-    -  [Model GitHub (dihentikan)](./md/01.Introduction/02/02.GitHubModel.md)
+    -  [Phi dengan OpenAI SDK dan Microsoft Foundry](./md/01.Introduction/02/02.GitHubModel.md)
     -  [Katalog Model Microsoft Foundry](./md/01.Introduction/02/03.AzureAIFoundry.md)
     -  [Ollama](./md/01.Introduction/02/04.Ollama.md)
     -  [AI Toolkit VSCode (AITK)](./md/01.Introduction/02/05.AITK.md)
@@ -131,14 +131,14 @@ Ikuti langkah-langkah ini untuk memulai menggunakan sumber daya ini:
       - [📓] [Hasilkan kode proyek menggunakan Phi-4-multimodal](./md/02.Application/02.Code/Phi4/GenProjectCode/README.md)
     - Contoh Phi-3 / 3.5
       - [Bangun GitHub Copilot Chat Visual Studio Code Anda sendiri dengan Keluarga Microsoft Phi-3](./md/02.Application/02.Code/Phi3/VSCodeExt/README.md)
-      - [Buat Agen GitHub Chat Copilot Visual Studio Code Anda sendiri dengan Phi-3.5 oleh Model GitHub (dihentikan)](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
+      - [Membuat agen Visual Studio Code Copilot Chat dengan Phi dan Microsoft Foundry](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
 
   - Contoh Penalaran Lanjutan
     - Contoh Phi-4
       - [📓] [Contoh penalaran Phi-4-mini atau Phi-4](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/README.md)
       - [📓] [Fine-tuning Phi-4-mini-reasoning dengan Microsoft Olive](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/olive_ft_phi_4_reasoning_with_medicaldata.ipynb)
       - [📓] [Fine-tuning Phi-4-mini-reasoning dengan Apple MLX](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/mlx_ft_phi_4_reasoning_with_medicaldata.ipynb)
-      - [📓] [Phi-4-mini-reasoning dengan OpenAI SDK (dulu GitHub Models)](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
+      - [📓] [Phi-4-mini-reasoning dengan OpenAI SDK dan Microsoft Foundry](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
       - [📓] [Phi-4-mini-reasoning dengan Microsoft Foundry Models](./md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb)
       - [📓] [Evaluasi penalaran deduktif dan abduktif dengan Phi-4-mini-reasoning](./md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md)
   - Demo
@@ -225,6 +225,8 @@ Ikuti langkah-langkah ini untuk memulai menggunakan sumber daya ini:
 
 ## Menggunakan Model Phi
 
+<a id="phi-on-microsoft-foundry" name="phi-on-microsoft-foundry"></a>
+
 ### Phi di Microsoft Foundry
 
 Anda dapat belajar cara menggunakan Microsoft Phi dan cara membangun solusi End-to-End pada berbagai perangkat keras Anda. Untuk mencoba Phi sendiri, mulai dengan bermain-main dengan model dan menyesuaikan Phi untuk skenario Anda menggunakan [Katalog Model Azure AI Microsoft Foundry](https://aka.ms/phi3-azure-ai) Anda dapat belajar lebih lanjut di Memulai dengan [Microsoft Foundry](/md/02.QuickStart/AzureAIFoundry_QuickStart.md)
@@ -232,9 +234,9 @@ Anda dapat belajar cara menggunakan Microsoft Phi dan cara membangun solusi End-
 **Playground**
 Setiap model memiliki playground khusus untuk menguji model [Azure AI Playground](https://aka.ms/try-phi3).
 
-### Phi di GitHub Models (dihentikan)
+### Phi dengan OpenAI SDK
 
-GitHub Models telah [dihentikan pada 30 Juli 2026](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/). Untuk mencoba model Phi, gunakan [Microsoft Foundry](#phi-on-microsoft-foundry) atau jalankan di perangkat Anda sendiri dengan [Foundry Local](./md/01.Introduction/02/07.FoundryLocal.md). Quickstart GitHub Models yang lama [sudah diperbarui](/md/02.QuickStart/GitHubModel_QuickStart.md) untuk menggunakan OpenAI SDK dengan endpoint ini.
+Contoh-contoh ini sebelumnya menggunakan GitHub Models, yang dihentikan pada Juli 2026. Gunakan [panduan mulai cepat OpenAI SDK](/md/02.QuickStart/GitHubModel_QuickStart.md) dengan [Microsoft Foundry](#phi-on-microsoft-foundry) atau [Foundry Local](md/01.Introduction/02/07.FoundryLocal.md). [Panduan penyiapan bersama](code/README-foundry.md) mencakup autentikasi Entra ID dan konfigurasi lokal.
 
 ### Phi di Hugging Face
 

@@ -69,7 +69,7 @@ Ikuti langkah ini untuk mula menggunakan sumber berikut:
 
 - Inferens Phi dalam persekitaran berbeza
     -  [Hugging face](./md/01.Introduction/02/01.HF.md)
-    -  [Model GitHub (bersara)](./md/01.Introduction/02/02.GitHubModel.md)
+    -  [Phi dengan OpenAI SDK dan Microsoft Foundry](./md/01.Introduction/02/02.GitHubModel.md)
     -  [Katalog Model Microsoft Foundry](./md/01.Introduction/02/03.AzureAIFoundry.md)
     -  [Ollama](./md/01.Introduction/02/04.Ollama.md)
     -  [AI Toolkit VSCode (AITK)](./md/01.Introduction/02/05.AITK.md)
@@ -131,14 +131,14 @@ Ikuti langkah ini untuk mula menggunakan sumber berikut:
       - [📓] [Jana kod projek menggunakan Phi-4-multimodal](./md/02.Application/02.Code/Phi4/GenProjectCode/README.md)
     - Contoh Phi-3 / 3.5
       - [Bina Chat GitHub Copilot Visual Studio Code anda sendiri dengan Keluarga Microsoft Phi-3](./md/02.Application/02.Code/Phi3/VSCodeExt/README.md)
-      - [Cipta Ejen Chat Copilot Visual Studio Code anda sendiri dengan Phi-3.5 oleh Model GitHub (bersara)](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
+      - [Cipta ejen Visual Studio Code Copilot Chat dengan Phi dan Microsoft Foundry](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
 
   - Contoh Penalaran Lanjutan
     - Contoh Phi-4 
       - [📓] [Contoh penalaran Phi-4-mini atau Phi-4](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/README.md)
       - [📓] [Melakukan Penalaan Halus Phi-4-mini-penalaran dengan Microsoft Olive](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/olive_ft_phi_4_reasoning_with_medicaldata.ipynb)
       - [📓] [Melakukan Penalaan Halus Phi-4-mini-penalaran dengan Apple MLX](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/mlx_ft_phi_4_reasoning_with_medicaldata.ipynb)
-      - [📓] [Phi-4-mini-penalaran dengan SDK OpenAI (dahulu GitHub Models)](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
+      - [📓] [Phi-4-mini-reasoning dengan OpenAI SDK dan Microsoft Foundry](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
       - [📓] [Phi-4-mini-penalaran dengan Microsoft Foundry Models](./md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb)
       - [📓] [Menilai penalaran deduktif dan abductive dengan Phi-4-mini-penalaran](./md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md)
   - Tunjukkan
@@ -225,6 +225,8 @@ Ikuti langkah ini untuk mula menggunakan sumber berikut:
 
 ## Menggunakan Model Phi
 
+<a id="phi-on-microsoft-foundry" name="phi-on-microsoft-foundry"></a>
+
 ### Phi pada Microsoft Foundry
 
 Anda boleh belajar cara menggunakan Microsoft Phi dan bagaimana membina penyelesaian E2E pada peranti perkakasan anda yang berlainan. Untuk mengalami Phi sendiri, mulakan dengan bermain dengan model dan menyesuaikan Phi untuk senario anda menggunakan [Microsoft Foundry Azure AI Model Catalog](https://aka.ms/phi3-azure-ai) anda boleh belajar lebih lanjut di Memulakan dengan [Microsoft Foundry](/md/02.QuickStart/AzureAIFoundry_QuickStart.md)
@@ -232,9 +234,9 @@ Anda boleh belajar cara menggunakan Microsoft Phi dan bagaimana membina penyeles
 **Tempat Bermain**
 Setiap model mempunyai tempat bermain khusus untuk menguji model [Azure AI Playground](https://aka.ms/try-phi3).
 
-### Phi pada GitHub Models (telah diberhentikan)
+### Phi dengan OpenAI SDK
 
-GitHub Models telah [diberhentikan pada 30 Julai 2026](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/). Untuk mencuba model Phi, gunakan [Microsoft Foundry](#phi-on-microsoft-foundry) atau jalankan pada peranti anda sendiri dengan [Foundry Local](./md/01.Introduction/02/07.FoundryLocal.md). GitHub Models [panduan permulaan pantas](/md/02.QuickStart/GitHubModel_QuickStart.md) yang dahulu telah dikemas kini untuk menggunakan SDK OpenAI dengan titik akhir ini.
+Sampel ini sebelum ini menggunakan GitHub Models, yang telah ditamatkan pada Julai 2026. Gunakan [panduan mula pantas OpenAI SDK](/md/02.QuickStart/GitHubModel_QuickStart.md) dengan [Microsoft Foundry](#phi-on-microsoft-foundry) atau [Foundry Local](md/01.Introduction/02/07.FoundryLocal.md). [Panduan persediaan bersama](code/README-foundry.md) merangkumi pengesahan Entra ID dan konfigurasi setempat.
 
 ### Phi pada Hugging Face
 

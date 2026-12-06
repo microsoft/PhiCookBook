@@ -7,7 +7,7 @@
 | **ហេតុផលបន្សំ** | គិតពីការពិត និងច្បាប់ តើប្រកាសមួយជាត្រឹមត្រូវឬមិនត្រឹមត្រូវ? | [PARARULE-Plus](https://huggingface.co/datasets/qbao775/PARARULE-Plus), ជម្រៅ 2-5 (MIT) |
 | **ហេតុផលបញ្ចេញ** | ផ្តល់ការពិត ច្បាប់ និងការសង្កេតមួយដែលមិនបណ្តាលមក តើការពិតតែមួយណាមួយដែលខ្វះបកស្រាយបាន? | [AbductionRules](https://github.com/Strong-AI-Lab/AbductionRules), *Simple* ផ្នែកចែក (MIT) |
 
-កូដវាយតម្លៃអាចបញ្ជូនទៅកាន់ **ចំណុចចប់ OpenAI-compatible** ទាំងអស់ ដូច្នេះវាដំណើរការដោយគ្មានការផ្លាស់ប្តូរជាមួយ [Foundry Local](https://github.com/microsoft/Foundry-Local), Ollama, vLLM, GitHub Models ឬការតំឡើង Microsoft Foundry។
+កូដវាយតម្លៃទាក់ទងជាមួយ **ចំណុចចុងណាមួយដែលត្រូវគ្នាជាមួយ OpenAI** ដូច្នេះវាអាចដំណើរការដោយមិនបាច់កែប្រែជាមួយ [Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli), Ollama, vLLM ឬការដាក់ពង្រាយ Microsoft Foundry។
 
 ## ឯកសារ
 
@@ -18,6 +18,8 @@
 | [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) | `openai`, `pandas` |
 
 ## ចាប់ផ្ដើមរហ័ស
+
+ដំណើរការការចាប់ផ្តើមរហ័សពីថតកូដប្រភពស្តង់ដាររបស់ឃ្លាំងកូដ `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval`។ ថតនេះមាន `reasoning_eval.py` និង `requirements.txt`។ ប្រើថតនោះជាថតធ្វើការរបស់ kernel សម្រាប់ notebook ដែលបានបកប្រែ។
 
 ```bash
 pip install -r requirements.txt

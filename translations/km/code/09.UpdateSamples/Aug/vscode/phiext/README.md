@@ -1,74 +1,62 @@
-# phiext README
+# ជំនួយការ Phi សម្រាប់សរសេរកូដក្នុង Visual Studio Code
 
-នេះគឺជាឯកសារ README សម្រាប់ផ្នែកបន្ថែម "phiext" របស់អ្នក។ បន្ទាប់ពីបានសរសេរពិពណ៌នាសង្ខេបមួយ យើងសូមផ្តល់អនុសាសន៍ឱ្យបញ្ចូលផ្នែកដូចខាងក្រោម។
+បង្កើតអ្នកចូលរួម Copilot Chat ដែលបង្កើតកូដពីអត្ថបទ ឬរូបភាពគំនូសតាង។ Microsoft Foundry Models ជាអ្នកផ្តល់សេវាលំនាំដើម ហើយ Microsoft Foundry Local ជាអ្នកផ្តល់សេវាស្រេចចិត្តនៅលើឧបករណ៍។
 
-## Features
+គំរូនេះធ្លាប់ប្រើ GitHub Models ដែលត្រូវបានបញ្ឈប់នៅខែកក្កដា ឆ្នាំ 2026។
 
-ពិពណ៌នាពិសេសនៃផ្នែកបន្ថែមរបស់អ្នក រួមទាំងរូបភាពបង្ហាញអំពីការប្រើផ្នែកបន្ថែមរបស់អ្នក។ ផ្លូវរូបភាពអាស្រ័យលើឯកសារ README នេះ។
+## តម្រូវការជាមុន
 
-ឧទាហរណ៍ ប្រសិនបើមានថតរូបនៅក្រោមទីតាំងគម្រោងផ្នែកបន្ថែមរបស់អ្នក៖
+ដំឡើង Node.js 22 LTS, npm និង Visual Studio Code 1.102 ឬកំណែថ្មីជាងនេះ ដោយមានសិទ្ធិចូលប្រើ GitHub Copilot Chat។ SDK ដែលបានកំណត់កំណែត្រូវការ Node.js 22 រួមទាំងនៅក្នុងម៉ាស៊ីនដំណើរការផ្នែកបន្ថែមផងដែរ។ ពាក្យបញ្ជា `/help` ប្រើម៉ូដែល Copilot ចំណែកពាក្យបញ្ជា `/gen` និង `/image` ប្រើអ្នកផ្តល់សេវា Foundry ដែលអ្នកបានជ្រើស។
 
-\!\[feature X\]\(images/feature-x.png\)
+សម្រាប់ការដំណើរការម៉ូដែលលើពពក អ្នកត្រូវមានការជាវ Azure, ធនធាន និងគម្រោង Foundry, ការដាក់ពង្រាយម៉ូដែលអត្ថបទ និងម៉ូដែលចក្ខុវិស័យដែលត្រូវគ្នា, Azure CLI និងសិទ្ធិចូលប្រើ **Cognitive Services OpenAI User** លើធនធាន។ អនុវត្តតាម [ការដំឡើង Foundry រួម](../../../../README-foundry.md) សម្រាប់ការណែនាំអំពីការដាក់ពង្រាយ, RBAC, ការផ្ទៀងផ្ទាត់ Entra ID, ការផ្គូផ្គងម៉ូដែល, ការដំឡើងក្នុងម៉ាស៊ីន, ផ្នែករឹង និង Codespaces។
 
-> Tip: វិធីសាស្ត្រពេញនិយមជាច្រើន ប្រើចលនាដ៏រហ័សរហួន។ នេះគឺជាវិធីល្អក្នុងការបង្ហាញផ្នែកបន្ថែមរបស់អ្នក! យើងសូមណែនាំចលនាដែលខ្លី មានផែនការបញ្ចាក់ និងងាយស្រួលតាមដាន។
+## កំណត់រចនាសម្ព័ន្ធ និងដំណើរការ
 
-## Requirements
+1. នៅក្នុងស្ថានីយ សូមបើកថតនេះពីច្បាប់ចម្លងឃ្លាំងកូដរបស់អ្នក៖
 
-ប្រសិនបើអ្នកមានតម្រូវការឬការពឹងផ្អែកណាមួយ សូមបន្ថែមផ្នែកពិពណ៌នាពីកត្តានោះៗ និងរបៀបដំឡើង និងកំណត់រចនាសម្ព័ន្ធ។
+   ```powershell
+   cd .\code\09.UpdateSamples\Aug\vscode\phiext
+   npm ci
+   Copy-Item .env.sample .env
+   ```
 
-## Extension Settings
+2. កែសម្រួល `.env` ដោយបញ្ចូលចំណុចចុងធនធាន និងឈ្មោះការដាក់ពង្រាយរបស់អ្នក។ រក្សា `MODEL_PROVIDER=foundry` និង `FOUNDRY_AUTH=entra`។ ចូលដោយប្រើ `az login` ក្នុងបរិស្ថាននេះ។ កម្មវិធីបំបាត់កំហុសអាន `.env`; សោមិនត្រូវបានរក្សាទុកក្នុងការកំណត់ VS Code ទេ។ ចំណុចចុង v1 មិនត្រូវការការកំណត់កំណែ API ដែលមានកាលបរិច្ឆេទទេ។
+3. បើកថតនេះក្នុង VS Code។ ដំណើរការ `npm run compile` រួចចុច **F5** ដើម្បីបើក Extension Development Host។
+4. នៅក្នុងបង្អួចថ្មី បើក Copilot Chat ហើយសាកល្បង `@phicoding /help`, `@phicoding /gen Write a Python sorting function` និង `@phicoding /image https://YOUR-HOST/chart.png`។ ប្រើ URL រូបភាព PNG ឬ JPG ដែលអាចចូលប្រើបាន និងមានទិន្នន័យគំរូដែលមិនរសើប។
 
-បញ្ចូល ប្រសិនបើផ្នែកបន្ថែមរបស់អ្នកបន្ថែមការកំណត់ VS Code តាមរយៈចំណុចផ្នែកបន្ថែម `contributes.configuration` ។
+សម្រាប់ការផ្ទៀងផ្ទាត់ដោយសោ តែនៅពេលចាំបាច់ប៉ុណ្ណោះ ត្រូវកំណត់ `FOUNDRY_AUTH=api-key` និង `FOUNDRY_API_KEY` ឱ្យច្បាស់លាស់ក្នុង `.env` ដែលត្រូវបានមិនអើពើដោយ Git។ កុំ commit ឯកសារនេះជាដាច់ខាត។
 
-ឧទាហរណ៍៖
+## ប្រើ Foundry Local
 
-ផ្នែកបន្ថែមនេះបន្ថែមការកំណត់ដូចខាងក្រោម៖
+ដំឡើង CLI និងពិនិត្យបញ្ជីម៉ូដែលតាមការពិពណ៌នាក្នុង [ការដំឡើងក្នុងម៉ាស៊ីន](../../../../README-foundry.md#set-up-local-inference)។ ដំណើរការ `foundry server start`, `foundry model load phi-4-mini`, `foundry server status` និង `foundry model list --loaded --verbose`។ ធ្វើបច្ចុប្បន្នភាព `.env`៖
 
-* `myExtension.enable`: បើក/បិទផ្នែកបន្ថែមនេះ។
-* `myExtension.thing`: កំណត់ទៅជា `blah` ដើម្បីធ្វើអ្វីមួយ។
+```dotenv
+MODEL_PROVIDER=foundry-local
+FOUNDRY_LOCAL_ENDPOINT=http://127.0.0.1:PORT/v1/
+FOUNDRY_LOCAL_MODEL=YOUR-LOADED-MODEL-ID
+```
 
-## Known Issues
+ជំនួស `PORT` និងលេខសម្គាល់ម៉ូដែលដោយលទ្ធផលពី CLI រួចចាប់ផ្តើម Extension Development Host ឡើងវិញ។ Phi-4-mini គាំទ្រតែអត្ថបទប៉ុណ្ណោះ។ សម្រាប់ `/image` សូមផ្ទុកម៉ូដែលដែលលទ្ធផល `foundry model info` របស់វាបញ្ជាក់ថាគាំទ្រចក្ខុវិស័យ ឧទាហរណ៍ `qwen3.5-9b` នៅកន្លែងដែលមាន ហើយកំណត់ `FOUNDRY_LOCAL_VISION_MODEL` ជាលេខសម្គាល់ពេញលេញរបស់ម៉ូដែលដែលបានផ្ទុក។ ប្រសិនបើគ្មានវា ពាក្យបញ្ជានឹងរាយការណ៍ថាខ្វះការកំណត់រចនាសម្ព័ន្ធ ជំនួសឱ្យការផ្ញើរូបភាពទៅម៉ូដែលអត្ថបទ ឬពពក។
 
-ការបង្ហាញបញ្ហาที่បានគេស្គាល់អាចជួយកាត់បន្ថយការចាប់ផ្ដើមបញ្ហាស្ទួនពីអ្នកប្រើដែលទាក់ទងទៅផ្នែកបន្ថែមរបស់អ្នក។
+## ពិនិត្យគំរូ
 
-## Release Notes
+```powershell
+npm run test:unit
+npm run lint
+npm run package
+```
 
-អ្នកប្រើប្រាស់ស្រឡាញ់កំណត់ចំណាំផ្សាយចេញពេលអ្នកធ្វើបច្ចុប្បន្នភាពផ្នែកបន្ថែមរបស់អ្នក។
+ការធ្វើតេស្តឯកតាសាកល្បងរោងចក្របង្កើតម៉ាស៊ីនភ្ញៀវ និងឧបករណ៍ដោះស្រាយពាក្យបញ្ជាទាំងបី ដោយប្រើចំណុចចុង HTTP ក្នុងម៉ាស៊ីនក្លែងក្លាយ និង API VS Code ក្លែងក្លាយ។ ការធ្វើតេស្តទាំងនេះមិនមែនជាភស្តុតាងនៃការដំណើរការម៉ូដែលពិត ឬសម័យ Copilot ពិតទេ។ ដំណើរការពាក្យបញ្ជាទាំងបីខាងលើដោយផ្ទាល់ជាមួយការដាក់ពង្រាយ និងម៉ូដែលក្នុងម៉ាស៊ីនរបស់អ្នក ដើម្បីពិនិត្យលទ្ធផលដែលបានបង្កើត។ `/gen` និង `/image` ត្រឡប់កូដ ប៉ុន្តែមិនប្រតិបត្តិអនុគមន៍ដែលបានបង្កើតទេ។
 
-### 1.0.0
+[ត្រូវការរូបថតអេក្រង់៖ ការកំណត់រចនាសម្ព័ន្ធ Foundry ដែលផ្ទៀងផ្ទាត់ដោយ Entra និងលទ្ធផល /gen។]
 
-ចេញផ្សាយដំបូងនៃ ...
+[ត្រូវការរូបថតអេក្រង់៖ ការកំណត់រចនាសម្ព័ន្ធម៉ូដែលចក្ខុវិស័យ Foundry Local និងលទ្ធផល /image។]
 
-### 1.0.1
+## ការអនុវត្ត និងឯកសារយោង
 
-ជួសជុលបញ្ហា #។
+[extension.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/extension.ts) រក្សាទុកពាក្យបញ្ជា និងប្រអប់បញ្ចូល។ [modelClient.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) ប្រមូលផ្តុំការជ្រើសរើសអ្នកផ្តល់សេវា ព័ត៌មានសម្គាល់ និងឈ្មោះម៉ូដែលនៅកន្លែងតែមួយ។ ការកំណត់ថូខិនចាស់ត្រូវបានដកចេញហើយ។
 
-### 1.1.0
-
-បានបន្ថែមលក្ខណៈពិសេស X, Y, និង Z។
-
----
-
-## Following extension guidelines
-
-ធានាថាអ្នកបានអានតាមតម្រូវការផ្នែកបន្ថែមហើយបានអនុវត្តអនុប្បរមាប្រព័ន្ធល្អៗក្នុងការបង្កើតផ្នែកបន្ថែមរបស់អ្នក។
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-អ្នកអាចសរសេរ README របស់អ្នកដោយប្រើ Visual Studio Code។ ខាងក្រោមជាប៊ូតុង shortcuts គ្រប់គ្រងកែសម្រួលដែលមានប្រយោជន៏៖
-
-* បែងចែកកម្មវិធីកែសម្រួល (`Cmd+\` នៅលើ macOS ឬ `Ctrl+\` នៅលើ Windows និង Linux)។
-* បិទបង្ហាញមើលមុន (`Shift+Cmd+V` នៅលើ macOS ឬ `Shift+Ctrl+V` នៅលើ Windows និង Linux)។
-* ចុច `Ctrl+Space` (Windows, Linux, macOS) ដើម្បីមើលបញ្ជី snippets Markdown។
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**រីករាយ!**
+សូមមើល [មគ្គុទ្ទេសក៍ផ្ទេរទៅ OpenAI SDK](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration), [ឯកសារយោងការផ្ទៀងផ្ទាត់ v1](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle), [ឯកសារយោង Foundry Local CLI](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli) និង [VS Code Chat API](https://code.visualstudio.com/api/extension-guides/chat)។
 
 ---
 

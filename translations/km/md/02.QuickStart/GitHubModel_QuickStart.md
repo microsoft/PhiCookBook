@@ -1,307 +1,148 @@
-## ម៉ូដែល GitHub (បានដកចេញ) - Phi Quickstart ជាមួយ OpenAI SDK
+# ការចាប់ផ្តើមរហ័ស Phi ជាមួយ Microsoft Foundry និង OpenAI SDK
 
-> [!IMPORTANT]
-> **ម៉ូដែល GitHub ត្រូវបានដកចេញនៅថ្ងៃទី ៣០ ខែកក្កដា ២០២៦** ([GitHub changelog](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/))។ ទីលានលេង កាតាឡុកម៉ូដែល និង API សំណូមពរមិនអាចប្រើបានទៀត, ដូច្នេះចំណុចបញ្ចប់ `https://models.inference.ai.azure.com` និង `https://models.github.ai/inference` ជា​ចាស់​មិនដំណើរការ​ទៀត។ SDK Azure AI Inference beta (`azure-ai-inference`) ដែលជាម៉ូឌែលចាស់នៃ​ទំព័រនេះក៏បាន [ដកចេញនៅថ្ងៃទី ២៦ ខែសីហា ២០២៦](https://learn.microsoft.com/azure/foundry-classic/foundry-models/supported-languages) ផងដែរ។
->
-> ឧទាហរណ៍ខាងក្រោមឥឡូវនេះប្រើ [OpenAI SDK](https://github.com/openai/openai-python) ជាមួយចំណុចបញ្ចប់ត្រូវនឹង OpenAI។ អ្នកអាចប្រើ:
-> - **Microsoft Foundry** (ពពក, តម្រូវឲ្យមានការជាវ Azure): ដាក់ពង្រីកម៉ូដែល Phi ហើយប្រើ `https://<resource>.openai.azure.com/openai/v1/`។ មើល [ការចាប់ផ្តើមជាមួយ Microsoft Foundry](./AzureAIFoundry_QuickStart.md) និង [ផ្ទេរពី Azure AI Inference SDK ទៅ OpenAI SDK](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration)។
-> - **Foundry Local** (រត់លើឧបករណ៍ផ្ទាល់ខ្លួនអ្នក, មិនតម្រូវជាវ Azure): មើល [Phi នៅក្នុង Foundry Local](../01.Introduction/02/07.FoundryLocal.md)។
+ផ្ញើសំណើជជែកមូលដ្ឋាន ច្រើនវេន និងបែបផ្សាយលទ្ធផលជាបន្តបន្ទាប់ជាមួយ Microsoft Foundry Models ឬប្រើ Microsoft Foundry Local លើឧបករណ៍របស់អ្នក។
 
-## ការតម្លើង
+គំរូទាំងនេះធ្លាប់ប្រើ GitHub Models ដែលត្រូវបានបញ្ឈប់នៅខែកក្កដា ឆ្នាំ 2026។
 
-ឧទាហរណ៍ទាំងនេះអានបីអថេរបរិស្ថាន៖
+## ដំឡើងអ្នកផ្តល់សេវា
 
-| អថេរ | Microsoft Foundry | Foundry Local |
-| --- | --- | --- |
-| `OPENAI_BASE_URL` | `https://<resource>.openai.azure.com/openai/v1/` | `http://localhost:<port>/v1` (ទទួលបានច្រកពី `foundry server status`) |
-| `OPENAI_API_KEY` | កូនសោ API របស់ធនធាន Foundry របស់អ្នក | តម្លៃណាមួយដែលមិនទទេ, ដូចជា `none` |
-| `MODEL` | ឈ្មោះដាក់ពង្រីករបស់អ្នក, ដូចជា ពង្រីកមួយរបស់ `Phi-4-mini-instruct` | អត្តសញ្ញាណម៉ូដែលដែលបង្ហាញដោយ `foundry model list --loaded --verbose`, បន្ទាប់ពីអ្នកចាប់ផ្តើមម៉ូដែលមួយដូចជា `foundry run phi-4-mini` |
+បំពេញ [ការដំឡើង Foundry រួម](../../code/README-foundry.md) ជាមុន។ វាគ្របដណ្តប់លើតម្រូវការជាមុនសម្រាប់ការជាវ និងគម្រោង Azure ការដាក់ពង្រាយ RBAC **Cognitive Services OpenAI User**, `az login`, ការដំឡើងក្នុងម៉ាស៊ីន និងផ្នែករឹង។ កំណត់ `MODEL_PROVIDER`, `FOUNDRY_ENDPOINT` និងអថេរការដាក់ពង្រាយក្នុងបរិស្ថានដំណើរការមុនពេលចាប់ផ្តើមឧទាហរណ៍។
 
-ប្រសិនបើអ្នកប្រើ bash:
-```
-export OPENAI_BASE_URL="https://<resource>.openai.azure.com/openai/v1/"
-export OPENAI_API_KEY="<your-api-key>"
-export MODEL="<your-phi-deployment-name>"
-```
-ប្រសិនបើអ្នកនៅលើ powershell:
+ប្រើចំណុចចុងធនធាន `/openai/v1/` សម្រាប់ការដំណើរការម៉ូដែលលើពពក។ កំណែ API នេះជាផ្នែកមួយនៃ URL; កុំបន្ថែមប៉ារ៉ាម៉ែត្រសំណួរ `api-version` ដែលមានកាលបរិច្ឆេទ។ សម្រាប់ការដំណើរការក្នុងម៉ាស៊ីន ចម្លងចំណុចចុង `/v1/` សាធារណៈ និងលេខសម្គាល់ពេញលេញរបស់ម៉ូដែលដែលបានផ្ទុកពី CLI។
 
-```
-$Env:OPENAI_BASE_URL="https://<resource>.openai.azure.com/openai/v1/"
-$Env:OPENAI_API_KEY="<your-api-key>"
-$Env:MODEL="<your-phi-deployment-name>"
+## Python
+
+ពីថតឫសនៃឃ្លាំងកូដ ដំឡើងកញ្ចប់ដែលបានកំណត់កំណែ និងធ្វើឱ្យអាចនាំចូលកម្មវិធីជំនួយរួមបាន៖
+
+```powershell
+python -m pip install -r .\code\requirements-foundry.txt
+$env:PYTHONPATH = (Resolve-Path .\code).Path
 ```
 
-ប្រសិនបើអ្នកប្រើ Windows command prompt:
+ក្នុង bash សូមប្រើ `export PYTHONPATH="$PWD/code"`។ រក្សាទុកកូដនីមួយៗជា `sample.py` ហើយដំណើរការ `python sample.py` ពីស្ថានីយនេះ។
 
-```
-set OPENAI_BASE_URL=https://<resource>.openai.azure.com/openai/v1/
-set OPENAI_API_KEY=<your-api-key>
-set MODEL=<your-phi-deployment-name>
-```
-
-ដើម្បីប្រើ Microsoft Entra ID ជំនួសកូនសោ API ជាមួយ Microsoft Foundry, មើល [មាគ៌ាដំណើរការ](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration)។
-
-## ឧទាហរណ៍ Python
-
-### តំឡើងការទាមទារ
-តំឡើង OpenAI SDK ដោយប្រើ pip:
-
-```
-pip install openai
-```
-### ប្រតិបត្តិឧទាហរណ៍កូដមូលដ្ឋាន
-
-ឧទាហរណ៍នេះបង្ហាញពីការហៅមូលដ្ឋានទៅ API សម្រាប់បញ្ចប់ជជែក។ ការហៅគឺជា synchronous។
+### ផ្ញើសំណើមូលដ្ឋាន
 
 ```python
-import os
-from openai import OpenAI
+from foundry_client import create_model_client
 
-client = OpenAI(
-    base_url=os.environ["OPENAI_BASE_URL"],
-    api_key=os.environ["OPENAI_API_KEY"],
-)
-
+client, model = create_model_client()
 response = client.chat.completions.create(
+    model=model,
     messages=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "What is the capital of France?"},
     ],
-    model=os.environ["MODEL"],
-    temperature=1.,
+    temperature=1.0,
     max_tokens=1000,
-    top_p=1.
+    top_p=1.0,
 )
-
 print(response.choices[0].message.content)
+client.close()
 ```
 
-### ប្រតិបត្តិការជជែក ពហុជុំ
-
-ឧទាហរណ៍នេះបង្ហាញពីការជជែកពហុជុំជាមួយ API បញ្ចប់ជជែក។ នៅពេលប្រើម៉ូដែលសម្រាប់កម្មវិធីជជែក អ្នកត្រូវគ្រប់គ្រងប្រវត្តិជជែកនិងផ្ញើសារ​ចុងក្រោយទៅម៉ូដែល។
+### បន្តការសន្ទនា
 
 ```python
-import os
-from openai import OpenAI
+from foundry_client import create_model_client
 
-client = OpenAI(
-    base_url=os.environ["OPENAI_BASE_URL"],
-    api_key=os.environ["OPENAI_API_KEY"],
-)
-
+client, model = create_model_client()
 messages = [
     {"role": "system", "content": "You are a helpful assistant."},
     {"role": "user", "content": "What is the capital of France?"},
     {"role": "assistant", "content": "The capital of France is Paris."},
     {"role": "user", "content": "What about Spain?"},
 ]
-
-response = client.chat.completions.create(messages=messages, model=os.environ["MODEL"])
-
+response = client.chat.completions.create(model=model, messages=messages)
 print(response.choices[0].message.content)
+client.close()
 ```
 
-### បញ្ចាំងលទ្ធផលជាស្ទ្រីម
-
-ដើម្បីមានបទពិសោធន៍ប្រើប្រាស់ល្អ អ្នកនឹងចង់បញ្ចាំងចម្លើយម៉ូដែលជាស្ទ្រីមដូច្នេះសញ្ញាដំបូងបង្ហាញឆាប់ និងអ្នកចៀសវាងរង់ចាំចម្លើយយូរ។
+### ផ្សាយការឆ្លើយតបជាបន្តបន្ទាប់
 
 ```python
-import os
-from openai import OpenAI
+from foundry_client import create_model_client
 
-client = OpenAI(
-    base_url=os.environ["OPENAI_BASE_URL"],
-    api_key=os.environ["OPENAI_API_KEY"],
-)
-
+client, model = create_model_client()
 response = client.chat.completions.create(
+    model=model,
     stream=True,
-    messages=[
-        {"role": "system", "content": "You are a helpful assistant."},
-        {"role": "user", "content": "Give me 5 good reasons why I should exercise every day."},
-    ],
-    model=os.environ["MODEL"],
+    messages=[{"role": "user", "content": "Give me 5 good reasons why I should exercise every day."}],
 )
-
 for update in response:
     if update.choices:
         print(update.choices[0].delta.content or "", end="")
-
 client.close()
 ```
-## JavaScript 
 
-### តំឡើងការទាមទារ
+## JavaScript និង TypeScript
 
-តំឡើង Node.js បន្ទាប់មកបើក terminal នៅក្នុងថតរបស់អ្នក ហើយរត់:
+ប្រើ [រោងចក្របង្កើតម៉ាស៊ីនភ្ញៀវ TypeScript](../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) ដែលបានសាកល្បង សម្រាប់ការជ្រើសរើសអ្នកផ្តល់សេវា និងការផ្ទៀងផ្ទាត់ដូចគ្នា។ នៅក្នុង [ថតផ្នែកបន្ថែម](../../../../code/09.UpdateSamples/Aug/vscode/phiext/) ដំណើរការ៖
 
+```powershell
+npm ci
+npm run compile-tests
 ```
-npm install openai
-```
 
-សម្រាប់ស្ពីបូកកូដនៅខាងក្រោមនេះ ចម្លងមាតិកាទៅក្នុងឯកសារ sample.mjs ហើយរត់ជាមួយ node sample.mjs។
-
-### ប្រតិបត្តិឧទាហរណ៍កូដមូលដ្ឋាន
-
-ឧទាហរណ៍នេះបង្ហាញពីការហៅមូលដ្ឋានទៅ API បញ្ចប់ជជែក។
+រក្សាទុកឧទាហរណ៍ JavaScript នេះជា `sample.cjs` ក្នុងថតនោះ ហើយដំណើរការ `node sample.cjs` ពីស្ថានីយដែលអ្នកបានកំណត់អថេរបរិស្ថាន៖
 
 ```javascript
-import OpenAI from "openai";
+const { createModelClient } = require("./out/modelClient.js");
 
-const client = new OpenAI({
-  baseURL: process.env["OPENAI_BASE_URL"],
-  apiKey: process.env["OPENAI_API_KEY"],
-});
+async function main() {
+    const { client, model } = createModelClient();
+    const messages = [
+        { role: "system", content: "You are a helpful assistant." },
+        { role: "user", content: "What is the capital of France?" },
+    ];
+    const response = await client.chat.completions.create({ model, messages });
+    const answer = response.choices[0]?.message.content;
+    if (!answer) {
+        throw new Error("The model returned no answer.");
+    }
+    console.log(answer);
 
-const response = await client.chat.completions.create({
-  messages: [
-    { role: "system", content: "You are a helpful assistant." },
-    { role: "user", content: "What is the capital of France?" }
-  ],
-  model: process.env["MODEL"],
-  temperature: 1.,
-  max_tokens: 1000,
-  top_p: 1.
-});
-
-console.log(response.choices[0].message.content);
-```
-
-### ប្រតិបត្តិការជជែក ពហុជុំ
-
-ឧទាហរណ៍នេះបង្ហាញពីការជជែកពហុជុំជាមួយ API បញ្ចប់ជជែក។ នៅពេលប្រើម៉ូដែលសម្រាប់កម្មវិធីជជែក អ្នកត្រូវគ្រប់គ្រងប្រវត្តិជជែកនិងផ្ញើសារ​ចុងក្រោយទៅម៉ូដែល។
-
-```javascript
-import OpenAI from "openai";
-
-const client = new OpenAI({
-  baseURL: process.env["OPENAI_BASE_URL"],
-  apiKey: process.env["OPENAI_API_KEY"],
-});
-
-const response = await client.chat.completions.create({
-  messages: [
-    { role: "system", content: "You are a helpful assistant." },
-    { role: "user", content: "What is the capital of France?" },
-    { role: "assistant", content: "The capital of France is Paris." },
-    { role: "user", content: "What about Spain?" },
-  ],
-  model: process.env["MODEL"],
-});
-
-for (const choice of response.choices) {
-  console.log(choice.message.content);
+    messages.push({ role: "assistant", content: answer });
+    messages.push({ role: "user", content: "What about Spain?" });
+    const stream = await client.chat.completions.create({ model, messages, stream: true });
+    for await (const chunk of stream) {
+        process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
+    }
 }
-```
 
-### បញ្ចាំងលទ្ធផលជាស្ទ្រីម
-ដើម្បីមានបទពិសោធន៍ប្រើប្រាស់ល្អ អ្នកនឹងចង់បញ្ចាំងចម្លើយម៉ូដែលជាស្ទ្រីមដូច្នេះសញ្ញាដំបូងបង្ហាញឆាប់ និងអ្នកចៀសវាងរង់ចាំចម្លើយយូរ។
-
-```javascript
-import OpenAI from "openai";
-
-const client = new OpenAI({
-  baseURL: process.env["OPENAI_BASE_URL"],
-  apiKey: process.env["OPENAI_API_KEY"],
+main().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
 });
-
-const stream = await client.chat.completions.create({
-  messages: [
-    { role: "system", content: "You are a helpful assistant." },
-    { role: "user", content: "Give me 5 good reasons why I should exercise every day." },
-  ],
-  model: process.env["MODEL"],
-  stream: true
-});
-
-for await (const chunk of stream) {
-  process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
-}
 ```
 
-## REST 
+រោងចក្រនេះប្រើកញ្ចប់ `openai` និង `@azure/identity` ដែលបានកំណត់កំណែ។ វាមិនផ្ទុក `.env` ដោយស្វ័យប្រវត្តិនៅក្រៅកម្មវិធីបំបាត់កំហុស VS Code ទេ។ សូមមើល [README របស់ផ្នែកបន្ថែម](../../code/09.UpdateSamples/Aug/vscode/phiext/README.md) ដើម្បីដំណើរការអ្នកចូលរួម Copilot Chat ពេញលេញ។
 
-### ប្រតិបត្តិឧទាហរណ៍កូដមូលដ្ឋាន
+## REST
 
-បិទភ្ជាប់ខាងក្រោមទៅក្នុងមួយ bash shell។ Microsoft Foundry អានកូនសោពីក្បាល `api-key`; Foundry Local មិនអើពើវា។
+សម្រាប់ការដំណើរការម៉ូដែលលើពពក តាមលំនាំដើមសូមប្រើថូខិន Entra ដែលមានអាយុកាលខ្លី។ ក្នុង bash ដែលបានដំឡើង Azure CLI និងបានចូលរួច៖
 
-```
-curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
+```bash
+TOKEN="$(az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv)"
+curl --fail-with-body "${FOUNDRY_ENDPOINT%/}/chat/completions" \
     -H "Content-Type: application/json" \
-    -H "api-key: $OPENAI_API_KEY" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            }
-        ],
-        "model": "'"$MODEL"'"
-    }'
-```
-### ប្រតិបត្តិការជជែក ពហុជុំ
-
-ហៅ API បញ្ចប់ជជែក និងផ្ញើប្រវត្តិជជែក៖
-
-```
-curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "api-key: $OPENAI_API_KEY" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            },
-            {
-                "role": "assistant",
-                "content": "The capital of France is Paris."
-            },
-            {
-                "role": "user",
-                "content": "What about Spain?"
-            }
-        ],
-        "model": "'"$MODEL"'"
-    }'
-```
-### បញ្ចាំងលទ្ធផលជាស្ទ្រីម
-
-នេះជាឧទាហរណ៍នៃការហៅចំណុចបញ្ចប់ និងបញ្ចាំងចម្លើយជាស្ទ្រីម។
-
-```
-curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "api-key: $OPENAI_API_KEY" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "Give me 5 good reasons why I should exercise every day."
-            }
-        ],
-        "stream": true,
-        "model": "'"$MODEL"'"
-    }'
+    -H "Authorization: Bearer $TOKEN" \
+    -d "{\"model\":\"$FOUNDRY_MODEL_DEPLOYMENT\",\"messages\":[{\"role\":\"user\",\"content\":\"What is the capital of France?\"}]}"
+unset TOKEN
 ```
 
-### ការបង្ហាញ
+សម្រាប់ការជជែកច្រើនវេន ផ្ញើសាររបស់អ្នកប្រើ និងជំនួយការក្នុងការសន្ទនា ដូចដែលបានបង្ហាញក្នុងឧទាហរណ៍ Python។ ដើម្បីផ្សាយលទ្ធផលជាបន្តបន្ទាប់ បន្ថែម `"stream": true` ទៅក្នុងតួ JSON ហើយប្រើ `curl --no-buffer`។
 
-ចងចាំពេលអន្តរកម្មជាមួយម៉ូដែល អ្នកកំពុងសាកល្បង AI ដូច្នេះកំហុសមាតិការអាចកើតឡើងបាន។
+សម្រាប់ជម្រើសបម្រុងប្រើសោ API ដែលត្រូវកំណត់ឱ្យច្បាស់លាស់ សូមជំនួសបឋមកថា bearer ដោយ `-H "api-key: $FOUNDRY_API_KEY"`។ កុំបង្ហាញថូខិន ឬបើកការតាមដានពាក្យបញ្ជា shell។ សម្រាប់ការដំណើរការក្នុងម៉ាស៊ីន ប្រើ `FOUNDRY_LOCAL_ENDPOINT` និង `FOUNDRY_LOCAL_MODEL` ហើយលុបបឋមកថាផ្ទៀងផ្ទាត់ចេញទាំងស្រុង។
 
-ប្រសិនបើអ្នកប្រើ Microsoft Foundry សូមកំណត់តម្លៃត្រងខ្លឹមសាររបស់ការ្តពង្រីកឲ្យបានត្រឹមត្រូវតាមតម្រូវការរបស់អ្នក។
+## ការប្រើប្រាស់ប្រកបដោយការទទួលខុសត្រូវ និងឯកសារយោង
+
+លទ្ធផលរបស់ម៉ូដែលអាចមិនត្រឹមត្រូវ។ ពិនិត្យមាតិកាដែលបានបង្កើត និងកំណត់តម្រងមាតិការបស់ការដាក់ពង្រាយលើពពកឱ្យសមនឹងតម្រូវការរបស់អ្នក។
+
+- [លំនាំបច្ចុប្បន្នសម្រាប់ការផ្ទេរទៅ OpenAI SDK](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration)។
+- [ចំណុចចុង ការកំណត់កំណែ វិសាលភាពថូខិន និង RBAC](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)។
+- [ពាក្យបញ្ជាថូខិន Azure CLI](https://learn.microsoft.com/cli/azure/account#az-account-get-access-token)។
+- [ពាក្យបញ្ជា Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)។
 
 ---
 

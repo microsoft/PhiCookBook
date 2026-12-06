@@ -69,7 +69,7 @@ Phi គឺថេលើកពីរសមត្ថភាព និងមានត
 
 - ការចេញផ្សាយ Phi នៅបរិយាកាសផ្សេងៗ
     -  [Hugging face](./md/01.Introduction/02/01.HF.md)
-    -  [ម៉ូដែល GitHub (បានបញ្ឈប់)](./md/01.Introduction/02/02.GitHubModel.md)
+    -  [Phi ជាមួយ OpenAI SDK និង Microsoft Foundry](./md/01.Introduction/02/02.GitHubModel.md)
     -  [តារាងម៉ូដែល Microsoft Foundry](./md/01.Introduction/02/03.AzureAIFoundry.md)
     -  [Ollama](./md/01.Introduction/02/04.Ollama.md)
     -  [ឧបករណ៍ AI Toolkit VSCode (AITK)](./md/01.Introduction/02/05.AITK.md)
@@ -131,14 +131,14 @@ Phi គឺថេលើកពីរសមត្ថភាព និងមានត
       - [📓] [បង្កើតកូដគម្រោងដោយប្រើ Phi-4-multimodal](./md/02.Application/02.Code/Phi4/GenProjectCode/README.md)
     - គំរូ Phi-3 / 3.5
       - [បង្កើត Visual Studio Code GitHub Copilot Chat ជាមួយ Microsoft Phi-3 Family](./md/02.Application/02.Code/Phi3/VSCodeExt/README.md)
-      - [បង្កើត Visual Studio Code Chat Copilot Agent ជាមួយ Phi-3.5 ដោយប្រើម៉ូដែល GitHub (បានបញ្ឈប់)](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
+      - [បង្កើតភ្នាក់ងារ Visual Studio Code Copilot Chat ជាមួយ Phi និង Microsoft Foundry](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
 
   - គំរូកម្រិតខ្ពស់ 
     - គំរូ Phi-4 
       - [📓] [Phi-4-mini-reasoning ឬគំរូ Phi-4-reasoning](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/README.md)
       - [📓] [កែប្រែ Phi-4-mini-reasoning ជាមួយ Microsoft Olive](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/olive_ft_phi_4_reasoning_with_medicaldata.ipynb)
       - [📓] [កែប្រែ Phi-4-mini-reasoning ជាមួយ Apple MLX](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/mlx_ft_phi_4_reasoning_with_medicaldata.ipynb)
-      - [📓] [Phi-4-mini-reasoning ជាមួយ OpenAI SDK (កន្លងមកគឺ GitHub Models)](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
+      - [📓] [Phi-4-mini-reasoning ជាមួយ OpenAI SDK និង Microsoft Foundry](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
       - [📓] [Phi-4-mini-reasoning ជាមួយ Microsoft Foundry Models](./md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb)
       - [📓] [ការវាយតម្លៃការត្រួតពិនិត្យ និងការបង្ហាញផលវិបាកជាមួយ Phi-4-mini-reasoning](./md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md)
   - ម្តងជ្រាប
@@ -225,6 +225,8 @@ Phi គឺថេលើកពីរសមត្ថភាព និងមានត
 
 ## ការប្រើប្រាស់គំរូ Phi
 
+<a id="phi-on-microsoft-foundry" name="phi-on-microsoft-foundry"></a>
+
 ### Phi នៅ Microsoft Foundry
 
 អ្នកអាចរៀនរបៀបប្រើ Microsoft Phi និងរបៀបបង្កើតដំណោះស្រាយ E2E នៅលើឧបករណ៍របស់អ្នក។ ដើម្បីលេងជាមួយ Phi សូមចាប់ផ្តើមដោយលេងជាមួយគំរូ និងប្តូរតាមសណ្ឋានរបស់អ្នក ដោយប្រើ [Microsoft Foundry Azure AI Model Catalog](https://aka.ms/phi3-azure-ai) អ្នកអាចស្វែងយល់បន្ថែមនៅ Getting Started with [Microsoft Foundry](/md/02.QuickStart/AzureAIFoundry_QuickStart.md)
@@ -232,9 +234,9 @@ Phi គឺថេលើកពីរសមត្ថភាព និងមានត
 **ទីលានលេង**
 គំរូនីមួយៗមានទីលានលេងផ្ទាល់ខ្លួនសម្រាប់សាកល្បងគំរូ [Azure AI Playground](https://aka.ms/try-phi3)។
 
-### Phi នៅ GitHub Models (ឈប់ប្រើ)
+### Phi ជាមួយ OpenAI SDK
 
-ម៉ូដែល GitHub ត្រូវបាន [លះបង់នៅថ្ងៃទី ៣០ ខែកក្កដា ឆ្នាំ ២០២៦](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/)។ ដើម្បីសាកល្បងម៉ូដែល Phi សូមប្រើ [Microsoft Foundry](#phi-on-microsoft-foundry) ឬដំណើរការម៉ូដែលទាំងនេះលើឧបករណ៍ផ្ទាល់របស់អ្នកជាមួយ [Foundry Local](./md/01.Introduction/02/07.FoundryLocal.md)។ [quickstart](/md/02.QuickStart/GitHubModel_QuickStart.md) របស់ម៉ូដែល GitHub បានធ្វើបច្ចុប្បន្នភាពដើម្បីប្រើប្រាស់ OpenAI SDK ជាមួយចំណុចបញ្ចប់ទាំងនេះ។
+គំរូទាំងនេះធ្លាប់ប្រើ GitHub Models ដែលត្រូវបានបញ្ឈប់នៅខែកក្កដា ឆ្នាំ 2026។ ប្រើ [មគ្គុទ្ទេសក៍ចាប់ផ្តើមរហ័ស OpenAI SDK](/md/02.QuickStart/GitHubModel_QuickStart.md) ជាមួយ [Microsoft Foundry](#phi-on-microsoft-foundry) ឬ [Foundry Local](md/01.Introduction/02/07.FoundryLocal.md)។ [ការដំឡើងរួម](code/README-foundry.md) គ្របដណ្តប់លើការផ្ទៀងផ្ទាត់ Entra ID និងការកំណត់រចនាសម្ព័ន្ធក្នុងម៉ាស៊ីន។
 
 ### Phi លើ Hugging Face
 

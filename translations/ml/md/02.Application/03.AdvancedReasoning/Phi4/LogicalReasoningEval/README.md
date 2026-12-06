@@ -7,7 +7,7 @@
 | **വൈകല്യം** | വാസ്ഥ്യങ്ങളും നിബന്ധനകളും നൽകിയിട്ടുള്ളപ്പോൾ, ഒരു പ്രസ്താവന സത്യമാണോ അല്ലയോ? | [PARARULE-Plus](https://huggingface.co/datasets/qbao775/PARARULE-Plus), ആഴം 2-5 (MIT) |
 | **അപഹരണം** | വാസ്ഥ്യങ്ങൾ, നിബന്ധനകൾ, ഒരു പ്രേക്ഷണം ലഭിച്ച് എങ്കിൽ അത് പിന്തുടരാത്ത ഒന്നായി ചിന്തിച്ചതിന്റെ ഒരു നഷ്ടപ്പെട്ട വാസ്ഥ്യം ഏത്? | [AbductionRules](https://github.com/Strong-AI-Lab/AbductionRules), *സിമ്പിൾ* വിഭജനം (MIT) |
 
-വിലയിരുത്തൽ കോഡ് ഏതെങ്കിലും **OpenAI-ഉപയോഗിക്കാൻ കഴിയുന്ന എൻഡ്‌പോയിന്റ്**-ലും പ്രവർത്തിക്കുന്നു, അതിനാൽ ഇത് [Foundry Local](https://github.com/microsoft/Foundry-Local), ഒല്ലാമ, vLLM, GitHub മോഡലുകൾ അല്ലെങ്കിൽ Microsoft Foundry ഡിപ്ലോയ്മെന്റ് എന്നിവയ്ക്ക് മാറ്റമില്ലാതെ പ്രവർത്തിക്കുന്നു.
+മൂല്യനിർണയ കോഡ് ഏത് **OpenAI-ന് അനുയോജ്യമായ എൻഡ്‌പോയിന്റുമായും** ആശയവിനിമയം നടത്തുന്നു; അതിനാൽ [Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli), Ollama, vLLM അല്ലെങ്കിൽ ഒരു Microsoft Foundry ഡിപ്ലോയ്‌മെന്റ് എന്നിവയ്‌ക്കെതിരെ മാറ്റമില്ലാതെ പ്രവർത്തിക്കും.
 
 ## ഫയലുകൾ
 
@@ -18,6 +18,8 @@
 | [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) | `openai`, `pandas` |
 
 ## വേഗത്തിലുള്ള തുടങ്ങല്‍
+
+റിപ്പോസിറ്ററിയുടെ ഔദ്യോഗിക സോഴ്സ് ഫോൾഡറായ `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval`-ൽ നിന്ന് ദ്രുതാരംഭ ഉദാഹരണം പ്രവർത്തിപ്പിക്കുക. അതിൽ `reasoning_eval.py`, `requirements.txt` എന്നിവ അടങ്ങിയിരിക്കുന്നു. പ്രാദേശികവൽക്കരിച്ച നോട്ട്ബുക്ക് കേർണലിന്റെ പ്രവർത്തന ഡയറക്ടറിയായി ആ ഫോൾഡർ ഉപയോഗിക്കുക.
 
 ```bash
 pip install -r requirements.txt

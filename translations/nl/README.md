@@ -69,7 +69,7 @@ Volg deze stappen om aan de slag te gaan met deze bronnen:
 
 - Inference Phi in verschillende omgevingen
     -  [Hugging face](./md/01.Introduction/02/01.HF.md)
-    -  [GitHub Modellen (archief)](./md/01.Introduction/02/02.GitHubModel.md)
+    -  [Phi met de OpenAI SDK en Microsoft Foundry](./md/01.Introduction/02/02.GitHubModel.md)
     -  [Microsoft Foundry Model Catalogus](./md/01.Introduction/02/03.AzureAIFoundry.md)
     -  [Ollama](./md/01.Introduction/02/04.Ollama.md)
     -  [AI Toolkit VSCode (AITK)](./md/01.Introduction/02/05.AITK.md)
@@ -131,14 +131,14 @@ Volg deze stappen om aan de slag te gaan met deze bronnen:
       - [📓] [Genereer projectcode met Phi-4-multimodaal](./md/02.Application/02.Code/Phi4/GenProjectCode/README.md)
     - Phi-3 / 3.5 Voorbeelden
       - [Bouw je eigen Visual Studio Code GitHub Copilot Chat met Microsoft Phi-3 Familie](./md/02.Application/02.Code/Phi3/VSCodeExt/README.md)
-      - [Maak je eigen Visual Studio Code Chat Copilot Agent met Phi-3.5 door GitHub Modellen (archief)](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
+      - [Een Visual Studio Code Copilot Chat-agent maken met Phi en Microsoft Foundry](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
 
   - Geavanceerde Redeneringsvoorbeelden
     - Phi-4 Voorbeelden 
       - [📓] [Phi-4-mini-redenering of Phi-4-redenering Voorbeelden](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/README.md)
       - [📓] [Fijn afstemmen van Phi-4-mini-redeneren met Microsoft Olive](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/olive_ft_phi_4_reasoning_with_medicaldata.ipynb)
       - [📓] [Fijn afstemmen van Phi-4-mini-redeneren met Apple MLX](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/mlx_ft_phi_4_reasoning_with_medicaldata.ipynb)
-      - [📓] [Phi-4-mini-redeneren met de OpenAI SDK (voorheen GitHub Models)](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
+      - [📓] [Phi-4-mini-reasoning met de OpenAI SDK en Microsoft Foundry](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
       - [📓] [Phi-4-mini-redeneren met Microsoft Foundry Models](./md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb)
       - [📓] [Evalueren van deductief en abductief redeneren met Phi-4-mini-redeneren](./md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md)
   - Demo's
@@ -225,6 +225,8 @@ Volg deze stappen om aan de slag te gaan met deze bronnen:
 
 ## Gebruik van Phi Modellen
 
+<a id="phi-on-microsoft-foundry" name="phi-on-microsoft-foundry"></a>
+
 ### Phi op Microsoft Foundry
 
 Je kunt leren hoe je Microsoft Phi gebruikt en hoe je E2E-oplossingen bouwt in je verschillende hardwareapparaten. Om Phi zelf te ervaren, begin je met het spelen met de modellen en het aanpassen van Phi voor je scenario's met behulp van de [Microsoft Foundry Azure AI Model Catalog](https://aka.ms/phi3-azure-ai). Je kunt meer leren in Aan de slag met [Microsoft Foundry](/md/02.QuickStart/AzureAIFoundry_QuickStart.md)
@@ -232,9 +234,9 @@ Je kunt leren hoe je Microsoft Phi gebruikt en hoe je E2E-oplossingen bouwt in j
 **Speelplaats**
 Elk model heeft een speciale speelplaats om het model te testen [Azure AI Playground](https://aka.ms/try-phi3).
 
-### Phi op GitHub Models (uitgefaseerd)
+### Phi met de OpenAI SDK
 
-GitHub Models is [geëindigd op 30 juli 2026](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/). Om Phi-modellen te proberen, gebruik je [Microsoft Foundry](#phi-on-microsoft-foundry) of voer je ze uit op je eigen apparaat met [Foundry Local](./md/01.Introduction/02/07.FoundryLocal.md). De voormalige GitHub Models [quickstart](/md/02.QuickStart/GitHubModel_QuickStart.md) is bijgewerkt om de OpenAI SDK te gebruiken met deze endpoints.
+Deze voorbeelden gebruikten eerder GitHub Models, dat in juli 2026 is beëindigd. Gebruik de [quickstart voor de OpenAI SDK](/md/02.QuickStart/GitHubModel_QuickStart.md) met [Microsoft Foundry](#phi-on-microsoft-foundry) of [Foundry Local](md/01.Introduction/02/07.FoundryLocal.md). De [gedeelde installatiehandleiding](code/README-foundry.md) behandelt Entra ID-verificatie en lokale configuratie.
 
 ### Phi op Hugging Face
 

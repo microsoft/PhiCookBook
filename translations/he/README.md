@@ -69,7 +69,7 @@
 
 - הפעלת פי בסביבות שונות
     -  [Hugging face](./md/01.Introduction/02/01.HF.md)
-    -  [דגמי GitHub (פורש)](./md/01.Introduction/02/02.GitHubModel.md)
+    -  [שימוש ב-Phi עם OpenAI SDK ו-Microsoft Foundry](./md/01.Introduction/02/02.GitHubModel.md)
     -  [קטלוג דגמי Microsoft Foundry](./md/01.Introduction/02/03.AzureAIFoundry.md)
     -  [Ollama](./md/01.Introduction/02/04.Ollama.md)
     -  [ערכת כלים AI ב-VSCode (AITK)](./md/01.Introduction/02/05.AITK.md)
@@ -131,14 +131,14 @@
       - [📓] [יצירת קוד פרויקט באמצעות Phi-4-multimodal](./md/02.Application/02.Code/Phi4/GenProjectCode/README.md)
     - דוגמאות פי-3 / 3.5
       - [בנה את סוכן הצ'אט GitHub Copilot שלך ב-Visual Studio Code עם משפחת Microsoft Phi-3](./md/02.Application/02.Code/Phi3/VSCodeExt/README.md)
-      - [צור את סוכן הצ'אט שלך ב-Visual Studio Code עם Phi-3.5 באמצעות דגמי GitHub (פורש)](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
+      - [יצירת סוכן Copilot Chat ב-Visual Studio Code עם Phi ו-Microsoft Foundry](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
 
   - דוגמאות למחשבה מתקדמת
     - דוגמאות פי-4
       - [📓] [דוגמאות להיגיון עם Phi-4-mini או Phi-4](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/README.md)
       - [📓] [כיוונון עדין של Phi-4-mini-reasoning עם Microsoft Olive](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/olive_ft_phi_4_reasoning_with_medicaldata.ipynb)
       - [📓] [כיוונון עדין של Phi-4-mini-reasoning עם Apple MLX](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/mlx_ft_phi_4_reasoning_with_medicaldata.ipynb)
-      - [📓] [Phi-4-mini-reasoning עם OpenAI SDK (לשעבר מודלי GitHub)](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
+      - [📓] [שימוש ב-Phi-4-mini-reasoning עם OpenAI SDK ו-Microsoft Foundry](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
       - [📓] [Phi-4-mini-reasoning עם מודלי Microsoft Foundry](./md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb)
       - [📓] [הערכת סיבה דדוקטיבית ואבדוקטיבית עם Phi-4-mini-reasoning](./md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md)
   - הדגמות
@@ -225,6 +225,8 @@
 
 ## שימוש במודלי Phi
 
+<a id="phi-on-microsoft-foundry" name="phi-on-microsoft-foundry"></a>
+
 ### Phi ב-Microsoft Foundry
 
 תוכלו ללמוד כיצד להשתמש ב-Microsoft Phi וכיצד לבנות פתרונות E2E במכשירי החומרה השונים שלכם. כדי לחוות את Phi בעצמכם, התחילו לשחק עם המודלים ולהתאים את Phi לתרחישים שלכם באמצעות [Microsoft Foundry Azure AI Model Catalog](https://aka.ms/phi3-azure-ai). תוכלו ללמוד עוד ב-התחלת העבודה עם [Microsoft Foundry](/md/02.QuickStart/AzureAIFoundry_QuickStart.md)
@@ -232,9 +234,9 @@
 **אזור ניסויים**
 לכל מודל יש אזור ניסויים ייעודי לבדיקת המודל [Azure AI Playground](https://aka.ms/try-phi3).
 
-### Phi במודלי GitHub (מופסק)
+### שימוש ב-Phi עם OpenAI SDK
 
-מודלי GitHub בוטלו ב-[30 ביולי 2026](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/). כדי לנסות מודלי Phi, השתמשו ב-[Microsoft Foundry](#phi-on-microsoft-foundry) או להריץ אותם במכשיר שלכם עם [Foundry Local](./md/01.Introduction/02/07.FoundryLocal.md). ה-[התחלת העבודה](/md/02.QuickStart/GitHubModel_QuickStart.md) של מודלי GitHub לשעבר עודכנה לשימוש עם OpenAI SDK בנקודות הקצה הללו.
+דוגמאות אלה השתמשו בעבר ב-GitHub Models, שהשירות שלו הופסק ביולי 2026. אפשר להיעזר ב[מדריך לתחילת העבודה עם OpenAI SDK](/md/02.QuickStart/GitHubModel_QuickStart.md) עם [Microsoft Foundry](#phi-on-microsoft-foundry) או [Foundry Local](md/01.Introduction/02/07.FoundryLocal.md). ב[מדריך ההגדרה המשותף](code/README-foundry.md) מוסברים אימות באמצעות Entra ID ותצורה מקומית.
 
 ### Phi ב-Hugging Face
 

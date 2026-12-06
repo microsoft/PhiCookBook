@@ -1,307 +1,148 @@
-## GitHub മോഡലുകൾ (റിട്ടയർ ചെയ്‌തത്) - OpenAI SDK ഉപയോഗിച്ച് Phi ക്വിക് സ്റ്റാർട്ട്
+# Microsoft Foundry-യും OpenAI SDK-യും ഉപയോഗിച്ചുള്ള Phi ദ്രുതാരംഭം
 
-> [!IMPORTANT]
-> **GitHub മോഡലുകൾ 2026 ജൂലൈ 30-ന് വിരമിച്ചു** ([GitHub ചേഞ്ച്‌ലോഗ്](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/)). പ്ലേഗ്രൗണ്ട്, മോഡൽ കാറ്റലോഗ്, ഇൻഫെറൻസ് API ഇനി ലഭ്യമല്ല, അതിനാൽ പഴയ `https://models.inference.ai.azure.com`, `https://models.github.ai/inference` എന്ഡ്പോയിന്റുകൾ പ്രവർത്തിക്കില്ല. ഈ പേജിന്റെ മുൻ പതിപ്പുകൾ ഉപയോഗിച്ച Azure AI Inference ബീറ്റാ SDK (`azure-ai-inference`) കൂടാതെ [2026 ആഗസ്റ്റ് 26-ന് വിരമിച്ചു](https://learn.microsoft.com/azure/foundry-classic/foundry-models/supported-languages).
->
-> താഴെ കാണിച്ചുള്ള സാംപിളുകൾ ഇപ്പോൾ OpenAI-സഹജമായ എന്ഡ്പോയിന് സമീപിച്ച് [OpenAI SDK](https://github.com/openai/openai-python) ഉപയോഗിക്കുന്നു. നിങ്ങൾക്ക് ഇളം:
-> - **Microsoft Foundry** (ക്ലൗഡ്, ഒരു Azure സബ്‌സ്‌ക്രിപ്‌ഷൻ ആവശ്യമാണ്): ഒരു Phi മോഡൽ ഡിപ്ലോയ് ചെയ്ത് `https://<resource>.openai.azure.com/openai/v1/` ഉപയോഗിക്കുക. [Microsoft Foundry ഉപയോഗിച്ച് ആരംഭിക്കൽ](./AzureAIFoundry_QuickStart.md)യും [Azure AI Inference SDK-യിൽ നിന്ന് OpenAI SDK-ക്കു മൈഗ്രേറ്റ് ചെയ്യൽ](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration) കൂടി കാണുക.
-> - **Foundry Local** (നിങ്ങളുടെ സ്വന്തം ഡിവൈസിൽ പ്രവർത്തിക്കുന്നു, Azure സബ്‌സ്‌ക്രിപ്‌ഷൻ വേണ്ട): [Foundry Local എന്ന Phi](../01.Introduction/02/07.FoundryLocal.md) കാണുക.
+Microsoft Foundry Models ഉപയോഗിച്ച് അടിസ്ഥാന ചാറ്റ് അഭ്യർത്ഥനകളോ ഒന്നിലധികം ടേണുകളുള്ള ചാറ്റ് അഭ്യർത്ഥനകളോ സ്ട്രീമിങ് ചാറ്റ് അഭ്യർത്ഥനകളോ നടത്തുക; അല്ലെങ്കിൽ നിങ്ങളുടെ ഉപകരണത്തിൽ Microsoft Foundry Local ഉപയോഗിക്കുക.
 
-## ക്രമീകരണം
+ഈ സാമ്പിളുകൾ മുമ്പ് GitHub Models ഉപയോഗിച്ചിരുന്നു; അത് 2026 ജൂലൈയിൽ നിർത്തലാക്കി.
 
-സാംപിളുകൾ മൂന്ന് എൻവയോൺമെന്റ് വേരബിളുകൾ വായിക്കുന്നു:
+## പ്രൊവൈഡർ സജ്ജമാക്കുക
 
-| വേരിയബിൾ | Microsoft Foundry | Foundry Local |
-| --- | --- | --- |
-| `OPENAI_BASE_URL` | `https://<resource>.openai.azure.com/openai/v1/` | `http://localhost:<port>/v1` (പോർട്ട് `foundry server status`-ഇൽ നിന്നു ലഭിക്കും) |
-| `OPENAI_API_KEY` | നിങ്ങളുടെ Foundry റിസോർസിന്റെ API കീ | ഏതെങ്കിലും ശൂന്യമായല്ലാത്ത മൂല്യം, ഉദാഹരണത്തിന് `none` |
-| `MODEL` | നിങ്ങൾ ഡിപ്ലോയ് ചെയ്ത പേര്, ഉദാഹരണത്തിന് `Phi-4-mini-instruct` ഡിപ്ലോയ്മെന്റ് | മോഡൽ ഐഡി, `foundry model list --loaded --verbose` ഉപയോഗിച്ച് കാണുന്നതും, `foundry run phi-4-mini` പോലുള്ള മോഡൽ ആരംഭിച്ചതിനുശേഷം |
+ആദ്യം [പൊതുവായ Foundry സജ്ജീകരണം](../../code/README-foundry.md) പൂർത്തിയാക്കുക. അതിൽ Azure സബ്‌സ്‌ക്രിപ്‌ഷൻ, പ്രോജക്റ്റ് മുൻവ്യവസ്ഥകൾ, ഡിപ്ലോയ്‌മെന്റുകൾ, **Cognitive Services OpenAI User** RBAC, `az login`, ലോക്കൽ ഇൻസ്റ്റാളേഷൻ, ഹാർഡ്‌വെയർ എന്നിവ ഉൾപ്പെടുന്നു. ഉദാഹരണങ്ങൾ തുടങ്ങുന്നതിന് മുമ്പ് പ്രോസസ് പരിതസ്ഥിതിയിൽ `MODEL_PROVIDER`, `FOUNDRY_ENDPOINT`, ഡിപ്ലോയ്‌മെന്റ് വേരിയബിളുകൾ എന്നിവ സജ്ജമാക്കുക.
 
-നിങ്ങൾ ബാഷ് ഉപയോഗിക്കുന്നുവെങ്കിൽ:
-```
-export OPENAI_BASE_URL="https://<resource>.openai.azure.com/openai/v1/"
-export OPENAI_API_KEY="<your-api-key>"
-export MODEL="<your-phi-deployment-name>"
-```
-powershell ഉപയോഗിയ്ക്കുന്നുവെങ്കിൽ:
+ക്ലൗഡ് ഇൻഫറൻസിനായി `/openai/v1/` റിസോഴ്‌സ് എൻഡ്‌പോയിന്റ് ഉപയോഗിക്കുക. ഈ API പതിപ്പ് URL-ന്റെ ഭാഗമാണ്; തീയതിയുള്ള `api-version` ക്വറി പാരാമീറ്റർ ചേർക്കരുത്. ലോക്കൽ ഇൻഫറൻസിനായി CLI-യിൽ നിന്ന് പബ്ലിക് `/v1/` എൻഡ്‌പോയിന്റും ലോഡ് ചെയ്ത പൂർണ്ണ മോഡൽ ID-യും പകർത്തുക.
 
-```
-$Env:OPENAI_BASE_URL="https://<resource>.openai.azure.com/openai/v1/"
-$Env:OPENAI_API_KEY="<your-api-key>"
-$Env:MODEL="<your-phi-deployment-name>"
+## Python
+
+റിപ്പോസിറ്ററിയുടെ റൂട്ടിൽ നിന്ന് പതിപ്പ് നിശ്ചയിച്ച ഡിപെൻഡൻസികൾ ഇൻസ്റ്റാൾ ചെയ്ത് പൊതുവായ ഹെൽപ്പർ ഇംപോർട്ട് ചെയ്യാൻ ലഭ്യമാക്കുക:
+
+```powershell
+python -m pip install -r .\code\requirements-foundry.txt
+$env:PYTHONPATH = (Resolve-Path .\code).Path
 ```
 
-നിങ്ങൾ Windows കമാൻഡ് പ്രോംപ്റ്റ് ഉപയോഗിക്കുന്നുവെങ്കിൽ:
+bash-ൽ `export PYTHONPATH="$PWD/code"` ഉപയോഗിക്കുക. ഓരോ കോഡ് ഭാഗവും `sample.py` ആയി സേവ് ചെയ്ത് ഈ ടെർമിനലിൽ നിന്ന് `python sample.py` പ്രവർത്തിപ്പിക്കുക.
 
-```
-set OPENAI_BASE_URL=https://<resource>.openai.azure.com/openai/v1/
-set OPENAI_API_KEY=<your-api-key>
-set MODEL=<your-phi-deployment-name>
-```
-
-Microsoft Foundry-യിൽ API കീ-യുടെ പകരം Microsoft Entra ID ഉപയോഗിക്കാൻ [മൈഗ്രേഷൻ ഗൈഡ്](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration) കാണുക.
-
-## Python സാമ്പിൾ
-
-### സപ്പോർട്ടുകൾ ഇൻസ്റ്റാൾ ചെയ്യുക
-pip ഉപയോഗിച്ച് OpenAI SDK ഇൻസ്റ്റാൾ ചെയ്യുക:
-
-```
-pip install openai
-```
-### ഒരു അടിസ്ഥാന കോഡ് സാമ്പിൾ പ്രവർത്തിപ്പിക്കുക
-
-ഈ സാമ്പിൾ ചാറ്റ് കോംപ്ലീഷൻ API-യിലേക്ക് അടിസ്ഥാനകാർഡ് കോളിന്റെയും സമന്വയം കാണിക്കുന്നു. കോൾ സമന്വിതമാണ്.
+### ഒരു അടിസ്ഥാന അഭ്യർത്ഥന നടത്തുക
 
 ```python
-import os
-from openai import OpenAI
+from foundry_client import create_model_client
 
-client = OpenAI(
-    base_url=os.environ["OPENAI_BASE_URL"],
-    api_key=os.environ["OPENAI_API_KEY"],
-)
-
+client, model = create_model_client()
 response = client.chat.completions.create(
+    model=model,
     messages=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "What is the capital of France?"},
     ],
-    model=os.environ["MODEL"],
-    temperature=1.,
+    temperature=1.0,
     max_tokens=1000,
-    top_p=1.
+    top_p=1.0,
 )
-
 print(response.choices[0].message.content)
+client.close()
 ```
 
-### ഒരു മൾട്ടി-ടേൺ സംഭാഷണം നടത്തുക
-
-ഈ സാമ്പിൾ ചാറ്റ് കോംപ്ലീഷൻ API-യോടെയുള്ള മൾട്ടി-ടേൺ സംഭാഷണം കാണിക്കുന്നു. ചാറ്റ് ആപ്പ്ലിക്കേഷൻക്കായി മോഡൽ ഉപയോഗിക്കുമ്പോൾ, ആ സംഭാഷണത്തിന്റെ ചരിത്രം മാനേജുചെയ്യാനും ഏറ്റവും പുതിയ സന്ദേശങ്ങൾ മോഡലിലേക്ക് അയയ്ക്കാനും നിങ്ങൾക്ക് കഴിയും.
+### ഒരു സംഭാഷണം തുടരുക
 
 ```python
-import os
-from openai import OpenAI
+from foundry_client import create_model_client
 
-client = OpenAI(
-    base_url=os.environ["OPENAI_BASE_URL"],
-    api_key=os.environ["OPENAI_API_KEY"],
-)
-
+client, model = create_model_client()
 messages = [
     {"role": "system", "content": "You are a helpful assistant."},
     {"role": "user", "content": "What is the capital of France?"},
     {"role": "assistant", "content": "The capital of France is Paris."},
     {"role": "user", "content": "What about Spain?"},
 ]
-
-response = client.chat.completions.create(messages=messages, model=os.environ["MODEL"])
-
+response = client.chat.completions.create(model=model, messages=messages)
 print(response.choices[0].message.content)
+client.close()
 ```
 
-### ഔട്ട്‌പുട്ട് സ്റ്റ്രീം ചെയ്യുക
-
-മികച്ച ഉപയോക്തൃ അനുഭവത്തിനായി, മോഡലിന്റെ പ്രതികരണത്തെ స్ట്രീം ചെയ്യാൻ നിങ്ങള് ആഗ്രഹിക്കും, അതിലൂടെ ആദ്യ ടോക്കൻ നേരത്തേ കാണുകയും നീണ്ട പ്രതികരണങ്ങൾക്കായി കാത്തിരിക്കേണ്ടതില്ല.
+### ഒരു പ്രതികരണം സ്ട്രീം ചെയ്യുക
 
 ```python
-import os
-from openai import OpenAI
+from foundry_client import create_model_client
 
-client = OpenAI(
-    base_url=os.environ["OPENAI_BASE_URL"],
-    api_key=os.environ["OPENAI_API_KEY"],
-)
-
+client, model = create_model_client()
 response = client.chat.completions.create(
+    model=model,
     stream=True,
-    messages=[
-        {"role": "system", "content": "You are a helpful assistant."},
-        {"role": "user", "content": "Give me 5 good reasons why I should exercise every day."},
-    ],
-    model=os.environ["MODEL"],
+    messages=[{"role": "user", "content": "Give me 5 good reasons why I should exercise every day."}],
 )
-
 for update in response:
     if update.choices:
         print(update.choices[0].delta.content or "", end="")
-
 client.close()
 ```
-## ജാവാസ്ക്രിപ്റ്റ് 
 
-### സപ്പോർട്ടുകൾ ഇൻസ്റ്റാൾ ചെയ്യുക
+## JavaScript, TypeScript
 
-Node.js ഇൻസ്റ്റാൾ ചെയ്ത്, നിങ്ങളുടെ ഫോൾഡറിൽ ഒരു ടെർമിനൽ തുറന്ന് താഴെ ഉള്ളത് പ്രവർത്തിപ്പിക്കുക:
+അതേ പ്രൊവൈഡർ തിരഞ്ഞെടുപ്പിനും പ്രാമാണീകരണത്തിനും പരിശോധിച്ച [TypeScript ക്ലയന്റ് ഫാക്ടറി](../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) ഉപയോഗിക്കുക. [എക്സ്റ്റൻഷൻ ഫോൾഡറിൽ](../../../../code/09.UpdateSamples/Aug/vscode/phiext/) ഇത് പ്രവർത്തിപ്പിക്കുക:
 
+```powershell
+npm ci
+npm run compile-tests
 ```
-npm install openai
-```
 
-താഴെ കാണുന്ന കോഡ് സ്നിപ്പറ്റുകൾ ഓരോന്നും sample.mjs എന്ന ഫയലിൽ കോപ്പി ചെയ്ത് node sample.mjs ആയി ഓടിക്കുക.
-
-### ഒരു അടിസ്ഥാന കോഡ് സാമ്പിൾ പ്രവർത്തിപ്പിക്കുക
-
-ഈ സാമ്പിൾ ചാറ്റ് കോംപ്ലീഷൻ API-യിലേക്ക് അടിസ്ഥാനകാർഡ് കോളിന്റെയും സമന്വയം കാണിക്കുന്നു.
+ഈ JavaScript ഉദാഹരണം ആ ഫോൾഡറിൽ `sample.cjs` ആയി സേവ് ചെയ്ത്, പരിതസ്ഥിതി വേരിയബിളുകൾ കോൺഫിഗർ ചെയ്ത ടെർമിനലിൽ നിന്ന് `node sample.cjs` പ്രവർത്തിപ്പിക്കുക:
 
 ```javascript
-import OpenAI from "openai";
+const { createModelClient } = require("./out/modelClient.js");
 
-const client = new OpenAI({
-  baseURL: process.env["OPENAI_BASE_URL"],
-  apiKey: process.env["OPENAI_API_KEY"],
-});
+async function main() {
+    const { client, model } = createModelClient();
+    const messages = [
+        { role: "system", content: "You are a helpful assistant." },
+        { role: "user", content: "What is the capital of France?" },
+    ];
+    const response = await client.chat.completions.create({ model, messages });
+    const answer = response.choices[0]?.message.content;
+    if (!answer) {
+        throw new Error("The model returned no answer.");
+    }
+    console.log(answer);
 
-const response = await client.chat.completions.create({
-  messages: [
-    { role: "system", content: "You are a helpful assistant." },
-    { role: "user", content: "What is the capital of France?" }
-  ],
-  model: process.env["MODEL"],
-  temperature: 1.,
-  max_tokens: 1000,
-  top_p: 1.
-});
-
-console.log(response.choices[0].message.content);
-```
-
-### ഒരു മൾട്ടി-ടേൺ സംഭാഷണം നടത്തുക
-
-ഈ സാമ്പിൾ ചാറ്റ് കോംപ്ലീഷൻ API-യോടെയുള്ള മൾട്ടി-ടേൺ സംഭാഷണം കാണിക്കുന്നു. ചാറ്റ് ആപ്പ്ലിക്കേഷൻക്കായി മോഡൽ ഉപയോഗിക്കുമ്പോൾ, ആ സംഭാഷണത്തിന്റെ इतिहासം മാനേജുചെയ്യാനും ഏറ്റവും പുതിയ സന്ദേശങ്ങൾ മോഡലിലേക്ക് അയയ്ക്കാനുമാണ് നിങ്ങൾക്ക് കഴിയുക.
-
-```javascript
-import OpenAI from "openai";
-
-const client = new OpenAI({
-  baseURL: process.env["OPENAI_BASE_URL"],
-  apiKey: process.env["OPENAI_API_KEY"],
-});
-
-const response = await client.chat.completions.create({
-  messages: [
-    { role: "system", content: "You are a helpful assistant." },
-    { role: "user", content: "What is the capital of France?" },
-    { role: "assistant", content: "The capital of France is Paris." },
-    { role: "user", content: "What about Spain?" },
-  ],
-  model: process.env["MODEL"],
-});
-
-for (const choice of response.choices) {
-  console.log(choice.message.content);
+    messages.push({ role: "assistant", content: answer });
+    messages.push({ role: "user", content: "What about Spain?" });
+    const stream = await client.chat.completions.create({ model, messages, stream: true });
+    for await (const chunk of stream) {
+        process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
+    }
 }
-```
 
-### ഔട്ട്‌പുട്ട് സ്റ്റ്രീം ചെയ്യുക
-മികച്ച ഉപയോക്തൃ അനുഭവത്തിനായി, മോഡലിന്റെ പ്രതികരണത്തെ സ്റ്റ്രീം ചെയ്യാൻ നിങ്ങൾ ആഗ്രഹിക്കും, അത് ആദ്യ ടോക്കൺ നേരത്തേ കാണിച്ചുകൊണ്ടും നീണ്ട പ്രതികരണങ്ങൾക്കായി കാത്തിരിക്കേണ്ടതില്ലാതിരിക്കും.
-
-```javascript
-import OpenAI from "openai";
-
-const client = new OpenAI({
-  baseURL: process.env["OPENAI_BASE_URL"],
-  apiKey: process.env["OPENAI_API_KEY"],
+main().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
 });
-
-const stream = await client.chat.completions.create({
-  messages: [
-    { role: "system", content: "You are a helpful assistant." },
-    { role: "user", content: "Give me 5 good reasons why I should exercise every day." },
-  ],
-  model: process.env["MODEL"],
-  stream: true
-});
-
-for await (const chunk of stream) {
-  process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
-}
 ```
 
-## REST 
+ഫാക്ടറി പതിപ്പ് നിശ്ചയിച്ച `openai`, `@azure/identity` പാക്കേജുകൾ ഉപയോഗിക്കുന്നു. VS Code ഡീബഗ്ഗറിന് പുറത്ത് അത് `.env` സ്വയമേവ ലോഡ് ചെയ്യുന്നില്ല. പൂർണ്ണ Copilot Chat പങ്കാളിയെ പ്രവർത്തിപ്പിക്കാൻ [എക്സ്റ്റൻഷൻ README](../../code/09.UpdateSamples/Aug/vscode/phiext/README.md) കാണുക.
 
-### ഒരു അടിസ്ഥാന കോഡ് സാമ്പിൾ പ്രവർത്തിപ്പിക്കുക
+## REST
 
-താഴെ കാണുന്ന കോഡ് ബാഷ് ശെല്ലിലേക്ക് പകർത്തുക. Microsoft Foundry `api-key` ഹെഡറിൽ നിന്നാകും കീ വായിക്കണം; Foundry Local അത് കണ്ടത്തരുത്.
+ക്ലൗഡ് ഇൻഫറൻസിനായി ഡിഫോൾട്ടായി ഹ്രസ്വകാലത്തേക്ക് സാധുവായ Entra ടോക്കൺ ഉപയോഗിക്കുക. Azure CLI ഇൻസ്റ്റാൾ ചെയ്ത് സൈൻ ഇൻ ചെയ്തിരിക്കുന്ന bash-ൽ:
 
-```
-curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
+```bash
+TOKEN="$(az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv)"
+curl --fail-with-body "${FOUNDRY_ENDPOINT%/}/chat/completions" \
     -H "Content-Type: application/json" \
-    -H "api-key: $OPENAI_API_KEY" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            }
-        ],
-        "model": "'"$MODEL"'"
-    }'
-```
-### ഒരു മൾട്ടി-ടേൺ സംഭാഷണം നടത്തുക
-
-ചാറ്റ് കോംപ്ലീഷൻ API കോളും ചാറ്റ് ചരിത്രവും പാസാക്കുക:
-
-```
-curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "api-key: $OPENAI_API_KEY" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            },
-            {
-                "role": "assistant",
-                "content": "The capital of France is Paris."
-            },
-            {
-                "role": "user",
-                "content": "What about Spain?"
-            }
-        ],
-        "model": "'"$MODEL"'"
-    }'
-```
-### ഔട്ട്പുട്ട് സ്റ്റ്രീം ചെയ്യുക
-
-ഇത് എന്ഡ്പോയിന്റിൽ കോളു ചെയ്ത് പ്രതികരണം സ്റ്റ്രീം ചെയ്യുന്നതിന്റെ ഒരു ഉദാഹരണമാണ്.
-
-```
-curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "api-key: $OPENAI_API_KEY" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "Give me 5 good reasons why I should exercise every day."
-            }
-        ],
-        "stream": true,
-        "model": "'"$MODEL"'"
-    }'
+    -H "Authorization: Bearer $TOKEN" \
+    -d "{\"model\":\"$FOUNDRY_MODEL_DEPLOYMENT\",\"messages\":[{\"role\":\"user\",\"content\":\"What is the capital of France?\"}]}"
+unset TOKEN
 ```
 
-### അറിയിപ്പുകൾ
+ഒന്നിലധികം ടേണുകളുള്ള ചാറ്റിനായി, Python ഉദാഹരണത്തിൽ കാണിച്ചിരിക്കുന്നതുപോലെ സംഭാഷണത്തിലെ ഉപയോക്തൃ, അസിസ്റ്റന്റ് സന്ദേശങ്ങൾ അയയ്ക്കുക. സ്ട്രീം ചെയ്യാൻ JSON ബോഡിയിലേക്ക് `"stream": true` ചേർത്ത് `curl --no-buffer` ഉപയോഗിക്കുക.
 
-മോഡലുമായി ഇടപഴകുമ്പോൾ, നിങ്ങൾ AI-ഇൽ പരീക്ഷണം നടത്തുന്നുണ്ടെന്ന് ഓർക്കുക, അതിനാൽ ഉള്ളടക്കത്തിലെ പിശകുകൾ ഉണ്ടാകാം.
+API കീ വ്യക്തമായി പകരം ഉപയോഗിക്കാൻ, bearer ഹെഡറിനു പകരം `-H "api-key: $FOUNDRY_API_KEY"` നൽകുക. ടോക്കണുകൾ പ്രിന്റ് ചെയ്യുകയോ ഷെൽ ട്രേസിങ് പ്രവർത്തനക്ഷമമാക്കുകയോ ചെയ്യരുത്. ലോക്കൽ ഇൻഫറൻസിനായി `FOUNDRY_LOCAL_ENDPOINT`, `FOUNDRY_LOCAL_MODEL` എന്നിവ ഉപയോഗിക്കുകയും പ്രാമാണീകരണ ഹെഡർ പൂർണ്ണമായും ഒഴിവാക്കുകയും ചെയ്യുക.
 
-Microsoft Foundry ഉപയോഗിച്ചാൽ, നിങ്ങളുടെ ആവശ്യങ്ങൾക്ക് അനുയോജ്യമായി നിങ്ങളുടെ ഡിപ്ലോയ്‌മെന്റിന്റെ ഉള്ളടക്ക ഫിൽട്ടറുകൾ ക്രമീകരിക്കുക.
+## ഉത്തരവാദിത്തത്തോടെയുള്ള ഉപയോഗവും അവലംബങ്ങളും
+
+മോഡൽ ഔട്ട്പുട്ട് തെറ്റായിരിക്കാം. സൃഷ്ടിച്ച ഉള്ളടക്കം പരിശോധിച്ച് നിങ്ങളുടെ ആവശ്യങ്ങൾക്കനുസരിച്ച് ക്ലൗഡ് ഡിപ്ലോയ്‌മെന്റിന്റെ ഉള്ളടക്ക ഫിൽട്ടറുകൾ കോൺഫിഗർ ചെയ്യുക.
+
+- [നിലവിലെ OpenAI SDK മൈഗ്രേഷൻ രീതികൾ](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
+- [എൻഡ്‌പോയിന്റ്, പതിപ്പ് നിയന്ത്രണം, ടോക്കൺ സ്കോപ്പ്, RBAC](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle).
+- [Azure CLI ടോക്കൺ കമാൻഡ്](https://learn.microsoft.com/cli/azure/account#az-account-get-access-token).
+- [Foundry Local കമാൻഡുകൾ](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli).
 
 ---
 

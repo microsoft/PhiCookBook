@@ -1,307 +1,148 @@
-## דגמי GitHub (פרישה) - התחלה מהירה עם OpenAI SDK של Phi
+# תחילת עבודה מהירה עם Phi, ‏Microsoft Foundry ו-OpenAI SDK
 
-> [!IMPORTANT]
-> **דגמי GitHub הוסרו ב-30 ביולי 2026** ([יומן השינויים של GitHub](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/)). המגרש, קטלוג המודלים ו-API ההסקה אינם זמינים עוד, ולכן נקודות הקצה הישנות `https://models.inference.ai.azure.com` ו-`https://models.github.ai/inference` אינן פועלות יותר. קיט הפיתוח הבטא של Azure AI Inference (`azure-ai-inference`) שגרסאות מוקדמות יותר של דף זה השתמשו בו גם הוא [הוסרה ב-26 באוגוסט 2026](https://learn.microsoft.com/azure/foundry-classic/foundry-models/supported-languages).
->
-> הדוגמאות למטה משתמשות כעת ב-[OpenAI SDK](https://github.com/openai/openai-python) מול נקודת קצה התואמת ל-OpenAI. ניתן להשתמש באחד מאלה:
-> - **Microsoft Foundry** (ענן, דורש מנוי Azure): לפרוס מודל Phi ולהשתמש ב-`https://<resource>.openai.azure.com/openai/v1/`. ראו [התחלה עם Microsoft Foundry](./AzureAIFoundry_QuickStart.md) ו-[הסבה מ-Azure AI Inference SDK ל-OpenAI SDK](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
-> - **Foundry Local** (ריצה במכשיר שלך, ללא צורך במנוי Azure): ראו [Phi ב-Foundry Local](../01.Introduction/02/07.FoundryLocal.md).
+שלחו בקשות שיחה בסיסיות, מרובות תורות ובהזרמה באמצעות Microsoft Foundry Models, או השתמשו ב-Microsoft Foundry Local במכשיר שלכם.
 
-## התקנה
+דוגמאות אלה השתמשו בעבר ב-GitHub Models, שהשירות שלו הופסק ביולי 2026.
 
-הדוגמאות קוראות לשלושה משתני סביבה:
+## הגדרת הספק
 
-| משתנה | Microsoft Foundry | Foundry Local |
-| --- | --- | --- |
-| `OPENAI_BASE_URL` | `https://<resource>.openai.azure.com/openai/v1/` | `http://localhost:<port>/v1` (קבל את הפורט מ-`foundry server status`) |
-| `OPENAI_API_KEY` | מפתח ה-API של המשאב שלך ב-Foundry | כל ערך לא ריק, לדוגמה `none` |
-| `MODEL` | שם הפריסה שלך, לדוגמה פריסת `Phi-4-mini-instruct` | המזהה של המודל שמוצג על ידי `foundry model list --loaded --verbose`, לאחר שהפעלת מודל כמו `foundry run phi-4-mini` |
+השלימו תחילה את [ההגדרה המשותפת של Foundry](../../code/README-foundry.md). המדריך כולל דרישות מוקדמות למינוי ולפרויקט ב-Azure, פריסות, RBAC של **Cognitive Services OpenAI User**, ‏`az login`, התקנה מקומית וחומרה. הגדירו את `MODEL_PROVIDER`, את `FOUNDRY_ENDPOINT` ואת משתני הפריסה בסביבת התהליך לפני הפעלת הדוגמאות.
 
-אם אתה משתמש ב-bash:
-```
-export OPENAI_BASE_URL="https://<resource>.openai.azure.com/openai/v1/"
-export OPENAI_API_KEY="<your-api-key>"
-export MODEL="<your-phi-deployment-name>"
-```
-אם אתה נמצא ב-powershell:
+השתמשו בנקודת הקצה `/openai/v1/` של המשאב להסקה בענן. גרסת API זו היא חלק מכתובת ה-URL; אל תוסיפו פרמטר שאילתה `api-version` הכולל תאריך. להסקה מקומית, העתיקו מה-CLI את נקודת הקצה הציבורית `/v1/` ואת המזהה המלא של המודל שנטען.
 
-```
-$Env:OPENAI_BASE_URL="https://<resource>.openai.azure.com/openai/v1/"
-$Env:OPENAI_API_KEY="<your-api-key>"
-$Env:MODEL="<your-phi-deployment-name>"
+## Python
+
+מתיקיית השורש של המאגר, התקינו את יחסי התלות המקובעים לגרסאות מסוימות והגדירו את פונקציית העזר המשותפת כך שניתן יהיה לייבא אותה:
+
+```powershell
+python -m pip install -r .\code\requirements-foundry.txt
+$env:PYTHONPATH = (Resolve-Path .\code).Path
 ```
 
-אם אתה משתמש ב-windows command prompt:
+ב-bash, השתמשו ב-`export PYTHONPATH="$PWD/code"`. שמרו כל מקטע בשם `sample.py` והריצו את `python sample.py` מהמסוף הזה.
 
-```
-set OPENAI_BASE_URL=https://<resource>.openai.azure.com/openai/v1/
-set OPENAI_API_KEY=<your-api-key>
-set MODEL=<your-phi-deployment-name>
-```
-
-לשימוש ב-Microsoft Entra ID במקום מפתח API עם Microsoft Foundry, ראה את [מדריך ההסבה](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
-
-## דוגמת Python
-
-### התקן תלותים
-התקן את OpenAI SDK באמצעות pip:
-
-```
-pip install openai
-```
-### הרץ דוגמת קוד בסיסית
-
-דוגמה זו ממחישה קריאה בסיסית ל-API של השלמת שיחה. הקריאה היא סינכרונית.
+### שליחת בקשה בסיסית
 
 ```python
-import os
-from openai import OpenAI
+from foundry_client import create_model_client
 
-client = OpenAI(
-    base_url=os.environ["OPENAI_BASE_URL"],
-    api_key=os.environ["OPENAI_API_KEY"],
-)
-
+client, model = create_model_client()
 response = client.chat.completions.create(
+    model=model,
     messages=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "What is the capital of France?"},
     ],
-    model=os.environ["MODEL"],
-    temperature=1.,
+    temperature=1.0,
     max_tokens=1000,
-    top_p=1.
+    top_p=1.0,
 )
-
 print(response.choices[0].message.content)
+client.close()
 ```
 
-### הרץ שיחה מרובת סבבים
-
-דוגמה זו ממחישה שיחה מרובת סבבים באמצעות API ההשלמה לשיחה. כאשר משתמשים במודל לאפליקציית שיחה, תצטרך לנהל את היסטוריית השיחה ולשלוח למודל את ההודעות האחרונות.
+### המשך שיחה
 
 ```python
-import os
-from openai import OpenAI
+from foundry_client import create_model_client
 
-client = OpenAI(
-    base_url=os.environ["OPENAI_BASE_URL"],
-    api_key=os.environ["OPENAI_API_KEY"],
-)
-
+client, model = create_model_client()
 messages = [
     {"role": "system", "content": "You are a helpful assistant."},
     {"role": "user", "content": "What is the capital of France?"},
     {"role": "assistant", "content": "The capital of France is Paris."},
     {"role": "user", "content": "What about Spain?"},
 ]
-
-response = client.chat.completions.create(messages=messages, model=os.environ["MODEL"])
-
+response = client.chat.completions.create(model=model, messages=messages)
 print(response.choices[0].message.content)
+client.close()
 ```
 
-### סטרימינג של הפלט
-
-לחוויית משתמש טובה יותר, תרצה לזרם את תגובת המודל כך שהטוקן הראשון יופיע מוקדם ותמנע המתנה לתגובות ארוכות.
+### הזרמת תגובה
 
 ```python
-import os
-from openai import OpenAI
+from foundry_client import create_model_client
 
-client = OpenAI(
-    base_url=os.environ["OPENAI_BASE_URL"],
-    api_key=os.environ["OPENAI_API_KEY"],
-)
-
+client, model = create_model_client()
 response = client.chat.completions.create(
+    model=model,
     stream=True,
-    messages=[
-        {"role": "system", "content": "You are a helpful assistant."},
-        {"role": "user", "content": "Give me 5 good reasons why I should exercise every day."},
-    ],
-    model=os.environ["MODEL"],
+    messages=[{"role": "user", "content": "Give me 5 good reasons why I should exercise every day."}],
 )
-
 for update in response:
     if update.choices:
         print(update.choices[0].delta.content or "", end="")
-
 client.close()
 ```
-## JavaScript 
 
-### התקן תלותים
+## JavaScript ו-TypeScript
 
-התקן Node.js, פתח מסוף בתיקייתך והריץ:
+השתמשו ב[מפעל לקוחות TypeScript](../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) שנבדק כדי לקבל את אותה בחירת ספק ואותו אימות. ב[תיקיית ההרחבה](../../../../code/09.UpdateSamples/Aug/vscode/phiext/), הריצו:
 
+```powershell
+npm ci
+npm run compile-tests
 ```
-npm install openai
-```
 
-עבור כל קטעי הקוד למטה, העתיק את התוכן לקובץ sample.mjs והריץ עם node sample.mjs.
-
-### הרץ דוגמת קוד בסיסית
-
-דוגמה זו ממחישה קריאה בסיסית ל-API של השלמת שיחה.
+שמרו את דוגמת JavaScript זו בשם `sample.cjs` בתיקייה זו והריצו את `node sample.cjs` מהמסוף שבו הגדרתם את משתני הסביבה:
 
 ```javascript
-import OpenAI from "openai";
+const { createModelClient } = require("./out/modelClient.js");
 
-const client = new OpenAI({
-  baseURL: process.env["OPENAI_BASE_URL"],
-  apiKey: process.env["OPENAI_API_KEY"],
-});
+async function main() {
+    const { client, model } = createModelClient();
+    const messages = [
+        { role: "system", content: "You are a helpful assistant." },
+        { role: "user", content: "What is the capital of France?" },
+    ];
+    const response = await client.chat.completions.create({ model, messages });
+    const answer = response.choices[0]?.message.content;
+    if (!answer) {
+        throw new Error("The model returned no answer.");
+    }
+    console.log(answer);
 
-const response = await client.chat.completions.create({
-  messages: [
-    { role: "system", content: "You are a helpful assistant." },
-    { role: "user", content: "What is the capital of France?" }
-  ],
-  model: process.env["MODEL"],
-  temperature: 1.,
-  max_tokens: 1000,
-  top_p: 1.
-});
-
-console.log(response.choices[0].message.content);
-```
-
-### הרץ שיחה מרובת סבבים
-
-דוגמה זו ממחישה שיחה מרובת סבבים עם API השלמת שיחה. כאשר משתמשים במודל לאפליקציית שיחה, תצטרך לנהל את היסטוריית השיחה ולשלוח למודל את ההודעות האחרונות.
-
-```javascript
-import OpenAI from "openai";
-
-const client = new OpenAI({
-  baseURL: process.env["OPENAI_BASE_URL"],
-  apiKey: process.env["OPENAI_API_KEY"],
-});
-
-const response = await client.chat.completions.create({
-  messages: [
-    { role: "system", content: "You are a helpful assistant." },
-    { role: "user", content: "What is the capital of France?" },
-    { role: "assistant", content: "The capital of France is Paris." },
-    { role: "user", content: "What about Spain?" },
-  ],
-  model: process.env["MODEL"],
-});
-
-for (const choice of response.choices) {
-  console.log(choice.message.content);
+    messages.push({ role: "assistant", content: answer });
+    messages.push({ role: "user", content: "What about Spain?" });
+    const stream = await client.chat.completions.create({ model, messages, stream: true });
+    for await (const chunk of stream) {
+        process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
+    }
 }
-```
 
-### סטרימינג של הפלט
-לחוויית משתמש טובה יותר, תרצה לזרם את תגובת המודל כך שהטוקן הראשון יופיע מוקדם ותמנע המתנה לתגובות ארוכות.
-
-```javascript
-import OpenAI from "openai";
-
-const client = new OpenAI({
-  baseURL: process.env["OPENAI_BASE_URL"],
-  apiKey: process.env["OPENAI_API_KEY"],
+main().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
 });
-
-const stream = await client.chat.completions.create({
-  messages: [
-    { role: "system", content: "You are a helpful assistant." },
-    { role: "user", content: "Give me 5 good reasons why I should exercise every day." },
-  ],
-  model: process.env["MODEL"],
-  stream: true
-});
-
-for await (const chunk of stream) {
-  process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
-}
 ```
 
-## REST 
+ה-factory משתמש בחבילות `openai` ו-`@azure/identity` המקובעות לגרסאות מסוימות. הוא אינו טוען את `.env` באופן אוטומטי מחוץ למנפה הבאגים של VS Code. ראו את [קובץ ה-README של ההרחבה](../../code/09.UpdateSamples/Aug/vscode/phiext/README.md) כדי להריץ את משתתף Copilot Chat המלא.
 
-### הרץ דוגמת קוד בסיסית
+## REST
 
-הדבק את הבא ב-shell bash. Microsoft Foundry קורא את המפתח מהכותרת `api-key`; Foundry Local מתעלם ממנה.
+להסקה בענן, השתמשו כברירת מחדל באסימון Entra קצר מועד. ב-bash, כאשר Azure CLI מותקן ואתם מחוברים:
 
-```
-curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
+```bash
+TOKEN="$(az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv)"
+curl --fail-with-body "${FOUNDRY_ENDPOINT%/}/chat/completions" \
     -H "Content-Type: application/json" \
-    -H "api-key: $OPENAI_API_KEY" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            }
-        ],
-        "model": "'"$MODEL"'"
-    }'
-```
-### הרץ שיחה מרובת סבבים
-
-קרא ל-API השלמת השיחה ושלח את היסטוריית השיחה:
-
-```
-curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "api-key: $OPENAI_API_KEY" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            },
-            {
-                "role": "assistant",
-                "content": "The capital of France is Paris."
-            },
-            {
-                "role": "user",
-                "content": "What about Spain?"
-            }
-        ],
-        "model": "'"$MODEL"'"
-    }'
-```
-### סטרימינג של הפלט
-
-זהו דוגמה לקריאה לנקודת הקצה וזרימת תגובה.
-
-```
-curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "api-key: $OPENAI_API_KEY" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "Give me 5 good reasons why I should exercise every day."
-            }
-        ],
-        "stream": true,
-        "model": "'"$MODEL"'"
-    }'
+    -H "Authorization: Bearer $TOKEN" \
+    -d "{\"model\":\"$FOUNDRY_MODEL_DEPLOYMENT\",\"messages\":[{\"role\":\"user\",\"content\":\"What is the capital of France?\"}]}"
+unset TOKEN
 ```
 
-### גילויים
+לשיחה מרובת תורות, שלחו את הודעות המשתמש והעוזר של השיחה כפי שמוצג בדוגמת Python. להזרמה, הוסיפו את `"stream": true` לגוף ה-JSON והשתמשו ב-`curl --no-buffer`.
 
-זכור שכאשר אתה מקיים אינטראקציה עם מודל, אתה מתנסה בבינה מלאכותית, ולכן שגיאות בתוכן אפשריות.
+לשימוש מפורש במפתח API כאפשרות חלופית, החליפו את כותרת ה-bearer ב-`-H "api-key: $FOUNDRY_API_KEY"`. אל תדפיסו אסימונים ואל תפעילו מעקב פקודות במעטפת. להסקה מקומית, השתמשו ב-`FOUNDRY_LOCAL_ENDPOINT` וב-`FOUNDRY_LOCAL_MODEL` והשמיטו לחלוטין את כותרת האימות.
 
-אם אתה משתמש ב-Microsoft Foundry, הגדר את מסנני התוכן של הפריסה שלך בהתאם לדרישותיך.
+## שימוש אחראי ומקורות עזר
+
+פלט המודל עלול להיות שגוי. בדקו תוכן שנוצר והגדירו את מסנני התוכן של פריסת הענן בהתאם לדרישות שלכם.
+
+- [דפוסי ההעברה הנוכחיים ל-OpenAI SDK](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
+- [נקודת קצה, ניהול גרסאות, טווח האסימון ו-RBAC](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle).
+- [פקודת האסימון של Azure CLI](https://learn.microsoft.com/cli/azure/account#az-account-get-access-token).
+- [פקודות Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli).
 
 ---
 

@@ -7,7 +7,7 @@
 | **דדוקטיבי** | בהינתן עובדות וחוקים, האם הצהרה נכונה או שגויה? | [PARARULE-Plus](https://huggingface.co/datasets/qbao775/PARARULE-Plus), עומק 2-5 (MIT) |
 | **הסקה אבדוקטיבית** | בהתחשב בעובדות, חוקים ותצפית שלא נובעת מהם, איזו עובדה חסרה יחידה מסבירה זאת? | [AbductionRules](https://github.com/Strong-AI-Lab/AbductionRules), *Simple* split (MIT) |
 
-קוד ההערכה מדבר עם כל **נקודת קצה התואמת ל-OpenAI**, כך שהוא רץ ללא שינוי מול [Foundry Local](https://github.com/microsoft/Foundry-Local), Ollama, vLLM, GitHub Models או פריסה של Microsoft Foundry.
+קוד ההערכה מתקשר עם כל **נקודת קצה התואמת ל-OpenAI**, ולכן הוא פועל ללא שינוי מול [Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli), ‏Ollama, ‏vLLM או פריסה של Microsoft Foundry.
 
 ## קבצים
 
@@ -18,6 +18,8 @@
 | [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) | `openai`, `pandas` |
 
 ## התחלה מהירה
+
+הריצו את מדריך ההתחלה המהירה מתיקיית המקור הראשית של המאגר, `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval`. היא מכילה את `reasoning_eval.py` ואת `requirements.txt`. השתמשו בתיקייה זו כתיקיית העבודה של ליבת המחברת המקומית.
 
 ```bash
 pip install -r requirements.txt

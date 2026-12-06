@@ -7,7 +7,7 @@ Contoh ini mengukur sejauh mana Phi-4-mini-reasoning mengendalikan penaakulan **
 | **Deduktif** | Diberi fakta dan peraturan, adakah sesuatu pernyataan Benar atau Salah? | [PARARULE-Plus](https://huggingface.co/datasets/qbao775/PARARULE-Plus), kedalaman 2-5 (MIT) |
 | **Abduktif** | Diberi fakta, peraturan dan pemerhatian yang tidak mengikut, yang manakah satu fakta yang hilang menjelaskannya? | [AbductionRules](https://github.com/Strong-AI-Lab/AbductionRules), *Simple* split (MIT) |
 
-Kod penilaian berbual dengan mana-mana **endpoint yang serasi OpenAI**, jadi ia dijalankan tanpa berubah terhadap [Foundry Local](https://github.com/microsoft/Foundry-Local), Ollama, vLLM, GitHub Models atau penyebaran Microsoft Foundry.
+Kod penilaian berkomunikasi dengan mana-mana **titik akhir yang serasi dengan OpenAI**, jadi kod ini boleh dijalankan tanpa perubahan terhadap [Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli), Ollama, vLLM atau penggunaan Microsoft Foundry.
 
 ## Fail
 
@@ -18,6 +18,8 @@ Kod penilaian berbual dengan mana-mana **endpoint yang serasi OpenAI**, jadi ia 
 | [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) | `openai`, `pandas` |
 
 ## Mula cepat
+
+Jalankan mula pantas dari folder sumber kanonik repositori `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval`. Folder ini mengandungi `reasoning_eval.py` dan `requirements.txt`. Gunakan folder tersebut sebagai direktori kerja kernel notebook setempat.
 
 ```bash
 pip install -r requirements.txt

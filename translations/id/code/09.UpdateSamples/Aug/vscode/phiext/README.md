@@ -1,74 +1,65 @@
-# phiext README
+# Asisten pemrograman Phi untuk Visual Studio Code
 
-Ini adalah README untuk ekstensi Anda "phiext". Setelah menulis deskripsi singkat, kami sarankan untuk menyertakan bagian-bagian berikut.
+Buat peserta Copilot Chat yang menghasilkan kode dari teks atau gambar bagan. Microsoft Foundry Models adalah penyedia default; Microsoft Foundry Local adalah penyedia opsional di perangkat.
 
-## Features
+Contoh ini sebelumnya menggunakan GitHub Models, yang dihentikan pada Juli 2026.
 
-Jelaskan fitur-fitur spesifik dari ekstensi Anda termasuk tangkapan layar saat ekstensi Anda digunakan. Jalur gambar bersifat relatif terhadap file README ini.
+## Prasyarat
 
-Misalnya jika ada subfolder gambar di dalam workspace proyek ekstensi Anda:
+Instal Node.js 22 LTS, npm, dan Visual Studio Code 1.102 atau yang lebih baru dengan akses GitHub Copilot Chat. SDK yang versinya ditetapkan memerlukan Node.js 22, termasuk di host ekstensi. Perintah `/help` menggunakan model Copilot; perintah `/gen` dan `/image` menggunakan penyedia Foundry yang Anda pilih.
 
-\!\[feature X\]\(images/feature-x.png\)
+Untuk inferensi cloud, Anda memerlukan langganan Azure, sumber daya dan proyek Foundry, deployment model teks dan vision yang kompatibel, Azure CLI, serta akses **Cognitive Services OpenAI User** pada sumber daya tersebut. Ikuti [panduan penyiapan Foundry bersama](../../../../README-foundry.md) untuk petunjuk deployment, RBAC, autentikasi Entra ID, pemetaan model, instalasi lokal, perangkat keras, dan Codespaces.
 
-> Tip: Banyak ekstensi populer menggunakan animasi. Ini adalah cara yang bagus untuk memamerkan ekstensi Anda! Kami menyarankan animasi singkat dan fokus yang mudah diikuti.
+## Konfigurasi dan jalankan
 
-## Requirements
+1. Di terminal, buka folder ini dari salinan repositori Anda:
 
-Jika Anda memiliki persyaratan atau dependensi, tambahkan bagian yang menjelaskan hal tersebut serta cara menginstal dan mengonfigurasinya.
+   ```powershell
+   cd .\code\09.UpdateSamples\Aug\vscode\phiext
+   npm ci
+   Copy-Item .env.sample .env
+   ```
 
-## Extension Settings
+2. Edit `.env` dengan endpoint sumber daya dan nama deployment Anda. Pertahankan `MODEL_PROVIDER=foundry` dan `FOUNDRY_AUTH=entra`. Masuk dengan `az login` di lingkungan ini. Debugger membaca `.env`; kunci tidak disimpan dalam pengaturan VS Code. Endpoint v1 tidak memerlukan pengaturan versi API bertanggal.
+3. Buka folder ini di VS Code. Jalankan `npm run compile`, lalu tekan **F5** untuk memulai Extension Development Host.
+4. Di jendela baru, buka Copilot Chat dan coba `@phicoding /help`, `@phicoding /gen Write a Python sorting function`, dan `@phicoding /image https://YOUR-HOST/chart.png`. Gunakan URL PNG atau JPG yang dapat diakses dan berisi data contoh yang tidak sensitif.
 
-Sertakan jika ekstensi Anda menambahkan pengaturan VS Code melalui titik ekstensi `contributes.configuration`.
+Hanya jika autentikasi kunci diperlukan, tetapkan `FOUNDRY_AUTH=api-key` dan `FOUNDRY_API_KEY` secara eksplisit dalam `.env` yang diabaikan oleh kontrol versi. Jangan pernah memasukkan file tersebut ke commit.
 
-Misalnya:
+## Gunakan Foundry Local
 
-Ekstensi ini menambahkan pengaturan berikut:
+Instal CLI dan periksa katalog seperti yang dijelaskan dalam [panduan penyiapan lokal](../../../../README-foundry.md#set-up-local-inference). Jalankan `foundry server start`, `foundry model load phi-4-mini`, `foundry server status`, dan `foundry model list --loaded --verbose`. Perbarui `.env`:
 
-* `myExtension.enable`: Aktifkan/nonaktifkan ekstensi ini.
-* `myExtension.thing`: Atur ke `blah` untuk melakukan sesuatu.
+```dotenv
+MODEL_PROVIDER=foundry-local
+FOUNDRY_LOCAL_ENDPOINT=http://127.0.0.1:PORT/v1/
+FOUNDRY_LOCAL_MODEL=YOUR-LOADED-MODEL-ID
+```
 
-## Known Issues
+Ganti `PORT` dan ID model dengan output CLI, lalu mulai ulang Extension Development Host. Phi-4-mini hanya mendukung teks. Untuk `/image`, muat model yang output `foundry model info`-nya mengonfirmasi dukungan vision, misalnya `qwen3.5-9b` jika tersedia, lalu tetapkan `FOUNDRY_LOCAL_VISION_MODEL` ke ID lengkap model yang dimuat. Tanpa konfigurasi tersebut, perintah akan melaporkan konfigurasi yang belum ada alih-alih mengirim gambar ke model teks atau cloud.
 
-Menyebutkan masalah yang sudah diketahui dapat membantu mengurangi pengguna yang membuka isu duplikat terkait ekstensi Anda.
+## Periksa contoh
 
-## Release Notes
+```powershell
+npm run test:unit
+npm run lint
+npm run package
+```
 
-Pengguna menghargai catatan rilis saat Anda memperbarui ekstensi Anda.
+Pengujian unit menguji factory dan ketiga penangan perintah menggunakan endpoint HTTP lokal tiruan dan API VS Code tiruan. Pengujian ini bukan bukti inferensi model nyata atau sesi Copilot nyata. Jalankan ketiga perintah di atas secara manual terhadap deployment dan model lokal Anda untuk memeriksa output yang dihasilkan. `/gen` dan `/image` mengembalikan kode; keduanya tidak menjalankan fungsi yang dihasilkan.
 
-### 1.0.0
+[TANGKAPAN LAYAR DIPERLUKAN: Konfigurasi Foundry dengan autentikasi Entra dan output /gen.]
 
-Rilis awal dari ...
+[TANGKAPAN LAYAR DIPERLUKAN: Konfigurasi model vision Foundry Local dan output /image.]
 
-### 1.0.1
+## Implementasi dan referensi
 
-Memperbaiki masalah #.
+[extension.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/extension.ts) tetap menyimpan perintah dan prompt. [modelClient.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) memusatkan pemilihan penyedia, kredensial, dan nama model. Pengaturan token lama telah dihapus.
 
-### 1.1.0
-
-Menambahkan fitur X, Y, dan Z.
+Lihat [panduan migrasi OpenAI SDK](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration), [referensi autentikasi v1](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle), [referensi CLI Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli), dan [API Chat VS Code](https://code.visualstudio.com/api/extension-guides/chat).
 
 ---
 
-## Following extension guidelines
-
-Pastikan Anda sudah membaca panduan ekstensi dan mengikuti praktik terbaik dalam membuat ekstensi Anda.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-Anda dapat membuat README menggunakan Visual Studio Code. Berikut beberapa pintasan keyboard editor yang berguna:
-
-* Membagi editor (`Cmd+\` di macOS atau `Ctrl+\` di Windows dan Linux).
-* Mengaktifkan pratinjau (`Shift+Cmd+V` di macOS atau `Shift+Ctrl+V` di Windows dan Linux).
-* Tekan `Ctrl+Space` (Windows, Linux, macOS) untuk melihat daftar snippet Markdown.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Selamat menikmati!**
-
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sahih. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**: Terjemahan ini dibuat dengan bantuan AI. Jika ada perbedaan, gunakan naskah asli berbahasa Inggris.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

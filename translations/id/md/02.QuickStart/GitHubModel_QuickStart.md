@@ -1,307 +1,148 @@
-## Model GitHub (dihentikan) - Mulai Cepat Phi dengan OpenAI SDK
+# Panduan mulai cepat Phi dengan Microsoft Foundry dan OpenAI SDK
 
-> [!IMPORTANT]
-> **Model GitHub dihentikan pada 30 Juli 2026** ([catatan perubahan GitHub](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/)). Playground, katalog model, dan API inferensi tidak lagi tersedia, jadi endpoint lama `https://models.inference.ai.azure.com` dan `https://models.github.ai/inference` tidak berfungsi lagi. SDK beta Azure AI Inference (`azure-ai-inference`) yang digunakan versi sebelumnya dari halaman ini juga [dihentikan pada 26 Agustus 2026](https://learn.microsoft.com/azure/foundry-classic/foundry-models/supported-languages).
->
-> Contoh di bawah ini sekarang menggunakan [OpenAI SDK](https://github.com/openai/openai-python) terhadap endpoint yang kompatibel dengan OpenAI. Anda dapat menggunakan:
-> - **Microsoft Foundry** (cloud, memerlukan langganan Azure): deploy model Phi dan gunakan `https://<resource>.openai.azure.com/openai/v1/`. Lihat [Memulai dengan Microsoft Foundry](./AzureAIFoundry_QuickStart.md) dan [Migrasi dari Azure AI Inference SDK ke OpenAI SDK](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
-> - **Foundry Lokal** (dijalankan di perangkat Anda sendiri, tidak perlu langganan Azure): lihat [Phi di Foundry Lokal](../01.Introduction/02/07.FoundryLocal.md).
+Buat permintaan chat dasar, multi-giliran, dan streaming dengan Microsoft Foundry Models, atau gunakan Microsoft Foundry Local di perangkat Anda.
 
-## Pengaturan
+Contoh-contoh ini sebelumnya menggunakan GitHub Models, yang dihentikan pada Juli 2026.
 
-Contoh membaca tiga variabel lingkungan:
+## Siapkan penyedia
 
-| Variabel | Microsoft Foundry | Foundry Lokal |
-| --- | --- | --- |
-| `OPENAI_BASE_URL` | `https://<resource>.openai.azure.com/openai/v1/` | `http://localhost:<port>/v1` (ambil port dari `foundry server status`) |
-| `OPENAI_API_KEY` | Kunci API sumber daya Foundry Anda | Nilai apa saja yang tidak kosong, misalnya `none` |
-| `MODEL` | Nama deployment Anda, misalnya deployment `Phi-4-mini-instruct` | ID model yang ditampilkan oleh `foundry model list --loaded --verbose`, setelah Anda memulai model seperti `foundry run phi-4-mini` |
+Selesaikan [penyiapan Foundry bersama](../../code/README-foundry.md) terlebih dahulu. Panduan tersebut mencakup prasyarat langganan dan proyek Azure, deployment, RBAC **Cognitive Services OpenAI User**, `az login`, instalasi lokal, dan perangkat keras. Tetapkan `MODEL_PROVIDER`, `FOUNDRY_ENDPOINT`, dan variabel deployment dalam lingkungan proses sebelum memulai contoh.
 
-Jika menggunakan bash:
-```
-export OPENAI_BASE_URL="https://<resource>.openai.azure.com/openai/v1/"
-export OPENAI_API_KEY="<your-api-key>"
-export MODEL="<your-phi-deployment-name>"
-```
-Jika menggunakan powershell:
+Gunakan endpoint sumber daya `/openai/v1/` untuk inferensi cloud. Versi API ini merupakan bagian dari URL; jangan tambahkan parameter kueri `api-version` bertanggal. Untuk inferensi lokal, salin endpoint `/v1/` publik dan ID lengkap model yang dimuat dari CLI.
 
-```
-$Env:OPENAI_BASE_URL="https://<resource>.openai.azure.com/openai/v1/"
-$Env:OPENAI_API_KEY="<your-api-key>"
-$Env:MODEL="<your-phi-deployment-name>"
+## Python
+
+Dari direktori akar repositori, instal dependensi yang versinya ditetapkan dan buat fungsi pembantu bersama dapat diimpor:
+
+```powershell
+python -m pip install -r .\code\requirements-foundry.txt
+$env:PYTHONPATH = (Resolve-Path .\code).Path
 ```
 
-Jika menggunakan command prompt Windows:
+Di bash, gunakan `export PYTHONPATH="$PWD/code"`. Simpan setiap cuplikan sebagai `sample.py` dan jalankan `python sample.py` dari terminal ini.
 
-```
-set OPENAI_BASE_URL=https://<resource>.openai.azure.com/openai/v1/
-set OPENAI_API_KEY=<your-api-key>
-set MODEL=<your-phi-deployment-name>
-```
-
-Untuk menggunakan Microsoft Entra ID alih-alih kunci API dengan Microsoft Foundry, lihat [panduan migrasi](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
-
-## Contoh Python
-
-### Instal dependensi
-Instal OpenAI SDK menggunakan pip:
-
-```
-pip install openai
-```
-### Jalankan contoh kode dasar
-
-Contoh ini mendemonstrasikan panggilan dasar ke API chat completion. Panggilannya bersifat sinkron.
+### Buat permintaan dasar
 
 ```python
-import os
-from openai import OpenAI
+from foundry_client import create_model_client
 
-client = OpenAI(
-    base_url=os.environ["OPENAI_BASE_URL"],
-    api_key=os.environ["OPENAI_API_KEY"],
-)
-
+client, model = create_model_client()
 response = client.chat.completions.create(
+    model=model,
     messages=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "What is the capital of France?"},
     ],
-    model=os.environ["MODEL"],
-    temperature=1.,
+    temperature=1.0,
     max_tokens=1000,
-    top_p=1.
+    top_p=1.0,
 )
-
 print(response.choices[0].message.content)
+client.close()
 ```
 
-### Jalankan percakapan multi-gilir
-
-Contoh ini mendemonstrasikan percakapan multi-gilir dengan API chat completion. Saat menggunakan model untuk aplikasi chat, Anda perlu mengelola riwayat percakapan dan mengirim pesan terbaru ke model.
+### Lanjutkan percakapan
 
 ```python
-import os
-from openai import OpenAI
+from foundry_client import create_model_client
 
-client = OpenAI(
-    base_url=os.environ["OPENAI_BASE_URL"],
-    api_key=os.environ["OPENAI_API_KEY"],
-)
-
+client, model = create_model_client()
 messages = [
     {"role": "system", "content": "You are a helpful assistant."},
     {"role": "user", "content": "What is the capital of France?"},
     {"role": "assistant", "content": "The capital of France is Paris."},
     {"role": "user", "content": "What about Spain?"},
 ]
-
-response = client.chat.completions.create(messages=messages, model=os.environ["MODEL"])
-
+response = client.chat.completions.create(model=model, messages=messages)
 print(response.choices[0].message.content)
+client.close()
 ```
 
-### Streaming output
-
-Untuk pengalaman pengguna yang lebih baik, Anda ingin melakukan streaming respons model sehingga token pertama muncul lebih awal dan Anda terhindar dari menunggu respons yang lama.
+### Terima respons secara streaming
 
 ```python
-import os
-from openai import OpenAI
+from foundry_client import create_model_client
 
-client = OpenAI(
-    base_url=os.environ["OPENAI_BASE_URL"],
-    api_key=os.environ["OPENAI_API_KEY"],
-)
-
+client, model = create_model_client()
 response = client.chat.completions.create(
+    model=model,
     stream=True,
-    messages=[
-        {"role": "system", "content": "You are a helpful assistant."},
-        {"role": "user", "content": "Give me 5 good reasons why I should exercise every day."},
-    ],
-    model=os.environ["MODEL"],
+    messages=[{"role": "user", "content": "Give me 5 good reasons why I should exercise every day."}],
 )
-
 for update in response:
     if update.choices:
         print(update.choices[0].delta.content or "", end="")
-
 client.close()
 ```
-## JavaScript 
 
-### Instal dependensi
+## JavaScript dan TypeScript
 
-Instal Node.js, lalu buka terminal di folder Anda dan jalankan:
+Gunakan [factory klien TypeScript](../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) yang telah diuji untuk pemilihan penyedia dan autentikasi yang sama. Di [folder ekstensi](../../../../code/09.UpdateSamples/Aug/vscode/phiext/), jalankan:
 
+```powershell
+npm ci
+npm run compile-tests
 ```
-npm install openai
-```
 
-Untuk setiap potongan kode di bawah ini, salin konten ke file sample.mjs dan jalankan dengan node sample.mjs.
-
-### Jalankan contoh kode dasar
-
-Contoh ini mendemonstrasikan panggilan dasar ke API chat completion.
+Simpan contoh JavaScript ini sebagai `sample.cjs` di folder tersebut dan jalankan `node sample.cjs` dari terminal tempat Anda mengonfigurasi variabel lingkungan:
 
 ```javascript
-import OpenAI from "openai";
+const { createModelClient } = require("./out/modelClient.js");
 
-const client = new OpenAI({
-  baseURL: process.env["OPENAI_BASE_URL"],
-  apiKey: process.env["OPENAI_API_KEY"],
-});
+async function main() {
+    const { client, model } = createModelClient();
+    const messages = [
+        { role: "system", content: "You are a helpful assistant." },
+        { role: "user", content: "What is the capital of France?" },
+    ];
+    const response = await client.chat.completions.create({ model, messages });
+    const answer = response.choices[0]?.message.content;
+    if (!answer) {
+        throw new Error("The model returned no answer.");
+    }
+    console.log(answer);
 
-const response = await client.chat.completions.create({
-  messages: [
-    { role: "system", content: "You are a helpful assistant." },
-    { role: "user", content: "What is the capital of France?" }
-  ],
-  model: process.env["MODEL"],
-  temperature: 1.,
-  max_tokens: 1000,
-  top_p: 1.
-});
-
-console.log(response.choices[0].message.content);
-```
-
-### Jalankan percakapan multi-gilir
-
-Contoh ini mendemonstrasikan percakapan multi-gilir dengan API chat completion. Saat menggunakan model untuk aplikasi chat, Anda perlu mengelola riwayat percakapan dan mengirim pesan terbaru ke model.
-
-```javascript
-import OpenAI from "openai";
-
-const client = new OpenAI({
-  baseURL: process.env["OPENAI_BASE_URL"],
-  apiKey: process.env["OPENAI_API_KEY"],
-});
-
-const response = await client.chat.completions.create({
-  messages: [
-    { role: "system", content: "You are a helpful assistant." },
-    { role: "user", content: "What is the capital of France?" },
-    { role: "assistant", content: "The capital of France is Paris." },
-    { role: "user", content: "What about Spain?" },
-  ],
-  model: process.env["MODEL"],
-});
-
-for (const choice of response.choices) {
-  console.log(choice.message.content);
+    messages.push({ role: "assistant", content: answer });
+    messages.push({ role: "user", content: "What about Spain?" });
+    const stream = await client.chat.completions.create({ model, messages, stream: true });
+    for await (const chunk of stream) {
+        process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
+    }
 }
-```
 
-### Streaming output
-Untuk pengalaman pengguna yang lebih baik, Anda ingin melakukan streaming respons model sehingga token pertama muncul lebih awal dan Anda terhindar dari menunggu respons yang lama.
-
-```javascript
-import OpenAI from "openai";
-
-const client = new OpenAI({
-  baseURL: process.env["OPENAI_BASE_URL"],
-  apiKey: process.env["OPENAI_API_KEY"],
+main().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
 });
-
-const stream = await client.chat.completions.create({
-  messages: [
-    { role: "system", content: "You are a helpful assistant." },
-    { role: "user", content: "Give me 5 good reasons why I should exercise every day." },
-  ],
-  model: process.env["MODEL"],
-  stream: true
-});
-
-for await (const chunk of stream) {
-  process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
-}
 ```
 
-## REST 
+Factory menggunakan paket `openai` dan `@azure/identity` yang versinya ditetapkan. Factory tidak memuat `.env` secara otomatis di luar debugger VS Code. Lihat [README ekstensi](../../code/09.UpdateSamples/Aug/vscode/phiext/README.md) untuk menjalankan peserta Copilot Chat secara lengkap.
 
-### Jalankan contoh kode dasar
+## REST
 
-Tempelkan berikut ini di shell bash. Microsoft Foundry membaca kunci dari header `api-key`; Foundry Lokal mengabaikannya.
+Untuk inferensi cloud, gunakan token Entra berumur pendek secara default. Di bash dengan Azure CLI yang telah diinstal dan digunakan untuk masuk:
 
-```
-curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
+```bash
+TOKEN="$(az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv)"
+curl --fail-with-body "${FOUNDRY_ENDPOINT%/}/chat/completions" \
     -H "Content-Type: application/json" \
-    -H "api-key: $OPENAI_API_KEY" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            }
-        ],
-        "model": "'"$MODEL"'"
-    }'
-```
-### Jalankan percakapan multi-gilir
-
-Panggil API chat completion dan kirim riwayat chat:
-
-```
-curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "api-key: $OPENAI_API_KEY" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            },
-            {
-                "role": "assistant",
-                "content": "The capital of France is Paris."
-            },
-            {
-                "role": "user",
-                "content": "What about Spain?"
-            }
-        ],
-        "model": "'"$MODEL"'"
-    }'
-```
-### Streaming output
-
-Ini adalah contoh panggilan endpoint dan streaming respons.
-
-```
-curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "api-key: $OPENAI_API_KEY" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "Give me 5 good reasons why I should exercise every day."
-            }
-        ],
-        "stream": true,
-        "model": "'"$MODEL"'"
-    }'
+    -H "Authorization: Bearer $TOKEN" \
+    -d "{\"model\":\"$FOUNDRY_MODEL_DEPLOYMENT\",\"messages\":[{\"role\":\"user\",\"content\":\"What is the capital of France?\"}]}"
+unset TOKEN
 ```
 
-### Pengungkapan
+Untuk chat multi-giliran, kirim pesan pengguna dan asisten dalam percakapan seperti yang ditunjukkan pada contoh Python. Untuk streaming, tambahkan `"stream": true` ke isi JSON dan gunakan `curl --no-buffer`.
 
-Ingat saat berinteraksi dengan model Anda sedang bereksperimen dengan AI, sehingga kesalahan konten mungkin saja terjadi.
+Untuk menggunakan kunci API sebagai opsi cadangan secara eksplisit, ganti header bearer dengan `-H "api-key: $FOUNDRY_API_KEY"`. Jangan cetak token atau aktifkan pelacakan shell. Untuk inferensi lokal, gunakan `FOUNDRY_LOCAL_ENDPOINT` dan `FOUNDRY_LOCAL_MODEL`, dan hilangkan seluruh header autentikasi.
 
-Jika Anda menggunakan Microsoft Foundry, konfigurasikan filter konten deployment Anda sesuai kebutuhan Anda.
+## Penggunaan yang bertanggung jawab dan referensi
+
+Output model dapat keliru. Tinjau konten yang dihasilkan dan konfigurasikan filter konten deployment cloud sesuai kebutuhan Anda.
+
+- [Pola migrasi OpenAI SDK saat ini](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
+- [Endpoint, pengelolaan versi, cakupan token, dan RBAC](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle).
+- [Perintah token Azure CLI](https://learn.microsoft.com/cli/azure/account#az-account-get-access-token).
+- [Perintah Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli).
 
 ---
 
