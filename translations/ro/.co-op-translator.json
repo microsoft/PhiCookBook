@@ -676,5 +676,17 @@
     "language_code": "ro",
     "original_hash": "177dd17436ffdcd3250fd7d5a936e90e",
     "translation_date": "2026-12-05T10:16:03+00:00"
+  },
+  "md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md": {
+    "original_hash": "2635b4ab0814d6d97689f770df685352",
+    "translation_date": "2026-12-06T03:11:02+00:00",
+    "source_file": "md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md",
+    "language_code": "ro"
+  },
+  "md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/phi4_logical_reasoning_eval.ipynb": {
+    "original_hash": "75bebfbfdce2e2699aa31d6b9cf826e8",
+    "translation_date": "2026-12-06T03:11:02+00:00",
+    "source_file": "md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/phi4_logical_reasoning_eval.ipynb",
+    "language_code": "ro"
   }
 }

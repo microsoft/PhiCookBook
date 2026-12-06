@@ -1,5 +1,7 @@
 # Оцінювання дедуктивного й абдуктивного мислення за допомогою Phi-4-mini-reasoning
 
+Перш ніж запускати команди налаштування, завантажте [reasoning_eval.py](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/reasoning_eval.py) і [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) та збережіть обидва файли в тій самій папці, що й блокнот. Використовуйте цю папку як робочий каталог ядра блокнота.
+
 Цей приклад вимірює, наскільки добре Phi-4-mini-reasoning виконує завдання на **логічне** мислення, на відміну від математики, і показує, як визначити, *де саме* вона помиляється. Він використовує два невеликі відкриті тестові набори, побудовані на синтетичних фактах і правилах:
 
 | Завдання | Запитання | Набір даних |
@@ -13,7 +15,7 @@
 
 | Файл | Призначення |
 |---|---|
-| [phi4_logical_reasoning_eval.ipynb](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/phi4_logical_reasoning_eval.ipynb) | 📓 Покроковий приклад: вибір кінцевої точки, завантаження даних, запуск, перегляд розбивки точності та помилок (80 прикладів, кілька хвилин на одному GPU) |
+| [phi4_logical_reasoning_eval.ipynb](./phi4_logical_reasoning_eval.ipynb) | 📓 Покроковий приклад: вибір кінцевої точки, завантаження даних, запуск, перегляд розбивки точності та помилок (80 прикладів, кілька хвилин на одному GPU) |
 | [reasoning_eval.py](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/reasoning_eval.py) | Завантаження даних, промпти, розбір відповідей, оцінювання та класифікація помилок. Також інструмент командного рядка для більших запусків |
 | [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) | `openai`, `pandas` |
 

@@ -1,5 +1,7 @@
 # Dedukcinio ir abdukcinio samprotavimo vertinimas naudojant Phi-4-mini-reasoning
 
+Prieš vykdydami sąrankos komandas, atsisiųskite [reasoning_eval.py](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/reasoning_eval.py) ir [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) ir išsaugokite abu failus tame pačiame aplanke kaip bloknotą. Naudokite šį aplanką kaip bloknoto branduolio darbinį katalogą.
+
 Šis pavyzdys matuoja, kaip Phi-4-mini-reasoning atlieka **loginio**, o ne matematinio samprotavimo užduotis, ir parodo, kaip nustatyti, *kur* jis klysta. Naudojami du nedideli atviri vertinimo rinkiniai, sudaryti iš sintetinių faktų ir taisyklių:
 
 | Užduotis | Klausimas | Duomenų rinkinys |
@@ -13,7 +15,7 @@ Vertinimo kodas veikia su bet kuriuo **su OpenAI suderinamu galiniu tašku**, to
 
 | Failas | Paskirtis |
 |---|---|
-| [phi4_logical_reasoning_eval.ipynb](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/phi4_logical_reasoning_eval.ipynb) | 📓 Nuoseklus pavyzdys: pasirinkite galinį tašką, įkelkite duomenis, paleiskite ir peržiūrėkite tikslumo suskirstymą bei klaidas (80 elementų, kelios minutės naudojant vieną GPU) |
+| [phi4_logical_reasoning_eval.ipynb](./phi4_logical_reasoning_eval.ipynb) | 📓 Nuoseklus pavyzdys: pasirinkite galinį tašką, įkelkite duomenis, paleiskite ir peržiūrėkite tikslumo suskirstymą bei klaidas (80 elementų, kelios minutės naudojant vieną GPU) |
 | [reasoning_eval.py](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/reasoning_eval.py) | Duomenų įkėlimas, užklausos, atsakymų analizė, vertinimas ir klaidų klasifikavimas. Taip pat komandų eilutės įrankis didesniems vykdymams |
 | [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) | `openai`, `pandas` |
 

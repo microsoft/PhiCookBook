@@ -1,5 +1,7 @@
 # Phi-4-mini-reasoning ဖြင့် deductive နှင့် abductive reasoning ကို အကဲဖြတ်ခြင်း
 
+ပြင်ဆင်မှု command များကို မ run မီ [reasoning_eval.py](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/reasoning_eval.py) နှင့် [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) ကို download လုပ်ပြီး notebook ရှိသည့် folder တစ်ခုတည်းတွင် သိမ်းပါ။ ထို folder ကို notebook kernel ၏ working directory အဖြစ် အသုံးပြုပါ။
+
 ဤနမူနာသည် သင်္ချာနှင့် ခွဲခြား၍ Phi-4-mini-reasoning ၏ **ယုတ္တိဗေဒဆိုင်ရာ** reasoning စွမ်းရည်ကို တိုင်းတာပြီး မည်သည့်*နေရာတွင်* မအောင်မြင်သည်ကို ရှာဖွေပုံ ပြသသည်။ ဖန်တီးထားသော အချက်အလက်နှင့် စည်းမျဉ်းများမှ တည်ဆောက်ထားသည့် အသေးစား၊ ပွင့်လင်းသော benchmark နှစ်ခုကို အသုံးပြုသည်။
 
 | တာဝန် | မေးခွန်း | ဒေတာအစု |
@@ -13,7 +15,7 @@
 
 | ဖိုင် | လုပ်ဆောင်ချက် |
 |---|---|
-| [phi4_logical_reasoning_eval.ipynb](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/phi4_logical_reasoning_eval.ipynb) | 📓 အဆင့်လိုက်လမ်းညွှန်- endpoint ရွေး၊ ဒေတာ load၊ run ပြီး accuracy ခွဲခြမ်းမှုနှင့် error များကို ဖတ်ပါ (80 ခု၊ GPU တစ်ခုတွင် မိနစ်အနည်းငယ်) |
+| [phi4_logical_reasoning_eval.ipynb](./phi4_logical_reasoning_eval.ipynb) | 📓 အဆင့်လိုက်လမ်းညွှန်- endpoint ရွေး၊ ဒေတာ load၊ run ပြီး accuracy ခွဲခြမ်းမှုနှင့် error များကို ဖတ်ပါ (80 ခု၊ GPU တစ်ခုတွင် မိနစ်အနည်းငယ်) |
 | [reasoning_eval.py](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/reasoning_eval.py) | ဒေတာ load လုပ်ခြင်း၊ prompt များ၊ အဖြေခွဲခြမ်းခြင်း၊ အမှတ်ပေးခြင်းနှင့် error အမျိုးအစားခွဲခြင်း။ ပိုကြီးသော run များအတွက် command-line tool လည်း ဖြစ်သည်။ |
 | [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) | `openai`, `pandas` |
 
