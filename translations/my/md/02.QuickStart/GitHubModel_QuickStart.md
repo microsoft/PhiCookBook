@@ -1,438 +1,152 @@
-## GitHub Models - အများပြည်သူအတွက် ကန့်သတ်ထားသော Beta
+# Microsoft Foundry နှင့် OpenAI SDK ဖြင့် Phi အမြန်စတင်ခြင်း
 
-[GitHub Models](https://github.com/marketplace/models) သို့ ကြိုဆိုပါသည်! Azure AI ပေါ်တွင် တင်ထားသော AI မော်ဒယ်များကို စူးစမ်းလေ့လာနိုင်ရန် အားလုံး ပြင်ဆင်ပြီး ဖြစ်ပါပြီ။
+Microsoft Foundry Models ဖြင့် အခြေခံ၊ အပြန်အလှန် ဆက်တိုက်ပြောဆိုမှုနှင့် streaming chat request များကို ပြုလုပ်ပါ၊ သို့မဟုတ် သင့်စက်ပေါ်ရှိ Microsoft Foundry Local ကို အသုံးပြုပါ။
 
-![GitHubModel](../../../../translated_images/my/GitHub_ModelCatalog.aa43c51c36454747.webp)
+ဤနမူနာများသည် ယခင်က GitHub Models ကို အသုံးပြုခဲ့ပြီး ထိုဝန်ဆောင်မှုကို ၂၀၂၆ ခုနှစ် ဇူလိုင်လတွင် ရပ်ဆိုင်းခဲ့သည်။
 
-GitHub Models တွင် ရရှိနိုင်သော မော်ဒယ်များအကြောင်း ပိုမိုသိရှိလိုပါက [GitHub Model Marketplace](https://github.com/marketplace/models) ကို ကြည့်ရှုနိုင်ပါသည်။
+## Provider ကို ပြင်ဆင်ခြင်း
 
-## ရရှိနိုင်သော မော်ဒယ်များ
+ပထမဦးစွာ [မျှဝေထားသော Foundry ပြင်ဆင်မှုလမ်းညွှန်](../../../../code/README-foundry.md) ကို ပြီးစီးအောင် လုပ်ပါ။ ၎င်းတွင် Azure subscription နှင့် project လိုအပ်ချက်များ၊ deployment များ၊ **Cognitive Services OpenAI User** RBAC၊ `az login`၊ local ထည့်သွင်းမှုနှင့် hardware အကြောင်း ပါဝင်သည်။ နမူနာများကို မစတင်မီ process environment တွင် `MODEL_PROVIDER`၊ `FOUNDRY_ENDPOINT` နှင့် deployment variable များကို သတ်မှတ်ပါ။
 
-မော်ဒယ်တိုင်းအတွက် သီးသန့် playground နှင့် နမူနာကုဒ်များ ရှိပါသည်။
+Cloud inference အတွက် `/openai/v1/` resource endpoint ကို အသုံးပြုပါ။ ဤ API version သည် URL ၏ အစိတ်အပိုင်းဖြစ်သောကြောင့် ရက်စွဲပါ `api-version` query parameter ကို မထည့်ပါနှင့်။ Local inference အတွက် public `/v1/` endpoint နှင့် load လုပ်ထားသော model ID အပြည့်အစုံကို CLI မှ ကူးယူပါ။
 
-![Phi-3Model_Github](../../../../imgs/01/02/02/GitHub_ModelPlay.png)
+## Python
 
-### GitHub Model Catalog တွင်ရှိသော Phi-3 မော်ဒယ်များ
+Repository root မှ သတ်မှတ်ထားသော dependency များကို ထည့်သွင်းပြီး မျှဝေထားသော helper ကို import လုပ်နိုင်အောင် ပြင်ဆင်ပါ။
 
-[Phi-3-Medium-128k-Instruct](https://github.com/marketplace/models/azureml/Phi-3-medium-128k-instruct)
-
-[Phi-3-medium-4k-instruct](https://github.com/marketplace/models/azureml/Phi-3-medium-4k-instruct)
-
-[Phi-3-mini-128k-instruct](https://github.com/marketplace/models/azureml/Phi-3-mini-128k-instruct)
-
-[Phi-3-mini-4k-instruct](https://github.com/marketplace/models/azureml/Phi-3-mini-4k-instruct)
-
-[Phi-3-small-128k-instruct](https://github.com/marketplace/models/azureml/Phi-3-small-128k-instruct)
-
-[Phi-3-small-8k-instruct](https://github.com/marketplace/models/azureml/Phi-3-small-8k-instruct)
-
-## စတင်အသုံးပြုခြင်း
-
-သင်စမ်းသပ်အသုံးပြုနိုင်ရန် အခြေခံနမူနာများ အနည်းငယ်ရှိပြီး၊ ၎င်းတို့ကို samples ဖိုလ်ဒါတွင် တွေ့နိုင်ပါသည်။ သင်နှစ်သက်ရာ ဘာသာစကားသို့ တိုက်ရိုက်သွားလိုပါက အောက်ပါ ဘာသာစကားများအတွက် နမူနာများ ရှိပါသည်-
-
-- Python
-- JavaScript
-- cURL
-
-နမူနာများနှင့် မော်ဒယ်များကို လည်ပတ်ရန် Codespaces Environment သီးသန့်လည်း ရှိပါသည်။
-
-![Getting Started](../../../../translated_images/my/GitHub_ModelGetStarted.150220a802da6fb6.webp)
-
-## နမူနာကုဒ်
-
-အောက်တွင် အသုံးပြုမှုအမျိုးမျိုးအတွက် နမူနာကုဒ်များ ပါရှိသည်။ Azure AI Inference SDK အကြောင်း ပိုမိုသိရှိလိုပါက စာရွက်စာတမ်းများနှင့် နမူနာများကို ကြည့်ရှုနိုင်ပါသည်။
-
-## ပြင်ဆင်ခြင်း
-
-1. ကိုယ်ပိုင် access token တစ်ခု ဖန်တီးပါ  
-token အတွက် ခွင့်ပြုချက် မလိုအပ်ပါ။ token ကို Microsoft ဝန်ဆောင်မှုသို့ ပို့ပေးမည်ဖြစ်သည်။
-
-အောက်ပါကုဒ်များကို အသုံးပြုရန် သင့် token ကို client code အတွက် key အဖြစ် သတ်မှတ်ထားသော environment variable တစ်ခု ဖန်တီးပါ။
-
-bash အသုံးပြုပါက-  
-```
-export GITHUB_TOKEN="<your-github-token-goes-here>"
-```  
-powershell တွင်-  
-```
-$Env:GITHUB_TOKEN="<your-github-token-goes-here>"
-```  
-Windows command prompt တွင်-  
-```
-set GITHUB_TOKEN=<your-github-token-goes-here>
+```powershell
+python -m pip install -r .\code\requirements-foundry.txt
+$env:PYTHONPATH = (Resolve-Path .\code).Path
 ```
 
-## Python နမူနာ
+Bash တွင် `export PYTHONPATH="$PWD/code"` ကို အသုံးပြုပါ။ Snippet တစ်ခုစီကို `sample.py` အဖြစ် သိမ်းပြီး ဤ terminal မှ `python sample.py` ကို run ပါ။
 
-### လိုအပ်သော library များ ထည့်သွင်းခြင်း  
-pip ဖြင့် Azure AI Inference SDK ကို ထည့်သွင်းပါ (လိုအပ်ချက်- Python >=3.8):
+### အခြေခံ request တစ်ခု ပြုလုပ်ခြင်း
 
-```
-pip install azure-ai-inference
-```
+```python
+from foundry_client import create_model_client
 
-### အခြေခံကုဒ်နမူနာ လည်ပတ်ခြင်း
-
-ဤနမူနာသည် chat completion API ကို အခြေခံခေါ်ဆိုမှုတစ်ခု ပြသသည်။ GitHub AI မော်ဒယ် inference endpoint နှင့် သင့် GitHub token ကို အသုံးပြုထားသည်။ ခေါ်ဆိုမှုသည် synchronous ဖြစ်သည်။
-
-```
-import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
-
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name 
-model_name = "Phi-3-small-8k-instruct"
-token = os.environ["GITHUB_TOKEN"]
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
-)
-
-response = client.complete(
+client, model = create_model_client()
+response = client.chat.completions.create(
+    model=model,
     messages=[
-        SystemMessage(content="You are a helpful assistant."),
-        UserMessage(content="What is the capital of France?"),
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": "What is the capital of France?"},
     ],
-    model=model_name,
-    temperature=1.,
+    temperature=1.0,
     max_tokens=1000,
-    top_p=1.
+    top_p=1.0,
 )
-
 print(response.choices[0].message.content)
-```
-
-### မျိုးစုံပြောဆိုမှု လည်ပတ်ခြင်း
-
-ဤနမူနာသည် chat completion API ဖြင့် မျိုးစုံပြောဆိုမှုတစ်ခု ပြသသည်။ chat application အတွက် မော်ဒယ်ကို အသုံးပြုသောအခါ၊ ပြောဆိုမှုမှတ်တမ်းကို စီမံခန့်ခွဲပြီး နောက်ဆုံးစာတိုများကို မော်ဒယ်သို့ ပို့ရန် လိုအပ်ပါသည်။
-
-```
-import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import AssistantMessage, SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
-
-token = os.environ["GITHUB_TOKEN"]
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name
-model_name = "Phi-3-small-8k-instruct"
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
-)
-
-messages = [
-    SystemMessage(content="You are a helpful assistant."),
-    UserMessage(content="What is the capital of France?"),
-    AssistantMessage(content="The capital of France is Paris."),
-    UserMessage(content="What about Spain?"),
-]
-
-response = client.complete(messages=messages, model=model_name)
-
-print(response.choices[0].message.content)
-```
-
-### ထွက်ရှိမှုကို စီးဆင်းစေခြင်း
-
-အသုံးပြုသူအတွေ့အကြုံ ပိုမိုကောင်းမွန်စေရန် မော်ဒယ်၏ တုံ့ပြန်ချက်ကို စီးဆင်းစေလိုပါက ပထမဆုံး token များကို အစောဆုံး ပြသနိုင်ပြီး ကြာရှည်စောင့်ဆိုင်းရမှုကို ရှောင်ရှားနိုင်ပါသည်။
-
-```
-import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
-
-token = os.environ["GITHUB_TOKEN"]
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name
-model_name = "Phi-3-small-8k-instruct"
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
-)
-
-response = client.complete(
-    stream=True,
-    messages=[
-        SystemMessage(content="You are a helpful assistant."),
-        UserMessage(content="Give me 5 good reasons why I should exercise every day."),
-    ],
-    model=model_name,
-)
-
-for update in response:
-    if update.choices:
-        print(update.choices[0].delta.content or "", end="")
-
 client.close()
 ```
 
-## JavaScript
+### ဆက်လက်ပြောဆိုခြင်း
 
-### လိုအပ်သော library များ ထည့်သွင်းခြင်း
+```python
+from foundry_client import create_model_client
 
-Node.js ကို ထည့်သွင်းပါ။
-
-အောက်ပါစာကြောင်းများကို ကူးယူပြီး သင့်ဖိုလ်ဒါအတွင်း package.json အဖြစ် သိမ်းဆည်းပါ။
-
-```
-{
-  "type": "module",
-  "dependencies": {
-    "@azure-rest/ai-inference": "latest",
-    "@azure/core-auth": "latest",
-    "@azure/core-sse": "latest"
-  }
-}
+client, model = create_model_client()
+messages = [
+    {"role": "system", "content": "You are a helpful assistant."},
+    {"role": "user", "content": "What is the capital of France?"},
+    {"role": "assistant", "content": "The capital of France is Paris."},
+    {"role": "user", "content": "What about Spain?"},
+]
+response = client.chat.completions.create(model=model, messages=messages)
+print(response.choices[0].message.content)
+client.close()
 ```
 
-မှတ်ချက်- @azure/core-sse သည် chat completions response ကို စီးဆင်းစေချိန်တွင်သာ လိုအပ်ပါသည်။
+### တုံ့ပြန်ချက်ကို stream လုပ်ခြင်း
 
-ဤဖိုလ်ဒါတွင် terminal ကို ဖွင့်ပြီး npm install ကို လည်ပတ်ပါ။
+```python
+from foundry_client import create_model_client
 
-အောက်ပါကုဒ်များကို sample.js ဖိုင်ထဲသို့ ကူးယူပြီး node sample.js ဖြင့် လည်ပတ်ပါ။
-
-### အခြေခံကုဒ်နမူနာ လည်ပတ်ခြင်း
-
-ဤနမူနာသည် chat completion API ကို အခြေခံခေါ်ဆိုမှုတစ်ခု ပြသသည်။ GitHub AI မော်ဒယ် inference endpoint နှင့် သင့် GitHub token ကို အသုံးပြုထားသည်။ ခေါ်ဆိုမှုသည် synchronous ဖြစ်သည်။
-
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
-
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
-
-export async function main() {
-
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
-        { role:"system", content: "You are a helpful assistant." },
-        { role:"user", content: "What is the capital of France?" }
-      ],
-      model: modelName,
-      temperature: 1.,
-      max_tokens: 1000,
-      top_p: 1.
-    }
-  });
-
-  if (response.status !== "200") {
-    throw response.body.error;
-  }
-  console.log(response.body.choices[0].message.content);
-}
-
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
-});
+client, model = create_model_client()
+response = client.chat.completions.create(
+    model=model,
+    stream=True,
+    messages=[{"role": "user", "content": "Give me 5 good reasons why I should exercise every day."}],
+)
+for update in response:
+    if update.choices:
+        print(update.choices[0].delta.content or "", end="")
+client.close()
 ```
 
-### မျိုးစုံပြောဆိုမှု လည်ပတ်ခြင်း
+## JavaScript နှင့် TypeScript
 
-ဤနမူနာသည် chat completion API ဖြင့် မျိုးစုံပြောဆိုမှုတစ်ခု ပြသသည်။ chat application အတွက် မော်ဒယ်ကို အသုံးပြုသောအခါ၊ ပြောဆိုမှုမှတ်တမ်းကို စီမံခန့်ခွဲပြီး နောက်ဆုံးစာတိုများကို မော်ဒယ်သို့ ပို့ရန် လိုအပ်ပါသည်။
+တူညီသော provider ရွေးချယ်မှုနှင့် authentication အတွက် စမ်းသပ်ထားသော [TypeScript client factory](../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) ကို အသုံးပြုပါ။ [Extension folder](../../../../code/09.UpdateSamples/Aug/vscode/phiext/) တွင် အောက်ပါတို့ကို run ပါ။
 
+```powershell
+npm ci
+npm run compile-tests
 ```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
 
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
+ဤ JavaScript နမူနာကို ထို folder တွင် `sample.cjs` အဖြစ် သိမ်းပြီး environment variable များကို ပြင်ဆင်ထားသော terminal မှ `node sample.cjs` ကို run ပါ။
 
-export async function main() {
+```javascript
+const { createModelClient } = require("./out/modelClient.js");
 
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
+async function main() {
+    const { client, model } = createModelClient();
+    const messages = [
         { role: "system", content: "You are a helpful assistant." },
         { role: "user", content: "What is the capital of France?" },
-        { role: "assistant", content: "The capital of France is Paris." },
-        { role: "user", content: "What about Spain?" },
-      ],
-      model: modelName,
+    ];
+    const response = await client.chat.completions.create({ model, messages });
+    const answer = response.choices[0]?.message.content;
+    if (!answer) {
+        throw new Error("The model returned no answer.");
     }
-  });
+    console.log(answer);
 
-  if (response.status !== "200") {
-    throw response.body.error;
-  }
-
-  for (const choice of response.body.choices) {
-    console.log(choice.message.content);
-  }
+    messages.push({ role: "assistant", content: answer });
+    messages.push({ role: "user", content: "What about Spain?" });
+    const stream = await client.chat.completions.create({ model, messages, stream: true });
+    for await (const chunk of stream) {
+        process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
+    }
 }
 
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
+main().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
 });
 ```
 
-### ထွက်ရှိမှုကို စီးဆင်းစေခြင်း
-
-အသုံးပြုသူအတွေ့အကြုံ ပိုမိုကောင်းမွန်စေရန် မော်ဒယ်၏ တုံ့ပြန်ချက်ကို စီးဆင်းစေလိုပါက ပထမဆုံး token များကို အစောဆုံး ပြသနိုင်ပြီး ကြာရှည်စောင့်ဆိုင်းရမှုကို ရှောင်ရှားနိုင်ပါသည်။
-
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
-import { createSseStream } from "@azure/core-sse";
-
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
-
-export async function main() {
-
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
-        { role: "system", content: "You are a helpful assistant." },
-        { role: "user", content: "Give me 5 good reasons why I should exercise every day." },
-      ],
-      model: modelName,
-      stream: true
-    }
-  }).asNodeStream();
-
-  const stream = response.body;
-  if (!stream) {
-    throw new Error("The response stream is undefined");
-  }
-
-  if (response.status !== "200") {
-    stream.destroy();
-    throw new Error(`Failed to get chat completions, http operation failed with ${response.status} code`);
-  }
-
-  const sseStream = createSseStream(stream);
-
-  for await (const event of sseStream) {
-    if (event.data === "[DONE]") {
-      return;
-    }
-    for (const choice of (JSON.parse(event.data)).choices) {
-        process.stdout.write(choice.delta?.content ?? ``);
-    }
-  }
-}
-
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
-});
-```
+Factory သည် သတ်မှတ်ထားသော `openai` နှင့် `@azure/identity` package များကို အသုံးပြုသည်။ VS Code debugger ပြင်ပတွင် `.env` ကို အလိုအလျောက် load မလုပ်ပါ။ Copilot Chat participant အပြည့်အစုံကို run ရန် [extension README](../../../../code/09.UpdateSamples/Aug/vscode/phiext/README.md) ကို ကြည့်ပါ။
 
 ## REST
 
-### အခြေခံကုဒ်နမူနာ လည်ပတ်ခြင်း
+Cloud inference အတွက် ပုံမှန်အားဖြင့် သက်တမ်းတိုသော Entra token ကို အသုံးပြုပါ။ Azure CLI ကို ထည့်သွင်း၍ sign in ဝင်ထားသော bash တွင် အောက်ပါတို့ကို အသုံးပြုပါ။
 
-အောက်ပါကို shell ထဲတွင် ကူးထည့်ပါ-
-
-```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
+```bash
+TOKEN="$(az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv)"
+curl --fail-with-body "${FOUNDRY_ENDPOINT%/}/chat/completions" \
     -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            }
-        ],
-        "model": "Phi-3-small-8k-instruct"
-    }'
+    -H "Authorization: Bearer $TOKEN" \
+    -d "{\"model\":\"$FOUNDRY_MODEL_DEPLOYMENT\",\"messages\":[{\"role\":\"user\",\"content\":\"What is the capital of France?\"}]}"
+unset TOKEN
 ```
 
-### မျိုးစုံပြောဆိုမှု လည်ပတ်ခြင်း
+အပြန်အလှန် ဆက်တိုက်ပြောဆိုမှုအတွက် Python နမူနာတွင် ပြထားသည့်အတိုင်း စကားပြောဆိုမှုရှိ user နှင့် assistant message များကို ပို့ပါ။ Stream လုပ်ရန် JSON body တွင် `"stream": true` ကို ထည့်ပြီး `curl --no-buffer` ကို အသုံးပြုပါ။
 
-chat completion API ကို ခေါ်ဆိုပြီး chat မှတ်တမ်းကို ပေးပို့ပါ-
+API-key ကို အတိအလင်း အစားထိုးအသုံးပြုရန် bearer header ကို `-H "api-key: $FOUNDRY_API_KEY"` ဖြင့် အစားထိုးပါ။ Token များကို print မလုပ်ပါနှင့်၊ shell tracing ကိုလည်း မဖွင့်ပါနှင့်။ Local inference အတွက် `FOUNDRY_LOCAL_ENDPOINT` နှင့် `FOUNDRY_LOCAL_MODEL` ကို အသုံးပြုပြီး authentication header ကို လုံးဝ ဖယ်ထားပါ။
 
-```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            },
-            {
-                "role": "assistant",
-                "content": "The capital of France is Paris."
-            },
-            {
-                "role": "user",
-                "content": "What about Spain?"
-            }
-        ],
-        "model": "Phi-3-small-8k-instruct"
-    }'
-```
+## တာဝန်ယူအသုံးပြုမှုနှင့် ကိုးကားချက်များ
 
-### ထွက်ရှိမှုကို စီးဆင်းစေခြင်း
+Model output သည် မှားယွင်းနိုင်သည်။ ထုတ်ပေးထားသော အကြောင်းအရာကို စစ်ဆေးပြီး သင့်လိုအပ်ချက်များနှင့် ကိုက်ညီရန် cloud deployment ၏ content filter များကို ပြင်ဆင်ပါ။
 
-ဤသည်မှာ endpoint ကို ခေါ်ဆိုပြီး တုံ့ပြန်ချက်ကို စီးဆင်းစေသော နမူနာဖြစ်သည်။
+- [လက်ရှိ OpenAI SDK ပြောင်းရွှေ့မှုနည်းလမ်းများ](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration)။
+- [Endpoint၊ versioning၊ token scope နှင့် RBAC](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)။
+- [Azure CLI token command](https://learn.microsoft.com/cli/azure/account#az-account-get-access-token)။
+- [Foundry Local command များ](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)။
 
-```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "Give me 5 good reasons why I should exercise every day."
-            }
-        ],
-        "stream": true,
-        "model": "Phi-3-small-8k-instruct"
-    }'
-```
+---
 
-## GitHub Models အတွက် အခမဲ့အသုံးပြုမှုနှင့် အမြန်နှုန်းကန့်သတ်ချက်များ
-
-![Model Catalog](../../../../translated_images/my/GitHub_Model.ca6c125cb3117d0e.webp)
-
-[playground နှင့် အခမဲ့ API အသုံးပြုမှုအတွက် အမြန်နှုန်းကန့်သတ်ချက်များ](https://docs.github.com/en/github-models/prototyping-with-ai-models#rate-limits) သည် မော်ဒယ်များကို စမ်းသပ်ရန်နှင့် AI application များကို prototype ပြုလုပ်ရန် အထောက်အကူပြုရန် ရည်ရွယ်ထားသည်။ ထိုကန့်သတ်ချက်များ ကျော်လွန်၍ သင့် application ကို အရွယ်အစားကြီးစေရန်အတွက် Azure အကောင့်မှ အရင်းအမြစ်များကို စီမံခန့်ခွဲပြီး GitHub ကိုယ်ပိုင် access token အစား အဲဒီနေရာမှ authentication ပြုလုပ်ရမည်ဖြစ်သည်။ သင့်ကုဒ်တွင် အခြားပြောင်းလဲရန် မလိုအပ်ပါ။ Azure AI တွင် အခမဲ့အဆင့်ကန့်သတ်ချက်များ ကျော်လွန်နည်းကို သိရှိလိုပါက ဤလင့်ခ်ကို အသုံးပြုပါ။
-
-### ထုတ်ဖော်ကြေညာချက်များ
-
-မော်ဒယ်နှင့် ဆက်သွယ်စဉ် AI ကို စမ်းသပ်နေသည်ဖြစ်၍ အကြောင်းအရာအမှားများ ဖြစ်ပေါ်နိုင်သည်ကို မှတ်သားပါ။
-
-ဤအင်္ဂါရပ်သည် မိနစ်စဉ်တောင်းဆိုမှု၊ တောင်းဆိုမှုရက်စဉ်၊ တောင်းဆိုမှုတစ်ခုလျှင် token အရေအတွက်နှင့် တောင်းဆိုမှုများ တပြိုင်နက်တည်း လုပ်ဆောင်နိုင်မှု အပါအဝင် ကန့်သတ်ချက်များရှိပြီး ထုတ်လုပ်မှုအသုံးပြုမှုများအတွက် မသင့်တော်ပါ။
-
-GitHub Models သည် Azure AI Content Safety ကို အသုံးပြုသည်။ ဤစစ်ထုတ်မှုများကို GitHub Models အတွေ့အကြုံအတွင်း ပိတ်ထား၍ မရပါ။ ပေးချေသည့် ဝန်ဆောင်မှုမှတဆင့် မော်ဒယ်များကို အသုံးပြုလိုပါက သင့်အကြောင်းအရာ စစ်ထုတ်မှုများကို သင့်လိုအပ်ချက်နှင့် ကိုက်ညီစေရန် ပြင်ဆင်ပါ။
-
-ဤဝန်ဆောင်မှုသည် GitHub ၏ Pre-release Terms အောက်တွင် ရှိပါသည်။
-
-**အကြောင်းကြားချက်**  
-ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ဖြင့် ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးစားသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်ခြင်းသည် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် မေတ္တာရပ်ခံအပ်ပါသည်။ မူရင်းစာတမ်းကို မူလဘာသာဖြင့်သာ တရားဝင်အချက်အလက်အဖြစ် ယူဆသင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်မှ ဘာသာပြန်ခြင်းကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုမှုကြောင့် ဖြစ်ပေါ်လာနိုင်သည့် နားလည်မှုမှားယွင်းမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

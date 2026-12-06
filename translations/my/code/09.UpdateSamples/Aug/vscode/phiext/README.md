@@ -1,74 +1,66 @@
-# phiext README
+# Visual Studio Code အတွက် Phi ကုဒ်ရေးသားရေး လက်ထောက်
 
-ဤသည်မှာ သင့် extension "phiext" အတွက် README ဖြစ်သည်။ အကျဉ်းချုပ်တစ်ခုရေးပြီးနောက်တွင် အောက်ပါအပိုင်းများကို ထည့်သွင်းရန် အကြံပြုပါသည်။
+စာသား သို့မဟုတ် ဇယားပုံမှ ကုဒ်ထုတ်ပေးသော Copilot Chat participant တစ်ခုကို ဖန်တီးပါ။ Microsoft Foundry Models သည် မူလ provider ဖြစ်ပြီး Microsoft Foundry Local ကို စက်ပေါ်တွင် အသုံးပြုရန် ရွေးချယ်နိုင်သည်။
 
-## Features
+ဤနမူနာသည် ယခင်က GitHub Models ကို အသုံးပြုခဲ့ပြီး ထိုဝန်ဆောင်မှုကို ၂၀၂၆ ခုနှစ် ဇူလိုင်လတွင် ရပ်ဆိုင်းခဲ့သည်။
 
-သင့် extension ၏ ထူးခြားချက်များကို ဖော်ပြပါ၊ သင့် extension ကို အသုံးပြုနေစဉ် ရိုက်ကူးထားသော ပုံများပါဝင်နိုင်သည်။ ပုံလမ်းကြောင်းများသည် ဤ README ဖိုင်နှင့် ဆက်စပ်နေသည်။
+## ကြိုတင်လိုအပ်ချက်များ
 
-ဥပမာအားဖြင့် သင့် extension project workspace အောက်တွင် image ဆိုတဲ့ ဖိုလ်ဒါရှိပါက -
+Node.js 22 LTS၊ npm နှင့် GitHub Copilot Chat ကို အသုံးပြုခွင့်ရှိသော Visual Studio Code 1.102 သို့မဟုတ် နောက်ပိုင်းဗားရှင်းကို ထည့်သွင်းပါ။ သတ်မှတ်ထားသော SDK များအတွက် extension host အပါအဝင် Node.js 22 လိုအပ်သည်။ `/help` command သည် Copilot model ကို အသုံးပြုပြီး `/gen` နှင့် `/image` command များသည် သင်ရွေးချယ်ထားသော Foundry provider ကို အသုံးပြုသည်။
 
-\!\[feature X\]\(images/feature-x.png\)
+Cloud inference အတွက် Azure subscription၊ Foundry resource နှင့် project၊ သဟဇာတဖြစ်သော text နှင့် vision model deployment များ၊ Azure CLI နှင့် resource ပေါ်ရှိ **Cognitive Services OpenAI User** အသုံးပြုခွင့် လိုအပ်သည်။ Deployment၊ RBAC၊ Entra ID authentication၊ model mapping၊ local ထည့်သွင်းမှု၊ hardware နှင့် Codespaces လမ်းညွှန်များအတွက် [မျှဝေထားသော Foundry ပြင်ဆင်မှုလမ်းညွှန်](../../../../../../../code/README-foundry.md) ကို လိုက်နာပါ။
 
-> Tip: လူကြိုက်များသော extension များအများစုသည် animation များကို အသုံးပြုကြသည်။ သင့် extension ကို ပြသရန် အလွန်ကောင်းမွန်သော နည်းလမ်းဖြစ်သည်။ လွယ်ကူစွာ လိုက်နာနိုင်သော အတိုချုပ်၊ အာရုံစိုက်ထားသော animation များကို အကြံပြုပါသည်။
+## ပြင်ဆင်ပြီး run ခြင်း
 
-## Requirements
+1. Terminal တွင် သင့် checkout မှ ဤ folder ကို ဖွင့်ပါ။
 
-လိုအပ်ချက်များ သို့မဟုတ် အခြေခံပစ္စည်းများ ရှိပါက၊ ၎င်းတို့ကို မည်သို့ 설치 နှင့် ပြင်ဆင်ရမည်ကို ဖော်ပြသည့် အပိုင်းတစ်ခု ထည့်သွင်းပါ။
+   ```powershell
+   cd .\code\09.UpdateSamples\Aug\vscode\phiext
+   npm ci
+   Copy-Item .env.sample .env
+   ```
 
-## Extension Settings
+2. `.env` တွင် သင့် resource endpoint နှင့် deployment အမည်များကို ပြင်ပါ။ `MODEL_PROVIDER=foundry` နှင့် `FOUNDRY_AUTH=entra` ကို ဆက်ထားပါ။ ဤ environment တွင် `az login` ဖြင့် sign in ဝင်ပါ။ Debugger သည် `.env` ကို ဖတ်သည်။ Key များကို VS Code settings တွင် သိမ်းမထားပါ။ v1 endpoint အတွက် ရက်စွဲပါ API-version setting မလိုအပ်ပါ။
+3. ဤ folder ကို VS Code တွင် ဖွင့်ပါ။ `npm run compile` ကို run ပြီး Extension Development Host ကို စတင်ရန် **F5** ကို နှိပ်ပါ။
+4. Window အသစ်တွင် Copilot Chat ကို ဖွင့်ပြီး `@phicoding /help`၊ `@phicoding /gen Write a Python sorting function` နှင့် `@phicoding /image https://YOUR-HOST/chart.png` တို့ကို စမ်းပါ။ အရေးမကြီးသော နမူနာဒေတာပါဝင်ပြီး ဝင်ရောက်နိုင်သည့် PNG သို့မဟုတ် JPG URL ကို အသုံးပြုပါ။
 
-သင့် extension မှ `contributes.configuration` extension point ဖြင့် VS Code settings များ ထည့်သွင်းပါက ထည့်သွင်းပါ။
+Key authentication လိုအပ်မှသာ ignore လုပ်ထားသော သင့် `.env` တွင် `FOUNDRY_AUTH=api-key` နှင့် `FOUNDRY_API_KEY` ကို အတိအလင်း သတ်မှတ်ပါ။ ထိုဖိုင်ကို မည်သည့်အခါမျှ commit မလုပ်ပါနှင့်။
 
-ဥပမာ -
+## Foundry Local အသုံးပြုခြင်း
 
-ဤ extension သည် အောက်ပါ settings များကို ထည့်သွင်းသည် -
+[Local ပြင်ဆင်မှုလမ်းညွှန်](../../../../../../../code/README-foundry.md#set-up-local-inference) တွင် ဖော်ပြထားသည့်အတိုင်း CLI ကို ထည့်သွင်းပြီး catalogue ကို ကြည့်ပါ။ `foundry server start`၊ `foundry model load phi-4-mini`၊ `foundry server status` နှင့် `foundry model list --loaded --verbose` တို့ကို run ပါ။ `.env` ကို ပြင်ပါ။
 
-* `myExtension.enable`: ဤ extension ကို ဖွင့်/ပိတ်ရန်။
-* `myExtension.thing`: `blah` သတ်မှတ်၍ တစ်စုံတစ်ရာ ပြုလုပ်ရန်။
+```dotenv
+MODEL_PROVIDER=foundry-local
+FOUNDRY_LOCAL_ENDPOINT=http://127.0.0.1:PORT/v1/
+FOUNDRY_LOCAL_MODEL=YOUR-LOADED-MODEL-ID
+```
 
-## Known Issues
+`PORT` နှင့် model ID ကို CLI output မှ တန်ဖိုးများဖြင့် အစားထိုးပြီး Extension Development Host ကို ပြန်စပါ။ Phi-4-mini သည် စာသားသာ အသုံးပြုနိုင်သည်။ `/image` အတွက် `foundry model info` output တွင် vision support ရှိကြောင်း အတည်ပြုထားသော model ကို load လုပ်ပါ၊ ဥပမာ ရရှိနိုင်သောနေရာတွင် `qwen3.5-9b` ကို အသုံးပြုနိုင်သည်။ `FOUNDRY_LOCAL_VISION_MODEL` ကို load လုပ်ထားသော ၎င်း၏ ID အပြည့်အစုံဖြင့် သတ်မှတ်ပါ။ ထို setting မရှိလျှင် command သည် ပုံများကို စာသား model သို့မဟုတ် cloud သို့ ပို့မည့်အစား configuration မရှိကြောင်း ပြသမည်။
 
-သိရှိပြီးသား ပြဿနာများကို ဖော်ပြခြင်းဖြင့် အသုံးပြုသူများမှ ထပ်မံ ပြဿနာတင်ရန် ကန့်သတ်နိုင်သည်။
+## နမူနာကို စစ်ဆေးခြင်း
 
-## Release Notes
+```powershell
+npm run test:unit
+npm run lint
+npm run package
+```
 
-သင့် extension ကို update လုပ်သည့်အခါ အသုံးပြုသူများသည် release notes များကို တန်ဖိုးထားကြသည်။
+Unit test များသည် mock local HTTP endpoint နှင့် mock VS Code API ကို အသုံးပြုပြီး factory နှင့် command handler သုံးခုလုံးကို စမ်းသပ်သည်။ ၎င်းတို့သည် တကယ့် model inference သို့မဟုတ် တကယ့် Copilot session ကို စမ်းသပ်ခဲ့ကြောင်း အထောက်အထား မဟုတ်ပါ။ ထုတ်ပေးသောရလဒ်ကို စစ်ရန် အထက်ပါ command သုံးခုလုံးကို သင့် deployment နှင့် local model များတွင် ကိုယ်တိုင် run ပါ။ `/gen` နှင့် `/image` သည် ကုဒ်ကို ပြန်ပေးပြီး ထုတ်ပေးထားသော function များကို execute မလုပ်ပါ။
 
-### 1.0.0
+[SCREENSHOT NEEDED: Entra-authenticated Foundry configuration and /gen output.]
 
-အစပိုင်း ထုတ်ပြန်ချက်...
+[SCREENSHOT NEEDED: Foundry Local vision model configuration and /image output.]
 
-### 1.0.1
+## အကောင်အထည်ဖော်မှုနှင့် ကိုးကားချက်များ
 
-ပြဿနာ # ကို ပြင်ဆင်ပြီး။
+[extension.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/extension.ts) တွင် command များနှင့် prompt များကို ဆက်လက်ထားရှိသည်။ [modelClient.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) သည် provider ရွေးချယ်မှု၊ credential နှင့် model အမည်များကို တစ်နေရာတည်းတွင် စီမံသည်။ ယခင် token setting များကို ဖယ်ရှားထားသည်။
 
-### 1.1.0
-
-X, Y, နှင့် Z features များ ထည့်သွင်းပြီး။
+[OpenAI SDK ပြောင်းရွှေ့မှုလမ်းညွှန်](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration)၊ [v1 authentication ကိုးကားချက်](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)၊ [Foundry Local CLI ကိုးကားချက်](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli) နှင့် [VS Code Chat API](https://code.visualstudio.com/api/extension-guides/chat) တို့ကို ကြည့်ပါ။
 
 ---
 
-## Following extension guidelines
-
-သင့် extension ဖန်တီးရာတွင် အကောင်းဆုံး လုပ်ထုံးလုပ်နည်းများကို လိုက်နာရန် extension guidelines များကို ဖတ်ရှုပြီး သေချာစွာ လိုက်နာထားပါ။
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-Visual Studio Code ကို အသုံးပြု၍ README ကို ရေးသားနိုင်သည်။ အောက်ပါ editor keyboard shortcuts များ အသုံးဝင်သည် -
-
-* Editor ကို ခွဲခြားရန် (`Cmd+\` macOS တွင် သို့မဟုတ် `Ctrl+\` Windows နှင့် Linux တွင်)။
-* Preview ကို ဖွင့်/ပိတ်ရန် (`Shift+Cmd+V` macOS တွင် သို့မဟုတ် `Shift+Ctrl+V` Windows နှင့် Linux တွင်)။
-* `Ctrl+Space` ကို နှိပ်၍ Markdown snippets စာရင်းကို ကြည့်ရှုနိုင်သည် (Windows, Linux, macOS)။
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**ပျော်ရွှင်ပါစေ!**
-
-**အကြောင်းကြားချက်**  
-ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ဖြင့် ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးစားသော်လည်း အလိုအလျောက် ဘာသာပြန်ခြင်းတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် မေတ္တာရပ်ခံအပ်ပါသည်။ မူရင်းစာတမ်းကို မိမိဘာသာစကားဖြင့်သာ တရားဝင်အရင်းအမြစ်အဖြစ် ယူဆသင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်မှ ဘာသာပြန်ခြင်းကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုရာမှ ဖြစ်ပေါ်လာနိုင်သည့် နားလည်မှုမှားယွင်းမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

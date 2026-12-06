@@ -65,12 +65,11 @@ Laikykitės šių žingsnių, kad pradėtumėte naudoti šiuos išteklius:
   - [Phi aparatinės įrangos palaikymas](./md/01.Introduction/01/01.Hardwaresupport.md)
   - [Phi modeliai ir prieinamumas įvairiose platformose](./md/01.Introduction/01/01.Edgeandcloud.md)
   - [Guidance-ai ir Phi naudojimas](./md/01.Introduction/01/01.Guidance.md)
-  - [GitHub Marketplace modeliai](https://github.com/marketplace/models)
   - [Azure AI modelių katalogas](https://ai.azure.com)
 
 - Phi inferencija skirtingose aplinkose
     -  [Hugging face](./md/01.Introduction/02/01.HF.md)
-    -  [GitHub modeliai](./md/01.Introduction/02/02.GitHubModel.md)
+    -  [Phi su OpenAI SDK ir Microsoft Foundry](./md/01.Introduction/02/02.GitHubModel.md)
     -  [Microsoft Foundry modelių katalogas](./md/01.Introduction/02/03.AzureAIFoundry.md)
     -  [Ollama](./md/01.Introduction/02/04.Ollama.md)
     -  [AI Toolkit VSCode (AITK)](./md/01.Introduction/02/05.AITK.md)
@@ -127,20 +126,21 @@ Laikykitės šių žingsnių, kad pradėtumėte naudoti šiuos išteklius:
       - [Klausimų-atsakymų .NET pavyzdys naudojant vietinį ONNX Phi-3 modelį su Microsoft.ML.OnnxRuntime](../../md/04.HOL/dotnet/src/LabsPhi301)
       - [Konsolės pokalbių .NET programa su Semantikos varikliu ir Phi-3](../../md/04.HOL/dotnet/src/LabsPhi302)
 
-  - Azure AI Inferencijos SDK kodo pagrindu sukurti pavyzdžiai 
+  - Kodo pavyzdžiai
     - Phi-4 pavyzdžiai 
       - [📓] [Projekto kodo generavimas naudojant Phi-4-multimodal](./md/02.Application/02.Code/Phi4/GenProjectCode/README.md)
     - Phi-3 / 3.5 pavyzdžiai
       - [Sukurti savo Visual Studio Code GitHub Copilot pokalbių agentą su Microsoft Phi-3 šeima](./md/02.Application/02.Code/Phi3/VSCodeExt/README.md)
-      - [Sukurti savo Visual Studio Code pokalbių Copilot agentą su Phi-3.5 pagal GitHub modelius](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
+      - [Sukurkite Visual Studio Code Copilot Chat agentą su Phi ir Microsoft Foundry](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
 
   - Pažangaus apmąstymo pavyzdžiai
     - Phi-4 pavyzdžiai 
       - [📓] [Phi-4-mini-argumentacija arba Phi-4-argumentacijos pavyzdžiai](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/README.md)
       - [📓] [Phi-4-mini-argumentacijos tikslinimas su Microsoft Olive](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/olive_ft_phi_4_reasoning_with_medicaldata.ipynb)
       - [📓] [Phi-4-mini-argumentacijos tikslinimas su Apple MLX](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/mlx_ft_phi_4_reasoning_with_medicaldata.ipynb)
-      - [📓] [Phi-4-mini-argumentacija su GitHub modeliais](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
+      - [📓] [Phi-4-mini-reasoning su OpenAI SDK ir Microsoft Foundry](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
       - [📓] [Phi-4-mini-argumentacija su Microsoft Foundry modeliais](./md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb)
+      - [📓] [Dedukcinio ir abdukcinio samprotavimo vertinimas naudojant Phi-4-mini-reasoning](../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md)
   - Demonstracijos
       - [Phi-4-mini demonstracijos talpinamos Hugging Face Spaces](https://huggingface.co/spaces/microsoft/phi-4-mini?WT.mc_id=aiml-137032-kinfeylo)
       - [Phi-4-multimodalinės demonstracijos talpinamos Hugging Face Spaces](https://huggingface.co/spaces/microsoft/phi-4-multimodal?WT.mc_id=aiml-137032-kinfeylo)
@@ -225,6 +225,8 @@ Laikykitės šių žingsnių, kad pradėtumėte naudoti šiuos išteklius:
 
 ## Phi modelių naudojimas
 
+<a id="phi-on-microsoft-foundry" name="phi-on-microsoft-foundry"></a>
+
 ### Phi Microsoft Foundry platformoje
 
 Jūs galite sužinoti, kaip naudoti Microsoft Phi ir kaip kurti end-to-end sprendimus įvairiuose aparatūros įrenginiuose. Norėdami patys išbandyti Phi, pradėkite žaisdami su modeliais ir pritaikydami Phi savo scenarijams naudodamiesi [Microsoft Foundry Azure AI modelių katalogu](https://aka.ms/phi3-azure-ai). Daugiau informacijos rasite pradedant su [Microsoft Foundry](/md/02.QuickStart/AzureAIFoundry_QuickStart.md)
@@ -232,12 +234,9 @@ Jūs galite sužinoti, kaip naudoti Microsoft Phi ir kaip kurti end-to-end spren
 **Žaidimų aikštelė**
 Kiekvienas modelis turi skirtą žaidimų aikštelę modeliui išbandyti [Azure AI žaidimų aikštelė](https://aka.ms/try-phi3).
 
-### Phi GitHub modeliuose
+### Phi su OpenAI SDK
 
-Jūs galite sužinoti, kaip naudoti Microsoft Phi ir kaip kurti end-to-end sprendimus įvairiuose aparatūros įrenginiuose. Norėdami patys išbandyti Phi, pradėkite žaisdami su modeliu ir pritaikydami Phi savo scenarijams naudodamiesi [GitHub modelių katalogu](https://github.com/marketplace/models?WT.mc_id=aiml-137032-kinfeylo). Daugiau informacijos rasite pradedant su [GitHub modelių katalogu](/md/02.QuickStart/GitHubModel_QuickStart.md)
-
-**Žaidimų aikštelė**
-Kiekvienas modelis turi skirtą [žaidimų aikštelę modeliui išbandyti](/md/02.QuickStart/GitHubModel_QuickStart.md).
+Anksčiau šiuose pavyzdžiuose buvo naudojama GitHub Models, kurios veikla baigta 2026 m. liepą. Naudokite [OpenAI SDK sparčiosios pradžios vadovą](/md/02.QuickStart/GitHubModel_QuickStart.md) su [Microsoft Foundry](#phi-on-microsoft-foundry) arba [Foundry Local](./md/01.Introduction/02/07.FoundryLocal.md). [Bendrame sąrankos vadove](./code/README-foundry.md) aprašytas Entra ID autentifikavimas ir vietinė konfigūracija.
 
 ### Phi Hugging Face platformoje
 

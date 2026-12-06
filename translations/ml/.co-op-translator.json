@@ -165,14 +165,14 @@
     "language_code": "ml"
   },
   "code/09.UpdateSamples/Aug/ghmodel_phi35_instruct_demo.ipynb": {
-    "original_hash": "44d8f5ecb183531b0edf0be7d4a60273",
-    "translation_date": "2026-12-04T17:17:15+00:00",
+    "original_hash": "a5d66f70442b191aca375e15caa0babb",
+    "translation_date": "2026-12-05T20:31:28+00:00",
     "source_file": "code/09.UpdateSamples/Aug/ghmodel_phi35_instruct_demo.ipynb",
     "language_code": "ml"
   },
   "code/09.UpdateSamples/Aug/ghmodel_phi35_vision_demo.ipynb": {
-    "original_hash": "73d2d73657c6a2fc05ed6545d2c9ee0a",
-    "translation_date": "2026-12-04T17:16:38+00:00",
+    "original_hash": "cc971157aed6c3038e871c00c5d71481",
+    "translation_date": "2026-12-05T20:31:28+00:00",
     "source_file": "code/09.UpdateSamples/Aug/ghmodel_phi35_vision_demo.ipynb",
     "language_code": "ml"
   },

@@ -39,6 +39,10 @@ PARAMETER num_ctx 4096
 2. APK फाइल (148MB) डाउनलोड करून तुमच्या डिव्हाइसवर इंस्टॉल करा.
 3. MLC Chat अ‍ॅप सुरू करा. तुम्हाला Phi-3-mini सह AI मॉडेल्सची यादी दिसेल.
 
+### LiteRT-LM वापरून Phi-4-mini-reasoning चालवा
+
+[Phi-4-mini-reasoning](https://huggingface.co/litert-community/Phi-4-mini-reasoning) हे समुदायाने रूपांतरित केलेले int4 `.litertlm` पॅकेज म्हणून उपलब्ध आहे. हे पॅकेज Google च्या [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) या डिव्हाइसवर चालणाऱ्या रनटाइमसाठी आहे. Android वर [Google AI Edge Gallery](https://github.com/google-ai-edge/gallery) अ‍ॅपमधून Hugging Face वरील पॅकेज आयात करून किंवा LiteRT-LM Kotlin API वापरून मॉडेल CPU किंवा GPU वर चालवता येते. हेच पॅकेज iOS, macOS, Linux आणि Windows वरही चालते. मोजलेली गती आणि मॉडेल चालवण्याचे आदेश मॉडेल कार्डमध्ये दिले आहेत.
+
 सारांश म्हणून, Phi-3-mini Edge डिव्हाइसेसवर जनरेटिव्ह AI साठी नवीन शक्यता उघडते, आणि तुम्ही Android वर त्याच्या क्षमतांचा अनुभव घेऊ शकता.
 
 **अस्वीकरण**:  
