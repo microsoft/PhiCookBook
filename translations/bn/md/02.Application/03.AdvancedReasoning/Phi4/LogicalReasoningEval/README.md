@@ -23,6 +23,8 @@
 
 মূল সোর্স ফোল্ডার `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval` থেকে দ্রুত শুরুর ধাপগুলি অনুসরণ করুন। এই ফোল্ডারে `reasoning_eval.py` ও `requirements.txt` রয়েছে। অনূদিত নোটবুক ব্যবহার করলে, শেয়ার্ড সহায়ক মডিউল ইমপোর্ট করে এমন সেল চালানোর আগে কার্নেলের কাজের ফোল্ডারটিও একই মূল ফোল্ডারে সেট করুন।
 
+স্বতন্ত্র CLI কমান্ডগুলো মূল পাঠের ডিরেক্টরি [LogicalReasoningEval](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/) থেকে চালান।
+
 ```bash
 pip install -r requirements.txt
 

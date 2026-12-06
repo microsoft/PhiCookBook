@@ -23,6 +23,8 @@ Evaluační kód komunikuje s jakýmkoli **koncovým bodem kompatibilním s Open
 
 Postup rychlého spuštění proveďte ze zdrojové složky `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval`, ve které jsou soubory `reasoning_eval.py` a `requirements.txt`. Používáte-li přeložený notebook, nastavte před spuštěním buněk importujících sdílený pomocný modul pracovní adresář jádra na tutéž složku.
 
+Samostatné příkazy CLI spouštějte z původní složky lekce [LogicalReasoningEval](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/).
+
 ```bash
 pip install -r requirements.txt
 

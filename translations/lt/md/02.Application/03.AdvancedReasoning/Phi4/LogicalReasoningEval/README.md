@@ -23,6 +23,8 @@ Vertinimo kodas veikia su bet kuriuo **su OpenAI suderinamu galiniu tašku**, to
 
 Sparčiosios pradžios veiksmus vykdykite kanoniniame šaltinio aplanke `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval`, kuriame yra `reasoning_eval.py` ir `requirements.txt`. Jei atveriate išverstą užrašinę, prieš vykdydami bendrą pagalbinį modulį importuojančius langelius nustatykite jos branduolio darbinį aplanką į tą patį kanoninį aplanką.
 
+Atskirai paleidžiamas CLI komandas vykdykite iš pradinio pamokos katalogo [LogicalReasoningEval](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/).
+
 ```bash
 pip install -r requirements.txt
 

@@ -1,5 +1,7 @@
 # Evaluando el razonamiento deductivo y abductivo con Phi-4-mini-reasoning
 
+Antes de ejecutar los comandos de configuración, descarga [reasoning_eval.py](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/reasoning_eval.py) y [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) y guarda ambos en la misma carpeta que el cuaderno. Usa esa carpeta como directorio de trabajo del kernel del cuaderno.
+
 Esta muestra mide qué tan bien maneja Phi-4-mini-reasoning el razonamiento **lógico**, a diferencia de las matemáticas, y muestra cómo descubrir *dónde* falla. Utiliza dos pequeños puntos de referencia abiertos construidos a partir de hechos y reglas sintéticas:
 
 | Tarea | Pregunta | Conjunto de datos |
@@ -7,7 +9,7 @@ Esta muestra mide qué tan bien maneja Phi-4-mini-reasoning el razonamiento **l�
 | **Deductivo** | Dados hechos y reglas, ¿una afirmación es Verdadera o Falsa? | [PARARULE-Plus](https://huggingface.co/datasets/qbao775/PARARULE-Plus), profundidad 2-5 (MIT) |
 | **Abductivo** | Dados hechos, reglas y una observación que no se sigue, ¿qué único hecho faltante la explica? | [AbductionRules](https://github.com/Strong-AI-Lab/AbductionRules), *Simple* split (MIT) |
 
-El código de evaluación se comunica con cualquier **endpoint compatible con OpenAI**, por lo que se ejecuta sin cambios contra [Foundry Local](https://github.com/microsoft/Foundry-Local), Ollama, vLLM, GitHub Models o una implementación de Microsoft Foundry.
+El código de evaluación se comunica con cualquier **endpoint compatible con OpenAI**, por lo que se ejecuta sin cambios contra [Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli), Ollama, vLLM o una implementación de Microsoft Foundry.
 
 ## Archivos
 
@@ -18,6 +20,10 @@ El código de evaluación se comunica con cualquier **endpoint compatible con Op
 | [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) | `openai`, `pandas` |
 
 ## Inicio rápido
+
+Ejecuta el inicio rápido desde la carpeta `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval` del repositorio. Allí están `reasoning_eval.py` y `requirements.txt`. Para ejecutar la evaluación desde esa carpeta, abre [el cuaderno original](./phi4_logical_reasoning_eval.ipynb). Si abres el cuaderno traducido, configura el directorio de trabajo del kernel en esa misma carpeta antes de ejecutar las celdas.
+
+Ejecuta los comandos independientes de la CLI desde el directorio original de la lección [LogicalReasoningEval](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/).
 
 ```bash
 pip install -r requirements.txt

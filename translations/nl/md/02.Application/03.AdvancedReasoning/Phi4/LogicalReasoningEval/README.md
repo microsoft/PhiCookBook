@@ -1,5 +1,7 @@
 # Evaluatie van deductief en abductief redeneren met Phi-4-mini-reasoning
 
+Download [reasoning_eval.py](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/reasoning_eval.py) en [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) voordat je de installatieopdrachten uitvoert en sla beide bestanden op in dezelfde map als het notebook. Gebruik die map als werkmap voor de notebookkernel.
+
 Deze sample meet hoe goed Phi-4-mini-reasoning omgaat met **logisch** redeneren, in tegenstelling tot wiskunde, en laat zien hoe je kunt ontdekken *waar* het faalt. Het gebruikt twee kleine, open benchmarks die zijn opgebouwd uit synthetische feiten en regels:
 
 | Taak | Vraag | Dataset |
@@ -7,7 +9,7 @@ Deze sample meet hoe goed Phi-4-mini-reasoning omgaat met **logisch** redeneren,
 | **Deductief** | Gegeven feiten en regels, is een bewering Waar of Onwaar? | [PARARULE-Plus](https://huggingface.co/datasets/qbao775/PARARULE-Plus), diepte 2-5 (MIT) |
 | **Abductief** | Gegeven feiten, regels en een observatie die niet volgt, welk enkel ontbrekend feit verklaart dat? | [AbductionRules](https://github.com/Strong-AI-Lab/AbductionRules), *Simple* split (MIT) |
 
-De evaluatiecode communiceert met elke **OpenAI-compatibele endpoint**, zodat het ongewijzigd draait op [Foundry Local](https://github.com/microsoft/Foundry-Local), Ollama, vLLM, GitHub Models of een Microsoft Foundry-implementatie.
+De evaluatiecode communiceert met elke **OpenAI-compatibele endpoint**, zodat het ongewijzigd draait op [Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli), Ollama, vLLM of een Microsoft Foundry-implementatie.
 
 ## Bestanden
 
@@ -18,6 +20,10 @@ De evaluatiecode communiceert met elke **OpenAI-compatibele endpoint**, zodat he
 | [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) | `openai`, `pandas` |
 
 ## Snelstart
+
+Voer de snelstart uit vanuit de map `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval` in de repository. Daar staan `reasoning_eval.py` en `requirements.txt`. Open [de oorspronkelijke notebook](./phi4_logical_reasoning_eval.ipynb) om de evaluatie vanuit die map uit te voeren. Als je de vertaalde notebook opent, stel dan vóór het uitvoeren van de cellen dezelfde map in als werkmap van de kernel.
+
+Voer de zelfstandige CLI-opdrachten uit vanuit de oorspronkelijke lesmap [LogicalReasoningEval](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/).
 
 ```bash
 pip install -r requirements.txt

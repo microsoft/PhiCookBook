@@ -23,6 +23,8 @@
 
 请从规范源文件夹`md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval`运行快速开始，该文件夹包含`reasoning_eval.py`和`requirements.txt`。如果打开本地化笔记本，请在运行导入共享助手的单元格前，将其内核工作目录设置为相同的规范文件夹。
 
+请从原始课程目录 [LogicalReasoningEval](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/) 运行独立的 CLI 命令。
+
 ```bash
 pip install -r requirements.txt
 

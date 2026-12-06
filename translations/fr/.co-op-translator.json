@@ -511,14 +511,14 @@
     "language_code": "fr"
   },
   "md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md": {
-    "original_hash": "e51d674ea34f99137b28e84550ff62a6",
-    "translation_date": "2026-12-04T11:24:23+00:00",
+    "original_hash": "2635b4ab0814d6d97689f770df685352",
+    "translation_date": "2026-12-06T03:14:40+00:00",
     "source_file": "md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md",
     "language_code": "fr"
   },
   "md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/phi4_logical_reasoning_eval.ipynb": {
-    "original_hash": "6bf1ac1aca597bf605eb07e209429d65",
-    "translation_date": "2026-12-04T11:29:20+00:00",
+    "original_hash": "75bebfbfdce2e2699aa31d6b9cf826e8",
+    "translation_date": "2026-12-06T03:14:40+00:00",
     "source_file": "md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/phi4_logical_reasoning_eval.ipynb",
     "language_code": "fr"
   },

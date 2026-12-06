@@ -23,6 +23,8 @@ Değerlendirme kodu herhangi bir **OpenAI-uyumlu uç noktayla** konuşur, bu yü
 
 Paylaşılan yardımcıyı içe aktaran hücreleri çalıştırmadan önce, yerelleştirilmiş not defterinin çalışma dizinini aynı kanonik klasöre ayarlayın; hızlı başlangıcı `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval` içindeki kanonik kaynak klasöründen çalıştırın, burası `reasoning_eval.py` ve `requirements.txt` içerir.
 
+Bağımsız CLI komutlarını dersin özgün [LogicalReasoningEval](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/) dizininden çalıştırın.
+
 ```bash
 pip install -r requirements.txt
 

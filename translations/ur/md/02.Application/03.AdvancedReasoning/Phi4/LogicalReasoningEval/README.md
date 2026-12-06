@@ -23,6 +23,8 @@
 
 قارئنی ماخذ فولڈر `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval` سے فوری آغاز کریں، جس میں `reasoning_eval.py` اور `requirements.txt` شامل ہیں۔ اگر آپ لوکلائزڈ نوٹ بک کھولیں، تو اس کے کرنل ورکنگ ڈائریکٹری کو اسی قارئنی فولڈر پر سیٹ کریں پہلے ان سیلز کو چلانے سے جو مشترکہ مددگار کو درآمد کرتے ہیں۔
 
+اسٹینڈ الون CLI کمانڈز سبق کی اصل ڈائریکٹری [LogicalReasoningEval](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/) سے چلائیں۔
+
 ```bash
 pip install -r requirements.txt
 

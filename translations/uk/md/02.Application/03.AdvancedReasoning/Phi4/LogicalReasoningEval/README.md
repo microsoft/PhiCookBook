@@ -23,6 +23,8 @@
 
 Виконуйте ці команди в каталозі англомовного прикладу, де розміщені наведені вище два наведені вище допоміжні файли.
 
+Запускайте окремі команди CLI з початкового каталогу уроку [LogicalReasoningEval](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/).
+
 ```bash
 pip install -r requirements.txt
 

@@ -23,6 +23,8 @@ Il codice di valutazione comunica con qualsiasi **end point compatibile con Open
 
 Esegui l'avvio rapido dalla cartella sorgente canonica `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval`, che contiene `reasoning_eval.py` e `requirements.txt`. Se apri il notebook localizzato, imposta la directory di lavoro del kernel sulla stessa cartella canonica prima di eseguire le celle che importano l’helper condiviso.
 
+Esegui i comandi CLI autonomi dalla directory originale della lezione [LogicalReasoningEval](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/).
+
 ```bash
 pip install -r requirements.txt
 

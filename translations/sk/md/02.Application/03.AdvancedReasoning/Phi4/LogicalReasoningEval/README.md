@@ -23,6 +23,8 @@ Kód vyhodnotenia komunikuje s akýmkoľvek **koncovým bodom kompatibilným s O
 
 Spustite kroky rýchleho štartu z pôvodného zdrojového priečinka `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval`, ktorý obsahuje `reasoning_eval.py` a `requirements.txt`. Ak otvoríte lokalizovaný notebook, nastavte pracovný priečinok jadra na ten istý priečinok ešte pred spustením buniek, ktoré importujú zdieľaný pomocný modul.
 
+Samostatné príkazy CLI spúšťajte z pôvodného priečinka lekcie [LogicalReasoningEval](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/).
+
 ```bash
 pip install -r requirements.txt
 

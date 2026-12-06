@@ -23,6 +23,8 @@ Az értékelő kód bármely **OpenAI-kompatibilis végponttal** kommunikál, í
 
 A gyors kezdés lépéseit az eredeti `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval` forrásmappából futtasd, amelyben a `reasoning_eval.py` és a `requirements.txt` található. Ha a lefordított jegyzetfüzetet használod, a közös segédmodult importáló cellák futtatása előtt állítsd a kernel munkakönyvtárát ugyanerre a mappára.
 
+Az önálló CLI-parancsokat a lecke eredeti [LogicalReasoningEval](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/) könyvtárából futtassa.
+
 ```bash
 pip install -r requirements.txt
 

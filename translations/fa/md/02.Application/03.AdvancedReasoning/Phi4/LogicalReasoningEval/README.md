@@ -23,6 +23,8 @@
 
 شروع سریع را از پوشه منبع اصلی `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval` که شامل `reasoning_eval.py` و `requirements.txt` است اجرا کنید. اگر دفترچه محلی‌شده را باز کردید، دایرکتوری کاری هسته آن را به همان پوشه اصلی قبل از اجرای سلول‌هایی که به کمک مشترک وارد می‌شوند تنظیم کنید.
 
+دستورهای مستقل CLI را از پوشهٔ اصلی درس [LogicalReasoningEval](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/) اجرا کنید.
+
 ```bash
 pip install -r requirements.txt
 

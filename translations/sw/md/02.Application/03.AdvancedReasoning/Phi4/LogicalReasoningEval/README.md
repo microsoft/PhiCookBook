@@ -23,6 +23,8 @@ Msimbo wa tathmini unazungumza na sehemu yoyote ya **OpenAI-inayoungwa mkono**, 
 
 Endesha hatua za kuanza haraka ukiwa katika folda asili ya msimbo `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval`, yenye `reasoning_eval.py` na `requirements.txt`. Ukitumia daftari lililotafsiriwa, weka saraka ya kazi ya kernel iwe folda hiyo hiyo kabla ya kuendesha seli zinazoingiza moduli msaidizi inayotumiwa kwa pamoja.
 
+Endesha amri za CLI zinazojitegemea kutoka saraka ya somo asilia [LogicalReasoningEval](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/).
+
 ```bash
 pip install -r requirements.txt
 

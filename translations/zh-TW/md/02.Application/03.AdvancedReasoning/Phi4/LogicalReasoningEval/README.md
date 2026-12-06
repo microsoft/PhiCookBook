@@ -23,6 +23,8 @@
 
 請在來源目錄 `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval` 依照快速入門步驟操作，該目錄包含 `reasoning_eval.py` 和 `requirements.txt`。如果使用翻譯版 Notebook，請先將核心（kernel）的工作目錄設為相同的來源目錄，再執行會匯入共用輔助模組的儲存格。
 
+請從原始課程目錄 [LogicalReasoningEval](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/) 執行獨立的 CLI 命令。
+
 ```bash
 pip install -r requirements.txt
 

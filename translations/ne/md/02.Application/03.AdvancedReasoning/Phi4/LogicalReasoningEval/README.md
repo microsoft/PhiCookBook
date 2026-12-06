@@ -23,6 +23,8 @@
 
 सुरु गर्ने चरणहरू मूल स्रोत फोल्डर `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval` बाट पालना गर्नुहोस्। यसमा `reasoning_eval.py` र `requirements.txt` छन्। अनूदित नोटबुक प्रयोग गर्दा, साझा सहायक मोड्युल आयात गर्ने सेल चलाउनुअघि कर्नेलको कार्य डाइरेक्टरी त्यही मूल फोल्डरमा सेट गर्नुहोस्।
 
+स्वतन्त्र CLI आदेशहरू पाठको मूल डाइरेक्टरी [LogicalReasoningEval](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/) बाट चलाउनुहोस्।
+
 ```bash
 pip install -r requirements.txt
 

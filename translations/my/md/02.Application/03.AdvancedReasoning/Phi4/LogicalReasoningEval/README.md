@@ -23,6 +23,8 @@
 
 Quick start ကို `reasoning_eval.py` နှင့် `requirements.txt` ပါဝင်သော မူရင်း source folder `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval` မှ run ပါ။ ဘာသာပြန် notebook ကို ဖွင့်လျှင် မျှဝေထားသော helper ကို import လုပ်သည့် cell များကို မ run မီ kernel working directory ကို ထိုမူရင်း folder သို့ သတ်မှတ်ပါ။
 
+သီးခြား CLI command များကို မူရင်းသင်ခန်းစာ directory [LogicalReasoningEval](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/) မှ run ပါ။
+
 ```bash
 pip install -r requirements.txt
 

@@ -1,5 +1,7 @@
 # Evaluating deductive and abductive reasoning with Phi-4-mini-reasoning
 
+Before running the setup commands, download [reasoning_eval.py](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/reasoning_eval.py) and [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) and save both in the same folder as the notebook. Use that folder as the notebook kernel’s working directory.
+
 This sample measures how well Phi-4-mini-reasoning handles **logical** reasoning, as opposed to math, and shows how to find out *where* it fails. It uses two small, open benchmarks built from synthetic facts and rules:
 
 | Task | Question | Dataset |
@@ -7,7 +9,7 @@ This sample measures how well Phi-4-mini-reasoning handles **logical** reasoning
 | **Deductive** | Given facts and rules, is a statement True or False? | [PARARULE-Plus](https://huggingface.co/datasets/qbao775/PARARULE-Plus), depth 2-5 (MIT) |
 | **Abductive** | Given facts, rules and an observation that does not follow, which single missing fact explains it? | [AbductionRules](https://github.com/Strong-AI-Lab/AbductionRules), *Simple* split (MIT) |
 
-The evaluation code talks to any **OpenAI-compatible endpoint**, so it runs unchanged against [Foundry Local](https://github.com/microsoft/Foundry-Local), Ollama, vLLM, GitHub Models or a Microsoft Foundry deployment.
+The evaluation code talks to any **OpenAI-compatible endpoint**, so it runs unchanged against [Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli), Ollama, vLLM or a Microsoft Foundry deployment.
 
 ## Files
 
@@ -18,6 +20,10 @@ The evaluation code talks to any **OpenAI-compatible endpoint**, so it runs unch
 | [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) | `openai`, `pandas` |
 
 ## Quick start
+
+Run the quick start from the repository folder `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval`, where `reasoning_eval.py` and `requirements.txt` are located. To run the evaluation from that folder, open [the source notebook](./phi4_logical_reasoning_eval.ipynb). If you open the localized notebook, set its kernel working directory to the same folder before running the cells.
+
+Run the standalone CLI commands from the original lesson directory [LogicalReasoningEval](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/).
 
 ```bash
 pip install -r requirements.txt

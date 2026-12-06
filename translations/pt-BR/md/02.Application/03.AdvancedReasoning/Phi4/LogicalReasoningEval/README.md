@@ -23,6 +23,8 @@ O código de avaliação se comunica com qualquer **endpoint compatível com Ope
 
 Execute o início rápido a partir da pasta fonte canônica `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval`, que contém `reasoning_eval.py` e `requirements.txt`. Se você abrir o notebook localizado, defina seu diretório de trabalho do kernel para a mesma pasta canônica antes de executar as células que importam o assistente compartilhado.
 
+Execute os comandos independentes da CLI no diretório original da lição [LogicalReasoningEval](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/).
+
 ```bash
 pip install -r requirements.txt
 

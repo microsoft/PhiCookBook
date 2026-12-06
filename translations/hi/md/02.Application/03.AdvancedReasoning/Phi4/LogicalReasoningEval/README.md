@@ -23,6 +23,8 @@
 
 त्वरित शुरुआत को मूल स्रोत फ़ोल्डर `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval` से चलाएँ, जिसमें `reasoning_eval.py` और `requirements.txt` हैं। यदि आप स्थानीयकृत notebook खोलते हैं, तो साझा helper को आयात करने वाले सेल चलाने से पहले उसके kernel की कार्यशील डायरेक्टरी उसी मूल फ़ोल्डर पर सेट करें।
 
+स्टैंडअलोन CLI कमांड मूल पाठ डायरेक्टरी [LogicalReasoningEval](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/) से चलाएँ।
+
 ```bash
 pip install -r requirements.txt
 

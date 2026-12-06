@@ -23,6 +23,8 @@
 
 Изпълнете стъпките за бърз старт от оригиналната папка `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval`, която съдържа `reasoning_eval.py` и `requirements.txt`. Ако работите с преведения ноутбук, задайте работната директория на ядрото да сочи към същата папка, преди да изпълните клетките, които импортират общия помощен модул.
 
+Изпълнявайте самостоятелните CLI команди от оригиналната директория на урока [LogicalReasoningEval](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/).
+
 ```bash
 pip install -r requirements.txt
 

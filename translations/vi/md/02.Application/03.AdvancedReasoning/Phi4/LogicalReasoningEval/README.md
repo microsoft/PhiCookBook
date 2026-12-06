@@ -1,4 +1,6 @@
-# Đánh giá suy luận diễn dịch và suy luận quy nạp với Phi-4-mini-reasoning
+# Đánh giá suy luận diễn dịch và suy luận tìm lời giải thích với Phi-4-mini-reasoning
+
+Trước khi chạy các lệnh thiết lập, hãy tải [reasoning_eval.py](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/reasoning_eval.py) và [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) rồi lưu cả hai vào cùng thư mục với notebook. Sử dụng thư mục đó làm thư mục làm việc của kernel notebook.
 
 Mẫu này đo lường khả năng xử lý suy luận **logic** của Phi-4-mini-reasoning, không phải toán học, và chỉ ra cách phát hiện *nơi* nó thất bại. Nó sử dụng hai bộ chuẩn nhỏ, mở được xây dựng từ các sự thật và quy tắc tổng hợp:
 
@@ -7,7 +9,7 @@ Mẫu này đo lường khả năng xử lý suy luận **logic** của Phi-4-mi
 | **Diễn dịch** | Dựa trên các sự thật và quy tắc đã cho, một phát biểu là Đúng hay Sai? | [PARARULE-Plus](https://huggingface.co/datasets/qbao775/PARARULE-Plus), độ sâu 2-5 (MIT) |
 | **Diễn giải ngược** | Cho các sự kiện, quy tắc và một quan sát không phù hợp, sự kiện thiếu đơn lẻ nào giải thích điều đó? | [AbductionRules](https://github.com/Strong-AI-Lab/AbductionRules), *Simple* split (MIT) |
 
-Mã đánh giá kết nối với bất kỳ **điểm cuối tương thích OpenAI** nào, nên nó chạy nguyên bản trên [Foundry Local](https://github.com/microsoft/Foundry-Local), Ollama, vLLM, GitHub Models hoặc triển khai Microsoft Foundry.
+Mã đánh giá kết nối với bất kỳ **điểm cuối tương thích OpenAI** nào, nên nó chạy nguyên bản trên [Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli), Ollama, vLLM hoặc triển khai Microsoft Foundry.
 
 ## Tệp
 
@@ -18,6 +20,10 @@ Mã đánh giá kết nối với bất kỳ **điểm cuối tương thích Ope
 | [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) | `openai`, `pandas` |
 
 ## Bắt đầu nhanh
+
+Thực hiện các bước bắt đầu nhanh từ thư mục `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval` trong kho mã. Thư mục này chứa `reasoning_eval.py` và `requirements.txt`. Mở [sổ tay gốc](./phi4_logical_reasoning_eval.ipynb) để chạy bài đánh giá từ thư mục đó. Nếu mở sổ tay đã dịch, hãy đặt thư mục làm việc của kernel thành thư mục trên trước khi chạy các ô.
+
+Chạy các lệnh CLI độc lập từ thư mục bài học gốc [LogicalReasoningEval](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/).
 
 ```bash
 pip install -r requirements.txt

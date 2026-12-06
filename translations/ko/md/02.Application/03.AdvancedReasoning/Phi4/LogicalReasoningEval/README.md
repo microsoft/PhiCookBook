@@ -23,6 +23,8 @@
 
 `reasoning_eval.py`와 `requirements.txt`이 포함된 원본 소스 폴더 `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval`에서 빠른 시작을 실행합니다. 번역된 노트북을 여는 경우 공통 도우미를 가져오는 셀을 실행하기 전에 커널 작업 디렉터리를 같은 원본 폴더로 설정하세요.
 
+독립 실행형 CLI 명령은 원본 레슨 디렉터리 [LogicalReasoningEval](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/)에서 실행하세요.
+
 ```bash
 pip install -r requirements.txt
 

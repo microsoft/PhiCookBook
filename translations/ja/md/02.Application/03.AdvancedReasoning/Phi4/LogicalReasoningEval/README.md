@@ -23,6 +23,8 @@
 
 クイックスタートは、`reasoning_eval.py` と `requirements.txt` が含まれる正規のソースフォルダー `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval` から実行してください。翻訳されたノートブックを開く場合は、共有ヘルパーをインポートするセルを実行する前に、カーネルの作業ディレクトリを同じ正規フォルダーに設定してください。
 
+独立した CLI コマンドは、元のレッスンディレクトリ [LogicalReasoningEval](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/) から実行してください。
+
 ```bash
 pip install -r requirements.txt
 

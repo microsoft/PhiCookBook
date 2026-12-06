@@ -23,6 +23,8 @@ Codul de evaluare comunică cu orice **punct final compatibil cu OpenAI**, deci 
 
 Urmați pașii de pornire rapidă din directorul sursă original `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval`, care conține `reasoning_eval.py` și `requirements.txt`. În notebookul tradus, setați directorul de lucru al kernelului la același director înainte să rulați celulele care importă modulul auxiliar comun.
 
+Rulați comenzile CLI independente din directorul original al lecției [LogicalReasoningEval](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/).
+
 ```bash
 pip install -r requirements.txt
 

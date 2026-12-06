@@ -23,6 +23,8 @@
 
 ਕੈਨਾਨੀਕਲ ਸਰੋਤ ਫੋਲਡਰ `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval` ਤੋਂ ਤੇਜ਼ ਸ਼ੁਰੂ ਕਰਵਾਓ, ਜੋ `reasoning_eval.py` ਅਤੇ `requirements.txt` ਨੂੰ ਸਮੇਤਦਾ ਹੈ। ਜੇ ਤੁਸੀਂ ਅਨੁਵਾਦਿਤ ਨੋਟਬੁੱਕ ਖੋਲ੍ਹਦੇ ਹੋ, ਤਾਂ ਇਸਦੀ ਕਨਲ ਕੰਮ ਕਰਨ ਵਾਲੀ ਡਾਇਰੈਕਟਰੀ ਉਸੇ ਕੈਨਾਨੀਕਲ ਫੋਲਡਰ 'ਤੇ ਸੈੱਟ ਕਰੋ ਜੋ ਸਾਂਝੇ ਸਹਾਇਤਾ ਲਾਇਬ੍ਰੇਰੀਆਂ ਨੂੰ ਲੋਡ ਕਰਦਾ ਹੈ।
 
+ਵੱਖਰੀਆਂ CLI ਕਮਾਂਡਾਂ ਮੂਲ ਪਾਠ ਦੀ ਡਾਇਰੈਕਟਰੀ [LogicalReasoningEval](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/) ਤੋਂ ਚਲਾਓ।
+
 ```bash
 pip install -r requirements.txt
 

@@ -23,6 +23,8 @@ Kod oceny komunikuje się z dowolnym **kompatybilnym z OpenAI punktem końcowym*
 
 Uruchom szybki start z kanonicznego folderu źródłowego `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval`, który zawiera `reasoning_eval.py` i `requirements.txt`. Jeśli otwierasz lokalizowany notebook, ustaw jego katalog roboczy jądra na ten sam kanoniczny folder przed uruchomieniem komórek importujących wspólną pomoc.
 
+Samodzielne polecenia CLI uruchamiaj z oryginalnego katalogu lekcji [LogicalReasoningEval](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/).
+
 ```bash
 pip install -r requirements.txt
 
