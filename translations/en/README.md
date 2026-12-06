@@ -69,7 +69,7 @@ Follow these steps to get started using these resources:
 
 - Inference Phi in different environment
     -  [Hugging face](./md/01.Introduction/02/01.HF.md)
-    -  [GitHub Models (retired)](./md/01.Introduction/02/02.GitHubModel.md)
+    -  [Phi with the OpenAI SDK and Microsoft Foundry](./md/01.Introduction/02/02.GitHubModel.md)
     -  [Microsoft Foundry Model Catalog](./md/01.Introduction/02/03.AzureAIFoundry.md)
     -  [Ollama](./md/01.Introduction/02/04.Ollama.md)
     -  [AI Toolkit VSCode (AITK)](./md/01.Introduction/02/05.AITK.md)
@@ -131,14 +131,14 @@ Follow these steps to get started using these resources:
       - [📓] [Generate project code using Phi-4-multimodal](./md/02.Application/02.Code/Phi4/GenProjectCode/README.md)
     - Phi-3 / 3.5 Samples
       - [Build your own Visual Studio Code GitHub Copilot Chat with Microsoft Phi-3 Family](./md/02.Application/02.Code/Phi3/VSCodeExt/README.md)
-      - [Create your own Visual Studio Code Chat Copilot Agent with Phi-3.5 by GitHub Models (retired)](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
+      - [Create a Visual Studio Code Copilot Chat agent with Phi and Microsoft Foundry](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
 
   - Advanced Reasoning Samples
     - Phi-4 Samples 
       - [📓] [Phi-4-mini-reasoning or Phi-4-reasoning Samples](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/README.md)
       - [📓] [Fine-tuning Phi-4-mini-reasoning with Microsoft Olive](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/olive_ft_phi_4_reasoning_with_medicaldata.ipynb)
       - [📓] [Fine-tuning Phi-4-mini-reasoning with Apple MLX](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/mlx_ft_phi_4_reasoning_with_medicaldata.ipynb)
-      - [📓] [Phi-4-mini-reasoning with the OpenAI SDK (formerly GitHub Models)](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
+      - [📓] [Phi-4-mini-reasoning with the OpenAI SDK and Microsoft Foundry](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
       - [📓] [Phi-4-mini-reasoning with Microsoft Foundry Models](./md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb)
       - [📓] [Evaluating deductive and abductive reasoning with Phi-4-mini-reasoning](./md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md)
   - Demos
@@ -225,6 +225,8 @@ Follow these steps to get started using these resources:
 
 ## Using Phi Models
 
+<a id="phi-on-microsoft-foundry" name="phi-on-microsoft-foundry"></a>
+
 ### Phi on Microsoft Foundry
 
 You can learn how to use Microsoft Phi and how to build E2E solutions on your different hardware devices. To experience Phi for yourself, start by playing with the models and customizing Phi for your scenarios using the [Microsoft Foundry Azure AI Model Catalog](https://aka.ms/phi3-azure-ai). You can learn more at Getting Started with [Microsoft Foundry](/md/02.QuickStart/AzureAIFoundry_QuickStart.md)
@@ -232,9 +234,9 @@ You can learn how to use Microsoft Phi and how to build E2E solutions on your di
 **Playground**
 Each model has a dedicated playground to test it at [Azure AI Playground](https://aka.ms/try-phi3).
 
-### Phi on GitHub Models (retired)
+### Phi with the OpenAI SDK
 
-GitHub Models was [retired on July 30, 2026](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/). To try Phi models, use [Microsoft Foundry](#phi-on-microsoft-foundry) or run them on your own device with [Foundry Local](./md/01.Introduction/02/07.FoundryLocal.md). The former GitHub Models [quickstart](/md/02.QuickStart/GitHubModel_QuickStart.md) has been updated to use the OpenAI SDK with these endpoints.
+These samples previously used GitHub Models, which was retired in July 2026. Use the [OpenAI SDK quickstart](/md/02.QuickStart/GitHubModel_QuickStart.md) with [Microsoft Foundry](#phi-on-microsoft-foundry) or [Foundry Local](md/01.Introduction/02/07.FoundryLocal.md). The [shared setup](code/README-foundry.md) covers Entra ID authentication and local configuration.
 
 ### Phi on Hugging Face
 

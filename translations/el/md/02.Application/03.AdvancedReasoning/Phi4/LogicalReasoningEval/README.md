@@ -7,7 +7,7 @@
 | **Επαγωγική** | Δεδομένων γεγονότων και κανόνων, είναι μια δήλωση Αληθής ή Ψευδής; | [PARARULE-Plus](https://huggingface.co/datasets/qbao775/PARARULE-Plus), βάθος 2-5 (MIT) |
 | **Απαγωγική** | Δεδομένων γεγονότων, κανόνων και μιας παρατήρησης που δεν ακολουθεί, ποιο ενιαίο ελλείπον γεγονός την εξηγεί; | [AbductionRules](https://github.com/Strong-AI-Lab/AbductionRules), *Απλή* διαίρεση (MIT) |
 
-Ο κώδικας αξιολόγησης επικοινωνεί με οποιοδήποτε **OpenAI-συμβατό endpoint**, οπότε εκτελείται αμετάβλητος με [Foundry Local](https://github.com/microsoft/Foundry-Local), Ollama, vLLM, GitHub Models ή μια εγκατάσταση Microsoft Foundry.
+Ο κώδικας αξιολόγησης επικοινωνεί με οποιοδήποτε **endpoint συμβατό με OpenAI**, οπότε εκτελείται χωρίς αλλαγές με το [Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli), το Ollama, το vLLM ή μια ανάπτυξη Microsoft Foundry.
 
 ## Αρχεία
 
@@ -18,6 +18,8 @@
 | [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) | `openai`, `pandas` |
 
 ## Γρήγορη εκκίνηση
+
+Εκτελέστε τη γρήγορη εκκίνηση από τον κύριο φάκελο πηγαίου κώδικα του αποθετηρίου `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval`. Περιέχει τα `reasoning_eval.py` και `requirements.txt`. Χρησιμοποιήστε αυτόν τον φάκελο ως κατάλογο εργασίας του πυρήνα του τοπικοποιημένου notebook.
 
 ```bash
 pip install -r requirements.txt

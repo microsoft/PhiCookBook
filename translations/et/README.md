@@ -69,7 +69,7 @@ Alustamiseks järgi neid samme selle ressursi kasutamiseks:
 
 - Phi järeldused erinevates keskkondades
     -  [Hugging face](./md/01.Introduction/02/01.HF.md)
-    -  [GitHub mudelid (alustatud)](./md/01.Introduction/02/02.GitHubModel.md)
+    -  [Phi koos OpenAI SDK ja Microsoft Foundryga](./md/01.Introduction/02/02.GitHubModel.md)
     -  [Microsoft Foundry mudelikataloog](./md/01.Introduction/02/03.AzureAIFoundry.md)
     -  [Ollama](./md/01.Introduction/02/04.Ollama.md)
     -  [AI tööriistakomplekt VSCode (AITK)](./md/01.Introduction/02/05.AITK.md)
@@ -131,14 +131,14 @@ Alustamiseks järgi neid samme selle ressursi kasutamiseks:
       - [📓] [Loo projekti kood Phi-4-multimodal abil](./md/02.Application/02.Code/Phi4/GenProjectCode/README.md)
     - Phi-3 / 3.5 näited
       - [Loo oma Visual Studio Code GitHub Copilot vestlus Microsoft Phi-3 perekonnaga](./md/02.Application/02.Code/Phi3/VSCodeExt/README.md)
-      - [Loo oma Visual Studio Code vestlus-Copilot agent Phi-3.5 abil GitHub mudelitega (alustatud)](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
+      - [Visual Studio Code'i Copilot Chati agendi loomine Phi ja Microsoft Foundry abil](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
 
   - Täiustatud järeldamise näited
     - Phi-4 näited
       - [📓] [Phi-4-mini-järeldus või Phi-4-järelduse näited](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/README.md)
       - [📓] [Phi-4-mini-põhise mõtlemise häälestamine Microsoft Olive abil](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/olive_ft_phi_4_reasoning_with_medicaldata.ipynb)
       - [📓] [Phi-4-mini-põhise mõtlemise häälestamine Apple MLX-iga](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/mlx_ft_phi_4_reasoning_with_medicaldata.ipynb)
-      - [📓] [Phi-4-mini-põhine mõtlemine OpenAI SDK-ga (endise nimega GitHub Models)](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
+      - [📓] [Phi-4-mini-reasoning koos OpenAI SDK ja Microsoft Foundryga](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
       - [📓] [Phi-4-mini-põhine mõtlemine Microsoft Foundry mudelitega](./md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb)
       - [📓] [Deduktiivse ja abduktiivse mõtlemise hindamine Phi-4-mini-põhise mõtlemisega](./md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md)
   - Demo'd
@@ -225,6 +225,8 @@ Alustamiseks järgi neid samme selle ressursi kasutamiseks:
 
 ## Phi mudelite kasutamine
 
+<a id="phi-on-microsoft-foundry" name="phi-on-microsoft-foundry"></a>
+
 ### Phi Microsoft Foundry-s
 
 Saate õppida, kuidas kasutada Microsoft Phi-d ja kuidas ehitada E2E lahendusi oma erinevatele riistvaraseadmetele. Et ise Phi-d kogeda, alustage mudelitega mängimisest ja kohandamisest oma stsenaariumite jaoks, kasutades [Microsoft Foundry Azure AI mudelikataloogi](https://aka.ms/phi3-azure-ai); lisateavet leiate juhendist [Microsoft Foundry kasutamise alustamine](/md/02.QuickStart/AzureAIFoundry_QuickStart.md)
@@ -232,9 +234,9 @@ Saate õppida, kuidas kasutada Microsoft Phi-d ja kuidas ehitada E2E lahendusi o
 **Mänguväljak**
 Igal mudelil on pühendatud mänguväljak mudeli testimiseks [Azure AI Playground](https://aka.ms/try-phi3).
 
-### Phi GitHub mudelites (ametist loobutud)
+### Phi koos OpenAI SDK-ga
 
-GitHub Models [loobutati 30. juulil 2026](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/). Phi mudelite proovimiseks kasutage [Microsoft Foundry-d](#phi-on-microsoft-foundry) või käivitage need oma seadmes [Foundry Local](./md/01.Introduction/02/07.FoundryLocal.md) abil. Endine GitHub Models [kiirstart](/md/02.QuickStart/GitHubModel_QuickStart.md) on uuendatud kasutama OpenAI SDK-d nende lõpp-punktidega.
+Need näited kasutasid varem GitHub Modelsit, mille kasutus lõpetati 2026. aasta juulis. Kasuta [OpenAI SDK kiirjuhendit](/md/02.QuickStart/GitHubModel_QuickStart.md) koos [Microsoft Foundry](#phi-on-microsoft-foundry) või [Foundry Localiga](md/01.Introduction/02/07.FoundryLocal.md). [Ühine seadistusjuhend](code/README-foundry.md) hõlmab Entra ID autentimist ja kohalikku konfiguratsiooni.
 
 ### Phi Hugging Face-is
 

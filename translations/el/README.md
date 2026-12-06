@@ -69,7 +69,7 @@
 
 - Εκτέλεση Phi σε διαφορετικό περιβάλλον
     -  [Hugging face](./md/01.Introduction/02/01.HF.md)
-    -  [Μοντέλα GitHub (αποσυρμένα)](./md/01.Introduction/02/02.GitHubModel.md)
+    -  [Το Phi με το OpenAI SDK και το Microsoft Foundry](./md/01.Introduction/02/02.GitHubModel.md)
     -  [Κατάλογος μοντέλων Microsoft Foundry](./md/01.Introduction/02/03.AzureAIFoundry.md)
     -  [Ollama](./md/01.Introduction/02/04.Ollama.md)
     -  [AI Toolkit VSCode (AITK)](./md/01.Introduction/02/05.AITK.md)
@@ -131,14 +131,14 @@
       - [📓] [Δημιουργία κώδικα έργου χρησιμοποιώντας Phi-4-multimodal](./md/02.Application/02.Code/Phi4/GenProjectCode/README.md)
     - Δείγματα Phi-3 / 3.5
       - [Δημιουργήστε το δικό σας Visual Studio Code GitHub Copilot Chat με Microsoft Phi-3 Family](./md/02.Application/02.Code/Phi3/VSCodeExt/README.md)
-      - [Δημιουργήστε το δικό σας Visual Studio Code Chat Copilot Agent με Phi-3.5 από GitHub Models (αποσυρμένα)](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
+      - [Δημιουργία πράκτορα Copilot Chat στο Visual Studio Code με το Phi και το Microsoft Foundry](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
 
   - Προχωρημένα Παραδείγματα Συλλογιστικής
     - Δείγματα Phi-4
       - [📓] [Phi-4-mini-reasoning ή Delta-4-reasoning Δείγματα](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/README.md)
       - [📓] [Βελτιστοποίηση του Phi-4-mini-reasoning με Microsoft Olive](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/olive_ft_phi_4_reasoning_with_medicaldata.ipynb)
       - [📓] [Βελτιστοποίηση του Phi-4-mini-reasoning με Apple MLX](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/mlx_ft_phi_4_reasoning_with_medicaldata.ipynb)
-      - [📓] [Phi-4-mini-reasoning με το OpenAI SDK (προηγουμένως GitHub Models)](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
+      - [📓] [Το Phi-4-mini-reasoning με το OpenAI SDK και το Microsoft Foundry](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
       - [📓] [Phi-4-mini-reasoning με τα Microsoft Foundry Models](./md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb)
       - [📓] [Αξιολόγηση της επαγωγικής και απαγωγικής λογικής με το Phi-4-mini-reasoning](./md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md)
   - Δείγματα
@@ -225,6 +225,8 @@
 
 ## Χρήση των μοντέλων Phi
 
+<a id="phi-on-microsoft-foundry" name="phi-on-microsoft-foundry"></a>
+
 ### Phi στο Microsoft Foundry
 
 Μπορείτε να μάθετε πώς να χρησιμοποιείτε το Microsoft Phi και πώς να κατασκευάζετε λύσεις E2E σε διαφορετικές συσκευές υλικού σας. Για να ζήσετε το Phi από πρώτο χέρι, ξεκινήστε παίζοντας με τα μοντέλα και προσαρμόζοντας το Phi για τα σενάρια σας χρησιμοποιώντας τον [Microsoft Foundry Azure AI Model Catalog](https://aka.ms/phi3-azure-ai). Μπορείτε να μάθετε περισσότερα στο Ξεκινώντας με το [Microsoft Foundry](/md/02.QuickStart/AzureAIFoundry_QuickStart.md)
@@ -232,9 +234,9 @@
 **Playground**
 Κάθε μοντέλο έχει έναν ειδικό χώρο δοκιμών για να εξετάσετε το μοντέλο στο [Azure AI Playground](https://aka.ms/try-phi3).
 
-### Phi στα GitHub Models (αποσύρθηκαν)
+### Το Phi με το OpenAI SDK
 
-Τα GitHub Models αποσύρθηκαν [στις 30 Ιουλίου 2026](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/). Για να δοκιμάσετε τα μοντέλα Phi, χρησιμοποιήστε το [Microsoft Foundry](#phi-on-microsoft-foundry) ή εκτελέστε τα στη δική σας συσκευή με το [Foundry Local](./md/01.Introduction/02/07.FoundryLocal.md). Ο πρώην [γρήγορος οδηγός](/md/02.QuickStart/GitHubModel_QuickStart.md) των GitHub Models έχει ενημερωθεί για χρήση με το OpenAI SDK με αυτούς τους τελικούς σημείους.
+Αυτά τα παραδείγματα χρησιμοποιούσαν προηγουμένως το GitHub Models, το οποίο αποσύρθηκε τον Ιούλιο του 2026. Χρησιμοποιήστε τον [οδηγό γρήγορης εκκίνησης του OpenAI SDK](/md/02.QuickStart/GitHubModel_QuickStart.md) με το [Microsoft Foundry](#phi-on-microsoft-foundry) ή το [Foundry Local](md/01.Introduction/02/07.FoundryLocal.md). Η [κοινή ρύθμιση](code/README-foundry.md) καλύπτει τον έλεγχο ταυτότητας με Entra ID και την τοπική διαμόρφωση.
 
 ### Phi στο Hugging Face
 

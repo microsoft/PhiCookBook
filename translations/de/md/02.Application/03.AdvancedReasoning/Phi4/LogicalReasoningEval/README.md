@@ -7,7 +7,7 @@ Dieses Beispiel misst, wie gut Phi-4-mini-reasoning **logisches** Denken bew채lt
 | **Deduktiv** | Gegeben Fakten und Regeln, ist eine Aussage wahr oder falsch? | [PARARULE-Plus](https://huggingface.co/datasets/qbao775/PARARULE-Plus), Tiefe 2-5 (MIT) |
 | **Abduktiv** | Gegeben Fakten, Regeln und eine Beobachtung, die nicht folgt, welcher einzelne fehlende Fakt erkl채rt sie? | [AbductionRules](https://github.com/Strong-AI-Lab/AbductionRules), *Simple* Split (MIT) |
 
-Der Evaluierungscode spricht mit jedem **OpenAI-kompatiblen Endpunkt**, daher l채uft er unver채ndert gegen [Foundry Local](https://github.com/microsoft/Foundry-Local), Ollama, vLLM, GitHub Models oder eine Microsoft Foundry-Installation.
+Der Evaluierungscode kommuniziert mit jedem **zu OpenAI kompatiblen Endpunkt** und kann daher unver채ndert mit [Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli), Ollama, vLLM oder einer Microsoft Foundry-Bereitstellung ausgef체hrt werden.
 
 ## Dateien
 
@@ -18,6 +18,8 @@ Der Evaluierungscode spricht mit jedem **OpenAI-kompatiblen Endpunkt**, daher l�
 | [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) | `openai`, `pandas` |
 
 ## Schnellstart
+
+F체hren Sie den Schnellstart aus dem kanonischen Quellordner `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval` des Repositorys aus. Er enth채lt `reasoning_eval.py` und `requirements.txt`. Verwenden Sie diesen Ordner als Arbeitsverzeichnis des lokalisierten Notebookkernels.
 
 ```bash
 pip install -r requirements.txt

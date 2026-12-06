@@ -69,7 +69,7 @@ Sigue estos pasos para comenzar a usar estos recursos:
 
 - Inferencia Phi en diferentes entornos
     -  [Hugging face](./md/01.Introduction/02/01.HF.md)
-    -  [Modelos GitHub (retirados)](./md/01.Introduction/02/02.GitHubModel.md)
+    -  [Phi con OpenAI SDK y Microsoft Foundry](./md/01.Introduction/02/02.GitHubModel.md)
     -  [Catálogo de Modelos Microsoft Foundry](./md/01.Introduction/02/03.AzureAIFoundry.md)
     -  [Ollama](./md/01.Introduction/02/04.Ollama.md)
     -  [AI Toolkit VSCode (AITK)](./md/01.Introduction/02/05.AITK.md)
@@ -131,14 +131,14 @@ Sigue estos pasos para comenzar a usar estos recursos:
       - [📓] [Generar código de proyecto usando Phi-4-multimodal](./md/02.Application/02.Code/Phi4/GenProjectCode/README.md)
     - Ejemplos Phi-3 / 3.5
       - [Construye tu propio Visual Studio Code GitHub Copilot Chat con la familia Microsoft Phi-3](./md/02.Application/02.Code/Phi3/VSCodeExt/README.md)
-      - [Crea tu propio agente Visual Studio Code Chat Copilot con Phi-3.5 de GitHub Models (retirados)](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
+      - [Crear un agente de Copilot Chat para Visual Studio Code con Phi y Microsoft Foundry](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
 
   - Ejemplos de Razonamiento Avanzado
     - Ejemplos Phi-4 
       - [📓] [Ejemplos Phi-4-mini-reasoning o Phi-4-reasoning](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/README.md)
       - [📓] [Ajuste fino de Phi-4-mini-razón con Microsoft Olive](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/olive_ft_phi_4_reasoning_with_medicaldata.ipynb)
       - [📓] [Ajuste fino de Phi-4-mini-razón con Apple MLX](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/mlx_ft_phi_4_reasoning_with_medicaldata.ipynb)
-      - [📓] [Phi-4-mini-razón con el SDK de OpenAI (anteriormente Modelos GitHub)](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
+      - [📓] [Phi-4-mini-reasoning con OpenAI SDK y Microsoft Foundry](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
       - [📓] [Phi-4-mini-razón con Modelos Microsoft Foundry](./md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb)
       - [📓] [Evaluando razonamiento deductivo y abductivo con Phi-4-mini-razón](./md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md)
   - Demostraciones
@@ -225,6 +225,8 @@ Sigue estos pasos para comenzar a usar estos recursos:
 
 ## Uso de modelos Phi
 
+<a id="phi-on-microsoft-foundry" name="phi-on-microsoft-foundry"></a>
+
 ### Phi en Microsoft Foundry
 
 Puedes aprender cómo usar Microsoft Phi y crear soluciones de extremo a extremo en tus diferentes dispositivos de hardware. Para experimentar Phi por ti mismo, comienza jugando con los modelos y personalizando Phi para tus escenarios usando el [Catálogo de modelos de Azure AI de Microsoft Foundry](https://aka.ms/phi3-azure-ai). Puedes aprender más en Comenzando con [Microsoft Foundry](/md/02.QuickStart/AzureAIFoundry_QuickStart.md)
@@ -232,9 +234,9 @@ Puedes aprender cómo usar Microsoft Phi y crear soluciones de extremo a extremo
 **Área de pruebas**
 Cada modelo tiene un área de pruebas dedicada para probar el modelo [Azure AI Playground](https://aka.ms/try-phi3).
 
-### Phi en modelos GitHub (retirado)
+### Phi con OpenAI SDK
 
-Los modelos GitHub fueron [retirados el 30 de julio de 2026](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/). Para probar modelos Phi, usa [Microsoft Foundry](#phi-on-microsoft-foundry) o ejecútalos en tu propio dispositivo con [Foundry Local](./md/01.Introduction/02/07.FoundryLocal.md). El antiguo [inicio rápido](/md/02.QuickStart/GitHubModel_QuickStart.md) de modelos GitHub ha sido actualizado para usar el SDK de OpenAI con estos endpoints.
+Estos ejemplos usaban anteriormente GitHub Models, que se retiró en julio de 2026. Usa la [guía de inicio rápido de OpenAI SDK](/md/02.QuickStart/GitHubModel_QuickStart.md) con [Microsoft Foundry](#phi-on-microsoft-foundry) o [Foundry Local](md/01.Introduction/02/07.FoundryLocal.md). La [configuración compartida](code/README-foundry.md) abarca la autenticación con Entra ID y la configuración local.
 
 ### Phi en Hugging Face
 

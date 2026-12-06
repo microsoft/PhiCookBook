@@ -1,307 +1,148 @@
-## GitHub mudelid (loobutud) - Phi Quickstart OpenAI SDK-ga
+# Phi kiirjuhend Microsoft Foundry ja OpenAI SDK-ga
 
-> [!IMPORTANT]
-> **GitHub mudelid loobuti 30. juulil 2026** ([GitHub muudatuste logi](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/)). Playground, mudelikataloog ja järeldamise API ei ole enam saadaval, seega vanad `https://models.inference.ai.azure.com` ja `https://models.github.ai/inference` lõpp-punktid ei tööta enam. Azure AI järeldamise beta SDK (`azure-ai-inference`), mida selle lehekülje varasemad versioonid kasutasid, loobuti samuti [26. augustil 2026](https://learn.microsoft.com/azure/foundry-classic/foundry-models/supported-languages).
->
-> Alljärgnevad näited kasutavad nüüd [OpenAI SDK-d](https://github.com/openai/openai-python) OpenAI ühilduva lõpp-punkti vastu. Saate kasutada kas:
-> - **Microsoft Foundry** (pilv, nõuab Azure tellimust): paigaldage Phi mudel ja kasutage `https://<resource>.openai.azure.com/openai/v1/`. Vaadake [Sissejuhatust Microsoft Foundryga](./AzureAIFoundry_QuickStart.md) ja [Migratsioon Azure AI järeldamise SDK-st OpenAI SDK-sse](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
-> - **Foundry Local** (töötab teie enda seadmes, ei vaja Azure tellimust): vt [Phi Foundry Localis](../01.Introduction/02/07.FoundryLocal.md).
+Tee Microsoft Foundry Modelsi abil põhi-, mitmevoorulisi ja voogedastusega vestluspäringuid või kasuta oma seadmes Microsoft Foundry Localit.
 
-## Seadistamine
+Need näited kasutasid varem GitHub Modelsit, mille kasutus lõpetati 2026. aasta juulis.
 
-Näited loevad kolm keskkonnamuutujat:
+## Pakkuja seadistamine
 
-| Muutuja | Microsoft Foundry | Foundry Local |
-| --- | --- | --- |
-| `OPENAI_BASE_URL` | `https://<resource>.openai.azure.com/openai/v1/` | `http://localhost:<port>/v1` (saage port `foundry server status` kaudu) |
-| `OPENAI_API_KEY` | Teie Foundry ressursi API võti | Mingi mitte-tühi väärtus, näiteks `none` |
-| `MODEL` | Teie juurutuse nimi, näiteks `Phi-4-mini-instruct` juurutus | Mudeli ID, mis kuvatakse `foundry model list --loaded --verbose`, pärast mudeli nagu `foundry run phi-4-mini` käivitamist |
+Läbi esmalt [ühine Foundry seadistusjuhend](../../code/README-foundry.md). See hõlmab Azure'i tellimuse ja projekti eeltingimusi, juurutusi, **Cognitive Services OpenAI User** RBAC-i, `az login`, kohalikku installimist ja riistvara. Enne näidete käivitamist määra protsessi keskkonnas `MODEL_PROVIDER`, `FOUNDRY_ENDPOINT` ja juurutuse muutujad.
 
-Kui kasutate Bashi:
-```
-export OPENAI_BASE_URL="https://<resource>.openai.azure.com/openai/v1/"
-export OPENAI_API_KEY="<your-api-key>"
-export MODEL="<your-phi-deployment-name>"
-```
-Kui kasutate Powershelli:
+Kasuta pilves järelduste tegemiseks ressursi lõpp-punkti `/openai/v1/`. Selle API versioon on URL-i osa; ära lisa kuupäevaga päringuparameetrit `api-version`. Kohalikuks järelduste tegemiseks kopeeri CLI-st avalik `/v1/` lõpp-punkt ja laaditud mudeli täielik ID.
 
-```
-$Env:OPENAI_BASE_URL="https://<resource>.openai.azure.com/openai/v1/"
-$Env:OPENAI_API_KEY="<your-api-key>"
-$Env:MODEL="<your-phi-deployment-name>"
+## Python
+
+Installi hoidla juurkaustas kindlatele versioonidele fikseeritud sõltuvused ja tee ühine abimoodul imporditavaks:
+
+```powershell
+python -m pip install -r .\code\requirements-foundry.txt
+$env:PYTHONPATH = (Resolve-Path .\code).Path
 ```
 
-Kui kasutate Windowsi käsurea akent:
+Bashis kasuta `export PYTHONPATH="$PWD/code"`. Salvesta iga koodilõik failina `sample.py` ja käivita selles terminalis `python sample.py`.
 
-```
-set OPENAI_BASE_URL=https://<resource>.openai.azure.com/openai/v1/
-set OPENAI_API_KEY=<your-api-key>
-set MODEL=<your-phi-deployment-name>
-```
-
-Microsoft Entra ID kasutamiseks API võtme asemel Microsoft Foundryga vaadake [migratsioonijuhendit](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
-
-## Pythoni näide
-
-### Paigaldage sõltuvused
-Paigaldage OpenAI SDK pipi abil:
-
-```
-pip install openai
-```
-### Käivitage lihtne koodinäide
-
-See näide demonstreerib lihtsat kõnet vestluse täitmiste API-le. Kõne on sünkroonne.
+### Põhipäringu tegemine
 
 ```python
-import os
-from openai import OpenAI
+from foundry_client import create_model_client
 
-client = OpenAI(
-    base_url=os.environ["OPENAI_BASE_URL"],
-    api_key=os.environ["OPENAI_API_KEY"],
-)
-
+client, model = create_model_client()
 response = client.chat.completions.create(
+    model=model,
     messages=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "What is the capital of France?"},
     ],
-    model=os.environ["MODEL"],
-    temperature=1.,
+    temperature=1.0,
     max_tokens=1000,
-    top_p=1.
+    top_p=1.0,
 )
-
 print(response.choices[0].message.content)
+client.close()
 ```
 
-### Käivitage mitu kõnepeatusejärku hõlmav vestlus
-
-See näide demonstreerib mitmetähtsat vestlust vestluse täitmiste API-ga. Mudelit kasutades vestlusrakenduses tuleb teil hallata vestluse ajalugu ja edastada mudelile viimased sõnumid.
+### Vestluse jätkamine
 
 ```python
-import os
-from openai import OpenAI
+from foundry_client import create_model_client
 
-client = OpenAI(
-    base_url=os.environ["OPENAI_BASE_URL"],
-    api_key=os.environ["OPENAI_API_KEY"],
-)
-
+client, model = create_model_client()
 messages = [
     {"role": "system", "content": "You are a helpful assistant."},
     {"role": "user", "content": "What is the capital of France?"},
     {"role": "assistant", "content": "The capital of France is Paris."},
     {"role": "user", "content": "What about Spain?"},
 ]
-
-response = client.chat.completions.create(messages=messages, model=os.environ["MODEL"])
-
+response = client.chat.completions.create(model=model, messages=messages)
 print(response.choices[0].message.content)
+client.close()
 ```
 
-### Voogedastage väljund
-
-Parema kasutajakogemuse jaoks soovite mudeli vastuse voogedastust, nii et esimene token ilmub varakult ja te ei pea pikki vastuseid ootama.
+### Vastuse voogedastus
 
 ```python
-import os
-from openai import OpenAI
+from foundry_client import create_model_client
 
-client = OpenAI(
-    base_url=os.environ["OPENAI_BASE_URL"],
-    api_key=os.environ["OPENAI_API_KEY"],
-)
-
+client, model = create_model_client()
 response = client.chat.completions.create(
+    model=model,
     stream=True,
-    messages=[
-        {"role": "system", "content": "You are a helpful assistant."},
-        {"role": "user", "content": "Give me 5 good reasons why I should exercise every day."},
-    ],
-    model=os.environ["MODEL"],
+    messages=[{"role": "user", "content": "Give me 5 good reasons why I should exercise every day."}],
 )
-
 for update in response:
     if update.choices:
         print(update.choices[0].delta.content or "", end="")
-
 client.close()
 ```
-## JavaScript 
 
-### Paigaldage sõltuvused
+## JavaScript ja TypeScript
 
-Paigaldage Node.js, avage oma kaustas terminal ja käivitage:
+Sama pakkuja valiku ja autentimise jaoks kasuta testitud [TypeScripti klienditehast](../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts). Käivita [laienduse kaustas](../../../../code/09.UpdateSamples/Aug/vscode/phiext/):
 
+```powershell
+npm ci
+npm run compile-tests
 ```
-npm install openai
-```
 
-Alljärgnevate koodilõikude jaoks kopeerige sisu faili sample.mjs ja käivitage node sample.mjs.
-
-### Käivitage lihtne koodinäide
-
-See näide demonstreerib lihtsat kõnet vestluse täitmiste API-le.
+Salvesta see JavaScripti näide selles kaustas failina `sample.cjs` ja käivita `node sample.cjs` terminalis, kus seadistasid keskkonnamuutujad:
 
 ```javascript
-import OpenAI from "openai";
+const { createModelClient } = require("./out/modelClient.js");
 
-const client = new OpenAI({
-  baseURL: process.env["OPENAI_BASE_URL"],
-  apiKey: process.env["OPENAI_API_KEY"],
-});
+async function main() {
+    const { client, model } = createModelClient();
+    const messages = [
+        { role: "system", content: "You are a helpful assistant." },
+        { role: "user", content: "What is the capital of France?" },
+    ];
+    const response = await client.chat.completions.create({ model, messages });
+    const answer = response.choices[0]?.message.content;
+    if (!answer) {
+        throw new Error("The model returned no answer.");
+    }
+    console.log(answer);
 
-const response = await client.chat.completions.create({
-  messages: [
-    { role: "system", content: "You are a helpful assistant." },
-    { role: "user", content: "What is the capital of France?" }
-  ],
-  model: process.env["MODEL"],
-  temperature: 1.,
-  max_tokens: 1000,
-  top_p: 1.
-});
-
-console.log(response.choices[0].message.content);
-```
-
-### Käivitage mitu kõnepeatusejärku hõlmav vestlus
-
-See näide demonstreerib mitmetähtsat vestlust vestluse täitmiste API-ga. Mudelit kasutades vestlusrakenduses tuleb teil hallata vestluse ajalugu ja edastada mudelile viimased sõnumid.
-
-```javascript
-import OpenAI from "openai";
-
-const client = new OpenAI({
-  baseURL: process.env["OPENAI_BASE_URL"],
-  apiKey: process.env["OPENAI_API_KEY"],
-});
-
-const response = await client.chat.completions.create({
-  messages: [
-    { role: "system", content: "You are a helpful assistant." },
-    { role: "user", content: "What is the capital of France?" },
-    { role: "assistant", content: "The capital of France is Paris." },
-    { role: "user", content: "What about Spain?" },
-  ],
-  model: process.env["MODEL"],
-});
-
-for (const choice of response.choices) {
-  console.log(choice.message.content);
+    messages.push({ role: "assistant", content: answer });
+    messages.push({ role: "user", content: "What about Spain?" });
+    const stream = await client.chat.completions.create({ model, messages, stream: true });
+    for await (const chunk of stream) {
+        process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
+    }
 }
-```
 
-### Voogedastage väljund
-Parema kasutajakogemuse jaoks soovite mudeli vastuse voogedastust, nii et esimene token ilmub varakult ja te ei pea pikki vastuseid ootama.
-
-```javascript
-import OpenAI from "openai";
-
-const client = new OpenAI({
-  baseURL: process.env["OPENAI_BASE_URL"],
-  apiKey: process.env["OPENAI_API_KEY"],
+main().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
 });
-
-const stream = await client.chat.completions.create({
-  messages: [
-    { role: "system", content: "You are a helpful assistant." },
-    { role: "user", content: "Give me 5 good reasons why I should exercise every day." },
-  ],
-  model: process.env["MODEL"],
-  stream: true
-});
-
-for await (const chunk of stream) {
-  process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
-}
 ```
 
-## REST 
+Tehas kasutab kindlatele versioonidele fikseeritud pakette `openai` ja `@azure/identity`. Väljaspool VS Code'i silurit ei laadi see `.env` automaatselt. Copilot Chati täieliku osalise käivitamiseks vaata [laienduse README-faili](../../code/09.UpdateSamples/Aug/vscode/phiext/README.md).
 
-### Käivitage lihtne koodinäide
+## REST
 
-Kleepige järgmine käsuviiba Bashi sisse. Microsoft Foundry loeb võtme `api-key` päisest; Foundry Local ignoreerib seda.
+Kasuta pilves järelduste tegemiseks vaikimisi lühiajalist Entra luba. Bashis, kui Azure CLI on installitud ja oled sisse loginud:
 
-```
-curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
+```bash
+TOKEN="$(az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv)"
+curl --fail-with-body "${FOUNDRY_ENDPOINT%/}/chat/completions" \
     -H "Content-Type: application/json" \
-    -H "api-key: $OPENAI_API_KEY" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            }
-        ],
-        "model": "'"$MODEL"'"
-    }'
-```
-### Käivitage mitu kõnepeatusejärku hõlmav vestlus
-
-Kutsuge vestluse täitmiste API ja edastage vestluse ajalugu:
-
-```
-curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "api-key: $OPENAI_API_KEY" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            },
-            {
-                "role": "assistant",
-                "content": "The capital of France is Paris."
-            },
-            {
-                "role": "user",
-                "content": "What about Spain?"
-            }
-        ],
-        "model": "'"$MODEL"'"
-    }'
-```
-### Voogedastage väljund
-
-See on näide lõpp-punkti kutsumisest ja vastuse voogedastusest.
-
-```
-curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "api-key: $OPENAI_API_KEY" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "Give me 5 good reasons why I should exercise every day."
-            }
-        ],
-        "stream": true,
-        "model": "'"$MODEL"'"
-    }'
+    -H "Authorization: Bearer $TOKEN" \
+    -d "{\"model\":\"$FOUNDRY_MODEL_DEPLOYMENT\",\"messages\":[{\"role\":\"user\",\"content\":\"What is the capital of France?\"}]}"
+unset TOKEN
 ```
 
-### Avalikustused
+Mitmevoorulise vestluse jaoks saada vestluse kasutaja ja assistendi sõnumid Pythoni näites näidatud viisil. Voogedastuseks lisa JSON-i sisusse `"stream": true` ja kasuta `curl --no-buffer`.
 
-Pidage meeles, et mudeliga suheldes katsetate te tehisintellekti, seega võivad esineda sisulised vead.
+Selgesõnalise API võtmega varuvariandi jaoks asenda bearer-päis väärtusega `-H "api-key: $FOUNDRY_API_KEY"`. Ära väljasta lubasid ega lülita sisse kesta jälitamist. Kohalikuks järelduste tegemiseks kasuta `FOUNDRY_LOCAL_ENDPOINT` ja `FOUNDRY_LOCAL_MODEL` ning jäta autentimispäis täielikult välja.
 
-Kui kasutate Microsoft Foundryt, konfigureerige oma juurutuse sisufiltrid vastavalt oma nõudmistele.
+## Vastutustundlik kasutamine ja viited
+
+Mudeli väljund võib olla vale. Vaata genereeritud sisu üle ja seadista pilvejuurutuse sisufiltrid vastavalt oma nõuetele.
+
+- [Praegused OpenAI SDK üleminekumustrid](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
+- [Lõpp-punkt, versioonimine, loa ulatus ja RBAC](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle).
+- [Azure CLI loa hankimise käsk](https://learn.microsoft.com/cli/azure/account#az-account-get-access-token).
+- [Foundry Locali käsud](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli).
 
 ---
 

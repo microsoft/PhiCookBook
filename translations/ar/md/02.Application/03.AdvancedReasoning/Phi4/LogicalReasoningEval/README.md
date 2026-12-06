@@ -7,7 +7,7 @@
 | **الاستنتاجي** | بالنظر إلى الحقائق والقواعد، هل العبارة صحيحة أم خاطئة؟ | [PARARULE-Plus](https://huggingface.co/datasets/qbao775/PARARULE-Plus)، العمق 2-5 (MIT) |
 | **استنباطي** | بالنظر إلى الحقائق والقواعد والملاحظة التي لا تتبع، ما هي الحقيقة الواحدة المفقودة التي تفسرها؟ | [AbductionRules](https://github.com/Strong-AI-Lab/AbductionRules), *Simple* split (MIT) |
 
-يتواصل كود التقييم مع أي **نقطة نهاية متوافقة مع OpenAI**، لذا يعمل دون تغيير ضد [Foundry Local](https://github.com/microsoft/Foundry-Local)، Ollama، vLLM، نماذج GitHub أو نشر Microsoft Foundry.
+تتواصل تعليمات التقييم البرمجية مع أي **نقطة نهاية متوافقة مع OpenAI**، لذا تعمل دون تغيير مع [Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli) أو Ollama أو vLLM أو عملية نشر Microsoft Foundry.
 
 ## الملفات
 
@@ -18,6 +18,8 @@
 | [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) | `openai`, `pandas` |
 
 ## البداية السريعة
+
+شغّل البدء السريع من مجلد المصدر المعتمد للمستودع `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval`. يحتوي هذا المجلد على `reasoning_eval.py` و`requirements.txt`. استخدمه دليل عمل لنواة دفتر الملاحظات المترجم.
 
 ```bash
 pip install -r requirements.txt

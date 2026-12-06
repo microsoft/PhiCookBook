@@ -69,7 +69,7 @@ Phi هو حالياً أقوى وأكفأ نموذج لغة صغير (SLM)، م�
 
 - استدلال Phi في بيئات مختلفة
     -  [Hugging face](./md/01.Introduction/02/01.HF.md)
-    -  [نماذج GitHub (تم إيقافها)](./md/01.Introduction/02/02.GitHubModel.md)
+    -  [استخدام Phi مع OpenAI SDK وMicrosoft Foundry](./md/01.Introduction/02/02.GitHubModel.md)
     -  [كتالوج نماذج Microsoft Foundry](./md/01.Introduction/02/03.AzureAIFoundry.md)
     -  [Ollama](./md/01.Introduction/02/04.Ollama.md)
     -  [أدوات AI في VSCode (AITK)](./md/01.Introduction/02/05.AITK.md)
@@ -131,14 +131,14 @@ Phi هو حالياً أقوى وأكفأ نموذج لغة صغير (SLM)، م�
       - [📓] [توليد شفرة المشروع باستخدام Phi-4-multimodal](./md/02.Application/02.Code/Phi4/GenProjectCode/README.md)
     - عينات Phi-3 / 3.5
       - [ابنِ روبوت دردشة خاص بك على Visual Studio Code مع عائلة Microsoft Phi-3](./md/02.Application/02.Code/Phi3/VSCodeExt/README.md)
-      - [إنشاء وكيل دردشة Visual Studio Code خاص بك مع Phi-3.5 بواسطة نماذج GitHub (تم إيقافها)](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
+      - [إنشاء وكيل Copilot Chat في Visual Studio Code باستخدام Phi وMicrosoft Foundry](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
 
   - عينات استدلال متقدمة
     - عينات Phi-4 
       - [📓] [عينات Phi-4-mini-reasoning أو Phi-4-reasoning](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/README.md)
       - [📓] [تحسين دقة Phi-4-mini-reasoning مع Microsoft Olive](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/olive_ft_phi_4_reasoning_with_medicaldata.ipynb)
       - [📓] [تحسين دقة Phi-4-mini-reasoning مع Apple MLX](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/mlx_ft_phi_4_reasoning_with_medicaldata.ipynb)
-      - [📓] [Phi-4-mini-reasoning مع OpenAI SDK (سابقًا نماذج GitHub)](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
+      - [📓] [استخدام Phi-4-mini-reasoning مع OpenAI SDK وMicrosoft Foundry](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
       - [📓] [Phi-4-mini-reasoning مع نماذج Microsoft Foundry](./md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb)
       - [📓] [تقييم الاستدلال الاستنباطي والاستنباطي العكسي مع Phi-4-mini-reasoning](./md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md)
   - العروض التوضيحية
@@ -225,6 +225,8 @@ Phi هو حالياً أقوى وأكفأ نموذج لغة صغير (SLM)، م�
 
 ## استخدام نماذج Phi
 
+<a id="phi-on-microsoft-foundry" name="phi-on-microsoft-foundry"></a>
+
 ### Phi على Microsoft Foundry
 
 يمكنك تعلم كيفية استخدام Microsoft Phi وكيفية بناء حلول شاملة في أجهزتك المختلفة. لتجربة Phi بنفسك، ابدأ بالتفاعل مع النماذج وتخصيص Phi لسيناريوهاتك باستخدام [كتالوج نماذج Microsoft Foundry Azure AI](https://aka.ms/phi3-azure-ai) يمكنك معرفة المزيد في البدء باستخدام [Microsoft Foundry](/md/02.QuickStart/AzureAIFoundry_QuickStart.md)
@@ -232,9 +234,9 @@ Phi هو حالياً أقوى وأكفأ نموذج لغة صغير (SLM)، م�
 **ساحة اللعب**
 لكل نموذج ساحة لعب مخصصة لاختبار النموذج [ساحة اللعب Azure AI](https://aka.ms/try-phi3).
 
-### Phi على نماذج GitHub (متوقفة)
+### استخدام Phi مع OpenAI SDK
 
-تم [إيقاف نماذج GitHub في 30 يوليو 2026](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/). لتجربة نماذج Phi، استخدم [Microsoft Foundry](#phi-on-microsoft-foundry) أو قم بتشغيلها على جهازك باستخدام [Foundry Local](./md/01.Introduction/02/07.FoundryLocal.md). تمت تحديث [بدء استخدام نماذج GitHub السابق](/md/02.QuickStart/GitHubModel_QuickStart.md) لاستخدام OpenAI SDK مع هذه النهايات.
+كانت هذه الأمثلة تستخدم GitHub Models سابقًا، وقد أُوقفت الخدمة في يوليو 2026. استخدم [البدء السريع لـ OpenAI SDK](/md/02.QuickStart/GitHubModel_QuickStart.md) مع [Microsoft Foundry](#phi-on-microsoft-foundry) أو [Foundry Local](md/01.Introduction/02/07.FoundryLocal.md). يغطي [دليل الإعداد المشترك](code/README-foundry.md) المصادقة باستخدام Entra ID والتهيئة المحلية.
 
 ### Phi على Hugging Face
 

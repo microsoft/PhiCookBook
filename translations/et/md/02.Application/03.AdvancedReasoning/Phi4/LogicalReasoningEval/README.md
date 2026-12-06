@@ -7,7 +7,7 @@ See proovimaterjal mõõdab, kui hästi Phi-4-mini-reasoning käsitleb **loogili
 | **Deduktiivne** | Antud faktid ja reeglid, kas väide on tõene või väär? | [PARARULE-Plus](https://huggingface.co/datasets/qbao775/PARARULE-Plus), sügavus 2-5 (MIT) |
 | **Abduktiivne** | Antud faktid, reeglid ja vaatlus, mis ei järgne, milline üksik puuduolev fakt seda selgitab? | [AbductionRules](https://github.com/Strong-AI-Lab/AbductionRules), *Simple* jaotus (MIT) |
 
-Hindamiskood suhtleb mis tahes **OpenAI-ühilduva lõpp-punktiga**, nii et see töötab muutmata kujul nii [Foundry Local](https://github.com/microsoft/Foundry-Local), Ollama, vLLM, GitHubi mudelite kui ka Microsoft Foundry juurutuse vastu.
+Hindamiskood suhtleb mis tahes **OpenAI-ga ühilduva lõpp-punktiga**, nii et see töötab muutmata kujul teenusega [Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli), Ollama, vLLM või Microsoft Foundry juurutusega.
 
 ## Failid
 
@@ -18,6 +18,8 @@ Hindamiskood suhtleb mis tahes **OpenAI-ühilduva lõpp-punktiga**, nii et see t
 | [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) | `openai`, `pandas` |
 
 ## Kiire algus
+
+Käivita kiirjuhendi näide hoidla ametlikust lähtekaustast `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval`. See sisaldab faile `reasoning_eval.py` ja `requirements.txt`. Kasuta seda kausta lokaliseeritud märkmiku kerneli töökataloogina.
 
 ```bash
 pip install -r requirements.txt
