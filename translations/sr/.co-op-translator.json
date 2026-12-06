@@ -12,8 +12,8 @@
     "language_code": "sr"
   },
   "README.md": {
-    "original_hash": "245156dd266aaf6d51efad3d1731cb2f",
-    "translation_date": "2026-11-16T21:38:14+00:00",
+    "original_hash": "32af844bafd4e221d1127afe5796045a",
+    "translation_date": "2026-12-06T04:12:41+00:00",
     "source_file": "README.md",
     "language_code": "sr"
   },
@@ -24,17 +24,6 @@
     "language_code": "sr"
   },
   "__translation_failures__": {
-    "README.md": {
-      "original_hash": "32af844bafd4e221d1127afe5796045a",
-      "source_file": "README.md",
-      "language_code": "sr",
-      "failure_date": "2026-12-06T01:59:33+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 2 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 2 of 'README.md' did not safely preserve protected placeholders (preserved 113 of 113 protected placeholders; first mismatch is @@LINK_DESTINATION_163@@ on source line 170).",
-      "translator_version": "0.24.2",
-      "failure_policy_version": 1
-    },
     "md/01.Introduction/02/05.AITK.md": {
       "original_hash": "120fcc75cf8881a634dc91543249c88d",
       "source_file": "md/01.Introduction/02/05.AITK.md",

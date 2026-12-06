@@ -34,17 +34,6 @@
       "error_message": "Markdown translation remained incomplete for chunk 1.1.2.1.1.1.1.1 of '05.AITK.md', and the chunk could not be split further.",
       "translator_version": "0.24.1",
       "failure_policy_version": 1
-    },
-    "md/01.Introduction/02/02.GitHubModel.md": {
-      "original_hash": "8bee01f270b45f0c5ee713e7b3bd828c",
-      "source_file": "md/01.Introduction/02/02.GitHubModel.md",
-      "language_code": "da",
-      "failure_date": "2026-12-05T05:28:02+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1 of '02.GitHubModel.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
     }
   },
   "code/03.Finetuning/olive-lab/readme.md": {
@@ -216,8 +205,8 @@
     "language_code": "da"
   },
   "md/01.Introduction/02/02.GitHubModel.md": {
-    "original_hash": "fb67a08b9fc911a10ed58081fadef416",
-    "translation_date": "2025-07-16T19:01:47+00:00",
+    "original_hash": "8bee01f270b45f0c5ee713e7b3bd828c",
+    "translation_date": "2026-12-06T04:12:41+00:00",
     "source_file": "md/01.Introduction/02/02.GitHubModel.md",
     "language_code": "da"
   },
