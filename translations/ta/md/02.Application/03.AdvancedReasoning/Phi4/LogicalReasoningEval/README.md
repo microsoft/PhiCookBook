@@ -7,7 +7,7 @@
 | **தீர்க்கூறு** | கொடுக்கப்பட்டுள்ள தகவல்கள் மற்றும் விதிகளின் அடிப்படையில், ஒரு கூற்று உண்மையா அல்லது பொய்யா? | [PARARULE-Plus](https://huggingface.co/datasets/qbao775/PARARULE-Plus), ஆழம் 2-5 (MIT) |
 | **மறுக்கூறு** | கொடுக்கப்பட்டுள்ள தகவல்கள், விதிகள் மற்றும் பின்பற்று இல்லாத ஒரு கவனிப்பிற்கு, எந்த உயர்ந்த தவறான குறிப்பு அதனை விளக்குகிறது? | [AbductionRules](https://github.com/Strong-AI-Lab/AbductionRules), *எளிமையான* பிரிவு (MIT) |
 
-இந்த மதிப்பீடு குறியீடு எந்தவொரு **OpenAI-உடனான இணைப்போர்களுக்கும்** பேசுகிறது, ஆகவே அது மாற்றமின்றி [Foundry Local](https://github.com/microsoft/Foundry-Local), Ollama, vLLM, GitHub Models அல்லது Microsoft Foundry நிலைமையில் இயங்க முடியும்.
+மதிப்பீட்டுக் குறியீடு எந்த **OpenAI உடனும் இணக்கமான endpoint** உடனும் தொடர்புகொள்வதால், அது [Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli), Ollama, vLLM அல்லது Microsoft Foundry deployment உடன் மாற்றமின்றி இயங்குகிறது.
 
 ## கோப்புகள்
 
@@ -18,6 +18,8 @@
 | [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) | `openai`, `pandas` |
 
 ## விரைவான துவக்கம்
+
+களஞ்சியத்தின் அதிகாரப்பூர்வ மூலக் கோப்புறையான `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval` இலிருந்து விரைவுத் தொடக்கத்தை இயக்கவும். அதில் `reasoning_eval.py` மற்றும் `requirements.txt` உள்ளன. மொழிபெயர்க்கப்பட்ட notebook kernel இன் செயல்பாட்டுக் கோப்புறையாக அந்தக் கோப்புறையைப் பயன்படுத்தவும்.
 
 ```bash
 pip install -r requirements.txt

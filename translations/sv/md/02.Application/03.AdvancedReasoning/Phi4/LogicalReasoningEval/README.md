@@ -7,7 +7,7 @@ Detta exempel mäter hur väl Phi-4-mini-resonerande hanterar **logiskt** resone
 | **Deduktivt** | Givna fakta och regler, är ett påstående Sant eller Falskt? | [PARARULE-Plus](https://huggingface.co/datasets/qbao775/PARARULE-Plus), djup 2-5 (MIT) |
 | **Abduktivt** | Givna fakta, regler och en observation som inte följer, vilket ensamt saknat faktum förklarar det? | [AbductionRules](https://github.com/Strong-AI-Lab/AbductionRules), *Simple* split (MIT) |
 
-Utvärderingskoden kommunicerar med vilken **OpenAI-kompatibel endpunkt** som helst, så den körs oförändrad mot [Foundry Local](https://github.com/microsoft/Foundry-Local), Ollama, vLLM, GitHub Models eller en Microsoft Foundry-distribution.
+Utvärderingskoden kommunicerar med valfri **slutpunkt som är kompatibel med OpenAI** och kan därför köras utan ändringar mot [Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli), Ollama, vLLM eller en Microsoft Foundry-distribution.
 
 ## Filer
 
@@ -18,6 +18,8 @@ Utvärderingskoden kommunicerar med vilken **OpenAI-kompatibel endpunkt** som he
 | [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) | `openai`, `pandas` |
 
 ## Snabbstart
+
+Kör snabbstarten från lagringsplatsens ordinarie källmapp `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval`. Den innehåller `reasoning_eval.py` och `requirements.txt`. Använd den mappen som arbetskatalog för den lokaliserade notebook-kärnan.
 
 ```bash
 pip install -r requirements.txt

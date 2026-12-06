@@ -1,307 +1,148 @@
-## GitHub Models (we don retire am) - Phi Quickstart wit di OpenAI SDK
+# Phi quickstart wit Microsoft Foundry and OpenAI SDK
 
-> [!IMPORTANT]
-> **GitHub Models dem don retire for July 30, 2026** ([GitHub changelog](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/)). Di playground, model catalog and inference API no dey again, so di old `https://models.inference.ai.azure.com` and `https://models.github.ai/inference` endpoints nor dey work. Di Azure AI Inference beta SDK (`azure-ai-inference`) wey dis page small small bin dey use before, e sef [retired on August 26, 2026](https://learn.microsoft.com/azure/foundry-classic/foundry-models/supported-languages).
->
-> Di samples wey dey below now dey use di [OpenAI SDK](https://github.com/openai/openai-python) to run for OpenAI-compatible endpoint. You fit use either:
-> - **Microsoft Foundry** (cloud, you need Azure subscription): deploy Phi model and use `https://<resource>.openai.azure.com/openai/v1/`. Check [Getting started with Microsoft Foundry](./AzureAIFoundry_QuickStart.md) and [Migrate from Azure AI Inference SDK to OpenAI SDK](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
-> - **Foundry Local** (e dey run for your own device, no need Azure subscription): check [Phi in Foundry Local](../01.Introduction/02/07.FoundryLocal.md).
+Make basic, multi-turn and streaming chat requests wit Microsoft Foundry Models, or use Microsoft Foundry Local for your device.
 
-## Setup
+These samples bin dey use GitHub Models before, wey dem retire for July 2026.
 
-Di samples go read three environment variables:
+## Set up di provider
 
-| Variable | Microsoft Foundry | Foundry Local |
-| --- | --- | --- |
-| `OPENAI_BASE_URL` | `https://<resource>.openai.azure.com/openai/v1/` | `http://localhost:<port>/v1` (you go get di port from `foundry server status`) |
-| `OPENAI_API_KEY` | Di API key wey your Foundry resource get | Any value wey no empty, example `none` |
-| `MODEL` | Your deployment name, example deployment of `Phi-4-mini-instruct` | Di model ID wey `foundry model list --loaded --verbose` go show after you start model like `foundry run phi-4-mini` |
+First complete di [shared Foundry setup](../../code/README-foundry.md). E cover Azure subscription and project prerequisites, deployments, **Cognitive Services OpenAI User** RBAC, `az login`, local installation and hardware. Set `MODEL_PROVIDER`, `FOUNDRY_ENDPOINT` and di deployment variables for di process environment before you start di examples.
 
-If you dey use bash:
-```
-export OPENAI_BASE_URL="https://<resource>.openai.azure.com/openai/v1/"
-export OPENAI_API_KEY="<your-api-key>"
-export MODEL="<your-phi-deployment-name>"
-```
-If you dey use powershell:
+Use di `/openai/v1/` resource endpoint for cloud inference. Dis API version na part of di URL; no add dated `api-version` query parameter. For local inference, copy di public `/v1/` endpoint and full loaded model ID from di CLI.
 
-```
-$Env:OPENAI_BASE_URL="https://<resource>.openai.azure.com/openai/v1/"
-$Env:OPENAI_API_KEY="<your-api-key>"
-$Env:MODEL="<your-phi-deployment-name>"
+## Python
+
+From di repository root, install di pinned dependencies and make di shared helper importable:
+
+```powershell
+python -m pip install -r .\code\requirements-foundry.txt
+$env:PYTHONPATH = (Resolve-Path .\code).Path
 ```
 
-If you dey use Windows command prompt:
+For bash, use `export PYTHONPATH="$PWD/code"`. Save each snippet as `sample.py` and run `python sample.py` from dis terminal.
 
-```
-set OPENAI_BASE_URL=https://<resource>.openai.azure.com/openai/v1/
-set OPENAI_API_KEY=<your-api-key>
-set MODEL=<your-phi-deployment-name>
-```
-
-To use Microsoft Entra ID instead make you use API key with Microsoft Foundry, check di [migration guide](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
-
-## Python Sample
-
-### Install dependencies
-Install OpenAI SDK using pip:
-
-```
-pip install openai
-```
-### Run simple code sample
-
-Dis sample na basic call to di chat completion API. Di call dey synchronous.
+### Make basic request
 
 ```python
-import os
-from openai import OpenAI
+from foundry_client import create_model_client
 
-client = OpenAI(
-    base_url=os.environ["OPENAI_BASE_URL"],
-    api_key=os.environ["OPENAI_API_KEY"],
-)
-
+client, model = create_model_client()
 response = client.chat.completions.create(
+    model=model,
     messages=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "What is the capital of France?"},
     ],
-    model=os.environ["MODEL"],
-    temperature=1.,
+    temperature=1.0,
     max_tokens=1000,
-    top_p=1.
+    top_p=1.0,
 )
-
 print(response.choices[0].message.content)
+client.close()
 ```
 
-### Run multi-turn conversation
-
-Dis sample dey show how to do multi-turn conversation with chat completion API. If you dey use di model for chat app, you go need manage di history of di conversation and send di latest messages to di model.
+### Continue conversation
 
 ```python
-import os
-from openai import OpenAI
+from foundry_client import create_model_client
 
-client = OpenAI(
-    base_url=os.environ["OPENAI_BASE_URL"],
-    api_key=os.environ["OPENAI_API_KEY"],
-)
-
+client, model = create_model_client()
 messages = [
     {"role": "system", "content": "You are a helpful assistant."},
     {"role": "user", "content": "What is the capital of France?"},
     {"role": "assistant", "content": "The capital of France is Paris."},
     {"role": "user", "content": "What about Spain?"},
 ]
-
-response = client.chat.completions.create(messages=messages, model=os.environ["MODEL"])
-
+response = client.chat.completions.create(model=model, messages=messages)
 print(response.choices[0].message.content)
+client.close()
 ```
 
-### Stream di output
-
-To get beta user experience, you go want to stream di response from di model so dat di first token fit show early and you no go wait long for answer dem.
+### Stream response
 
 ```python
-import os
-from openai import OpenAI
+from foundry_client import create_model_client
 
-client = OpenAI(
-    base_url=os.environ["OPENAI_BASE_URL"],
-    api_key=os.environ["OPENAI_API_KEY"],
-)
-
+client, model = create_model_client()
 response = client.chat.completions.create(
+    model=model,
     stream=True,
-    messages=[
-        {"role": "system", "content": "You are a helpful assistant."},
-        {"role": "user", "content": "Give me 5 good reasons why I should exercise every day."},
-    ],
-    model=os.environ["MODEL"],
+    messages=[{"role": "user", "content": "Give me 5 good reasons why I should exercise every day."}],
 )
-
 for update in response:
     if update.choices:
         print(update.choices[0].delta.content or "", end="")
-
 client.close()
 ```
-## JavaScript 
 
-### Install dependencies
+## JavaScript and TypeScript
 
-Install Node.js, then open terminal for your folder and run:
+Use di tested [TypeScript client factory](../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) for di same provider selection and authentication. For di [extension folder](../../../../code/09.UpdateSamples/Aug/vscode/phiext/), run:
 
+```powershell
+npm ci
+npm run compile-tests
 ```
-npm install openai
-```
 
-For each code snippet wey dey below, copy the content put am for file sample.mjs and run am wit node sample.mjs.
-
-### Run simple code sample
-
-Dis sample dey show basic call to di chat completion API.
+Save dis JavaScript example as `sample.cjs` for dat folder and run `node sample.cjs` from di terminal where you configure di environment variables:
 
 ```javascript
-import OpenAI from "openai";
+const { createModelClient } = require("./out/modelClient.js");
 
-const client = new OpenAI({
-  baseURL: process.env["OPENAI_BASE_URL"],
-  apiKey: process.env["OPENAI_API_KEY"],
-});
+async function main() {
+    const { client, model } = createModelClient();
+    const messages = [
+        { role: "system", content: "You are a helpful assistant." },
+        { role: "user", content: "What is the capital of France?" },
+    ];
+    const response = await client.chat.completions.create({ model, messages });
+    const answer = response.choices[0]?.message.content;
+    if (!answer) {
+        throw new Error("The model returned no answer.");
+    }
+    console.log(answer);
 
-const response = await client.chat.completions.create({
-  messages: [
-    { role: "system", content: "You are a helpful assistant." },
-    { role: "user", content: "What is the capital of France?" }
-  ],
-  model: process.env["MODEL"],
-  temperature: 1.,
-  max_tokens: 1000,
-  top_p: 1.
-});
-
-console.log(response.choices[0].message.content);
-```
-
-### Run multi-turn conversation
-
-Dis sample dey show multi-turn conversation with chat completion API. If you dey use di model for chat app, you go need manage di history of di conversation and send di latest messages to di model.
-
-```javascript
-import OpenAI from "openai";
-
-const client = new OpenAI({
-  baseURL: process.env["OPENAI_BASE_URL"],
-  apiKey: process.env["OPENAI_API_KEY"],
-});
-
-const response = await client.chat.completions.create({
-  messages: [
-    { role: "system", content: "You are a helpful assistant." },
-    { role: "user", content: "What is the capital of France?" },
-    { role: "assistant", content: "The capital of France is Paris." },
-    { role: "user", content: "What about Spain?" },
-  ],
-  model: process.env["MODEL"],
-});
-
-for (const choice of response.choices) {
-  console.log(choice.message.content);
+    messages.push({ role: "assistant", content: answer });
+    messages.push({ role: "user", content: "What about Spain?" });
+    const stream = await client.chat.completions.create({ model, messages, stream: true });
+    for await (const chunk of stream) {
+        process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
+    }
 }
-```
 
-### Stream di output
-To get beta user experience, you go want to stream di response from di model so dat di first token fit show early and you no go wait long for answer.
-
-```javascript
-import OpenAI from "openai";
-
-const client = new OpenAI({
-  baseURL: process.env["OPENAI_BASE_URL"],
-  apiKey: process.env["OPENAI_API_KEY"],
+main().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
 });
-
-const stream = await client.chat.completions.create({
-  messages: [
-    { role: "system", content: "You are a helpful assistant." },
-    { role: "user", content: "Give me 5 good reasons why I should exercise every day." },
-  ],
-  model: process.env["MODEL"],
-  stream: true
-});
-
-for await (const chunk of stream) {
-  process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
-}
 ```
 
-## REST 
+Di factory dey use di pinned `openai` and `@azure/identity` packages. E no dey automatically load `.env` outside di VS Code debugger. Check di [extension README](../../code/09.UpdateSamples/Aug/vscode/phiext/README.md) to run di full Copilot Chat participant.
 
-### Run basic code sample
+## REST
 
-Paste dis one for bash shell. Microsoft Foundry go read di key from `api-key` header; Foundry Local no go check am.
+For cloud inference, use short-lived Entra token by default. For bash wit Azure CLI wey you don install and sign in:
 
-```
-curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
+```bash
+TOKEN="$(az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv)"
+curl --fail-with-body "${FOUNDRY_ENDPOINT%/}/chat/completions" \
     -H "Content-Type: application/json" \
-    -H "api-key: $OPENAI_API_KEY" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            }
-        ],
-        "model": "'"$MODEL"'"
-    }'
-```
-### Run multi-turn conversation
-
-Call di chat completion API and pass di chat history:
-
-```
-curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "api-key: $OPENAI_API_KEY" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            },
-            {
-                "role": "assistant",
-                "content": "The capital of France is Paris."
-            },
-            {
-                "role": "user",
-                "content": "What about Spain?"
-            }
-        ],
-        "model": "'"$MODEL"'"
-    }'
-```
-### Stream di output
-
-Dis na example of how you fit call di endpoint and stream di response.
-
-```
-curl -X POST "${OPENAI_BASE_URL%/}/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "api-key: $OPENAI_API_KEY" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "Give me 5 good reasons why I should exercise every day."
-            }
-        ],
-        "stream": true,
-        "model": "'"$MODEL"'"
-    }'
+    -H "Authorization: Bearer $TOKEN" \
+    -d "{\"model\":\"$FOUNDRY_MODEL_DEPLOYMENT\",\"messages\":[{\"role\":\"user\",\"content\":\"What is the capital of France?\"}]}"
+unset TOKEN
 ```
 
-### Disclosures
+For multi-turn chat, send di conversation user and assistant messages as di Python example show. To stream, add `"stream": true` to di JSON body and use `curl --no-buffer`.
 
-Make you remember say as you dey interact wit model, you dey experiment wit AI, so di content fit get mistake.
+For di explicit API-key fallback, replace di bearer header wit `-H "api-key: $FOUNDRY_API_KEY"`. No print tokens or enable shell tracing. For local inference, use `FOUNDRY_LOCAL_ENDPOINT` and `FOUNDRY_LOCAL_MODEL`, and leave out di authentication header completely.
 
-If you use Microsoft Foundry, make sure say you configure your deployment content filters to fit your needs.
+## Responsible use and references
+
+Model output fit wrong. Review generated content and configure di cloud deployment content filters to match your requirements.
+
+- [Current OpenAI SDK migration patterns](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
+- [Endpoint, versioning, token scope and RBAC](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle).
+- [Azure CLI token command](https://learn.microsoft.com/cli/azure/account#az-account-get-access-token).
+- [Foundry Local commands](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli).
 
 ---
 

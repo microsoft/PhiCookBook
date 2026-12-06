@@ -7,7 +7,7 @@ Dis sample dey measure how Phi-4-mini-reasoning dey handle **logical** reasoning
 | **Deductive** | Given facts and rules, statement dey True or False? | [PARARULE-Plus](https://huggingface.co/datasets/qbao775/PARARULE-Plus), depth 2-5 (MIT) |
 | **Abductive** | Given facts, rules and observation wey no follow, which one single missing fact fit explain am? | [AbductionRules](https://github.com/Strong-AI-Lab/AbductionRules), *Simple* split (MIT) |
 
-Di evaluation code dey talk to any **OpenAI-compatible endpoint**, so e fit run as e be for [Foundry Local](https://github.com/microsoft/Foundry-Local), Ollama, vLLM, GitHub Models or Microsoft Foundry deployment.
+Di evaluation code dey communicate wit any **endpoint wey compatible wit OpenAI**, so e fit run without change against [Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli), Ollama, vLLM or Microsoft Foundry deployment.
 
 ## Files
 
@@ -18,6 +18,8 @@ Di evaluation code dey talk to any **OpenAI-compatible endpoint**, so e fit run 
 | [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) | `openai`, `pandas` |
 
 ## Quick start
+
+Run di quick start from di repository canonical source folder `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval`. E contain `reasoning_eval.py` and `requirements.txt`. Use dat folder as di working directory for di localized notebook kernel.
 
 ```bash
 pip install -r requirements.txt

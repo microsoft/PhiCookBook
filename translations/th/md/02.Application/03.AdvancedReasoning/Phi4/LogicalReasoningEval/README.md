@@ -7,7 +7,7 @@
 | **เชิงนิรนัย** | เมื่อได้รับข้อเท็จจริงและกฎ ข้อความนั้นเป็นจริงหรือเท็จ? | [PARARULE-Plus](https://huggingface.co/datasets/qbao775/PARARULE-Plus), ระดับ 2-5 (MIT) |
 | **อนุมานแบบอุปนัย** | กำหนดข้อเท็จจริง กฎ และการสังเกตที่ไม่ได้ตามมา ข้อเท็จจริงที่ขาดหายไปเพียงข้อใดที่อธิบายสิ่งนี้ได้? | [AbductionRules](https://github.com/Strong-AI-Lab/AbductionRules), *Simple* split (MIT) |
 
-โค้ดการประเมินสื่อสารกับ **จุดปลาย OpenAI-compatible ใด ๆ** ดังนั้นจึงทำงานโดยไม่เปลี่ยนแปลงกับ [Foundry Local](https://github.com/microsoft/Foundry-Local), Ollama, vLLM, GitHub Models หรือการติดตั้ง Microsoft Foundry
+โค้ดประเมินผลสื่อสารกับ**ปลายทางใดก็ได้ที่เข้ากันได้กับ OpenAI** จึงเรียกใช้กับ [Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli), Ollama, vLLM หรือการปรับใช้ Microsoft Foundry ได้โดยไม่ต้องแก้ไขโค้ด
 
 ## ไฟล์
 
@@ -18,6 +18,8 @@
 | [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) | `openai`, `pandas` |
 
 ## เริ่มต้นอย่างรวดเร็ว
+
+เรียกใช้คู่มือเริ่มต้นอย่างรวดเร็วจากโฟลเดอร์ซอร์สหลักของรีโพซิทอรี `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval` ซึ่งมี `reasoning_eval.py` และ `requirements.txt` อยู่ ใช้โฟลเดอร์นั้นเป็นไดเรกทอรีการทำงานของเคอร์เนลโน้ตบุ๊กฉบับแปล
 
 ```bash
 pip install -r requirements.txt

@@ -29,7 +29,7 @@ Phi தற்போது மிகவும் சக்திவாய்ந�
 
 ### 🌐 பன்மொழி ஆதரவு
 
-#### GitHub செயல்பாட்டால் ஆதரிக்கப்படுகிறது (தானாகவும் எப்போதும் புதியதாகவும்)
+#### மொழிபெயர்ப்புகள் [Co-op Translator](https://github.com/Azure/co-op-translator) மூலம் பராமரிக்கப்படுகின்றன
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
 [Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](./README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
@@ -65,12 +65,11 @@ Phi தற்போது மிகவும் சக்திவாய்ந�
   - [Phi ஹார்ட்வேர் ஆதரவு](./md/01.Introduction/01/01.Hardwaresupport.md)
   - [பிளாட்ஃபாரங்கள் முழுவதும் Phi மாதிரிகள் மற்றும் கிடைக்கும்தல்கள்](./md/01.Introduction/01/01.Edgeandcloud.md)
   - [Guidance-ai மற்றும் Phi பயன்படுத்துதல்](./md/01.Introduction/01/01.Guidance.md)
-  - [GitHub மார்க்கெட்ட்பிளேஸ் மாதிரிகள்](https://github.com/marketplace/models)
   - [Azure AI மாதிரி பட்டியல்](https://ai.azure.com)
 
 - வெவ்வேறு சூழலில் Phi வடிதல்
     -  [Hugging face](./md/01.Introduction/02/01.HF.md)
-    -  [GitHub மாதிரிகள்](./md/01.Introduction/02/02.GitHubModel.md)
+    -  [OpenAI SDK மற்றும் Microsoft Foundry உடன் Phi](./md/01.Introduction/02/02.GitHubModel.md)
     -  [Microsoft Foundry மாதிரி பட்டியல்](./md/01.Introduction/02/03.AzureAIFoundry.md)
     -  [Ollama](./md/01.Introduction/02/04.Ollama.md)
     -  [AI கருவி VSCode (AITK)](./md/01.Introduction/02/05.AITK.md)
@@ -128,20 +127,21 @@ Phi தற்போது மிகவும் சக்திவாய்ந�
       - [Microsoft.ML.OnnxRuntime பயன்படுத்தி உள்ளூர் ONNX Phi-3 மாதிரியை பயன்படுத்தும் கேள்வி பதில் .NET உதாரணம்](../../md/04.HOL/dotnet/src/LabsPhi301)
       - [Semantic Kernel மற்றும் Phi-3 உடன் கான்சோல் அரட்டை .NET பயன்பாடு](../../md/04.HOL/dotnet/src/LabsPhi302)
 
-  - Azure AI கணிப்பொறி SDK குறியீடு அடிப்படையிலான மாதிரிகள்
+  - குறியீடு சார்ந்த மாதிரிகள்
     - பை-4 மாதிரிகள்
       - [📓] [Phi-4-பலவகை பயன்படுத்தி திட்ட குறியீட்டை உருவாக்குதல்](./md/02.Application/02.Code/Phi4/GenProjectCode/README.md)
     - பை-3 / 3.5 மாதிரிகள்
       - [Microsoft Phi-3 குடும்பத்துடன் உங்கள் சொந்த Visual Studio Code GitHub Copilot அரட்டை உருவாக்குதல்](./md/02.Application/02.Code/Phi3/VSCodeExt/README.md)
-      - [GitHub மாதிரிகளுடன் Phi-3.5 பயன்படுத்தி உங்கள் சொந்த Visual Studio Code அரட்டை Copilot முகவரியை உருவாக்குதல்](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
+      - [Phi மற்றும் Microsoft Foundry மூலம் Visual Studio Code Copilot Chat முகவரியை உருவாக்குதல்](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
 
   - முன்னேறிய காரணமுடைய மாதிரிகள்
     - பை-4 மாதிரிகள்
       - [📓] [Phi-4-mini-காரணம்றுக்கும் அல்லது Phi-4-காரணமுடைய மாதிரிகள்](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/README.md)
       - [📓] [Microsoft Olive உடன் Phi-4-mini-காரணமுடையதை சிறப்பாக திருத்தல்](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/olive_ft_phi_4_reasoning_with_medicaldata.ipynb)
       - [📓] [Apple MLX உடன் Phi-4-mini-காரணமுடையதை சிறப்பாக திருத்தல்](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/mlx_ft_phi_4_reasoning_with_medicaldata.ipynb)
-      - [📓] [GitHub மாதிரிகளுடன் Phi-4-mini-காரணமுடையது](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
+      - [📓] [OpenAI SDK மற்றும் Microsoft Foundry உடன் Phi-4-mini-reasoning](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
       - [📓] [Microsoft Foundry மாதிரிகளுடன் Phi-4-mini-காரணமுடையது](./md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb)
+      - [📓] [Phi-4-mini-reasoning மூலம் துப்பறியும் மற்றும் சிறந்த விளக்கத்தைத் தேர்ந்தெடுக்கும் பகுத்தறிவை மதிப்பீடு செய்தல்](md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md)
   - டெமோக்கள்
       - [Hugging Face Spaces இல் Phi-4-mini டெமோக்கள்](https://huggingface.co/spaces/microsoft/phi-4-mini?WT.mc_id=aiml-137032-kinfeylo)
       - [Hugginge Face Spaces இல் Phi-4-பலவகை டெமோக்கள்](https://huggingface.co/spaces/microsoft/phi-4-multimodal?WT.mc_id=aiml-137032-kinfeylo)
@@ -227,19 +227,18 @@ Phi தற்போது மிகவும் சக்திவாய்ந�
 
 ## Phi மாதிரிகளை பயன்படுத்துதல்
 
+<a id="phi-on-microsoft-foundry" name="phi-on-microsoft-foundry"></a>
+
 ### Microsoft Foundry இல் Phi
 
-நீங்கள் Microsoft Phi ஐ எப்படி பயன்படுத்துவது மற்றும் உங்கள் வித்தியாசமான ஹார்டுவேர் சாதனங்களில் முதலில் இறுதி தீர்வுகளை எப்படி கட்டுவது என்று கற்றுகொள்ளலாம். Phi ஐ நேரடியாக அனுபவிக்க, முதலில் மாதிரிகளை விளையாடி உங்கள் சூழ்நிலைகளுக்காக Phi ஐ தனிப்பயனாக்க [Microsoft Foundry Azure AI Model Catalog](https://aka.ms/phi3-azure-ai) பயன்படுத்தலாம். மேலும் காண [Microsoft Foundry](../../../../../../../md/02.QuickStart/AzureAIFoundry_QuickStart.md ) உடன் தொடங்குங்கள்.
+நீங்கள் Microsoft Phi ஐ எப்படி பயன்படுத்துவது மற்றும் உங்கள் வித்தியாசமான ஹார்டுவேர் சாதனங்களில் முதலில் இறுதி தீர்வுகளை எப்படி கட்டுவது என்று கற்றுகொள்ளலாம். Phi ஐ நேரடியாக அனுபவிக்க, முதலில் மாதிரிகளை விளையாடி உங்கள் சூழ்நிலைகளுக்காக Phi ஐ தனிப்பயனாக்க [Microsoft Foundry Azure AI Model Catalog](https://aka.ms/phi3-azure-ai) பயன்படுத்தலாம். மேலும் காண [Microsoft Foundry](md/02.QuickStart/AzureAIFoundry_QuickStart.md) உடன் தொடங்குங்கள்.
 
 **விளையாட்டு மைதானம்**
 ஒவ்வொரு மாதிரிக்கும் தனித்துவமான பரிசோதனை மைதானம் உள்ளது [Azure AI Playground](https://aka.ms/try-phi3).
 
-### GitHub மாதிரிகளில் Phi
+### OpenAI SDK உடன் Phi
 
-Microsoft Phi ஐ எப்படி பயன்படுத்துவது மற்றும் உங்கள் வித்தியாசமான ஹார்டுவேரில் இறுதி தீர்வுகளை எப்படி கட்டுவது என்று அறியலாம். Phi யை நேரடியாக அனுபவிக்க, முதலில் மாதிரியை விளையாடி உங்கள் சூழ்நிலைகளுக்காக Phi ஐ தனிப்பயனாக்க [GitHub Model Catalog](https://github.com/marketplace/models?WT.mc_id=aiml-137032-kinfeylo) பயன்படுத்தலாம். மேலும் காண [GitHub Model Catalog](../../../../../../../md/02.QuickStart/GitHubModel_QuickStart.md ) உடன் தொடங்குங்கள்.
-
-**விளையாட்டு மைதானம்**
-ஒவ்வொரு மாதிரிக்கும் [பரிசோதனைக்கு தனித்துவமான விளையாட்டு மைதானம்](/md/02.QuickStart/GitHubModel_QuickStart.md) உள்ளது.
+இந்த மாதிரிகள் முன்பு GitHub Models ஐப் பயன்படுத்தின; அது ஜூலை 2026 இல் நிறுத்தப்பட்டது. [Microsoft Foundry](#phi-on-microsoft-foundry) அல்லது [Foundry Local](md/01.Introduction/02/07.FoundryLocal.md) உடன் [OpenAI SDK விரைவுத் தொடக்க வழிகாட்டியைப்](/md/02.QuickStart/GitHubModel_QuickStart.md) பயன்படுத்தவும். [பொதுவான அமைவு வழிகாட்டி](code/README-foundry.md) Entra ID அங்கீகாரம் மற்றும் உள்ளூர் உள்ளமைவை விளக்குகிறது.
 
 ### Hugging Face இல் Phi
 

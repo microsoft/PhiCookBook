@@ -7,7 +7,7 @@
 | **Дедуктивная** | По заданным фактам и правилам, является ли утверждение истинным или ложным? | [PARARULE-Plus](https://huggingface.co/datasets/qbao775/PARARULE-Plus), глубина 2-5 (MIT) |
 | **Абдуктивная** | По заданным фактам, правилам и наблюдению, которое не следует, какой единичный отсутствующий факт его объясняет? | [AbductionRules](https://github.com/Strong-AI-Lab/AbductionRules), *Simple* раздел (MIT) |
 
-Код оценки взаимодействует с любым **совместимым с OpenAI endpoint**, поэтому он запускается без изменений на [Foundry Local](https://github.com/microsoft/Foundry-Local), Ollama, vLLM, GitHub Models или развертывании Microsoft Foundry.
+Код оценки взаимодействует с любой **конечной точкой, совместимой с OpenAI**, поэтому он работает без изменений с [Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli), Ollama, vLLM или развертыванием Microsoft Foundry.
 
 ## Файлы
 
@@ -18,6 +18,8 @@
 | [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) | `openai`, `pandas` |
 
 ## Быстрый старт
+
+Запускайте краткое руководство из исходной папки `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval` в основной структуре репозитория. Она содержит `reasoning_eval.py` и `requirements.txt`. Используйте эту папку в качестве рабочего каталога ядра локализованного блокнота.
 
 ```bash
 pip install -r requirements.txt

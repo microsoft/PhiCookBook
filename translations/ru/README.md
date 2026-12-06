@@ -69,7 +69,7 @@ Phi — это серия моделей искусственного интел
 
 - Запуск Phi в разных средах
     -  [Hugging face](./md/01.Introduction/02/01.HF.md)
-    -  [GitHub Models (устаревшие)](./md/01.Introduction/02/02.GitHubModel.md)
+    -  [Phi с OpenAI SDK и Microsoft Foundry](./md/01.Introduction/02/02.GitHubModel.md)
     -  [Каталог моделей Microsoft Foundry](./md/01.Introduction/02/03.AzureAIFoundry.md)
     -  [Ollama](./md/01.Introduction/02/04.Ollama.md)
     -  [AI Toolkit VSCode (AITK)](./md/01.Introduction/02/05.AITK.md)
@@ -131,14 +131,14 @@ Phi — это серия моделей искусственного интел
       - [📓] [Генерация кода проекта с использованием Phi-4-мультимодальной модели](./md/02.Application/02.Code/Phi4/GenProjectCode/README.md)
     - Примеры Phi-3 / 3.5
       - [Создайте собственного чат-бота Visual Studio Code GitHub Copilot с Microsoft Phi-3 Family](./md/02.Application/02.Code/Phi3/VSCodeExt/README.md)
-      - [Создайте собственного агента чата Visual Studio Code Copilot с Phi-3.5 от GitHub Models (устаревшие)](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
+      - [Создание агента Visual Studio Code Copilot Chat с Phi и Microsoft Foundry](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
 
   - Продвинутые примеры рассуждений
     - Примеры Phi-4
       - [📓] [Примеры Phi-4-mini-reasoning или Phi-4-reasoning](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/README.md)
       - [📓] [Настройка Phi-4-mini-reasoning с Microsoft Olive](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/olive_ft_phi_4_reasoning_with_medicaldata.ipynb)
       - [📓] [Настройка Phi-4-mini-reasoning с Apple MLX](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/mlx_ft_phi_4_reasoning_with_medicaldata.ipynb)
-      - [📓] [Phi-4-mini-reasoning с OpenAI SDK (раньше GitHub Models)](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
+      - [📓] [Phi-4-mini-reasoning с OpenAI SDK и Microsoft Foundry](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
       - [📓] [Phi-4-mini-reasoning с Microsoft Foundry Models](./md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb)
       - [📓] [Оценка дедуктивного и абдуктивного рассуждения с Phi-4-mini-reasoning](./md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md)
   - Демонстрации
@@ -225,6 +225,8 @@ Phi — это серия моделей искусственного интел
 
 ## Использование моделей Phi
 
+<a id="phi-on-microsoft-foundry" name="phi-on-microsoft-foundry"></a>
+
 ### Phi на Microsoft Foundry
 
 Вы можете узнать, как использовать Microsoft Phi и как строить E2E решения для ваших различных аппаратных устройств. Чтобы ознакомиться с Phi, начните с работы с моделями и настройкой Phi для ваших сценариев с помощью [каталога моделей Microsoft Foundry Azure AI](https://aka.ms/phi3-azure-ai). Подробнее вы можете узнать в разделе Начало работы с [Microsoft Foundry](/md/02.QuickStart/AzureAIFoundry_QuickStart.md)
@@ -232,9 +234,9 @@ Phi — это серия моделей искусственного интел
 **Площадка для тестирования**
 У каждой модели есть специальная площадка для тестирования — [Azure AI Playground](https://aka.ms/try-phi3).
 
-### Phi на GitHub Models (устаревшие)
+### Phi с OpenAI SDK
 
-GitHub Models были [закрыты 30 июля 2026 года](https://github.blog/changelog/2026-07-30-github-models-is-now-retired/). Чтобы попробовать модели Phi, используйте [Microsoft Foundry](#phi-on-microsoft-foundry) или запускайте их на своем устройстве с помощью [Foundry Local](./md/01.Introduction/02/07.FoundryLocal.md). Ранее существовавшее [быстрое начало работы с GitHub Models](/md/02.QuickStart/GitHubModel_QuickStart.md) обновлено для использования OpenAI SDK с этими конечными точками.
+Ранее в этих примерах использовался GitHub Models, который был выведен из эксплуатации в июле 2026 года. Используйте [краткое руководство по OpenAI SDK](/md/02.QuickStart/GitHubModel_QuickStart.md) с [Microsoft Foundry](#phi-on-microsoft-foundry) или [Foundry Local](md/01.Introduction/02/07.FoundryLocal.md). В разделе [общей настройки](code/README-foundry.md) описаны проверка подлинности через Entra ID и локальная конфигурация.
 
 ### Phi на Hugging Face
 

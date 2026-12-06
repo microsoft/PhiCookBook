@@ -7,7 +7,7 @@
 | **ఉపసంహరణాత్మక** | ఇచ్చిన వాస్తవాలు మరియు నియమాల ఆధారంగా, ఒక ప్రకటన నిజమా కాదా? | [PARARULE-Plus](https://huggingface.co/datasets/qbao775/PARARULE-Plus), లోతు 2-5 (MIT) |
 | **అబ్దక్షన్** | ఇచ్చిన వాస్తవాలు, నియమాలు మరియు అనుసరించని పరిశీలన ఆధారంగా, ఏ ఒక్క నిష్కర్షమైన వాస్తవం దీన్ని వివరిస్తుందో? | [AbductionRules](https://github.com/Strong-AI-Lab/AbductionRules), *సింపుల్* విభజన (MIT) |
 
-ఈ మూల్యాంకన కోడ్ ఏదైనా **OpenAI-సమర్థించబడిన ఎండ్పాయింట్**తో పనిచేస్తుంది, కాబట్టి ఇది మార్పులేకుండా [Foundry Local](https://github.com/microsoft/Foundry-Local), Ollama, vLLM, GitHub మోడల్స్ లేదా మైక్రోసాఫ్ట్ Foundry అమరికపై కూడా చేయవచ్చు.
+మూల్యాంకన కోడ్ ఏదైనా **OpenAI-అనుకూల ఎండ్‌పాయింట్**తో కమ్యూనికేట్ చేస్తుంది, కాబట్టి [Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli), Ollama, vLLM లేదా Microsoft Foundry డిప్లాయ్‌మెంట్‌తో మార్పులు లేకుండా అమలవుతుంది.
 
 ## ఫైళ్ళు
 
@@ -18,6 +18,8 @@
 | [requirements.txt](../../../../../../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/requirements.txt) | `openai`, `pandas` |
 
 ## త్వరిత ప్రారంభం
+
+రిపోజిటరీలోని ప్రామాణిక సోర్స్ ఫోల్డర్ `md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval` నుంచి త్వరిత ప్రారంభాన్ని అమలు చేయండి. అందులో `reasoning_eval.py` మరియు `requirements.txt` ఉన్నాయి. స్థానికీకరించిన నోట్‌బుక్ కెర్నల్ వర్కింగ్ డైరెక్టరీగా ఆ ఫోల్డర్‌ను ఉపయోగించండి.
 
 ```bash
 pip install -r requirements.txt

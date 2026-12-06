@@ -1,74 +1,65 @@
-# phiext README
+# ผู้ช่วยเขียนโค้ด Phi สำหรับ Visual Studio Code
 
-นี่คือ README สำหรับส่วนขยายของคุณ "phiext" หลังจากเขียนคำอธิบายสั้น ๆ แล้ว เราแนะนำให้เพิ่มส่วนต่อไปนี้
+สร้างผู้เข้าร่วม Copilot Chat ที่สร้างโค้ดจากข้อความหรือรูปภาพแผนภูมิ โดย Microsoft Foundry Models เป็นผู้ให้บริการเริ่มต้น ส่วน Microsoft Foundry Local เป็นผู้ให้บริการบนอุปกรณ์ที่เลือกใช้ได้
 
-## Features
+ก่อนหน้านี้ตัวอย่างนี้ใช้ GitHub Models ซึ่งยุติการให้บริการในเดือนกรกฎาคม 2026
 
-อธิบายฟีเจอร์เฉพาะของส่วนขยายของคุณ รวมถึงภาพหน้าจอของส่วนขยายขณะทำงาน เส้นทางของภาพเป็นเส้นทางสัมพัทธ์กับไฟล์ README นี้
+## ข้อกำหนดเบื้องต้น
 
-ตัวอย่างเช่น หากมีโฟลเดอร์ย่อยภาพในพื้นที่ทำงานโปรเจกต์ส่วนขยายของคุณ:
+ติดตั้ง Node.js 22 LTS, npm และ Visual Studio Code เวอร์ชัน 1.102 ขึ้นไป พร้อมสิทธิ์เข้าถึง GitHub Copilot Chat SDK ที่ตรึงเวอร์ชันไว้ต้องใช้ Node.js 22 รวมถึงในโฮสต์ส่วนขยาย คำสั่ง `/help` ใช้โมเดล Copilot ส่วนคำสั่ง `/gen` และ `/image` ใช้ผู้ให้บริการ Foundry ที่คุณเลือก
 
-\!\[feature X\]\(images/feature-x.png\)
+สำหรับการอนุมานบนคลาวด์ คุณต้องมีการสมัครใช้งาน Azure, ทรัพยากรและโปรเจกต์ Foundry, การปรับใช้โมเดลข้อความและโมเดลภาพที่เข้ากันได้, Azure CLI และสิทธิ์เข้าถึง **Cognitive Services OpenAI User** บนทรัพยากร โปรดทำตาม[คู่มือการตั้งค่า Foundry ที่ใช้ร่วมกัน](../../../../README-foundry.md)สำหรับคำแนะนำเกี่ยวกับการปรับใช้, RBAC, การรับรองความถูกต้องด้วย Entra ID, การแมปโมเดล, การติดตั้งในเครื่อง, ฮาร์ดแวร์ และ Codespaces
 
-> Tip: ส่วนขยายยอดนิยมหลายตัวใช้แอนิเมชัน นี่เป็นวิธีที่ดีในการแสดงความสามารถของส่วนขยาย! เราแนะนำให้ใช้แอนิเมชันสั้น ๆ และเน้นจุดสำคัญที่ติดตามได้ง่าย
+## กำหนดค่าและเรียกใช้
 
-## Requirements
+1. ในเทอร์มินัล ให้เปิดโฟลเดอร์นี้จากสำเนารีโพซิทอรีที่เช็กเอาต์ไว้:
 
-ถ้าคุณมีข้อกำหนดหรือการพึ่งพาใด ๆ ให้เพิ่มส่วนที่อธิบายถึงสิ่งเหล่านั้นและวิธีการติดตั้งและตั้งค่า
+   ```powershell
+   cd .\code\09.UpdateSamples\Aug\vscode\phiext
+   npm ci
+   Copy-Item .env.sample .env
+   ```
 
-## Extension Settings
+2. แก้ไข `.env` โดยระบุปลายทางของทรัพยากรและชื่อการปรับใช้ของคุณ คง `MODEL_PROVIDER=foundry` และ `FOUNDRY_AUTH=entra` ไว้ ลงชื่อเข้าใช้ด้วย `az login` ในสภาพแวดล้อมนี้ ดีบักเกอร์จะอ่าน `.env` โดยระบบจะไม่จัดเก็บคีย์ไว้ในการตั้งค่า VS Code ปลายทาง v1 ไม่จำเป็นต้องตั้งค่าเวอร์ชัน API ที่ระบุวันที่
+3. เปิดโฟลเดอร์นี้ใน VS Code เรียกใช้ `npm run compile` แล้วกด **F5** เพื่อเปิด Extension Development Host
+4. ในหน้าต่างใหม่ ให้เปิด Copilot Chat แล้วลองใช้ `@phicoding /help`, `@phicoding /gen Write a Python sorting function` และ `@phicoding /image https://YOUR-HOST/chart.png` ใช้ URL ของไฟล์ PNG หรือ JPG ที่เข้าถึงได้และมีข้อมูลตัวอย่างที่ไม่ละเอียดอ่อน
 
-เพิ่มส่วนนี้ถ้าส่วนขยายของคุณเพิ่มการตั้งค่า VS Code ผ่านจุดขยาย `contributes.configuration`
+หากจำเป็นต้องรับรองความถูกต้องด้วยคีย์เท่านั้น ให้ตั้งค่า `FOUNDRY_AUTH=api-key` และ `FOUNDRY_API_KEY` อย่างชัดเจนใน `.env` ที่กำหนดให้ Git ละเว้น ห้ามคอมมิตไฟล์นี้
 
-ตัวอย่างเช่น:
+## ใช้ Foundry Local
 
-ส่วนขยายนี้เพิ่มการตั้งค่าดังต่อไปนี้:
+ติดตั้ง CLI และตรวจสอบแค็ตตาล็อกตามที่อธิบายไว้ใน[คู่มือการตั้งค่าในเครื่อง](../../../../README-foundry.md#set-up-local-inference) เรียกใช้ `foundry server start`, `foundry model load phi-4-mini`, `foundry server status` และ `foundry model list --loaded --verbose` จากนั้นอัปเดต `.env`:
 
-* `myExtension.enable`: เปิด/ปิดการใช้งานส่วนขยายนี้
-* `myExtension.thing`: ตั้งค่าเป็น `blah` เพื่อทำบางอย่าง
+```dotenv
+MODEL_PROVIDER=foundry-local
+FOUNDRY_LOCAL_ENDPOINT=http://127.0.0.1:PORT/v1/
+FOUNDRY_LOCAL_MODEL=YOUR-LOADED-MODEL-ID
+```
 
-## Known Issues
+แทนที่ `PORT` และ ID ของโมเดลด้วยผลลัพธ์จาก CLI แล้วรีสตาร์ต Extension Development Host โดย Phi-4-mini รองรับเฉพาะข้อความ สำหรับ `/image` ให้โหลดโมเดลที่ผลลัพธ์ของ `foundry model info` ยืนยันว่ารองรับภาพ เช่น `qwen3.5-9b` ในกรณีที่มีให้ใช้ แล้วตั้งค่า `FOUNDRY_LOCAL_VISION_MODEL` เป็น ID แบบเต็มของโมเดลที่โหลด หากไม่ตั้งค่านี้ คำสั่งจะรายงานว่าขาดการกำหนดค่าแทนการส่งรูปภาพไปยังโมเดลข้อความหรือคลาวด์
 
-การแจ้งปัญหาที่ทราบจะช่วยลดการที่ผู้ใช้เปิดปัญหาซ้ำซ้อนเกี่ยวกับส่วนขยายของคุณ
+## ตรวจสอบตัวอย่าง
 
-## Release Notes
+```powershell
+npm run test:unit
+npm run lint
+npm run package
+```
 
-ผู้ใช้ชื่นชอบบันทึกการอัปเดตเมื่อคุณอัปเดตส่วนขยายของคุณ
+การทดสอบหน่วยทดสอบแฟกทอรีและตัวจัดการคำสั่งทั้งสามโดยใช้ปลายทาง HTTP ในเครื่องจำลองและ API VS Code จำลอง การทดสอบเหล่านี้ไม่ได้ยืนยันว่ามีการอนุมานด้วยโมเดลจริงหรือเซสชัน Copilot จริง ให้เรียกใช้คำสั่งทั้งสามข้างต้นด้วยตนเองกับการปรับใช้และโมเดลในเครื่องของคุณเพื่อตรวจสอบผลลัพธ์ที่สร้างขึ้น `/gen` และ `/image` ส่งคืนโค้ด แต่ไม่ได้เรียกใช้ฟังก์ชันที่สร้างขึ้น
 
-### 1.0.0
+[ต้องมีภาพหน้าจอ: การกำหนดค่า Foundry ที่รับรองความถูกต้องด้วย Entra และผลลัพธ์ของ /gen]
 
-การเปิดตัวครั้งแรกของ ...
+[ต้องมีภาพหน้าจอ: การกำหนดค่าโมเดลภาพ Foundry Local และผลลัพธ์ของ /image]
 
-### 1.0.1
+## การนำไปใช้และข้อมูลอ้างอิง
 
-แก้ไขปัญหา #.
+[extension.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/extension.ts) ยังคงเก็บคำสั่งและพรอมป์ต์ไว้ ส่วน [modelClient.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) รวมการเลือกผู้ให้บริการ ข้อมูลประจำตัว และชื่อโมเดลไว้ที่เดียว โดยนำการตั้งค่าโทเคนแบบเก่าออกแล้ว
 
-### 1.1.0
-
-เพิ่มฟีเจอร์ X, Y และ Z
+ดู[คู่มือการย้ายไปใช้ OpenAI SDK](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration), [ข้อมูลอ้างอิงการรับรองความถูกต้องของ v1](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle), [ข้อมูลอ้างอิง Foundry Local CLI](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli) และ [VS Code Chat API](https://code.visualstudio.com/api/extension-guides/chat)
 
 ---
 
-## Following extension guidelines
-
-ตรวจสอบให้แน่ใจว่าคุณได้อ่านแนวทางการสร้างส่วนขยายและปฏิบัติตามแนวทางปฏิบัติที่ดีที่สุดในการสร้างส่วนขยายของคุณ
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-คุณสามารถเขียน README ของคุณโดยใช้ Visual Studio Code นี่คือทางลัดคีย์บอร์ดที่มีประโยชน์สำหรับตัวแก้ไข:
-
-* แบ่งหน้าต่างแก้ไข (`Cmd+\` บน macOS หรือ `Ctrl+\` บน Windows และ Linux)
-* สลับดูตัวอย่าง (`Shift+Cmd+V` บน macOS หรือ `Shift+Ctrl+V` บน Windows และ Linux)
-* กด `Ctrl+Space` (Windows, Linux, macOS) เพื่อดูรายการสแนปช็อต Markdown
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**ขอให้สนุก!**
-
-**ข้อจำกัดความรับผิดชอบ**:  
-เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษาอัตโนมัติ [Co-op Translator](https://github.com/Azure/co-op-translator) แม้เราจะพยายามให้ความถูกต้องสูงสุด แต่โปรดทราบว่าการแปลอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาต้นทางถือเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ ขอแนะนำให้ใช้บริการแปลโดยผู้เชี่ยวชาญมนุษย์ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความผิดที่เกิดขึ้นจากการใช้การแปลนี้
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ปฏิเสธความรับผิดชอบ**: คำแปลนี้จัดทำโดยมี AI ช่วย หากมีความแตกต่าง ให้ยึดเอกสารต้นฉบับภาษาอังกฤษ
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
