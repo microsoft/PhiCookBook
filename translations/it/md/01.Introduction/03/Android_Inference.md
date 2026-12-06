@@ -39,6 +39,10 @@ Se vuoi usare file `.gguf` sia nel cloud che su dispositivi edge contemporaneame
 2. Scarica il file APK (148MB) e installalo sul tuo dispositivo.  
 3. Avvia l’app MLC Chat. Vedrai una lista di modelli AI, incluso Phi-3-mini.
 
+### Eseguire Phi-4-mini-reasoning con LiteRT-LM
+
+Il modello [Phi-4-mini-reasoning](https://huggingface.co/litert-community/Phi-4-mini-reasoning) è disponibile come pacchetto `.litertlm` in formato int4, convertito dalla community per il runtime [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) di Google, che viene eseguito sul dispositivo. Su Android il modello può essere eseguito su CPU o GPU tramite l’app [Google AI Edge Gallery](https://github.com/google-ai-edge/gallery), importando il pacchetto da Hugging Face direttamente nell’app, oppure usando l’API Kotlin di LiteRT-LM. Lo stesso pacchetto funziona anche su iOS, macOS, Linux e Windows. La scheda del modello riporta le velocità misurate e i comandi da eseguire.
+
 In sintesi, Phi-3-mini apre nuove e interessanti possibilità per l’AI generativa su dispositivi edge, e puoi iniziare a esplorarne le potenzialità su Android.
 
 **Disclaimer**:  

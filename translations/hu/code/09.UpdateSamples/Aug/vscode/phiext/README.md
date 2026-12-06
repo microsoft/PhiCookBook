@@ -1,74 +1,66 @@
-# phiext README
+# Phi kódoló asszisztens a Visual Studio Code számára
 
-Ez a README a "phiext" nevű bővítményedhez. Egy rövid leírás után javasoljuk, hogy tartalmazza a következő szakaszokat.
+Hozzon létre egy Copilot Chat résztvevőt, amely szövegből vagy diagramképből generál kódot. Az alapértelmezett szolgáltató a Microsoft Foundry Models; a Microsoft Foundry Local az opcionális helyi szolgáltató.
 
-## Features
+Ez a példa korábban GitHub Models-t használt, amelyet 2026 júliusában kivontak.
 
-Írd le a bővítményed konkrét funkcióit, beleértve képernyőképeket is a bővítmény használatáról. A képek elérési útja ehhez a README fájlhoz képest relatív.
+## Előfeltételek
 
-Például, ha van egy images almappa a bővítmény projektmappájában:
+Telepítse a Node.js 22 LTS-t, az npm-et, valamint a Visual Studio Code 1.102 vagy újabb verzióját GitHub Copilot Chat hozzáféréssel. A rögzített SDK-k megkövetelik a Node.js 22-t, beleértve a bővítmény hosztot is. A `/help` parancs Copilot modellt használ; a `/gen` és a `/image` parancsok a kiválasztott Foundry szolgáltatót használják.
 
-\!\[feature X\]\(images/feature-x.png\)
+Felhő alapú következtetéshez Azure-előfizetésre, Foundry-erőforrásra és projektre, kompatibilis szöveg- és látásmodell-telepítésekre, a Azure CLI-re és **Cognitive Services OpenAI User** hozzáférésre van szükség az erőforráson. Kövesse a [megosztott Foundry beállítást](../../../../README-foundry.md) telepítéshez, RBAC, Entra ID hitelesítéshez, modell leképezésekhez, helyi telepítéshez, hardverhez és Codespaces utasításokhoz.
 
-> Tip: Sok népszerű bővítmény használ animációkat. Ez remek módja annak, hogy megmutasd a bővítményedet! Rövid, fókuszált animációkat javaslunk, amelyek könnyen követhetők.
+## Beállítás és futtatás
 
-## Requirements
+1. Terminálban nyissa meg ezt a mappát a letöltéséből:
 
-Ha vannak követelmények vagy függőségek, adj meg egy szakaszt, amely leírja ezeket, valamint azok telepítését és beállítását.
+   ```powershell
+   cd .\code\09.UpdateSamples\Aug\vscode\phiext
+   npm ci
+   Copy-Item .env.sample .env
+   ```
 
-## Extension Settings
+2. Szerkessze a `.env`-t az erőforrás végpontjával és a telepítés neveivel. Tartsa meg a `MODEL_PROVIDER=foundry` és `FOUNDRY_AUTH=entra` értékeket. Jelentkezzen be ebben a környezetben `az login`-vel. A hibakereső a `.env`-t olvassa; a kulcsok nincsenek eltárolva a VS Code beállításokban. Az 1-es verziójú végpont nem igényel időbélyeges API-verzió beállítást.
+3. Nyissa meg ezt a mappát a VS Code-ben. Futtassa a `npm run compile`-t, majd nyomja meg a **F5**-t a Extension Development Host elindításához.
+4. Az új ablakban nyissa meg a Copilot Chat-t, és próbálja ki a `@phicoding /help`, `@phicoding /gen Write a Python sorting function` és `@phicoding /image https://YOUR-HOST/chart.png` parancsokat. Használjon elérhető PNG vagy JPG URL-t, amely nem tartalmaz érzékeny mintaadatokat.
 
-Add meg, ha a bővítményed bármilyen VS Code beállítást hozzáad a `contributes.configuration` bővítmény ponton keresztül.
+Igény szerinti kulcshitelesítéshez explicit módon állítsa be a `FOUNDRY_AUTH=api-key` és `FOUNDRY_API_KEY` értékeket az ignorált `.env` fájlban. Soha ne kövesse el a fájlt verziókezelőbe.
 
-Például:
+## Használja a Foundry Local-t
 
-Ez a bővítmény a következő beállításokat adja hozzá:
+Telepítse a CLI-t és nézze át a katalógust a [helyi beállítás](../../../../README-foundry.md#állítson-be-helyi-lekérdezést) szerint. Futtassa a `foundry server start`, `foundry model load phi-4-mini`, `foundry server status` és `foundry model list --loaded --verbose` parancsokat. Frissítse a `.env`-t:
 
-* `myExtension.enable`: Engedélyezd vagy tiltsd le ezt a bővítményt.
-* `myExtension.thing`: Állítsd `blah` értékre, hogy valamit csináljon.
+```dotenv
+MODEL_PROVIDER=foundry-local
+FOUNDRY_LOCAL_ENDPOINT=http://127.0.0.1:PORT/v1/
+FOUNDRY_LOCAL_MODEL=YOUR-LOADED-MODEL-ID
+```
 
-## Known Issues
+Cserélje ki a `PORT`-t és a modellazonosítót a CLI kimenetre, majd indítsa újra a Extension Development Host-t. A Phi-4-mini csak szöveget kezel. `/image` esetén töltse be azt a modellt, amelynek a `foundry model info` kimenete megerősíti a látás támogatását, például ahol elérhető, a `qwen3.5-9b` modellt, és állítsa a `FOUNDRY_LOCAL_VISION_MODEL` a teljes betöltött azonosítóra. Enélkül a parancs konfigurációhiányt jelez, ahelyett, hogy képeket küldene szövegmodellnek vagy a felhőnek.
 
-A már ismert problémák kiemelése segíthet abban, hogy a felhasználók ne nyissanak duplikált hibajegyeket a bővítményeddel kapcsolatban.
+## Ellenőrizze a példát
 
-## Release Notes
+```powershell
+npm run test:unit
+npm run lint
+npm run package
+```
 
-A felhasználók értékelik a kiadási megjegyzéseket, amikor frissíted a bővítményt.
+Az egységtesztek lefedik a gyárat és mindhárom parancskezelőt egy helyi hamis HTTP végponttal és egy hamis VS Code API-val. Ezek nem bizonyítékai valódi modell-következtetésnek vagy valódi Copilot munkamenetnek. Manuálisan futtassa mindhárom fent említett parancsot saját telepítései és helyi modelljei ellen, hogy ellenőrizze a generált eredményt. A `/gen` és `/image` kódot ad vissza, de nem hajtja végre a generált függvényeket.
 
-### 1.0.0
+[KÉPERNYŐKÉP SZÜKSÉGES: Entra hitelesített Foundry konfiguráció és /gen kimenet.]
 
-Az első kiadás ...
+[KÉPERNYŐKÉP SZÜKSÉGES: Foundry Local látásmodell konfiguráció és /image kimenet.]
 
-### 1.0.1
+## Megvalósítás és hivatkozások
 
-Javítottuk a # hibát.
+[extension.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/extension.ts) megőrzi a parancsokat és az utasításokat. [modelClient.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) központosítja a szolgáltató választást, hitelesítést és a modellneveket. A régi token beállításokat eltávolították.
 
-### 1.1.0
-
-Hozzáadtuk az X, Y és Z funkciókat.
+Lásd az [OpenAI SDK migrációs útmutatót](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration), [v1 hitelesítési referencia](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle), [Foundry helyi CLI referencia](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli) és [VS Code Chat API](https://code.visualstudio.com/api/extension-guides/chat) dokumentációkat.
 
 ---
 
-## Following extension guidelines
-
-Győződj meg róla, hogy elolvastad a bővítmény irányelveit, és kövesd a legjobb gyakorlatokat a bővítményed elkészítése során.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-A README fájlodat Visual Studio Code-ban is megírhatod. Íme néhány hasznos billentyűparancs a szerkesztőhöz:
-
-* Oszd meg a szerkesztőt (`Cmd+\` macOS-en vagy `Ctrl+\` Windows és Linux alatt).
-* Kapcsold be a nézetet (`Shift+Cmd+V` macOS-en vagy `Shift+Ctrl+V` Windows és Linux alatt).
-* Nyomd meg a `Ctrl+Space`-t (Windows, Linux, macOS), hogy megjelenjen a Markdown snippetek listája.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Jó szórakozást!**
-
-**Jogi nyilatkozat**:  
-Ez a dokumentum az AI fordító szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár a pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Kritikus információk esetén professzionális emberi fordítást javaslunk. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy téves értelmezésekért.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

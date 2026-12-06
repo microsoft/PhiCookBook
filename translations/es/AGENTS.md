@@ -78,11 +78,11 @@ npm run build  # Construir para producción
 
 ### Documentación (`/md/`)
 
-- **01.Introducción/** - Guías introductorias, configuración del entorno, guías de plataforma
-- **02.Aplicación/** - Ejemplos de aplicaciones organizados por tipo (Texto, Código, Visión, Audio, etc.)
-- **02.InicioRápido/** - Guías de inicio rápido para Microsoft Foundry y el SDK de OpenAI (`GitHubModel_QuickStart.md` se migró después de que se retiraran los Modelos de GitHub)
-- **03.AjusteFino/** - Documentación y tutoriales de ajuste fino
-- **04.LaboratoriosPrácticos/** - Laboratorios prácticos (incluye ejemplos en .NET)
+- **01.Introduction/** - Guías introductorias, configuración del entorno, guías de plataforma
+- **02.Application/** - Ejemplos de aplicaciones organizados por tipo (Texto, Código, Visión, Audio, etc.)
+- **02.QuickStart/** - Guías de inicio rápido para Microsoft Foundry y el SDK de OpenAI (`GitHubModel_QuickStart.md` se migró después de que se retiraran los Modelos de GitHub)
+- **03.FineTuning/** - Documentación y tutoriales de ajuste fino
+- **04.HOL/** - Laboratorios prácticos (incluye ejemplos en .NET)
 
 ### Formatos de Archivo
 
