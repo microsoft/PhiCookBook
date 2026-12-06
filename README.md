@@ -129,6 +129,7 @@ Follow these steps to get started using these resource :
   - Code Based Samples 
     - Phi-4 Samples 
       - [📓] [Generate project code using Phi-4-multimodal](./md/02.Application/02.Code/Phi4/GenProjectCode/README.md)
+      - [Budgeted coding repair with Phi-4-mini](./code/06.E2E/Phi4MiniCodeRepair/README.md)
     - Phi-3 / 3.5 Samples
       - [Build your own Visual Studio Code GitHub Copilot Chat with Microsoft Phi-3 Family](./md/02.Application/02.Code/Phi3/VSCodeExt/README.md)
       - [Create a Visual Studio Code Copilot Chat agent with Phi and Microsoft Foundry](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
