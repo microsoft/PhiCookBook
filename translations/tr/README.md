@@ -29,7 +29,7 @@ Bu kaynakları kullanmaya başlamak için şu adımları izleyin:
 
 ### 🌐 Çok Dilli Destek
 
-#### GitHub Action ile Desteklenir (Otomatik & Her Zaman Güncel)
+#### Çeviriler [Co-op Translator](https://github.com/Azure/co-op-translator) ile güncel tutulur
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
 [Arapça](../ar/README.md) | [Bengalce](../bn/README.md) | [Bulgarca](../bg/README.md) | [Birmanca (Myanmar)](../my/README.md) | [Çince (Basitleştirilmiş)](../zh-CN/README.md) | [Çince (Geleneksel, Hong Kong)](../zh-HK/README.md) | [Çince (Geleneksel, Makao)](../zh-MO/README.md) | [Çince (Geleneksel, Tayvan)](../zh-TW/README.md) | [Hırvatça](../hr/README.md) | [Çekçe](../cs/README.md) | [Danca](../da/README.md) | [Felemenkçe](../nl/README.md) | [Estonca](../et/README.md) | [Fince](../fi/README.md) | [Fransızca](../fr/README.md) | [Almanca](../de/README.md) | [Yunanca](../el/README.md) | [İbranice](../he/README.md) | [Hintçe](../hi/README.md) | [Macarca](../hu/README.md) | [Endonezyaca](../id/README.md) | [İtalyanca](../it/README.md) | [Japonca](../ja/README.md) | [Kannada](../kn/README.md) | [Khmerce](../km/README.md) | [Korece](../ko/README.md) | [Litvanca](../lt/README.md) | [Malayca](../ms/README.md) | [Malayalamca](../ml/README.md) | [Marathi](../mr/README.md) | [Nepalce](../ne/README.md) | [Nijerya Pidgin](../pcm/README.md) | [Norveççe](../no/README.md) | [Farsça (Persian)](../fa/README.md) | [Lehçe](../pl/README.md) | [Portekizce (Brezilya)](../pt-BR/README.md) | [Portekizce (Portekiz)](../pt-PT/README.md) | [Pencapça (Gurmukhi)](../pa/README.md) | [Rumence](../ro/README.md) | [Rusça](../ru/README.md) | [Sırpça (Kiril)](../sr/README.md) | [Slovakça](../sk/README.md) | [Slovence](../sl/README.md) | [İspanyolca](../es/README.md) | [Svahilice](../sw/README.md) | [İsveççe](../sv/README.md) | [Tagalog (Filipince)](../tl/README.md) | [Tamilce](../ta/README.md) | [Telugu](../te/README.md) | [Tayca](../th/README.md) | [Türkçe](./README.md) | [Ukraynaca](../uk/README.md) | [Urduca](../ur/README.md) | [Vietnamca](../vi/README.md)
@@ -65,12 +65,11 @@ Bu kaynakları kullanmaya başlamak için şu adımları izleyin:
   - [Phi Donanım Desteği](./md/01.Introduction/01/01.Hardwaresupport.md)
   - [Phi Modelleri ve Platformlar Arası Kullanılabilirlik](./md/01.Introduction/01/01.Edgeandcloud.md)
   - [Guidance-ai ve Phi Kullanımı](./md/01.Introduction/01/01.Guidance.md)
-  - [GitHub Marketplace Modelleri](https://github.com/marketplace/models)
   - [Azure AI Model Kataloğu](https://ai.azure.com)
 
 - Farklı ortamda Phi çıkarımı
     -  [Hugging face](./md/01.Introduction/02/01.HF.md)
-    -  [GitHub Modelleri](./md/01.Introduction/02/02.GitHubModel.md)
+    -  [OpenAI SDK ve Microsoft Foundry ile Phi](./md/01.Introduction/02/02.GitHubModel.md)
     -  [Microsoft Foundry Model Kataloğu](./md/01.Introduction/02/03.AzureAIFoundry.md)
     -  [Ollama](./md/01.Introduction/02/04.Ollama.md)
     -  [AI Toolkit VSCode (AITK)](./md/01.Introduction/02/05.AITK.md)
@@ -128,20 +127,21 @@ Bu kaynakları kullanmaya başlamak için şu adımları izleyin:
       - [Microsoft.ML.OnnxRuntime kullanarak yerel ONNX Phi-3 modeliyle .NET Soru&Cevap Örneği](../../md/04.HOL/dotnet/src/LabsPhi301)
       - [Semantic Kernel ve Phi-3 ile Konsol sohbet .NET uygulaması](../../md/04.HOL/dotnet/src/LabsPhi302)
 
-  - Azure AI Çıkarım SDK Kod Tabanlı Örnekler
+  - Kod Tabanlı Örnekler
     - Phi-4 Örnekleri
       - [📓] [Phi-4-multimodal kullanarak proje kodu oluşturma](./md/02.Application/02.Code/Phi4/GenProjectCode/README.md)
     - Phi-3 / 3.5 Örnekleri
       - [Microsoft Phi-3 Ailesi ile kendi Visual Studio Code GitHub Copilot Sohbetinizi oluşturun](./md/02.Application/02.Code/Phi3/VSCodeExt/README.md)
-      - [Phi-3.5 ile GitHub Modelleri kullanarak kendi Visual Studio Code Sohbet Copilot Ajanınızı oluşturun](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
+      - [Phi ve Microsoft Foundry ile Visual Studio Code Copilot Chat ajanı oluşturun](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
 
   - Gelişmiş Akıl Yürütme Örnekleri
     - Phi-4 Örnekleri
       - [📓] [Phi-4-mini-akıl yürütme veya Phi-4-akıl yürütme Örnekleri](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/README.md)
       - [📓] [Microsoft Olive ile Phi-4-mini-akıl yürütmeyi ince ayar yapma](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/olive_ft_phi_4_reasoning_with_medicaldata.ipynb)
       - [📓] [Apple MLX ile Phi-4-mini-akıl yürütmeyi ince ayar yapma](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/mlx_ft_phi_4_reasoning_with_medicaldata.ipynb)
-      - [📓] [GitHub Modelleri ile Phi-4-mini-akıl yürütme](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
+      - [📓] [OpenAI SDK ve Microsoft Foundry ile Phi-4-mini-reasoning](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
       - [📓] [Microsoft Foundry Modelleri ile Phi-4-mini-akıl yürütme](./md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb)
+      - [📓] [Phi-4-mini-reasoning ile tümdengelimsel ve abdüktif akıl yürütmeyi değerlendirme](../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md)
   - Demolar
       - [Hugging Face Spaces üzerinde barındırılan Phi-4-mini demoları](https://huggingface.co/spaces/microsoft/phi-4-mini?WT.mc_id=aiml-137032-kinfeylo)
       - [Hugging Face Spaces üzerinde barındırılan Phi-4-multimodal demoları](https://huggingface.co/spaces/microsoft/phi-4-multimodal?WT.mc_id=aiml-137032-kinfeylo)
@@ -227,6 +227,8 @@ Bu kaynakları kullanmaya başlamak için şu adımları izleyin:
 
 ## Phi Modellerini Kullanma
 
+<a id="phi-on-microsoft-foundry" name="phi-on-microsoft-foundry"></a>
+
 ### Microsoft Foundry üzerinde Phi
 
 Microsoft Phi'yi nasıl kullanacağınızı ve farklı donanım cihazlarınızda uçtan uca çözümler nasıl oluşturacağınızı öğrenebilirsiniz. Phi'yi kendiniz deneyimlemek için, modellerle oynamaya başlayın ve senaryolarınıza göre Phi'yi özelleştirin. Bunun için [Microsoft Foundry Azure AI Model Kataloğu](https://aka.ms/phi3-azure-ai) kullanabilirsiniz. Daha fazlasını [Microsoft Foundry ile Başlarken](/md/02.QuickStart/AzureAIFoundry_QuickStart.md) bölümünde öğrenebilirsiniz.
@@ -234,12 +236,9 @@ Microsoft Phi'yi nasıl kullanacağınızı ve farklı donanım cihazlarınızda
 **Oyun Alanı**
 Her modelin test etmek için ayrılmış bir oyun alanı vardır [Azure AI Playground](https://aka.ms/try-phi3).
 
-### GitHub Modellerinde Phi
+### OpenAI SDK ile Phi
 
-Microsoft Phi'yi nasıl kullanacağınızı ve farklı donanım cihazlarınızda uçtan uca çözümler nasıl oluşturacağınızı öğrenebilirsiniz. Phi'yi kendiniz deneyimlemek için, modelle oynamaya başlayın ve senaryolarınıza göre Phi'yi özelleştirin. Bunun için [GitHub Model Kataloğu](https://github.com/marketplace/models?WT.mc_id=aiml-137032-kinfeylo) kullanabilirsiniz. Daha fazlasını [GitHub Model Kataloğu ile Başlarken](/md/02.QuickStart/GitHubModel_QuickStart.md) bölümünde öğrenebilirsiniz.
-
-**Oyun Alanı**
-Her modelin test etmek için ayrılmış bir [oyun alanı vardır](/md/02.QuickStart/GitHubModel_QuickStart.md).
+Bu örneklerde daha önce Temmuz 2026’da kullanımdan kaldırılan GitHub Models kullanılıyordu. [Microsoft Foundry](#phi-on-microsoft-foundry) veya [Foundry Local](./md/01.Introduction/02/07.FoundryLocal.md) ile [OpenAI SDK hızlı başlangıç kılavuzunu](/md/02.QuickStart/GitHubModel_QuickStart.md) kullanın. [Ortak kurulum kılavuzu](./code/README-foundry.md), Entra ID kimlik doğrulamasını ve yerel yapılandırmayı kapsar.
 
 ### Hugging Face üzerinde Phi
 
