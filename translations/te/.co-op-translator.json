@@ -1,7 +1,7 @@
 {
   "AGENTS.md": {
-    "original_hash": "0a8abf7e5b23d3dd6d59cf82a4a14514",
-    "translation_date": "2026-03-29T12:12:19+00:00",
+    "original_hash": "95b0fbb738c875689005c1587160d0be",
+    "translation_date": "2026-12-09T17:32:09+00:00",
     "source_file": "AGENTS.md",
     "language_code": "te"
   },
@@ -22,19 +22,6 @@
     "translation_date": "2025-12-21T15:04:38+00:00",
     "source_file": "SECURITY.md",
     "language_code": "te"
-  },
-  "__translation_failures__": {
-    "AGENTS.md": {
-      "original_hash": "95b0fbb738c875689005c1587160d0be",
-      "source_file": "AGENTS.md",
-      "language_code": "te",
-      "failure_date": "2026-12-04T17:33:26+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1 of 'AGENTS.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    }
   },
   "code/03.Finetuning/olive-lab/readme.md": {
     "original_hash": "6bbe47de3b974df7eea29dfeccf6032b",
@@ -149,6 +136,12 @@
     "translation_date": "2025-12-21T16:33:38+00:00",
     "source_file": "code/09.UpdateSamples/Aug/vscode/phiext/vsc-extension-quickstart.md",
     "language_code": "te"
+  },
+  "code/README-foundry.md": {
+    "source_file": "code/README-foundry.md",
+    "original_hash": "839f2f277d1c22df3f968d5f24ef330e",
+    "language_code": "te",
+    "translation_date": "2026-12-06T21:04:51+00:00"
   },
   "md/01.Introduction/01/01.AISafety.md": {
     "original_hash": "839ccc4b3886ef10cfd4e64977f5792d",
@@ -695,11 +688,5 @@
     "translation_date": "2025-12-21T22:28:30+00:00",
     "source_file": "md/04.HOL/dotnet/readme.md",
     "language_code": "te"
-  },
-  "code/README-foundry.md": {
-    "source_file": "code/README-foundry.md",
-    "original_hash": "839f2f277d1c22df3f968d5f24ef330e",
-    "language_code": "te",
-    "translation_date": "2026-12-06T21:04:51+00:00"
   }
 }

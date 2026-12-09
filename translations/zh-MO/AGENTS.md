@@ -1,40 +1,40 @@
 # AGENTS.md
 
-## 項目概覽
+## 專案概覽
 
-PhiCookBook 是一個全面的廚房書庫，包含針對微軟 Phi 系列小型語言模型（SLMs）進行操作的實務範例、教學和文件。該庫展示了多種使用案例，包括推理、微調、量化、RAG 實作以及跨不同平台與框架的多模態應用。
+PhiCookBook 是一個全面的食譜儲存庫，包含使用 Microsoft Phi 系列小型語言模型（SLM）的實作範例、教學課程和文件。此儲存庫展示了各種使用案例，包括在不同平台和架構上進行推論、微調、量化、RAG 實作及多模態應用程式。
 
 **主要技術：**
 - **語言：** Python、C#/.NET、JavaScript/Node.js
-- **框架：** ONNX Runtime、PyTorch、Transformers、MLX、OpenVINO、Semantic Kernel
-- **平台：** Microsoft Foundry、GitHub Models、Hugging Face、Ollama
-- **模型類型：** Phi-3、Phi-3.5、Phi-4（文本、視覺、多模態、推理變體）
+- **架構：** ONNX Runtime、PyTorch、Transformers、MLX、OpenVINO、Semantic Kernel
+- **平台：** Microsoft Foundry、Foundry Local、Hugging Face、Ollama
+- **模型類型：** Phi-3、Phi-3.5、Phi-4（文字、視覺、多模態、推理版本）
 
-**倉庫結構：**
-- `/code/` - 實作程式碼範例及樣本
-- `/md/` - 詳細的文件、教程和操作指南  
-- `/translations/` - 多語言翻譯（50 多種語言通過自動化工作流程）
-- `/.devcontainer/` - 開發容器配置（Python 3.12 搭配 Ollama）
+**儲存庫結構：**
+- `/code/` - 可執行的程式碼範例和示範實作
+- `/md/` - 詳細文件、教學課程和操作指南  
+- `/translations/` - 多語言翻譯（透過自動化工作流程支援 50 多種語言）
+- `/.devcontainer/` - 開發容器設定（Python 3.12 和 Ollama）
 
 ## 開發環境設定
 
-### 使用 GitHub Codespaces 或 Dev Containers（推薦）
+### 使用 GitHub Codespaces 或 Dev Containers（建議）
 
-1. 在 GitHub Codespaces 中開啟（最快速）：
-   - 點擊 README 中的 "Open in GitHub Codespaces" 徽章
-   - 容器自動配置 Python 3.12 和搭載 Phi-3 的 Ollama
+1. 在 GitHub Codespaces 中開啟（最快）：
+   - 在 README 中按一下「在 GitHub Codespaces 中開啟」徽章
+   - 容器會自動設定 Python 3.12 和搭載 Phi-3 的 Ollama
 
-2. 在 VS Code Dev Containers 開啟：
-   - 使用 README 中的 "Open in Dev Containers" 徽章
-   - 容器要求主機至少 16GB 記憶體
+2. 在 VS Code Dev Containers 中開啟：
+   - 使用 README 中的「在 Dev Containers 中開啟」徽章
+   - 容器的主機記憶體至少需要 16GB
 
-### 本地設置
+### 本機設定
 
 **先決條件：**
 - Python 3.12 或更新版本
-- .NET 8.0 SDK（用於 C# 範例）
-- Node.js 18+ 及 npm（用於 JavaScript 範例）
-- 建議最低 16GB RAM
+- .NET 8.0 SDK（適用於 C# 範例）
+- Node.js 18+ 和 npm（適用於 JavaScript 範例）
+- 建議至少配備 16GB RAM
 
 **安裝：**
 ```bash
@@ -43,10 +43,10 @@ cd PhiCookBook
 ```
 
 **Python 範例：**
-進入指定範例目錄並安裝依賴：
+前往個別範例目錄並安裝相依項目：
 ```bash
 cd code/<example-directory>
-pip install -r requirements.txt  # 如果存在 requirements.txt
+pip install -r requirements.txt  # if requirements.txt exists
 ```
 
 **.NET 範例：**
@@ -60,50 +60,50 @@ dotnet build LabsPhi.sln
 ```bash
 cd code/08.RAG/rag_webgpu_chat
 npm install
-npm run dev  # 啟動開發伺服器
-npm run build  # 為生產環境建置
+npm run dev  # Start development server
+npm run build  # Build for production
 ```
 
-## 倉庫組織
+## 儲存庫組織
 
-### 程式碼範例 (`/code/`)
+### 程式碼範例（`/code/`）
 
-- **01.Introduce/** - 基本介紹與入門範例
-- **03.Finetuning/** 和 **04.Finetuning/** - 使用各種方法的微調範例
-- **03.Inference/** - 不同硬體上的推理範例（AIPC、MLX）
-- **06.E2E/** - 端到端應用範例
+- **01.Introduce/** - 基本介紹和入門範例
+- **03.Finetuning/** 和 **04.Finetuning/** - 使用各種方法進行微調的範例
+- **03.Inference/** - 在不同硬件（AIPC、MLX）上進行推論的範例
+- **06.E2E/** - 端對端應用程式範例
 - **07.Lab/** - 實驗室／實驗性實作
 - **08.RAG/** - 檢索增強生成範例
-- **09.UpdateSamples/** - 最新更新範例
+- **09.UpdateSamples/** - 最新更新的範例
 
-### 文件 (`/md/`)
+### 文件（`/md/`）
 
-- **01.Introduction/** - 介紹指南、環境設定、平台指南
-- **02.Application/** - 按類型組織的應用範例（文本、程式碼、視覺、音訊等）
-- **02.QuickStart/** - Microsoft Foundry 與 GitHub Models 快速入門
-- **03.FineTuning/** - 微調文件和教程
-- **04.HOL/** - 實務實驗室（包含 .NET 範例）
+- **01.Introduction/** - 入門指南、環境設定、平台指南
+- **02.Application/** - 按類型整理的應用程式範例（文字、程式碼、視覺、音訊等）
+- **02.QuickStart/** - Microsoft Foundry 和 OpenAI SDK 的快速入門指南（GitHub Models 停用後，`GitHubModel_QuickStart.md` 已遷移）
+- **03.FineTuning/** - 微調文件和教學課程
+- **04.HOL/** - 實作實驗室（包括 .NET 範例）
 
 ### 檔案格式
 
-- **Jupyter 筆記本（`.ipynb`）** - 互動式 Python 教程，README 中以 📓 標註
-- **Python 腳本（`.py`）** - 獨立 Python 範例
-- **C# 專案（`.csproj`、`.sln`）** - .NET 應用與範例
-- **JavaScript（`.js`、`package.json`）** - 基於網頁與 Node.js 的範例
-- **Markdown（`.md`）** - 文件與指南
+- **Jupyter Notebooks（`.ipynb`）** - README 中以 📓 標示的互動式 Python 教學課程
+- **Python Scripts（`.py`）** - 獨立的 Python 範例
+- **C# Projects（`.csproj`、`.sln`）** - .NET 應用程式和範例
+- **JavaScript（`.js`、`package.json`）** - 網頁和 Node.js 範例
+- **Markdown（`.md`）** - 文件和指南
 
 ## 使用範例
 
-### 執行 Jupyter 筆記本
+### 執行 Jupyter Notebooks
 
-大多數範例以 Jupyter 筆記本形式提供：
+大部分範例都以 Jupyter notebook 形式提供：
 ```bash
 pip install jupyter notebook
-jupyter notebook  # 打開瀏覽器介面
-# 導航到所需的 .ipynb 文件
+jupyter notebook  # Opens browser interface
+# Navigate to desired .ipynb file
 ```
 
-### 執行 Python 腳本
+### 執行 Python 指令碼
 
 ```bash
 cd code/<example-directory>
@@ -118,7 +118,7 @@ cd md/04.HOL/dotnet/src/<project-name>
 dotnet run
 ```
 
-或是編譯整個方案：
+或建置整個方案：
 ```bash
 cd md/04.HOL/dotnet/src
 dotnet run --project <project-name>
@@ -129,91 +129,91 @@ dotnet run --project <project-name>
 ```bash
 cd code/08.RAG/rag_webgpu_chat
 npm install
-npm run dev  # 支援熱重載的開發
+npm run dev  # Development with hot reload
 ```
 
 ## 測試
 
-本倉庫包含範例代碼及教程，而非傳統帶有單元測試的軟件項目。驗證通常通過以下方式完成：
+此儲存庫包含程式碼範例和教學課程，而非採用單元測試的傳統軟件專案。一般透過以下方式進行驗證：
 
-1. <strong>執行範例</strong> – 每個範例應無錯誤地運行
-2. <strong>核對輸出</strong> – 檢查模型回應是否合適
-3. <strong>遵循教程</strong> – 分步指南應照文件正常執行
+1. <strong>執行範例</strong> - 每個範例均應能順利執行，且不發生錯誤
+2. <strong>驗證輸出</strong> - 檢查模型回應是否合適
+3. <strong>依照教學課程操作</strong> - 按步驟指南操作時，應能如文件所述正常運作
 
-**常見驗證方式：**
+**常見驗證方法：**
 - 在目標環境中測試範例執行
-- 驗證依賴安裝正確
-- 確認模型下載及加載成功
-- 確保預期行為與文件吻合
+- 確認相依項目已正確安裝
+- 檢查模型是否成功下載／載入
+- 確認實際行為符合預期且與文件相符
 
-## 程式碼風格與規範
+## 程式碼風格和慣例
 
-### 一般準則
+### 一般指引
 
-- 範例應清晰、良好註解且具教育意義
-- 遵循語言特定規範（Python 依照 PEP 8，.NET 遵循 C# 標準）
-- 範例聚焦展示特定 Phi 模型能力
-- 包含關鍵概念和模型專用參數解說
+- 範例應清晰、附有詳盡註解，並具備教學作用
+- 遵循各語言的慣例（Python 遵循 PEP 8，.NET 遵循 C# 標準）
+- 範例應聚焦展示 Phi 模型的特定功能
+- 加入註解，說明重要概念和模型專屬參數
 
 ### 文件標準
 
 **URL 格式：**
-- 使用 `[text](../../url)` 格式，避免多餘空格
-- 相對連結：當前目錄用 `./`，上層目錄用 `../`
-- URL 不包含國家或語言特定地區碼（避免 `/en-us/`、`/en/`）
+- 使用 `[text](../../url)` 格式，不加額外空格
+- 相對連結：目前目錄使用 `./`，上層目錄使用 `../`
+- URL 中不得使用特定國家／地區的語系代碼（避免使用 `/en-us/`、`/en/`）
 
 **圖片：**
-- 所有圖片放在 `/imgs/` 目錄
-- 使用英文、數字及連字元的描述性名稱
+- 將所有圖片存放在 `/imgs/` 目錄
+- 使用由英文字元、數字和連字號組成的描述性名稱
 - 範例：`phi-3-architecture.png`
 
 **Markdown 檔案：**
-- 參考真實可用的 `/code/` 範例
-- 文件保持與程式碼更動同步
-- README 中以 📓 表示 Jupyter 筆記本鏈結
+- 在 `/code/` 目錄中參照實際可執行的範例
+- 確保文件與程式碼變更同步
+- 使用 📓 表情符號標示 README 中的 Jupyter notebook 連結
 
 ### 檔案組織
 
-- `/code/` 中的範例依主題與功能組織
-- `/md/` 中文件與範例結構相符（適用時）
-- 相關檔案（筆記本、腳本、配置）放於同一子目錄
+- `/code/` 中的程式碼範例按主題／功能整理
+- 在適用情況下，`/md/` 中的文件與程式碼結構保持一致
+- 將相關檔案（notebook、指令碼、設定檔）放在同一子目錄中
 
-## 拉取請求指南
+## Pull Request 指引
 
-### 提交前準備
+### 提交前
 
-1. **Fork 本倉庫** 到您的帳號
-2. **依類型分開 PR：**
-   - Bug 修正一個 PR
-   - 文件更新另一個 PR
-   - 新範例分開 PR
-   - 打字錯誤可合併處理
+1. <strong>Fork 此儲存庫</strong>至你的帳戶
+2. **按類型分開提交 PR：**
+   - 在一個 PR 中提交錯誤修正
+   - 在另一個 PR 中提交文件更新
+   - 在不同 PR 中提交新範例
+   - 可合併提交拼字錯誤修正
 
 3. **處理合併衝突：**
-   - 變動前先更新本地 `main` 分支
-   - 頻繁與上游同步
+   - 進行變更前，先更新本機的 `main` 分支
+   - 經常與上游同步
 
 4. **翻譯 PR：**
-   - 必須包含該資料夾所有檔案的翻譯
-   - 維持與原語言一致的結構
+   - 必須包含該資料夾內所有檔案的翻譯
+   - 與原始語言版本保持一致的結構
 
-### 必須通過的檢查
+### 必要檢查
 
-PR 會自動運行 GitHub 工作流程驗證：
+PR 會自動執行 GitHub 工作流程以驗證：
 
-1. <strong>相對路徑驗證</strong> - 內部連結必須有效
-   - 在 VS Code 中 Ctrl+點擊測試連結
-   - 依 VS Code 路徑提示使用 `./` 或 `../`
+1. <strong>相對路徑驗證</strong> - 所有內部連結均須有效
+   - 在本機測試連結：在 VS Code 中按住 Ctrl 並按一下
+   - 使用 VS Code 提供的路徑建議（`./` 或 `../`）
 
-2. **URL 語系檢查** - 網頁 URL 不得含語系代碼
-   - 移除 `/en-us/`、`/en/` 或其他語言碼
-   - 使用通用國際化 URL
+2. **URL 語系檢查** - 網頁 URL 不得包含國家／地區語系代碼
+   - 移除 `/en-us/`、`/en/` 或其他語言代碼
+   - 使用通用的國際 URL
 
-3. <strong>壞鏈結檢查</strong> - 所有 URL 必須回傳 200 狀態
-   - 提交前驗證鏈結可用
-   - 注意部分失敗可能因網路限制
+3. **失效 URL 檢查** - 所有 URL 均須回傳 200 狀態碼
+   - 提交前確認連結可存取
+   - 注意：部分失敗可能是由網絡限制所致
 
-### PR 標題範例
+### PR 標題格式
 
 ```
 [component] Brief description
@@ -228,104 +228,105 @@ PR 會自動運行 GitHub 工作流程驗證：
 
 ### 使用 Phi 模型
 
-**模型載入：**
-- 範例使用多種框架：Transformers、ONNX Runtime、MLX、OpenVINO
-- 模型多從 Hugging Face、Azure 或 GitHub Models 下載
-- 確認模型與硬體相容（CPU、GPU、NPU）
+**載入模型：**
+- 範例使用各種架構：Transformers、ONNX Runtime、MLX、OpenVINO
+- 模型通常從 Hugging Face 或 Azure 下載，亦可透過 Foundry Local 在本機執行
+- 檢查模型是否與你的硬件（CPU、GPU、NPU）相容
 
-**推理模式：**
-- 文字生成：大部分範例使用對話/指令型 variant
-- 視覺：Phi-3-vision 與 Phi-4-multimodal 用於影像理解
-- 聲音：Phi-4-multimodal 支援音訊輸入
-- 推理：Phi-4-reasoning 變體用於進階推理任務
+**推論模式：**
+- 文字生成：大部分範例使用聊天／指令版本
+- 視覺：Phi-3-vision 和 Phi-4-multimodal 用於影像理解
+- 音訊：Phi-4-multimodal 支援音訊輸入
+- 推理：Phi-4-reasoning 版本適用於進階推理任務
 
-### 平台特有說明
+### 平台專屬注意事項
 
 **Microsoft Foundry：**
-- 需要 Azure 訂閱及 API 金鑰
-- 參見 `/md/02.QuickStart/AzureAIFoundry_QuickStart.md`
+- 需要 Azure 訂用帳戶和 API 金鑰
+- 請參閱 `/md/02.QuickStart/AzureAIFoundry_QuickStart.md`
 
-**GitHub Models：**
-- 免費層可用於測試
-- 參見 `/md/02.QuickStart/GitHubModel_QuickStart.md`
+**GitHub Models（已停用）：**
+- GitHub Models 已於 2026 年 7 月 30 日停用，`azure-ai-inference` Beta SDK 亦已於 2026 年 8 月 26 日停用；請勿新增使用它們的範例
+- 請改用 `openai` SDK，並連接至 Microsoft Foundry（`https://<resource>.openai.azure.com/openai/v1/`）或 Foundry Local 端點
+- 請參閱 `/md/02.QuickStart/GitHubModel_QuickStart.md`
 
-**本地推理：**
-- ONNX Runtime：跨平台、經過優化的推理
-- Ollama：易於本地模型管理（開發容器預設配置）
-- Apple MLX：為 Apple Silicon 優化
+**本機推論：**
+- ONNX Runtime：跨平台的最佳化推論
+- Ollama：輕鬆管理本機模型（已在開發容器中預先設定）
+- Apple MLX：針對 Apple Silicon 進行最佳化
 
 ## 疑難排解
 
 ### 常見問題
 
 **記憶體問題：**
-- Phi 模型尤其是視覺／多模態版需大量 RAM
-- 資源有限時可用量化模型
-- 參見 `/md/01.Introduction/04/QuantifyingPhi.md`
+- Phi 模型需要大量 RAM（尤其是視覺／多模態版本）
+- 在資源有限的環境中使用量化模型
+- 請參閱 `/md/01.Introduction/04/QuantifyingPhi.md`
 
-**依賴衝突：**
-- Python 範例可能有特定版本限制
-- 每個範例使用虛擬環境
-- 查看各自的 `requirements.txt`
+**相依項目衝突：**
+- Python 範例可能有特定版本要求
+- 每個範例使用獨立的虛擬環境
+- 檢查個別的 `requirements.txt` 檔案
 
 **模型下載失敗：**
-- 大型模型慢速網路時易超時
-- 建議使用雲端環境（Codespaces、Azure）
-- 檢查 Hugging Face 緩存：`~/.cache/huggingface/`
+- 網絡速度較慢時，大型模型的下載可能會逾時
+- 考慮使用雲端環境（Codespaces、Azure）
+- 檢查 Hugging Face 快取：`~/.cache/huggingface/`
 
 **.NET 專案問題：**
-- 確保安裝 .NET 8.0 SDK
-- 編譯前執行 `dotnet restore`
-- 部分專案有 CUDA 專用配置（Debug_Cuda）
+- 確保已安裝 .NET 8.0 SDK
+- 建置前使用 `dotnet restore`
+- 部分專案有 CUDA 專屬設定（Debug_Cuda）
 
 **JavaScript/Web 範例：**
-- 使用 Node.js 18+ 確保兼容性
-- 遇問題刪除 `node_modules` 重新安裝
-- 偵錯時查看瀏覽器控制臺 WebGPU 相關信息
+- 使用 Node.js 18+ 以確保相容性
+- 如問題持續，請清除 `node_modules` 並重新安裝
+- 檢查瀏覽器主控台中是否有 WebGPU 相容性問題
 
-### 尋求協助
+### 取得協助
 
-- **Discord：** 加入 Microsoft Foundry 社群 Discord
-- **GitHub Issues：** 報告錯誤和問題
-- **GitHub Discussions：** 問問題與分享知識
+- <strong>Discord：</strong>加入 Microsoft Foundry Community Discord
+- <strong>GitHub Issues：</strong>在儲存庫中回報錯誤和問題
+- <strong>GitHub Discussions：</strong>提出問題和分享知識
 
-## 附加說明
+## 其他資訊
 
 ### 負責任的 AI
 
-所有 Phi 模型使用應遵循微軟負責任 AI 原則：
-- 公平性、可靠性、安全
-- 隱私與安全  
-- 包容性、透明度、問責制
-- 生產應用使用 Azure AI Content Safety
-- 參見 `/md/01.Introduction/01/01.AISafety.md`
+所有 Phi 模型的使用均應遵循 Microsoft 的負責任 AI 原則：
+- 公平性、可靠性、安全性
+- 私隱和安全  
+- 共融性、透明度、問責性
+- 在正式環境應用程式中使用 Azure AI Content Safety
+- 請參閱 `/md/01.Introduction/01/01.AISafety.md`
 
 ### 翻譯
 
-- 支援 50 多種語言，通過自動化 GitHub Action
-- 翻譯檔案位於 `/translations/` 目錄
+- 透過自動化 GitHub Action 支援 50 多種語言
+- 翻譯位於 `/translations/` 目錄
 - 由 co-op-translator 工作流程維護
-- 禁止手動編輯翻譯檔（自動生成）
+- 請勿手動編輯已翻譯檔案（自動產生）
 
-### 貢獻
+### 參與貢獻
 
-- 遵循 `CONTRIBUTING.md` 指南
-- 同意 Contributor License Agreement (CLA)
-- 遵守微軟開源行為守則
-- 保持安全與憑證不入提交
+- 遵循 `CONTRIBUTING.md` 中的指引
+- 同意貢獻者授權協議（CLA）
+- 遵守 Microsoft 開放原始碼行為準則
+- 勿將安全資料和認證資訊納入提交
 
 ### 多語言支援
 
-本倉庫為多語言範例庫，包含：
-- **Python** - ML/AI 工作流程、Jupyter 筆記本、微調
-- **C#/.NET** - 企業應用、ONNX Runtime 集成
-- **JavaScript** - 網頁 AI、透過 WebGPU 進行瀏覽器端推理
+這是一個多語言儲存庫，包含以下語言的範例：
+- **Python** - 機器學習／AI 工作流程、Jupyter notebooks、微調
+- **C#/.NET** - 企業應用程式、ONNX Runtime 整合
+- **JavaScript** - 網頁 AI、使用 WebGPU 在瀏覽器中進行推論
 
-請選擇最適合您用途與部署目標的語言。
+選擇最適合你的使用案例和部署目標的語言。
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **免責聲明**：
-本文件係使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件之母語版本應視為權威來源。對於重要資訊，建議採用專業人工翻譯。我們不對因使用本翻譯所引起的任何誤解或曲解承擔責任。
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

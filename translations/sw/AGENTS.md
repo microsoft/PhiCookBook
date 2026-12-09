@@ -2,51 +2,51 @@
 
 ## Muhtasari wa Mradi
 
-PhiCookBook ni hazina kamili ya vitabu vya mapishi inayojumuisha mifano ya vitendo, mafunzo, na nyaraka za kufanya kazi na familia za Phi za Microsoft za Modeli Ndogo za Lugha (SLMs). Hazina hii inaonyesha matumizi mbalimbali ikiwa ni pamoja na kutabiri, kufanyia marekebisho model, kupunguza ukubwa wa modeli, utekelezaji wa RAG, na matumizi ya multimodal katika majukwaa na mifumo tofauti.
+PhiCookBook ni hazina pana ya mapishi yenye mifano ya vitendo, mafunzo, na nyaraka za kufanya kazi na familia ya Microsoft's Phi ya Small Language Models (SLMs). Hazina hii inaonyesha matumizi mbalimbali yakiwemo inference, fine-tuning, quantization, utekelezaji wa RAG, na programu za multimodal katika majukwaa na mifumo mbalimbali.
 
 **Teknolojia Muhimu:**
 - **Lugha:** Python, C#/.NET, JavaScript/Node.js
 - **Mifumo:** ONNX Runtime, PyTorch, Transformers, MLX, OpenVINO, Semantic Kernel
-- **Majukwaa:** Microsoft Foundry, GitHub Models, Hugging Face, Ollama
-- **Aina za Modeli:** Phi-3, Phi-3.5, Phi-4 (maandishi, kuona, multimodal, tofauti za kufikiri)
+- **Majukwaa:** Microsoft Foundry, Foundry Local, Hugging Face, Ollama
+- **Aina za Modeli:** Phi-3, Phi-3.5, Phi-4 (matoleo ya maandishi, maono, multimodal, na reasoning)
 
 **Muundo wa Hazina:**
-- `/code/` - Mifano ya kazi za kodi na utekelezaji wa sampuli
-- `/md/` - Nyaraka za kina, mafunzo, na mwongozo wa jinsi ya kufanya
-- `/translations/` - Tafsiri za lugha nyingi (lugha 50+ kupitia mtiririko otomatiki)
-- `/.devcontainer/` - Usaidizi wa mazingira ya dev container (Python 3.12 na Ollama)
+- `/code/` - Mifano ya msimbo unaofanya kazi na utekelezaji wa sampuli
+- `/md/` - Nyaraka za kina, mafunzo, na miongozo ya jinsi ya kufanya  
+- `/translations/` - Tafsiri za lugha nyingi (zaidi ya lugha 50 kupitia mchakato wa kiotomatiki)
+- `/.devcontainer/` - Mipangilio ya dev container (Python 3.12 yenye Ollama)
 
-## Kuanzisha Mazingira ya Maendeleo
+## Kuweka Mazingira ya Uendelezaji
 
 ### Kutumia GitHub Codespaces au Dev Containers (Inapendekezwa)
 
 1. Fungua katika GitHub Codespaces (haraka zaidi):
-   - Bonyeza bendera ya "Open in GitHub Codespaces" katika README
-   - Container hujiandaa kiotomatiki na Python 3.12 na Ollama na Phi-3
+   - Bofya beji ya "Open in GitHub Codespaces" katika README
+   - Container husanidiwa kiotomatiki kwa Python 3.12 na Ollama yenye Phi-3
 
 2. Fungua katika VS Code Dev Containers:
-   - Tumia bendera ya "Open in Dev Containers" kutoka README
-   - Container inahitaji angalau kumbukumbu ya mwenyeji 16GB
+   - Tumia beji ya "Open in Dev Containers" kutoka README
+   - Container inahitaji angalau 16GB ya kumbukumbu ya mashine mwenyeji
 
-### Usanidi wa Kwenye Kompyuta Binafsi
+### Usanidi wa Ndani
 
-**Mahitaji:**
-- Python 3.12 au baadaye
-- SDK ya .NET 8.0 (kwa mifano ya C#)
+**Mahitaji ya Awali:**
+- Python 3.12 au matoleo ya baadaye
+- .NET 8.0 SDK (kwa mifano ya C#)
 - Node.js 18+ na npm (kwa mifano ya JavaScript)
-- Inashauriwa kumbukumbu ya angalau 16GB RAM
+- Inapendekezwa angalau 16GB RAM
 
-**Ufungaji:**
+**Usakinishaji:**
 ```bash
 git clone https://github.com/microsoft/PhiCookBook.git
 cd PhiCookBook
 ```
 
 **Kwa Mifano ya Python:**
-Nenda kwenye saraka za mifano maalum na usakinishe utegemezi:
+Nenda kwenye saraka za mifano husika na usakinishe vitegemezi:
 ```bash
 cd code/<example-directory>
-pip install -r requirements.txt  # kama requirements.txt ipo
+pip install -r requirements.txt  # if requirements.txt exists
 ```
 
 **Kwa Mifano ya .NET:**
@@ -60,50 +60,50 @@ dotnet build LabsPhi.sln
 ```bash
 cd code/08.RAG/rag_webgpu_chat
 npm install
-npm run dev  # Anzisha seva ya maendeleo
-npm run build  # Tengeneza kwa ajili ya uzalishaji
+npm run dev  # Start development server
+npm run build  # Build for production
 ```
 
-## Mipangilio ya Hazina
+## Mpangilio wa Hazina
 
-### Mifano ya Kodi (`/code/`)
+### Mifano ya Msimbo (`/code/`)
 
-- **01.Introduce/** - Utangulizi wa msingi na mifano ya kuanza
-- **03.Finetuning/** na **04.Finetuning/** - Mifano ya kufanyia marekebisho modeli kwa njia mbalimbali
-- **03.Inference/** - Mifano ya kutabiri kwenye vifaa tofauti (AIPC, MLX)
-- **06.E2E/** - Mifano ya matumizi ya mwisho-ku-mwisho
+- **01.Introduce/** - Utangulizi wa msingi na sampuli za kuanza
+- **03.Finetuning/** na **04.Finetuning/** - Mifano ya fine-tuning kwa kutumia mbinu mbalimbali
+- **03.Inference/** - Mifano ya inference kwenye maunzi tofauti (AIPC, MLX)
+- **06.E2E/** - Sampuli za programu kamili kuanzia mwanzo hadi mwisho
 - **07.Lab/** - Utekelezaji wa maabara/majaribio
-- **08.RAG/** - Mifano ya Uzalishaji Ulioongezwa kwa Ufanisi (RAG)
-- **09.UpdateSamples/** - Sampuli za hivi karibuni zilizosasishwa
+- **08.RAG/** - Sampuli za Retrieval-Augmented Generation
+- **09.UpdateSamples/** - Sampuli zilizosasishwa hivi karibuni
 
 ### Nyaraka (`/md/`)
 
-- **01.Introduction/** - Mwongozo wa utangulizi, usanidi wa mazingira, mwongozo wa majukwaa
-- **02.Application/** - Sampuli za matumizi zilizoandaliwa kwa aina (Maandishi, Kodi, Kuona, Sauti, n.k.)
-- **02.QuickStart/** - Mwongozo wa kuanza haraka za Microsoft Foundry na GitHub Models
-- **03.FineTuning/** - Nyaraka za kufanyia marekebisho na mafunzo
-- **04.HOL/** - Maabara za vitendo (zinajumuisha mifano ya .NET)
+- **01.Introduction/** - Miongozo ya utangulizi, usanidi wa mazingira, miongozo ya majukwaa
+- **02.Application/** - Sampuli za programu zilizopangwa kulingana na aina (Maandishi, Msimbo, Maono, Sauti, n.k.)
+- **02.QuickStart/** - Miongozo ya kuanza haraka ya Microsoft Foundry na OpenAI SDK (`GitHubModel_QuickStart.md` ilihamishwa baada ya GitHub Models kusitishwa)
+- **03.FineTuning/** - Nyaraka na mafunzo ya fine-tuning
+- **04.HOL/** - Mafunzo ya vitendo (yanajumuisha mifano ya .NET)
 
-### Aina za Faili
+### Miundo ya Faili
 
-- **Notebooks za Jupyter (`.ipynb`)** - Mafunzo ya Python yenye mwingiliano yaliyoandikwa na 📓 katika README
-- **Mafaili ya Python (`.py`)** - Mifano ya Python huru
-- **Miradi ya C# (`.csproj`, `.sln`)** - Programu na mifano ya .NET
-- **JavaScript (`.js`, `package.json`)** - Mifano ya wavuti na Node.js
-- **Markdown (`.md`)** - Nyaraka na maelekezo
+- **Jupyter Notebooks (`.ipynb`)** - Mafunzo shirikishi ya Python yaliyowekwa alama ya 📓 katika README
+- **Python Scripts (`.py`)** - Mifano ya Python inayojitegemea
+- **Miradi ya C# (`.csproj`, `.sln`)** - Programu na sampuli za .NET
+- **JavaScript (`.js`, `package.json`)** - Mifano inayotumia wavuti na Node.js
+- **Markdown (`.md`)** - Nyaraka na miongozo
 
 ## Kufanya Kazi na Mifano
 
-### Kuendesha Notebooks za Jupyter
+### Kuendesha Jupyter Notebooks
 
-Mifano mingi inatolewa kama notebooks za Jupyter:
+Mifano mingi imetolewa kama Jupyter notebooks:
 ```bash
 pip install jupyter notebook
-jupyter notebook  # Fungua kiolesura cha kivinjari
-# Elekea faili la .ipynb unalotaka
+jupyter notebook  # Opens browser interface
+# Navigate to desired .ipynb file
 ```
 
-### Kuendesha Skripti za Python
+### Kuendesha Python Scripts
 
 ```bash
 cd code/<example-directory>
@@ -118,7 +118,7 @@ cd md/04.HOL/dotnet/src/<project-name>
 dotnet run
 ```
 
-Au tengeneza suluhisho lote:
+Au jenga suluhisho zima:
 ```bash
 cd md/04.HOL/dotnet/src
 dotnet run --project <project-name>
@@ -129,89 +129,89 @@ dotnet run --project <project-name>
 ```bash
 cd code/08.RAG/rag_webgpu_chat
 npm install
-npm run dev  # Maendeleo na upakiaji wa moto
+npm run dev  # Development with hot reload
 ```
 
-## Upimaji
+## Majaribio
 
-Hazina hii ina mifano ya kodi na mafunzo badala ya mradi wa kawaida wa programu wenye vipimo vya sehemu. Uthibitishaji kawaida hufanywa kwa:
+Hazina hii ina msimbo wa mifano na mafunzo badala ya kuwa mradi wa kawaida wa programu wenye majaribio ya unit. Uthibitishaji kwa kawaida hufanywa kwa:
 
-1. **Kuendesha mifano** - Kila mfano unapaswa kuendesha bila makosa
-2. **Kukagua matokeo** - Angalia majibu ya modeli yanavyofaa
-3. **Kufuata mafunzo** - Mwongozo wa hatua kwa hatua unapaswa kufanya kazi kama ilivyoandikwa
+1. **Kuendesha mifano** - Kila mfano unapaswa kutekelezwa bila hitilafu
+2. **Kuthibitisha matokeo** - Hakikisha majibu ya modeli yanafaa
+3. **Kufuata mafunzo** - Miongozo ya hatua kwa hatua inapaswa kufanya kazi kama ilivyoelezwa
 
-**Njia ya kawaida ya uthibitishaji:**
-- Kagua utekelezaji wa mifano katika mazingira lengwa
-- Hakiki utegemezi umewekwa vizuri
-- Angalia kupakuliwa/upakiaji wa modeli kufanyika kwa mafanikio
-- Thibitisha tabia inayotegemewa inalingana na nyaraka
+**Mbinu ya kawaida ya uthibitishaji:**
+- Jaribu utekelezaji wa mfano katika mazingira lengwa
+- Thibitisha kuwa vitegemezi vinasakinishwa kwa usahihi
+- Hakikisha upakuaji/upakiaji wa modeli unafanikiwa
+- Thibitisha kuwa tabia inayotarajiwa inalingana na nyaraka
 
-## Mtindo wa Kodi na Miongozo
+## Mtindo na Kanuni za Msimbo
 
 ### Miongozo ya Jumla
 
-- Mifano inapaswa kuwa wazi, iliyoelezwa vizuri, na ya kielimu
+- Mifano inapaswa kuwa wazi, yenye maelezo mazuri ya maoni, na ya kufundisha
 - Fuata kanuni za lugha husika (PEP 8 kwa Python, viwango vya C# kwa .NET)
-- Dumu na mifano inayolenga kuonyesha uwezo maalum wa modeli za Phi
-- Jumuisha maelezo kuelezea dhana muhimu na vigezo maalum vya modeli
+- Hakikisha mifano inalenga kuonyesha uwezo mahususi wa modeli za Phi
+- Jumuisha maoni yanayoeleza dhana muhimu na vigezo mahususi vya modeli
 
 ### Viwango vya Nyaraka
 
-**Mwanzo wa URL:**
-- Tumia muundo wa `[text](../../url)` bila nafasi za ziada
-- Viungo vya jamaa: Tumia `./` kwa saraka ya sasa, `../` kwa saraka mama
-- Epuka lugha maalum za nchi katika URL (kama `/en-us/`, `/en/`)
+**Uumbizaji wa URL:**
+- Tumia umbizo la `[text](../../url)` bila nafasi za ziada
+- Viungo vya jamaa: Tumia `./` kwa saraka ya sasa, `../` kwa saraka ya mzazi
+- Usitumie maeneo maalum ya nchi katika URL (epuka `/en-us/`, `/en/`)
 
 **Picha:**
-- Weka picha zote katika saraka ya `/imgs/`
-- Tumia majina yenye maelezo kwa herufi za Kiingereza, nambari, na dash
+- Hifadhi picha zote katika saraka ya `/imgs/`
+- Tumia majina yenye maelezo yanayotumia herufi za Kiingereza, nambari, na vistari
 - Mfano: `phi-3-architecture.png`
 
 **Faili za Markdown:**
-- Rejelea mifano halisi ya kazi katika saraka ya `/code/`
-- Dumu nyaraka zikilingana na mabadiliko ya kodi
-- Tumia emoji ya 📓 kuashiria viungo vya notebooks za Jupyter katika README
+- Rejelea mifano halisi inayofanya kazi katika saraka ya `/code/`
+- Hakikisha nyaraka zinalingana na mabadiliko ya msimbo
+- Tumia emoji ya 📓 kuashiria viungo vya Jupyter notebook katika README
 
-### Muundo wa Faili
+### Mpangilio wa Faili
 
-- Mifano ya kodi katika `/code/` imeandaliwa kwa mada/kipengele
-- Nyaraka katika `/md/` zinaendana na muundo wa kodi inapowezekana
-- Hifadhi faili zinazohusiana (notebooks, skripti, config) pamoja katika saraka ndogo
+- Mifano ya msimbo katika `/code/` imepangwa kulingana na mada/kipengele
+- Nyaraka katika `/md/` zinaakisi muundo wa msimbo inapofaa
+- Weka faili zinazohusiana (notebooks, scripts, configs) pamoja katika saraka ndogo
 
-## Miongozo ya Ombi la Kuvuta (Pull Request)
+## Miongozo ya Pull Request
 
-### Kabla ya Kutuma
+### Kabla ya Kuwasilisha
 
-1. **Fanya fork ya hazina** kwa akaunti yako
-2. **Toa PR tofauti kwa aina:**
+1. **Fork hazina** kwenye akaunti yako
+2. **Tenganisha PR kulingana na aina:**
    - Marekebisho ya hitilafu katika PR moja
-   - Sasisho za nyaraka katika nyingine
+   - Masasisho ya nyaraka katika PR nyingine
    - Mifano mipya katika PR tofauti
-   - Marekebisho ya tahajia yanaweza kutumwa pamoja
+   - Marekebisho ya makosa ya uchapaji yanaweza kuunganishwa
 
-3. **Shughulikia migogoro ya mchanganyiko:**
-   - Sasisha tawi lako la `main` kabla ya kufanya mabadiliko
-   - Fanya upya maambukizi mara kwa mara
+3. **Shughulikia migongano ya merge:**
+   - Sasisha tawi lako la ndani la `main` kabla ya kufanya mabadiliko
+   - Sawazisha na upstream mara kwa mara
 
-4. **PR za Tafsiri:**
-   - Lazima zije na tafsiri za faili ZOTE katika folda
-   - Dumisha muundo unaolingana na lugha ya awali
+4. **PR za tafsiri:**
+   - Lazima zijumuishe tafsiri za faili ZOTE katika folda
+   - Dumisha muundo thabiti unaolingana na lugha asilia
 
 ### Ukaguzi Unaohitajika
 
-PR huendesha kiotomatiki mtiririko wa GitHub kuthibitisha:
+PR huendesha kiotomatiki GitHub workflows ili kuthibitisha:
 
-1. **Uthibitishaji wa njia jamaa** - Viungo vyote vya ndani vinapaswa kufanya kazi
-   - Jaribu viungo kwa ndani: Ctrl+Bonyeza katika VS Code
+1. **Uthibitishaji wa njia za jamaa** - Viungo vyote vya ndani lazima vifanye kazi
+   - Jaribu viungo ndani ya mashine: Ctrl+Bofya katika VS Code
    - Tumia mapendekezo ya njia kutoka VS Code (`./` au `../`)
 
-2. **Kukagua eneo la lugha la URL** - URL za wavuti hazipaswi kuwa na sehemu za nchi
-   - Ondoa `/en-us/`, `/en/`, au msimbo mwingine wa lugha
-   - Tumia URL za kimataifa zisizo maalum
+2. **Ukaguzi wa eneo la URL** - URL za wavuti hazipaswi kuwa na maeneo ya nchi
+   - Ondoa `/en-us/`, `/en/`, au misimbo mingine ya lugha
+   - Tumia URL za kimataifa za jumla
 
-3. **Kukagua URL zisizofanya kazi** - URL zote zipate hali ya 200
-   - Hakiki viungo kuwa vinaweza kufikiwa kabla ya kutuma
-   - Kumbuka: Kushindwa ni kwa sababu ya vizuizi vya mtandao vinaweza kutokea
+3. **Ukaguzi wa URL zilizovunjika** - URL zote lazima zirudishe hali ya 200
+   - Thibitisha kuwa viungo vinafikiwa kabla ya kuwasilisha
+   - Kumbuka: Baadhi ya hitilafu zinaweza kusababishwa na vizuizi vya mtandao
 
 ### Muundo wa Kichwa cha PR
 
@@ -220,112 +220,113 @@ PR huendesha kiotomatiki mtiririko wa GitHub kuthibitisha:
 ```
 
 Mifano:
-- `[docs] Ongeza mafunzo ya kutabiri kwa Phi-4`
-- `[code] Rekebisha mfano wa kuunganisha ONNX Runtime`
-- `[translation] Ongeza tafsiri ya Kijapani kwa mwongozo wa utangulizi`
+- `[docs] Add Phi-4 inference tutorial`
+- `[code] Fix ONNX Runtime integration example`
+- `[translation] Add Japanese translation for intro guides`
 
-## Mifumo ya Maendeleo ya Kawaida
+## Miundo ya Kawaida ya Uendelezaji
 
 ### Kufanya Kazi na Modeli za Phi
 
 **Kupakia Modeli:**
 - Mifano hutumia mifumo mbalimbali: Transformers, ONNX Runtime, MLX, OpenVINO
-- Modeli hupakuliwa kwa kawaida kutoka Hugging Face, Azure, au GitHub Models
-- Angalia muafaka wa modeli na vifaa vyako (CPU, GPU, NPU)
+- Modeli kwa kawaida hupakuliwa kutoka Hugging Face au Azure, au huendeshwa ndani ya mashine kwa Foundry Local
+- Hakikisha modeli inaendana na maunzi yako (CPU, GPU, NPU)
 
-**Mifumo ya Kutabiri:**
-- Uundaji wa maandishi: Mifano mingi hutumia aina za chat/instruct
-- Kuona: Phi-3-vision na Phi-4-multimodal kwa uelewa wa picha
-- Sauti: Phi-4-multimodal inaunga mkono kiingilio cha sauti
-- Kufikiri: Aina za Phi-4-reasoning kwa kazi za kufikiri za hali ya juu
+**Miundo ya Inference:**
+- Uzalishaji wa maandishi: Mifano mingi hutumia matoleo ya chat/instruct
+- Maono: Phi-3-vision na Phi-4-multimodal kwa uelewa wa picha
+- Sauti: Phi-4-multimodal inasaidia ingizo la sauti
+- Reasoning: Matoleo ya Phi-4-reasoning kwa kazi za reasoning za hali ya juu
 
-### Vidokezo Maalum vya Jukwaa
+### Vidokezo Mahususi vya Jukwaa
 
 **Microsoft Foundry:**
 - Inahitaji usajili wa Azure na funguo za API
-- Angalia `/md/02.QuickStart/AzureAIFoundry_QuickStart.md`
+- Tazama `/md/02.QuickStart/AzureAIFoundry_QuickStart.md`
 
-**GitHub Models:**
-- Ngazi ya bure inapatikana kwa ajili ya majaribio
-- Angalia `/md/02.QuickStart/GitHubModel_QuickStart.md`
+**GitHub Models (imesitishwa):**
+- GitHub Models ilisitishwa tarehe 30 Julai 2026, na beta SDK ya `azure-ai-inference` tarehe 26 Agosti 2026; usiongeze sampuli mpya zinazozitumia
+- Tumia SDK ya `openai` pamoja na endpoint ya Microsoft Foundry (`https://<resource>.openai.azure.com/openai/v1/`) au Foundry Local badala yake
+- Tazama `/md/02.QuickStart/GitHubModel_QuickStart.md`
 
-**Kutabiri Kwenye Kompyuta Binafsi:**
-- ONNX Runtime: Utabiri wa kuvuka majukwaa, ulioboreshwa
-- Ollama: Usimamizi rahisi wa modeli za ndani (imeandaliwa kabla ndani ya dev container)
+**Inference ya Ndani:**
+- ONNX Runtime: Inference iliyoboreshwa kwa majukwaa mbalimbali
+- Ollama: Usimamizi rahisi wa modeli za ndani (imesanidiwa awali katika dev container)
 - Apple MLX: Imeboreshwa kwa Apple Silicon
 
 ## Utatuzi wa Matatizo
 
-### Masuala ya Kawaida
+### Matatizo ya Kawaida
 
-**Masuala ya Kumbukumbu:**
-- Modeli za Phi zinahitaji kumbukumbu kubwa (hasa aina za kuona/multimodal)
-- Tumia modeli zilizo na quantized kwa mazingira ya rasilimali chache
-- Angalia `/md/01.Introduction/04/QuantifyingPhi.md`
+**Matatizo ya Kumbukumbu:**
+- Modeli za Phi zinahitaji RAM nyingi (hasa matoleo ya maono/multimodal)
+- Tumia modeli zilizofanyiwa quantization kwa mazingira yenye rasilimali chache
+- Tazama `/md/01.Introduction/04/QuantifyingPhi.md`
 
-**Migongano ya Utegemezi:**
-- Mifano ya Python inaweza kuwa na mahitaji maalum ya toleo
-- Tumia mazingira ya mtandao (virtual environments) kwa kila mfano
-- Hakiki faili za `requirements.txt`
+**Migongano ya Vitegemezi:**
+- Mifano ya Python inaweza kuwa na mahitaji mahususi ya matoleo
+- Tumia mazingira pepe kwa kila mfano
+- Angalia faili za `requirements.txt` mahususi
 
-**Matatizo ya Kupakua Modeli:**
-- Modeli kubwa zinaweza kuchukua muda mwingi kwenye muunganisho wenye mwendo polepole
+**Hitilafu za Upakuaji wa Modeli:**
+- Modeli kubwa zinaweza kuisha muda wa kusubiri kwenye miunganisho ya polepole
 - Fikiria kutumia mazingira ya wingu (Codespaces, Azure)
-- Angalia cache ya Hugging Face: `~/.cache/huggingface/`
+- Angalia akiba ya Hugging Face: `~/.cache/huggingface/`
 
-**Masuala ya Miradi ya .NET:**
-- Hakikisha SDK ya .NET 8.0 imesakinishwa
+**Matatizo ya Miradi ya .NET:**
+- Hakikisha .NET 8.0 SDK imesakinishwa
 - Tumia `dotnet restore` kabla ya kujenga
-- Miradi baadhi ina usanidi maalum wa CUDA (Debug_Cuda)
+- Baadhi ya miradi ina mipangilio mahususi ya CUDA (Debug_Cuda)
 
 **Mifano ya JavaScript/Web:**
-- Tumia Node.js 18+ kwa mdundo
-- Futa `node_modules` na sakinisha upya ikiwa matatizo yanaendelea
-- Angalia koni ya kivinjari kwa matatizo ya WebGPU
+- Tumia Node.js 18+ kwa uoanifu
+- Futa `node_modules` na usakinishe upya ikiwa matatizo yataendelea
+- Angalia console ya kivinjari kwa matatizo ya uoanifu wa WebGPU
 
-### Kupata Msaada
+### Kupata Usaidizi
 
-- **Discord:** Jiunge na Microsoft Foundry Community Discord
-- **Masuala ya GitHub:** Ripoti vidonda na matatizo katika hazina
-- **Majadiliano ya GitHub:** Uliza maswali na shiriki maarifa
+- **Discord:** Jiunge na Discord ya Microsoft Foundry Community
+- **GitHub Issues:** Ripoti hitilafu na matatizo katika hazina
+- **GitHub Discussions:** Uliza maswali na ushiriki maarifa
 
-## Muktadha Zaidi
+## Muktadha wa Ziada
 
 ### AI Inayowajibika
 
-Matumizi yote ya modeli za Phi yanapaswa kufuatilia kanuni za AI Inayowajibika za Microsoft:
-- Usawa, kuaminika, usalama
+Matumizi yote ya modeli za Phi yanapaswa kufuata kanuni za Microsoft's Responsible AI:
+- Haki, kutegemewa, usalama
 - Faragha na usalama  
-- Ushirikiano, uwazi, uwajibikaji
-- Tumia Azure AI Content Safety kwa matumizi ya uzalishaji
-- Angalia `/md/01.Introduction/01/01.AISafety.md`
+- Ujumuishi, uwazi, uwajibikaji
+- Tumia Azure AI Content Safety kwa programu za uzalishaji
+- Tazama `/md/01.Introduction/01/01.AISafety.md`
 
 ### Tafsiri
 
-- Lugha 50+ zinasaidiwa kupitia GitHub Action otomatiki
-- Tafsiri zipo katika saraka ya `/translations/`
-- Zinadumishwa na mtiririko wa co-op-translator
-- Usihariri faili zilizotafsiriwa kwa mkono (zinatolewa moja kwa moja)
+- Lugha zaidi ya 50 zinatumika kupitia GitHub Action ya kiotomatiki
+- Tafsiri ziko katika saraka ya `/translations/`
+- Hudumishwa na workflow ya co-op-translator
+- Usihariri mwenyewe faili zilizotafsiriwa (hutengenezwa kiotomatiki)
 
 ### Kuchangia
 
 - Fuata miongozo katika `CONTRIBUTING.md`
-- Kubali Mkataba wa Leseni ya Mchangiaji (CLA)
+- Kubali Mkataba wa Leseni ya Wachangiaji (CLA)
 - Fuata Kanuni za Maadili za Microsoft Open Source
-- Hifadhi usalama na siri nje ya michango
+- Usijumuishe taarifa za usalama na kitambulisho katika commits
 
-### Msaada wa Lugha Mbalimbali
+### Usaidizi wa Lugha Nyingi
 
 Hii ni hazina ya lugha nyingi yenye mifano katika:
-- **Python** - mtiririko wa ML/AI, notebooks za Jupyter, marekebisho modeli
-- **C#/.NET** - programu za biashara, kuunganishwa na ONNX Runtime
-- **JavaScript** - AI ya wavuti, kutabiri kwenye kivinjari kwa WebGPU
+- **Python** - Michakato ya ML/AI, Jupyter notebooks, fine-tuning
+- **C#/.NET** - Programu za biashara, muunganisho wa ONNX Runtime
+- **JavaScript** - AI inayotumia wavuti, inference katika kivinjari kwa WebGPU
 
-Chagua lugha inayofaa zaidi kwa matumizi yako na lengo la uwasilishaji.
+Chagua lugha inayofaa zaidi kwa matumizi yako na jukwaa la utekelezaji unalolenga.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Kiasi cha majina**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Wakati tunajitahidi kwa usahihi, tafadhali fahamu kwamba tafsiri za mashine zinaweza kuwa na makosa au kasoro. Hati ya asili katika lugha yake ya asili inapaswa kuchukuliwa kama chanzo chenye mamlaka. Kwa habari muhimu, tafsiri ya mtaalamu binadamu inashauriwa. Hatubeba dhamana kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
