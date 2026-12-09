@@ -23,19 +23,6 @@
     "source_file": "SECURITY.md",
     "language_code": "et"
   },
-  "__translation_failures__": {
-    "md/01.Introduction/02/05.AITK.md": {
-      "original_hash": "120fcc75cf8881a634dc91543249c88d",
-      "source_file": "md/01.Introduction/02/05.AITK.md",
-      "language_code": "et",
-      "failure_date": "2026-12-04T20:10:31+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.1.2.1.1.1.1.1.1 of '05.AITK.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    }
-  },
   "code/03.Finetuning/olive-lab/readme.md": {
     "original_hash": "6bbe47de3b974df7eea29dfeccf6032b",
     "translation_date": "2025-10-11T11:36:28+00:00",
@@ -150,6 +137,12 @@
     "source_file": "code/09.UpdateSamples/Aug/vscode/phiext/vsc-extension-quickstart.md",
     "language_code": "et"
   },
+  "code/README-foundry.md": {
+    "source_file": "code/README-foundry.md",
+    "original_hash": "839f2f277d1c22df3f968d5f24ef330e",
+    "language_code": "et",
+    "translation_date": "2026-12-06T21:04:51+00:00"
+  },
   "md/01.Introduction/01/01.AISafety.md": {
     "original_hash": "839ccc4b3886ef10cfd4e64977f5792d",
     "translation_date": "2026-01-05T14:47:22+00:00",
@@ -217,8 +210,8 @@
     "language_code": "et"
   },
   "md/01.Introduction/02/05.AITK.md": {
-    "original_hash": "2544cf9df11c315e301d2f3796b63153",
-    "translation_date": "2026-03-29T07:17:29+00:00",
+    "original_hash": "120fcc75cf8881a634dc91543249c88d",
+    "translation_date": "2026-12-09T16:27:11+00:00",
     "source_file": "md/01.Introduction/02/05.AITK.md",
     "language_code": "et"
   },
@@ -695,11 +688,5 @@
     "translation_date": "2025-10-11T11:39:28+00:00",
     "source_file": "md/04.HOL/dotnet/readme.md",
     "language_code": "et"
-  },
-  "code/README-foundry.md": {
-    "source_file": "code/README-foundry.md",
-    "original_hash": "839f2f277d1c22df3f968d5f24ef330e",
-    "language_code": "et",
-    "translation_date": "2026-12-06T21:04:51+00:00"
   }
 }
