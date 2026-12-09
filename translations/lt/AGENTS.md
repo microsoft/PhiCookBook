@@ -2,36 +2,36 @@
 
 ## Projekto apžvalga
 
-PhiCookBook yra išsamus receptų knygos saugykla, kurioje yra praktinių pavyzdžių, pamokų ir dokumentacijos darbui su „Microsoft“ Phi šeimos mažaisiais kalbos modeliais (Small Language Models, SLM). Saugykla demonstruoja įvairius naudojimo atvejus, įskaitant spėjimą, tobulinimą (fine-tuning), kiekybinimą (quantization), RAG įgyvendinimus bei multimodalines programas įvairiose platformose ir sistemose.
+PhiCookBook yra išsami receptų saugykla, kurioje pateikiami praktiniai pavyzdžiai, mokomosios medžiagos ir dokumentacija darbui su „Microsoft“ mažųjų kalbos modelių (SLM) šeima Phi. Saugykloje demonstruojami įvairūs naudojimo atvejai, įskaitant išvedimą, tikslinimą, kvantavimą, RAG diegimus ir multimodalines programas įvairiose platformose bei karkasuose.
 
 **Pagrindinės technologijos:**
-- **Programavimo kalbos:** Python, C#/.NET, JavaScript/Node.js
-- **Sistemos:** ONNX Runtime, PyTorch, Transformers, MLX, OpenVINO, Semantic Kernel
-- **Platformos:** Microsoft Foundry, GitHub Models, Hugging Face, Ollama
-- **Modelių tipai:** Phi-3, Phi-3.5, Phi-4 (teksto, vaizdo, multimodalios, samprotavimo variacijos)
+- **Kalbos:** Python, C#/.NET, JavaScript/Node.js
+- **Karkasai:** ONNX Runtime, PyTorch, Transformers, MLX, OpenVINO, Semantic Kernel
+- **Platformos:** Microsoft Foundry, Foundry Local, Hugging Face, Ollama
+- **Modelių tipai:** Phi-3, Phi-3.5, Phi-4 (teksto, regos, multimodaliniai, samprotavimo variantai)
 
 **Saugyklos struktūra:**
-- `/code/` - Veikiantys kodo pavyzdžiai ir mėginiai
-- `/md/` - Detali dokumentacija, pamokos ir vadovai  
-- `/translations/` - Daugiakalbės vertimai (daugiau nei 50 kalbų automatinio darbo eiga)
-- `/.devcontainer/` - Dev konteinerio konfigūracija (Python 3.12 su Ollama)
+- `/code/` – veikiantys kodo pavyzdžiai ir pavyzdiniai diegimai
+- `/md/` – išsami dokumentacija, mokomosios medžiagos ir instrukcijos  
+- `/translations/` – vertimai į kelias kalbas (daugiau nei 50 kalbų naudojant automatizuotą darbo eigą)
+- `/.devcontainer/` – kūrimo konteinerio konfigūracija (Python 3.12 su Ollama)
 
-## Aplinkos diegimo instrukcijos
+## Kūrimo aplinkos nustatymas
 
-### Naudojant GitHub Codespaces arba Dev konteinerius (rekomenduojama)
+### „GitHub Codespaces“ arba „Dev Containers“ naudojimas (rekomenduojama)
 
-1. Atidaryti GitHub Codespaces (greičiausia):
-   - Spustelėkite „Open in GitHub Codespaces“ ženklelį README faile
-   - Konteineris automatiškai sukonfigūruojamas su Python 3.12 ir Ollama su Phi-3 modeliu
+1. Atidarymas „GitHub Codespaces“ (greičiausias būdas):
+   - Spustelėkite README esantį ženklelį „Open in GitHub Codespaces“
+   - Konteineris automatiškai sukonfigūruojamas su Python 3.12 ir Ollama su Phi-3
 
-2. Atidaryti VS Code Dev konteinerius:
-   - Naudokite „Open in Dev Containers“ ženklelį README faile
-   - Konteineriui reikia mažiausiai 16 GB atminties kompiuteryje
+2. Atidarymas „VS Code Dev Containers“:
+   - Naudokite README esantį ženklelį „Open in Dev Containers“
+   - Konteineriui reikia mažiausiai 16 GB pagrindinio kompiuterio atminties
 
-### Vietinis diegimas
+### Vietinis nustatymas
 
-**Reikalavimai:**
-- Python 3.12 ar naujesnė versija
+**Būtinosios sąlygos:**
+- Python 3.12 arba naujesnė versija
 - .NET 8.0 SDK (C# pavyzdžiams)
 - Node.js 18+ ir npm (JavaScript pavyzdžiams)
 - Rekomenduojama mažiausiai 16 GB RAM
@@ -46,7 +46,7 @@ cd PhiCookBook
 Eikite į konkrečių pavyzdžių katalogus ir įdiekite priklausomybes:
 ```bash
 cd code/<example-directory>
-pip install -r requirements.txt  # jei yra failas requirements.txt
+pip install -r requirements.txt  # if requirements.txt exists
 ```
 
 **.NET pavyzdžiams:**
@@ -56,54 +56,54 @@ dotnet restore LabsPhi.sln
 dotnet build LabsPhi.sln
 ```
 
-**JavaScript / Web pavyzdžiams:**
+**JavaScript / žiniatinklio pavyzdžiams:**
 ```bash
 cd code/08.RAG/rag_webgpu_chat
 npm install
-npm run dev  # Paleisti kūrimo serverį
-npm run build  # Sukurti gamybai
+npm run dev  # Start development server
+npm run build  # Build for production
 ```
 
 ## Saugyklos organizavimas
 
 ### Kodo pavyzdžiai (`/code/`)
 
-- **01.Introduce/** - Pagrindiniai įvado ir pradžios pavyzdžiai
-- **03.Finetuning/** ir **04.Finetuning/** - Tobulinimo pavyzdžiai su įvairiais metodais
-- **03.Inference/** - Spėjimo pavyzdžiai skirtingoje įrangoje (AIPC, MLX)
-- **06.E2E/** - Galo iki galo programų pavyzdžiai
-- **07.Lab/** - Laboratoriniai / eksperimentiniai įgyvendinimai
-- **08.RAG/** - Retrieval-Augmented Generation pavyzdžiai
-- **09.UpdateSamples/** - Naujausi atnaujinti pavyzdžiai
+- **01.Introduce/** – pagrindiniai įvadiniai ir darbo pradžios pavyzdžiai
+- **03.Finetuning/** ir **04.Finetuning/** – įvairių metodų tikslinimo pavyzdžiai
+- **03.Inference/** – išvedimo pavyzdžiai skirtingoje aparatinėje įrangoje (AIPC, MLX)
+- **06.E2E/** – viso proceso programų pavyzdžiai
+- **07.Lab/** – laboratoriniai / eksperimentiniai įgyvendinimai
+- **08.RAG/** – generavimo su papildyta paieška pavyzdžiai
+- **09.UpdateSamples/** – naujausi atnaujinti pavyzdžiai
 
 ### Dokumentacija (`/md/`)
 
-- **01.Introduction/** - Įvado vadovai, aplinkos diegimas, platformų vadovai
-- **02.Application/** - Programų pavyzdžiai pagal tipus (Tekstas, Kodas, Vaizdas, Garsas ir kt.)
-- **02.QuickStart/** - Greito starto vadovai Microsoft Foundry ir GitHub Models
-- **03.FineTuning/** - Tobulinimo dokumentacija ir pamokos
-- **04.HOL/** - Praktinės laboratorijos (įskaitant .NET pavyzdžius)
+- **01.Introduction/** – įvadiniai vadovai, aplinkos nustatymas, platformų vadovai
+- **02.Application/** – pagal tipą suskirstyti programų pavyzdžiai (tekstas, kodas, rega, garsas ir kt.)
+- **02.QuickStart/** – greitojo paleidimo vadovai, skirti „Microsoft Foundry“ ir „OpenAI SDK“ (`GitHubModel_QuickStart.md` buvo perkeltas nutraukus „GitHub Models“)
+- **03.FineTuning/** – tikslinimo dokumentacija ir mokomosios medžiagos
+- **04.HOL/** – praktinės laboratorijos (įskaitant .NET pavyzdžius)
 
 ### Failų formatai
 
-- **Jupyter užrašų knygelės (`.ipynb`)** - Interaktyvios Python pamokos, pažymėtos 📓 README
-- **Python skriptai (`.py`)** - Atitinkami Python pavyzdžiai
-- **C# projektai (`.csproj`, `.sln`)** - .NET programos ir pavyzdžiai
-- **JavaScript (`.js`, `package.json`)** - Interneto ir Node.js pavyzdžiai
-- **Markdown (`.md`)** - Dokumentacija ir vadovai
+- **Jupyter bloknotai (`.ipynb`)** – interaktyvios Python mokomosios medžiagos, README pažymėtos 📓
+- **Python scenarijai (`.py`)** – atskiri Python pavyzdžiai
+- **C# projektai (`.csproj`, `.sln`)** – .NET programos ir pavyzdžiai
+- **JavaScript (`.js`, `package.json`)** – žiniatinklio ir Node.js pavyzdžiai
+- **Markdown (`.md`)** – dokumentacija ir vadovai
 
 ## Darbas su pavyzdžiais
 
-### Jupyter užrašų knygelių paleidimas
+### Jupyter bloknotų vykdymas
 
-Dauguma pavyzdžių pateikti kaip Jupyter užrašų knygelės:
+Dauguma pavyzdžių pateikiami kaip Jupyter bloknotai:
 ```bash
 pip install jupyter notebook
-jupyter notebook  # Atidaro naršyklės sąsają
-# Pereiti prie norimo .ipynb failo
+jupyter notebook  # Opens browser interface
+# Navigate to desired .ipynb file
 ```
 
-### Python skriptų paleidimas
+### Python scenarijų vykdymas
 
 ```bash
 cd code/<example-directory>
@@ -111,7 +111,7 @@ pip install -r requirements.txt
 python <script-name>.py
 ```
 
-### .NET pavyzdžių paleidimas
+### .NET pavyzdžių vykdymas
 
 ```bash
 cd md/04.HOL/dotnet/src/<project-name>
@@ -124,94 +124,94 @@ cd md/04.HOL/dotnet/src
 dotnet run --project <project-name>
 ```
 
-### JavaScript / Web pavyzdžių paleidimas
+### JavaScript / žiniatinklio pavyzdžių vykdymas
 
 ```bash
 cd code/08.RAG/rag_webgpu_chat
 npm install
-npm run dev  # Kūrimas su karštu atnaujinimu
+npm run dev  # Development with hot reload
 ```
 
 ## Testavimas
 
-Šioje saugykloje yra pavyzdinis kodas ir pamokos, bet nėra įprasto programinės įrangos projekto su vienetiniais testais. Patikra paprastai atliekama:
+Šioje saugykloje pateikiami kodo pavyzdžiai ir mokomosios medžiagos, o ne tradicinis programinės įrangos projektas su vienetų testais. Paprastai tinkamumas patvirtinamas taip:
 
-1. **Paleidus pavyzdžius** - Kiekvienas pavyzdys turi veikti be klaidų
-2. **Patikrinus rezultatus** - Patikrinti, ar modelio atsakymai tinkami
-3. **Sekant pamokas** - Žingsnis po žingsnio vadovai turi veikti kaip aprašyta
+1. **Vykdykite pavyzdžius** – kiekvienas pavyzdys turėtų veikti be klaidų
+2. **Patikrinkite išvestis** – įsitikinkite, kad modelio atsakymai yra tinkami
+3. **Vadovaukitės mokomąja medžiaga** – nuoseklūs vadovai turėtų veikti taip, kaip aprašyta
 
-**Įprasta patikros strategija:**
-- Išbandyti pavyzdžių vykdymą tikslinėje aplinkoje
-- Patikrinti, ar priklausomybės sėkmingai įdiegtos
-- Patikrinti, ar modeliai atsisiunčiami / kraunami sėkmingai
-- Patvirtinti, kad elgsena atitinka dokumentaciją
+**Įprastas tinkamumo patvirtinimo būdas:**
+- Patikrinkite pavyzdžio vykdymą tikslinėje aplinkoje
+- Patikrinkite, ar priklausomybės įdiegiamos tinkamai
+- Patikrinkite, ar modeliai sėkmingai atsisiunčiami / įkeliami
+- Įsitikinkite, kad tikėtina elgsena atitinka dokumentaciją
 
 ## Kodo stilius ir konvencijos
 
-### Bendros gairės
+### Bendrosios gairės
 
-- Pavyzdžiai turi būti aiškūs, gerai komentuoti ir mokomieji
-- Laikytis kalbų specifinių konvencijų (PEP 8 Python, C# standartai .NET)
-- Sutelkti dėmesį į specifinių Phi modelio galimybių demonstravimą
-- Įtraukti komentarus, paaiškinančius pagrindines sąvokas ir parametrus
+- Pavyzdžiai turi būti aiškūs, su išsamiais komentarais ir informatyvūs
+- Laikykitės konkrečiai kalbai taikomų konvencijų (Python atveju PEP 8, .NET atveju C# standartų)
+- Pavyzdžiuose sutelkite dėmesį į konkrečių Phi modelių galimybių demonstravimą
+- Komentaruose paaiškinkite pagrindines sąvokas ir konkrečių modelių parametrus
 
 ### Dokumentacijos standartai
 
 **URL formatavimas:**
-- Naudoti `[tekstas](../../url)` formatą be papildomų tarpų
-- Santykiniai saitai: naudoti `./` einamam katalogui, `../` tėviniam
-- Nevartoti šalių specifinių lokalizacijų URL (vengti `/en-us/`, `/en/`)
+- Naudokite `[text](../../url)` formatą be papildomų tarpų
+- Santykinės nuorodos: dabartiniam katalogui naudokite `./`, pirminiam katalogui – `../`
+- URL adresuose nenaudokite konkrečioms šalims skirtų lokalės kodų (venkite `/en-us/`, `/en/`)
 
-**Paveikslėliai:**
-- Visus paveikslėlius laikyti kataloge `/imgs/`
-- Naudoti aprašomuosius pavadinimus anglų raidėmis, skaičiais ir brūkšniais
+**Vaizdai:**
+- Visus vaizdus saugokite kataloge `/imgs/`
+- Naudokite aprašomuosius pavadinimus su angliškais rašmenimis, skaičiais ir brūkšneliais
 - Pavyzdys: `phi-3-architecture.png`
 
 **Markdown failai:**
-- Nurodyti realius veikiančius pavyzdžius kataloge `/code/`
-- Dokumentaciją sinchronizuoti su kodo pakeitimais
-- Naudoti 📓 emociją pažymėti Jupyter užrašų knygelių nuorodas README
+- Nurodykite realiai veikiančius pavyzdžius kataloge `/code/`
+- Sinchronizuokite dokumentaciją su kodo pakeitimais
+- README naudokite jaustuką 📓 Jupyter bloknotų nuorodoms pažymėti
 
 ### Failų organizavimas
 
-- Kodo pavyzdžiai kataloge `/code/` organizuoti pagal temą / funkciją
-- Dokumentacija kataloge `/md/` atspindi kodo struktūrą, kai taikoma
-- Susiję failai (užrašų knygos, skriptai, konfigai) laikyti kartu posistemuose
+- Kodo pavyzdžiai kataloge `/code/` suskirstyti pagal temas / funkcijas
+- Dokumentacija kataloge `/md/`, kai taikoma, atspindi kodo struktūrą
+- Susijusius failus (bloknotus, scenarijus, konfigūracijas) laikykite kartu pakatalogiuose
 
-## Pull request gairės
+## Gairės dėl „pull request“
 
 ### Prieš pateikiant
 
-1. **Sukurkite saugyklos forką** savo paskyroje
+1. **Sukurkite saugyklos atšaką** savo paskyroje
 2. **Atskirkite PR pagal tipą:**
-   - Klaidų taisymai viename PR
-   - Dokumentacijos atnaujinimai kitame
-   - Nauji pavyzdžiai atskiruose PR
-   - Rašybos pataisymai gali būti kartu
+   - Klaidų taisymus pateikite atskirame PR
+   - Dokumentacijos atnaujinimus pateikite kitame PR
+   - Naujus pavyzdžius pateikite atskiruose PR
+   - Rašybos klaidų taisymus galima sujungti
 
-3. **Tvarkykite susijungimo konfliktus:**
-   - Pirmiausia atnaujinkite vietinį `main` šaką prieš keitimus
-   - Dažnai sinchronizuokitės su viršutiniu saugyklos šaku
+3. **Išspręskite sujungimo konfliktus:**
+   - Prieš atlikdami pakeitimus atnaujinkite vietinę `main` šaką
+   - Dažnai sinchronizuokite su pirminiu šaltiniu
 
 4. **Vertimų PR:**
-   - Turi apimti VISŲ katalogo failų vertimus
-   - Išlaikyti nuoseklią struktūrą su šaltinio kalba
+   - Turi būti išversti VISI aplanke esantys failai
+   - Išlaikykite tokią pačią struktūrą kaip originalo kalboje
 
-### Privalomi patikrinimai
+### Privalomos patikros
 
-PR automatiškai paleidžia GitHub darbo eigas, kad patikrintų:
+PR automatiškai vykdomos „GitHub“ darbo eigos, skirtos patikrinti:
 
-1. **Santykinės nuorodos validavimas** - Visos vidinės nuorodos turi veikti
-   - Testuoti nuorodas lokaliai: Ctrl + Spustelėjimas VS Code
-   - Naudoti VS Code pateikiamas kelių siūlymus (`./` arba `../`)
+1. **Santykinių kelių tikrinimas** – visos vidinės nuorodos turi veikti
+   - Patikrinkite nuorodas vietoje: VS Code spustelėkite laikydami nuspaudę Ctrl
+   - Naudokite VS Code siūlomus kelius (`./` arba `../`)
 
-2. **URL lokalės patikra** - Interneto URL neturi turėti šalies lokalės
-   - Pašalinti `/en-us/`, `/en/` ar kitų kalbų kodus
-   - Naudoti bendrinius tarptautinius adresus
+2. **URL lokalės tikrinimas** – žiniatinklio URL adresuose neturi būti šalių lokalės kodų
+   - Pašalinkite `/en-us/`, `/en/` ar kitus kalbų kodus
+   - Naudokite bendruosius tarptautinius URL adresus
 
-3. **Nutrūkusių URL patikra** - Visi URL turi grąžinti 200 statusą
-   - Patikrinti nuorodų pasiekiamumą prieš pateikiant
-   - Pastaba: kai kurios klaidos gali būti dėl tinklo apribojimų
+3. **Neveikiančių URL tikrinimas** – visi URL adresai turi grąžinti būseną 200
+   - Prieš pateikdami patikrinkite, ar nuorodos pasiekiamos
+   - Pastaba: kai kurias klaidas gali lemti tinklo apribojimai
 
 ### PR pavadinimo formatas
 
@@ -220,112 +220,113 @@ PR automatiškai paleidžia GitHub darbo eigas, kad patikrintų:
 ```
 
 Pavyzdžiai:
-- `[docs] Pridėti Phi-4 spėjimo pamoką`
-- `[code] Ištaisyti ONNX Runtime integracijos pavyzdį`
-- `[translation] Pridėti japonų vertimą įvadams`
+- `[docs] Add Phi-4 inference tutorial`
+- `[code] Fix ONNX Runtime integration example`
+- `[translation] Add Japanese translation for intro guides`
 
-## Dažni vystymo modeliai
+## Įprasti kūrimo šablonai
 
 ### Darbas su Phi modeliais
 
-**Modelių įkėlimas:**
-- Pavyzdžiai naudoja įvairias sistemas: Transformers, ONNX Runtime, MLX, OpenVINO
-- Modeliai dažniausiai atsisiunčiami iš Hugging Face, Azure ar GitHub Models
-- Patikrinkite modelio suderinamumą su jūsų įranga (CPU, GPU, NPU)
+**Modelio įkėlimas:**
+- Pavyzdžiuose naudojami įvairūs karkasai: Transformers, ONNX Runtime, MLX, OpenVINO
+- Modeliai paprastai atsisiunčiami iš Hugging Face arba Azure, arba vykdomi vietoje naudojant Foundry Local
+- Patikrinkite modelio suderinamumą su savo aparatine įranga (CPU, GPU, NPU)
 
-**Spėjimo modeliai:**
-- Teksto generavimas: dauguma pavyzdžių naudoja chat/instruction variantus
-- Vaizdas: Phi-3-vision ir Phi-4-multimodal vaizdo supratimui
+**Išvedimo šablonai:**
+- Teksto generavimas: daugumoje pavyzdžių naudojami pokalbių / instrukcijų variantai
+- Rega: Phi-3-vision ir Phi-4-multimodal vaizdams suprasti
 - Garsas: Phi-4-multimodal palaiko garso įvestis
-- Samprotavimas: Phi-4-reasoning pažangiems samprotavimo uždaviniams
+- Samprotavimas: Phi-4-reasoning variantai sudėtingoms samprotavimo užduotims
 
-### Platformų specifinės pastabos
+### Platformoms skirtos pastabos
 
 **Microsoft Foundry:**
-- Reikia Azure prenumeratos ir API raktų
+- Reikalinga Azure prenumerata ir API raktai
 - Žr. `/md/02.QuickStart/AzureAIFoundry_QuickStart.md`
 
-**GitHub Models:**
-- Yra nemokama bandomoji versija
+**GitHub Models (nutraukta):**
+- „GitHub Models“ veikla nutraukta 2026 m. liepos 30 d., o beta SDK `azure-ai-inference` – 2026 m. rugpjūčio 26 d.; nekurkite naujų pavyzdžių, kuriuose jie naudojami
+- Vietoj jų naudokite `openai` SDK su Microsoft Foundry (`https://<resource>.openai.azure.com/openai/v1/`) arba Foundry Local galiniu punktu
 - Žr. `/md/02.QuickStart/GitHubModel_QuickStart.md`
 
-**Vietinis spėjimas:**
-- ONNX Runtime: tarpplatforminis optimizuotas spėjimas
-- Ollama: lengvas vietinis modelių valdymas (iš anksto konfigūruota dev konteineryje)
-- Apple MLX: optimizuotas Apple Silicio įrenginiams
+**Vietinis išvedimas:**
+- ONNX Runtime: įvairioms platformoms pritaikytas, optimizuotas išvedimas
+- Ollama: paprastas vietinis modelių valdymas (iš anksto sukonfigūruota kūrimo konteineryje)
+- Apple MLX: optimizuota Apple Silicon
 
-## Gedimų šalinimas
+## Trikčių šalinimas
 
-### Dažnos problemos
+### Dažniausios problemos
 
 **Atminties problemos:**
-- Phi modeliai reikalauja daug RAM (ypač vaizdo / multimodalios variacijos)
-- Naudokite kiekybintus (quantized) modelius resursų apribojimams
+- Phi modeliams reikia daug RAM (ypač regos / multimodaliniams variantams)
+- Ribotų išteklių aplinkose naudokite kvantuotus modelius
 - Žr. `/md/01.Introduction/04/QuantifyingPhi.md`
 
 **Priklausomybių konfliktai:**
-- Python pavyzdžiai gali turėti specifinius versijų reikalavimus
-- Naudokite virtualias aplinkas kiekvienam pavyzdžiui
-- Patikrinkite atskirus `requirements.txt` failus
+- Python pavyzdžiams gali būti taikomi konkretūs versijų reikalavimai
+- Kiekvienam pavyzdžiui naudokite virtualias aplinkas
+- Peržiūrėkite atskirus `requirements.txt` failus
 
-**Modelių atsisiuntimo nesėkmės:**
-- Dideli modeliai gali laukti ryšio lėtumo atveju
-- Apsvarstykite debesų aplinkas (Codespaces, Azure)
-- Patikrinkite Hugging Face kešą: `~/.cache/huggingface/`
+**Modelių atsisiuntimo klaidos:**
+- Lėtu ryšiu didelių modelių atsisiuntimas gali užtrukti per ilgai
+- Apsvarstykite galimybę naudoti debesijos aplinkas („Codespaces“, Azure)
+- Patikrinkite Hugging Face talpyklą: `~/.cache/huggingface/`
 
-**.NET projekto problemos:**
+**.NET projektų problemos:**
 - Įsitikinkite, kad įdiegtas .NET 8.0 SDK
-- Naudokite `dotnet restore` prieš sudarant sprendimą
-- Kai kurie projektai turi CUDA specifines konfigūracijas (Debug_Cuda)
+- Prieš kurdami projektą naudokite `dotnet restore`
+- Kai kuriuose projektuose yra konkrečiai CUDA skirtų konfigūracijų (Debug_Cuda)
 
-**JavaScript/Web pavyzdžiai:**
-- Naudokite Node.js 18+ dėl suderinamumo
-- Išvalykite `node_modules` ir perinstaliuokite, jei yra problemų
-- Patikrinkite naršyklės konsolę dėl WebGPU suderinamumo problemų
+**JavaScript / žiniatinklio pavyzdžiai:**
+- Suderinamumui užtikrinti naudokite Node.js 18+
+- Jei problemos išlieka, išvalykite `node_modules` ir įdiekite iš naujo
+- Patikrinkite naršyklės konsolę, ar nėra WebGPU suderinamumo problemų
 
-### Pagalba
+### Kaip gauti pagalbos
 
-- **Discord:** Prisijunkite prie Microsoft Foundry bendruomenės Discord
-- **GitHub Issues:** Praneškite apie klaidas ir problemas saugykloje
-- **GitHub Discussions:** Užduokite klausimus ir dalinkitės žiniomis
+- **Discord:** prisijunkite prie „Microsoft Foundry Community“ Discord serverio
+- **„GitHub“ problemos:** praneškite apie saugyklos klaidas ir problemas
+- **„GitHub“ diskusijos:** užduokite klausimų ir dalykitės žiniomis
 
 ## Papildoma informacija
 
-### Atsakingas dirbtinis intelektas
+### Atsakingas DI
 
-Visi Phi modelių panaudojimai turi atitikti „Microsoft“ atsakingo DI principus:
-- Sąžiningumas, patikimumas, saugumas
+Naudojant bet kurį Phi modelį reikia laikytis „Microsoft“ atsakingo DI principų:
+- Sąžiningumas, patikimumas, sauga
 - Privatumas ir saugumas  
-- Įtrauktis, skaidrumas, atskaitomybė
-- Naudokite Azure AI Content Safety gamybos programoms
+- Įtraukumas, skaidrumas, atskaitomybė
+- Produkcinėse programose naudokite „Azure AI Content Safety“
 - Žr. `/md/01.Introduction/01/01.AISafety.md`
 
 ### Vertimai
 
-- Daugiau nei 50 kalbų, palaikoma automatinė GitHub Action
-- Vertimai kataloge `/translations/`
-- Prižiūrimi pagal co-op-translator darbo eigą
-- Nesitvarkykite vertimų failų rankiniu būdu (automatiškai generuojami)
+- Naudojant automatizuotą „GitHub Action“ palaikoma daugiau nei 50 kalbų
+- Vertimai pateikiami kataloge `/translations/`
+- Prižiūrima naudojant co-op-translator darbo eigą
+- Neredaguokite išverstų failų rankiniu būdu (jie generuojami automatiškai)
 
-### Bendradarbiavimas
+### Prisidėjimas
 
-- Laikykitės gaires faile `CONTRIBUTING.md`
-- Sutikite su Bendradarbio licencijos sutartimi (Contributor License Agreement, CLA)
-- Laikykitės Microsoft atvirojo kodo elgesio kodekso
-- Neskelbkite saugumo informacijos ar prisijungimo duomenų commit'uose
+- Laikykitės gairių, pateiktų faile `CONTRIBUTING.md`
+- Sutikite su „Contributor License Agreement“ (CLA)
+- Laikykitės „Microsoft Open Source Code of Conduct“
+- Į įrašus neįtraukite saugos duomenų ir kredencialų
 
-### Daugiakalbė palaikymas
+### Kelių programavimo kalbų palaikymas
 
-Tai poliglotinė saugykla su pavyzdžiais:
-- **Python** - ML/AI darbo eiga, Jupyter užrašų knygelės, tobulinimas
-- **C#/.NET** - Verslo programos, ONNX Runtime integracija
-- **JavaScript** - Interneto DI, naršyklės spėjimas su WebGPU  
+Tai kelių programavimo kalbų saugykla, kurioje pateikiami pavyzdžiai:
+- **Python** – ML / DI darbo eigos, Jupyter bloknotai, tikslinimas
+- **C#/.NET** – įmonių programos, ONNX Runtime integracija
+- **JavaScript** – žiniatinklio DI, išvedimas naršyklėje naudojant WebGPU
 
-Pasirinkite kalbą, kuri geriausiai atitinka jūsų atvejį ir diegimo tikslą.
+Pasirinkite kalbą, kuri geriausiai atitinka jūsų naudojimo atvejį ir diegimo aplinką.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors stengiamės užtikrinti tikslumą, atkreipkite dėmesį, kad automatizuoti vertimai gali turėti klaidų arba netikslumų. Originalus dokumentas jo gimtąja kalba turi būti laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neatsakome už jokius nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
