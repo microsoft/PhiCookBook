@@ -29,7 +29,7 @@ Kövesd az alábbi lépéseket a kezdéshez:
 
 ### 🌐 Többnyelvű támogatás
 
-#### GitHub Action (Automatizált és mindig naprakész) által támogatott
+#### Fordítások karbantartva a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
 [Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgár](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Kínai (Egyszerűsített)](../zh-CN/README.md) | [Kínai (Hagyományos, Hongkong)](../zh-HK/README.md) | [Kínai (Hagyományos, Makaó)](../zh-MO/README.md) | [Kínai (Hagyományos, Taiwan)](../zh-TW/README.md) | [Horvát](../hr/README.md) | [Cseh](../cs/README.md) | [Dán](../da/README.md) | [Holland](../nl/README.md) | [Észt](../et/README.md) | [Finn](../fi/README.md) | [Francia](../fr/README.md) | [Német](../de/README.md) | [Görög](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Magyar](./README.md) | [Indonéz](../id/README.md) | [Olasz](../it/README.md) | [Japán](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Koreai](../ko/README.md) | [Litván](../lt/README.md) | [Maláj](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepáli](../ne/README.md) | [Nigeriai Pidgin](../pcm/README.md) | [Norvég](../no/README.md) | [Perzsa (Farsi)](../fa/README.md) | [Lengyel](../pl/README.md) | [Portugál (Brazília)](../pt-BR/README.md) | [Portugál (Portugália)](../pt-PT/README.md) | [Pandzsábi (Gurmukhi)](../pa/README.md) | [Román](../ro/README.md) | [Orosz](../ru/README.md) | [Szerb (Cirill)](../sr/README.md) | [Szlovák](../sk/README.md) | [Szlovén](../sl/README.md) | [Spanyol](../es/README.md) | [Szuahéli](../sw/README.md) | [Svéd](../sv/README.md) | [Tagalog (Filippínó)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Török](../tr/README.md) | [Ukrán](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnami](../vi/README.md)
@@ -65,12 +65,11 @@ Kövesd az alábbi lépéseket a kezdéshez:
   - [Phi hardver támogatás](./md/01.Introduction/01/01.Hardwaresupport.md)
   - [Phi modellek és elérhetőség a platformokon](./md/01.Introduction/01/01.Edgeandcloud.md)
   - [A Guidance-ai és Phinak a használata](./md/01.Introduction/01/01.Guidance.md)
-  - [GitHub Marketplace modellek](https://github.com/marketplace/models)
   - [Azure AI modell katalógus](https://ai.azure.com)
 
 - Phi használata különböző környezetekben
     -  [Hugging Face](./md/01.Introduction/02/01.HF.md)
-    -  [GitHub modellek](./md/01.Introduction/02/02.GitHubModel.md)
+    -  [Phi az OpenAI SDK-val és a Microsoft Foundry-val](./md/01.Introduction/02/02.GitHubModel.md)
     -  [Microsoft Foundry Modell Katalógus](./md/01.Introduction/02/03.AzureAIFoundry.md)
     -  [Ollama](./md/01.Introduction/02/04.Ollama.md)
     -  [AI Toolkit VSCode (AITK)](./md/01.Introduction/02/05.AITK.md)
@@ -128,20 +127,21 @@ Kövesd az alábbi lépéseket a kezdéshez:
       - [Kérdések és válaszok .NET példa helyi ONNX Phi-3 modellel a Microsoft.ML.OnnxRuntime használatával](../../md/04.HOL/dotnet/src/LabsPhi301)
       - [Konzol chat .NET alkalmazás Semantic Kernel és Phi-3 használatával](../../md/04.HOL/dotnet/src/LabsPhi302)
 
-  - Azure AI Inference SDK Kód alapú példák 
+  - Kód alapú példák
     - Phi-4 Példák 
       - [📓] [Projektkód generálása Phi-4-multimodálissal](./md/02.Application/02.Code/Phi4/GenProjectCode/README.md)
     - Phi-3 / 3.5 Példák
       - [Saját Visual Studio Code GitHub Copilot Chat építése a Microsoft Phi-3 családdal](./md/02.Application/02.Code/Phi3/VSCodeExt/README.md)
-      - [Hozzon létre saját Visual Studio Code Chat Copilot ügynököt Phi-3.5-tel a GitHub modellek segítségével](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
+      - [Visual Studio Code Copilot Chat ügynök létrehozása Phi-val és Microsoft Foundry-val](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
 
   - Haladó érvelési példák
     - Phi-4 Példák 
       - [📓] [Phi-4-mini-érvelési vagy Phi-4-érvelési példák](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/README.md)
       - [📓] [Phi-4-mini-érvelés finomhangolása Microsoft Olive segítségével](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/olive_ft_phi_4_reasoning_with_medicaldata.ipynb)
       - [📓] [Phi-4-mini-érvelés finomhangolása Apple MLX használatával](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/mlx_ft_phi_4_reasoning_with_medicaldata.ipynb)
-      - [📓] [Phi-4-mini-érvelés GitHub modellekkel](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
+      - [📓] [Phi-4-mini-reasoning az OpenAI SDK-val és a Microsoft Foundry-val](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
       - [📓] [Phi-4-mini-érvelés Microsoft Foundry modellekkel](./md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb)
+      - [📓] [Deduktív és abduktív érvelés értékelése a Phi-4-mini-reasoning modellel](../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md)
   - Demók
       - [Phi-4-mini demók a Hugging Face Spaces-en](https://huggingface.co/spaces/microsoft/phi-4-mini?WT.mc_id=aiml-137032-kinfeylo)
       - [Phi-4-multimodális demók a Hugginge Face Spaces-en](https://huggingface.co/spaces/microsoft/phi-4-multimodal?WT.mc_id=aiml-137032-kinfeylo)
@@ -227,6 +227,8 @@ Kövesd az alábbi lépéseket a kezdéshez:
 
 ## Phi modellek használata
 
+<a id="phi-on-microsoft-foundry" name="phi-on-microsoft-foundry"></a>
+
 ### Phi a Microsoft Foundry-n
 
 Megtanulhatod, hogyan használd a Microsoft Phi-t, és hogyan építs végponttól végpontig (E2E) megoldásokat különböző hardvereszközeiden. Ha saját magad szeretnéd kipróbálni a Phit, kezdd azzal, hogy játszol a modellekkel és testre szabod a Phi-t a saját eseteidhez a [Microsoft Foundry Azure AI Model Catalog](https://aka.ms/phi3-azure-ai) segítségével. Többet megtudhatsz a Kezdés a [Microsoft Foundry-ral](/md/02.QuickStart/AzureAIFoundry_QuickStart.md) című dokumentumból.
@@ -234,12 +236,9 @@ Megtanulhatod, hogyan használd a Microsoft Phi-t, és hogyan építs végpontt�
 **Játéktér**
 Minden modellhez tartozik egy dedikált játéktér, ahol tesztelheted a modellt [Azure AI Playground](https://aka.ms/try-phi3).
 
-### Phi a GitHub modelleken
+### Phi az OpenAI SDK-val
 
-Megtanulhatod, hogyan használd a Microsoft Phi-t, és hogyan építs E2E megoldásokat különböző hardvereszközeiden. Ha saját magad szeretnéd kipróbálni a Phit, kezdd azzal, hogy játszol a modellel és testre szabod a Phi-t a saját eseteidhez a [GitHub Model Catalog](https://github.com/marketplace/models?WT.mc_id=aiml-137032-kinfeylo) segítségével. Többet megtudhatsz a Kezdés a [GitHub Model Catalog]-val (/md/02.QuickStart/GitHubModel_QuickStart.md) című dokumentumból.
-
-**Játéktér**
-Minden modellhez tartozik egy dedikált [játéktér a modell teszteléséhez](/md/02.QuickStart/GitHubModel_QuickStart.md).
+Ezek a példák korábban a GitHub Models szolgáltatást használták, amelyet 2026 júliusában megszüntettek. Használja a [OpenAI SDK gyorsbevezetőt](/md/02.QuickStart/GitHubModel_QuickStart.md) a [Microsoft Foundry-val](#phi-on-microsoft-foundry) vagy a [Foundry Local-lal](./md/01.Introduction/02/07.FoundryLocal.md). A [közös beállítás](./code/README-foundry.md) lefedi az Entra ID hitelesítést és a helyi konfigurációt.
 
 ### Phi a Hugging Face-en
 

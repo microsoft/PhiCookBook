@@ -12,8 +12,8 @@
     "language_code": "pa"
   },
   "README.md": {
-    "original_hash": "e1043c69855a4bf9bb560a087f3f0bff",
-    "translation_date": "2026-08-26T19:12:38+00:00",
+    "original_hash": "32af844bafd4e221d1127afe5796045a",
+    "translation_date": "2026-12-05T20:10:09+00:00",
     "source_file": "README.md",
     "language_code": "pa"
   },
@@ -22,19 +22,6 @@
     "translation_date": "2025-07-16T15:40:16+00:00",
     "source_file": "SECURITY.md",
     "language_code": "pa"
-  },
-  "__translation_failures__": {
-    "README.md": {
-      "original_hash": "245156dd266aaf6d51efad3d1731cb2f",
-      "source_file": "README.md",
-      "language_code": "pa",
-      "failure_date": "2026-11-16T21:16:45+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.0",
-      "failure_policy_version": 1
-    }
   },
   "code/03.Finetuning/olive-lab/readme.md": {
     "original_hash": "6bbe47de3b974df7eea29dfeccf6032b",
@@ -61,8 +48,8 @@
     "language_code": "pa"
   },
   "code/06.E2E/E2E_Phi-4-RAG-Azure-AI-Search.ipynb": {
-    "original_hash": "11e3f99abd178a635084cdbe5ac07600",
-    "translation_date": "2026-03-30T02:17:39+00:00",
+    "original_hash": "39626b739d10292b381fe7fa60c48567",
+    "translation_date": "2026-12-05T20:08:51+00:00",
     "source_file": "code/06.E2E/E2E_Phi-4-RAG-Azure-AI-Search.ipynb",
     "language_code": "pa"
   },
@@ -127,8 +114,8 @@
     "language_code": "pa"
   },
   "code/09.UpdateSamples/Aug/vscode/phiext/README.md": {
-    "original_hash": "63e2d8f5b452d7842ae393f19ad812c5",
-    "translation_date": "2025-07-16T17:29:16+00:00",
+    "original_hash": "ee62bf5c2259e8832a11ace6ced4f5eb",
+    "translation_date": "2026-12-05T20:10:04+00:00",
     "source_file": "code/09.UpdateSamples/Aug/vscode/phiext/README.md",
     "language_code": "pa"
   },
@@ -169,8 +156,8 @@
     "language_code": "pa"
   },
   "md/01.Introduction/01/01.PhiFamily.md": {
-    "original_hash": "4db35a4c4444d43044fd2f8653f0a6fa",
-    "translation_date": "2026-03-30T02:32:46+00:00",
+    "original_hash": "ec38ea2e090c6579734670e9c1abb688",
+    "translation_date": "2026-12-05T20:07:37+00:00",
     "source_file": "md/01.Introduction/01/01.PhiFamily.md",
     "language_code": "pa"
   },
@@ -187,8 +174,8 @@
     "language_code": "pa"
   },
   "md/01.Introduction/02/02.GitHubModel.md": {
-    "original_hash": "fb67a08b9fc911a10ed58081fadef416",
-    "translation_date": "2025-07-16T18:59:50+00:00",
+    "original_hash": "8bee01f270b45f0c5ee713e7b3bd828c",
+    "translation_date": "2026-12-05T20:10:04+00:00",
     "source_file": "md/01.Introduction/02/02.GitHubModel.md",
     "language_code": "pa"
   },
@@ -409,8 +396,8 @@
     "language_code": "pa"
   },
   "md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md": {
-    "original_hash": "35bf81388ac6917277b8d9a0c39bdc70",
-    "translation_date": "2025-07-17T03:24:36+00:00",
+    "original_hash": "9fbfd8551cb1c3ba4fcafb3a3185ce36",
+    "translation_date": "2026-12-05T20:10:04+00:00",
     "source_file": "md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md",
     "language_code": "pa"
   },
@@ -475,8 +462,8 @@
     "language_code": "pa"
   },
   "md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb": {
-    "original_hash": "fcce7b98f4caae511b99cdf0b7ce20a9",
-    "translation_date": "2026-02-06T09:33:22+00:00",
+    "original_hash": "938d67a1346b7c46067e58182dd38d24",
+    "translation_date": "2026-12-05T20:10:36+00:00",
     "source_file": "md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb",
     "language_code": "pa"
   },
@@ -553,8 +540,8 @@
     "language_code": "pa"
   },
   "md/02.QuickStart/GitHubModel_QuickStart.md": {
-    "original_hash": "5113634b77370af6790f9697d5d7de90",
-    "translation_date": "2025-07-17T05:34:51+00:00",
+    "original_hash": "1660e57af074f2dc5f7d7a04ce3e5b46",
+    "translation_date": "2026-12-05T20:10:04+00:00",
     "source_file": "md/02.QuickStart/GitHubModel_QuickStart.md",
     "language_code": "pa"
   },
@@ -664,6 +651,42 @@
     "original_hash": "903c509a6d0d1ecce00b849d7f753bdd",
     "translation_date": "2025-07-17T10:35:06+00:00",
     "source_file": "md/04.HOL/dotnet/readme.md",
+    "language_code": "pa"
+  },
+  "code/README-foundry.md": {
+    "original_hash": "839f2f277d1c22df3f968d5f24ef330e",
+    "translation_date": "2026-12-05T20:07:47+00:00",
+    "source_file": "code/README-foundry.md",
+    "language_code": "pa"
+  },
+  "code/09.UpdateSamples/Aug/ghmodel_phi35_instruct_demo.ipynb": {
+    "original_hash": "a5d66f70442b191aca375e15caa0babb",
+    "translation_date": "2026-12-05T20:08:51+00:00",
+    "source_file": "code/09.UpdateSamples/Aug/ghmodel_phi35_instruct_demo.ipynb",
+    "language_code": "pa"
+  },
+  "code/09.UpdateSamples/Aug/ghmodel_phi35_vision_demo.ipynb": {
+    "original_hash": "cc971157aed6c3038e871c00c5d71481",
+    "translation_date": "2026-12-05T20:08:51+00:00",
+    "source_file": "code/09.UpdateSamples/Aug/ghmodel_phi35_vision_demo.ipynb",
+    "language_code": "pa"
+  },
+  "md/02.Application/02.Code/Phi4r/github_models_inference.ipynb": {
+    "source_file": "md/02.Application/02.Code/Phi4r/github_models_inference.ipynb",
+    "language_code": "pa",
+    "original_hash": "177dd17436ffdcd3250fd7d5a936e90e",
+    "translation_date": "2026-12-05T20:10:36+00:00"
+  },
+  "md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md": {
+    "original_hash": "2635b4ab0814d6d97689f770df685352",
+    "translation_date": "2026-12-06T03:11:02+00:00",
+    "source_file": "md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md",
+    "language_code": "pa"
+  },
+  "md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/phi4_logical_reasoning_eval.ipynb": {
+    "original_hash": "75bebfbfdce2e2699aa31d6b9cf826e8",
+    "translation_date": "2026-12-06T03:11:02+00:00",
+    "source_file": "md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/phi4_logical_reasoning_eval.ipynb",
     "language_code": "pa"
   }
 }

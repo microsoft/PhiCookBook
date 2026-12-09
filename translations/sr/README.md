@@ -65,12 +65,11 @@ Phi је тренутно најмоћнији и најисплативији �
   - [Подршка за Phi хардвер](./md/01.Introduction/01/01.Hardwaresupport.md)
   - [Phi модели и доступност на платформама](./md/01.Introduction/01/01.Edgeandcloud.md)
   - [Коришћење Guidance-ai и Phi](./md/01.Introduction/01/01.Guidance.md)
-  - [GitHub Marketplace модели](https://github.com/marketplace/models)
   - [Azure AI каталог модела](https://ai.azure.com)
 
 - Инференција Phi у различитим окружењима
     -  [Hugging face](./md/01.Introduction/02/01.HF.md)
-    -  [GitHub модели](./md/01.Introduction/02/02.GitHubModel.md)
+    -  [Phi уз OpenAI SDK и Microsoft Foundry](./md/01.Introduction/02/02.GitHubModel.md)
     -  [Microsoft Foundry каталог модела](./md/01.Introduction/02/03.AzureAIFoundry.md)
     -  [Ollama](./md/01.Introduction/02/04.Ollama.md)
     -  [AI Toolkit VSCode (AITK)](./md/01.Introduction/02/05.AITK.md)
@@ -127,20 +126,21 @@ Phi је тренутно најмоћнији и најисплативији �
       - [Q&A .NET пример користећи локални ONNX Phi-3 модел са Microsoft.ML.OnnxRuntime](../../md/04.HOL/dotnet/src/LabsPhi301)
       - [Конзолна чет .NET апликација са Semantic Kernel и Phi-3](../../md/04.HOL/dotnet/src/LabsPhi302)
 
-  - Примери кода засновани на Azure AI Inference SDK
+  - Примери засновани на коду
     - Phi-4 Примерци
       - [📓] [Генеришите код пројекта користећи Phi-4-мултимодал](./md/02.Application/02.Code/Phi4/GenProjectCode/README.md)
     - Phi-3 / 3.5 Примерци
       - [Направите свој Visual Studio Code GitHub Copilot Чет са Microsoft Phi-3 породицом](./md/02.Application/02.Code/Phi3/VSCodeExt/README.md)
-      - [Направите свог Visual Studio Code Chat Copilot агента са Phi-3.5 коришћењем GitHub модела](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
+      - [Направите Visual Studio Code Copilot Chat агента помоћу Phi и Microsoft Foundry](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
 
   - Напредни примери резоновања
     - Phi-4 Примерци 
       - [📓] [Phi-4-mini-rasuđivanje ili Phi-4-rasuđivanje Primeri](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/README.md)
       - [📓] [Fino podešavanje Phi-4-mini-rasuđivanja sa Microsoft Olive](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/olive_ft_phi_4_reasoning_with_medicaldata.ipynb)
       - [📓] [Fino podešavanje Phi-4-mini-rasuđivanja sa Apple MLX](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/mlx_ft_phi_4_reasoning_with_medicaldata.ipynb)
-      - [📓] [Phi-4-mini-rasuđivanje sa GitHub Modelima](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
+      - [📓] [Phi-4-mini-reasoning уз OpenAI SDK и Microsoft Foundry](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
       - [📓] [Phi-4-mini-rasuđivanje sa Microsoft Foundry Modelima](./md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb)
+      - [📓] [Процена дедуктивног и абдуктивног закључивања помоћу Phi-4-mini-reasoning](./md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md)
   - Demonstracije
       - [Phi-4-mini demonstracije na Hugging Face Spaces](https://huggingface.co/spaces/microsoft/phi-4-mini?WT.mc_id=aiml-137032-kinfeylo)
       - [Phi-4-multimodalne demonstracije na Hugging Face Spaces](https://huggingface.co/spaces/microsoft/phi-4-multimodal?WT.mc_id=aiml-137032-kinfeylo)
@@ -225,6 +225,8 @@ Phi је тренутно најмоћнији и најисплативији �
 
 ## Korišćenje Phi Modela
 
+<a id="phi-on-microsoft-foundry" name="phi-on-microsoft-foundry"></a>
+
 ### Phi na Microsoft Foundry
 
 Možete naučiti kako da koristite Microsoft Phi i kako da gradite E2E rešenja na različitim hardverskim uređajima. Da biste iskusili Phi sami, započnite igranje sa modelima i prilagođavanje Phi za vaše scenarije koristeći [Microsoft Foundry Azure AI Model Catalog](https://aka.ms/phi3-azure-ai), više možete naučiti na Početak sa [Microsoft Foundry](/md/02.QuickStart/AzureAIFoundry_QuickStart.md)
@@ -232,12 +234,9 @@ Možete naučiti kako da koristite Microsoft Phi i kako da gradite E2E rešenja 
 **Igralište**
 Svaki model ima posvećeno igralište za testiranje modela [Azure AI Playground](https://aka.ms/try-phi3).
 
-### Phi na GitHub Modelima
+### Phi уз OpenAI SDK
 
-Možete naučiti kako da koristite Microsoft Phi i kako da gradite E2E rešenja na različitim hardverskim uređajima. Da biste iskusili Phi sami, započnite igranje sa modelom i prilagođavanje Phi za vaše scenarije koristeći [GitHub Model Catalog](https://github.com/marketplace/models?WT.mc_id=aiml-137032-kinfeylo), više možete naučiti na Početak sa [GitHub Model Catalog](/md/02.QuickStart/GitHubModel_QuickStart.md)
-
-**Igralište**
-Svaki model ima posvećeno [igralište za testiranje modela](/md/02.QuickStart/GitHubModel_QuickStart.md).
+Ови примери су раније користили GitHub Models, који је повучен у јулу 2026. Користите [брзи почетак за OpenAI SDK](/md/02.QuickStart/GitHubModel_QuickStart.md) уз [Microsoft Foundry](#phi-on-microsoft-foundry) или [Foundry Local](./md/01.Introduction/02/07.FoundryLocal.md). [Заједничко подешавање](./code/README-foundry.md) обухвата Entra ID потврду идентитета и локалну конфигурацију.
 
 ### Phi na Hugging Face
 

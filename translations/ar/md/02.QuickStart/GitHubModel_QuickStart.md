@@ -1,436 +1,152 @@
-## نماذج GitHub - بيتا عامة محدودة
+# البدء السريع باستخدام Phi مع Microsoft Foundry وOpenAI SDK
 
-مرحبًا بك في [نماذج GitHub](https://github.com/marketplace/models)! لقد جهزنا كل شيء لتستكشف نماذج الذكاء الاصطناعي المستضافة على Azure AI.
+أرسل طلبات محادثة أساسية ومتعددة الأدوار ومتدفقة باستخدام Microsoft Foundry Models، أو استخدم Microsoft Foundry Local على جهازك.
 
-![GitHubModel](../../../../translated_images/ar/GitHub_ModelCatalog.aa43c51c36454747.webp)
+كانت هذه الأمثلة تستخدم GitHub Models سابقًا، وقد أُوقفت الخدمة في يوليو 2026.
 
-لمزيد من المعلومات حول النماذج المتاحة على نماذج GitHub، اطلع على [سوق نماذج GitHub](https://github.com/marketplace/models)
+## إعداد الموفر
 
-## النماذج المتاحة
+أكمل [إعداد Foundry المشترك](../../code/README-foundry.md) أولًا. يغطي الدليل متطلبات اشتراك Azure والمشروع وعمليات النشر وRBAC لـ **Cognitive Services OpenAI User** و`az login` والتثبيت المحلي والأجهزة. اضبط `MODEL_PROVIDER` و`FOUNDRY_ENDPOINT` ومتغيرات عمليات النشر في بيئة العملية قبل بدء الأمثلة.
 
-كل نموذج له مساحة مخصصة للتجربة مع كود أمثلة
+استخدم نقطة نهاية المورد `/openai/v1/` للاستدلال السحابي. يشكل إصدار API هذا جزءًا من عنوان URL؛ لا تضف معلمة استعلام `api-version` مؤرخة. للاستدلال المحلي، انسخ نقطة النهاية العامة `/v1/` ومعرّف النموذج الكامل بعد التحميل من واجهة سطر الأوامر.
 
-![Phi-3Model_Github](../../../../imgs/01/02/02/GitHub_ModelPlay.png)
+## Python
 
-### نماذج Phi-3 في كتالوج نماذج GitHub
+من المجلد الجذر للمستودع، ثبّت التبعيات المثبتة بإصدارات محددة واجعل الأداة المساعدة المشتركة قابلة للاستيراد:
 
-[Phi-3-Medium-128k-Instruct](https://github.com/marketplace/models/azureml/Phi-3-medium-128k-instruct)
-
-[Phi-3-medium-4k-instruct](https://github.com/marketplace/models/azureml/Phi-3-medium-4k-instruct)
-
-[Phi-3-mini-128k-instruct](https://github.com/marketplace/models/azureml/Phi-3-mini-128k-instruct)
-
-[Phi-3-mini-4k-instruct](https://github.com/marketplace/models/azureml/Phi-3-mini-4k-instruct)
-
-[Phi-3-small-128k-instruct](https://github.com/marketplace/models/azureml/Phi-3-small-128k-instruct)
-
-[Phi-3-small-8k-instruct](https://github.com/marketplace/models/azureml/Phi-3-small-8k-instruct)
-
-## البدء
-
-هناك بعض الأمثلة الأساسية الجاهزة للتشغيل. يمكنك العثور عليها في مجلد العينات. إذا أردت الانتقال مباشرة إلى لغتك المفضلة، يمكنك إيجاد الأمثلة في اللغات التالية:
-
-- Python  
-- JavaScript  
-- cURL  
-
-يوجد أيضًا بيئة Codespaces مخصصة لتشغيل العينات والنماذج.
-
-![Getting Started](../../../../translated_images/ar/GitHub_ModelGetStarted.150220a802da6fb6.webp)
-
-## كود العينة
-
-فيما يلي مقتطفات كود لأمثلة استخدام مختلفة. لمزيد من المعلومات حول Azure AI Inference SDK، راجع الوثائق الكاملة والعينات.
-
-## الإعداد
-
-1. أنشئ رمز وصول شخصي  
-لا تحتاج إلى منح أي أذونات للرمز. لاحظ أن الرمز سيتم إرساله إلى خدمة مايكروسوفت.
-
-لاستخدام مقتطفات الكود أدناه، أنشئ متغير بيئة لتعيين الرمز كمفتاح لكود العميل.
-
-إذا كنت تستخدم bash:  
+```powershell
+python -m pip install -r .\code\requirements-foundry.txt
+$env:PYTHONPATH = (Resolve-Path .\code).Path
 ```
-export GITHUB_TOKEN="<your-github-token-goes-here>"
-```  
-إذا كنت تستخدم powershell:  
 
-```
-$Env:GITHUB_TOKEN="<your-github-token-goes-here>"
-```  
+في bash، استخدم `export PYTHONPATH="$PWD/code"`. احفظ كل مقطع باسم `sample.py` وشغّل `python sample.py` من هذه النافذة الطرفية.
 
-إذا كنت تستخدم موجه أوامر ويندوز:  
+### إرسال طلب أساسي
 
-```
-set GITHUB_TOKEN=<your-github-token-goes-here>
-```  
+```python
+from foundry_client import create_model_client
 
-## عينة Python
-
-### تثبيت التبعيات  
-ثبت Azure AI Inference SDK باستخدام pip (يتطلب: Python >=3.8):
-
-```
-pip install azure-ai-inference
-```  
-### تشغيل مثال كود أساسي
-
-يعرض هذا المثال استدعاءً بسيطًا لواجهة برمجة تطبيقات إكمال الدردشة. يستخدم نقطة نهاية استدلال نموذج الذكاء الاصطناعي في GitHub ورمز GitHub الخاص بك. الاستدعاء متزامن.
-
-```
-import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
-
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name 
-model_name = "Phi-3-small-8k-instruct"
-token = os.environ["GITHUB_TOKEN"]
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
-)
-
-response = client.complete(
+client, model = create_model_client()
+response = client.chat.completions.create(
+    model=model,
     messages=[
-        SystemMessage(content="You are a helpful assistant."),
-        UserMessage(content="What is the capital of France?"),
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": "What is the capital of France?"},
     ],
-    model=model_name,
-    temperature=1.,
+    temperature=1.0,
     max_tokens=1000,
-    top_p=1.
+    top_p=1.0,
 )
-
 print(response.choices[0].message.content)
+client.close()
 ```
 
-### إجراء محادثة متعددة الأدوار
+### متابعة محادثة
 
-يعرض هذا المثال محادثة متعددة الأدوار مع واجهة برمجة تطبيقات إكمال الدردشة. عند استخدام النموذج لتطبيق دردشة، ستحتاج إلى إدارة سجل المحادثة وإرسال أحدث الرسائل إلى النموذج.
+```python
+from foundry_client import create_model_client
 
-```
-import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import AssistantMessage, SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
-
-token = os.environ["GITHUB_TOKEN"]
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name
-model_name = "Phi-3-small-8k-instruct"
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
-)
-
+client, model = create_model_client()
 messages = [
-    SystemMessage(content="You are a helpful assistant."),
-    UserMessage(content="What is the capital of France?"),
-    AssistantMessage(content="The capital of France is Paris."),
-    UserMessage(content="What about Spain?"),
+    {"role": "system", "content": "You are a helpful assistant."},
+    {"role": "user", "content": "What is the capital of France?"},
+    {"role": "assistant", "content": "The capital of France is Paris."},
+    {"role": "user", "content": "What about Spain?"},
 ]
-
-response = client.complete(messages=messages, model=model_name)
-
+response = client.chat.completions.create(model=model, messages=messages)
 print(response.choices[0].message.content)
+client.close()
 ```
 
-### بث المخرجات
+### بث استجابة
 
-لتحسين تجربة المستخدم، سترغب في بث استجابة النموذج بحيث يظهر أول رمز مبكرًا وتتجنب الانتظار الطويل للردود.
+```python
+from foundry_client import create_model_client
 
-```
-import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
-
-token = os.environ["GITHUB_TOKEN"]
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name
-model_name = "Phi-3-small-8k-instruct"
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
-)
-
-response = client.complete(
+client, model = create_model_client()
+response = client.chat.completions.create(
+    model=model,
     stream=True,
-    messages=[
-        SystemMessage(content="You are a helpful assistant."),
-        UserMessage(content="Give me 5 good reasons why I should exercise every day."),
-    ],
-    model=model_name,
+    messages=[{"role": "user", "content": "Give me 5 good reasons why I should exercise every day."}],
 )
-
 for update in response:
     if update.choices:
         print(update.choices[0].delta.content or "", end="")
-
 client.close()
-```  
-## JavaScript
-
-### تثبيت التبعيات
-
-ثبت Node.js.
-
-انسخ الأسطر التالية واحفظها في ملف package.json داخل مجلدك.
-
-```
-{
-  "type": "module",
-  "dependencies": {
-    "@azure-rest/ai-inference": "latest",
-    "@azure/core-auth": "latest",
-    "@azure/core-sse": "latest"
-  }
-}
 ```
 
-ملاحظة: @azure/core-sse مطلوب فقط عند بث استجابات إكمال الدردشة.
+## JavaScript وTypeScript
 
-افتح نافذة طرفية في هذا المجلد وشغل npm install.
+استخدم [مصنع عميل TypeScript](../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) الذي جرى اختباره لاختيار الموفر والمصادقة بالطريقة نفسها. في [مجلد الملحق](../../../../code/09.UpdateSamples/Aug/vscode/phiext/)، شغّل:
 
-لكل مقتطفات الكود أدناه، انسخ المحتوى في ملف sample.js وشغله باستخدام node sample.js.
-
-### تشغيل مثال كود أساسي
-
-يعرض هذا المثال استدعاءً بسيطًا لواجهة برمجة تطبيقات إكمال الدردشة. يستخدم نقطة نهاية استدلال نموذج الذكاء الاصطناعي في GitHub ورمز GitHub الخاص بك. الاستدعاء متزامن.
-
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
-
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
-
-export async function main() {
-
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
-        { role:"system", content: "You are a helpful assistant." },
-        { role:"user", content: "What is the capital of France?" }
-      ],
-      model: modelName,
-      temperature: 1.,
-      max_tokens: 1000,
-      top_p: 1.
-    }
-  });
-
-  if (response.status !== "200") {
-    throw response.body.error;
-  }
-  console.log(response.body.choices[0].message.content);
-}
-
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
-});
+```powershell
+npm ci
+npm run compile-tests
 ```
 
-### إجراء محادثة متعددة الأدوار
+احفظ مثال JavaScript هذا باسم `sample.cjs` في ذلك المجلد، وشغّل `node sample.cjs` من النافذة الطرفية التي هيّأت فيها متغيرات البيئة:
 
-يعرض هذا المثال محادثة متعددة الأدوار مع واجهة برمجة تطبيقات إكمال الدردشة. عند استخدام النموذج لتطبيق دردشة، ستحتاج إلى إدارة سجل المحادثة وإرسال أحدث الرسائل إلى النموذج.
+```javascript
+const { createModelClient } = require("./out/modelClient.js");
 
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
-
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
-
-export async function main() {
-
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
+async function main() {
+    const { client, model } = createModelClient();
+    const messages = [
         { role: "system", content: "You are a helpful assistant." },
         { role: "user", content: "What is the capital of France?" },
-        { role: "assistant", content: "The capital of France is Paris." },
-        { role: "user", content: "What about Spain?" },
-      ],
-      model: modelName,
+    ];
+    const response = await client.chat.completions.create({ model, messages });
+    const answer = response.choices[0]?.message.content;
+    if (!answer) {
+        throw new Error("The model returned no answer.");
     }
-  });
+    console.log(answer);
 
-  if (response.status !== "200") {
-    throw response.body.error;
-  }
-
-  for (const choice of response.body.choices) {
-    console.log(choice.message.content);
-  }
+    messages.push({ role: "assistant", content: answer });
+    messages.push({ role: "user", content: "What about Spain?" });
+    const stream = await client.chat.completions.create({ model, messages, stream: true });
+    for await (const chunk of stream) {
+        process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
+    }
 }
 
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
+main().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
 });
 ```
 
-### بث المخرجات  
-لتحسين تجربة المستخدم، سترغب في بث استجابة النموذج بحيث يظهر أول رمز مبكرًا وتتجنب الانتظار الطويل للردود.
-
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
-import { createSseStream } from "@azure/core-sse";
-
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
-
-export async function main() {
-
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
-        { role: "system", content: "You are a helpful assistant." },
-        { role: "user", content: "Give me 5 good reasons why I should exercise every day." },
-      ],
-      model: modelName,
-      stream: true
-    }
-  }).asNodeStream();
-
-  const stream = response.body;
-  if (!stream) {
-    throw new Error("The response stream is undefined");
-  }
-
-  if (response.status !== "200") {
-    stream.destroy();
-    throw new Error(`Failed to get chat completions, http operation failed with ${response.status} code`);
-  }
-
-  const sseStream = createSseStream(stream);
-
-  for await (const event of sseStream) {
-    if (event.data === "[DONE]") {
-      return;
-    }
-    for (const choice of (JSON.parse(event.data)).choices) {
-        process.stdout.write(choice.delta?.content ?? ``);
-    }
-  }
-}
-
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
-});
-```
+يستخدم المصنع حزمتي `openai` و`@azure/identity` المثبتتين بإصدارات محددة. ولا يحمّل `.env` تلقائيًا خارج مصحح أخطاء VS Code. راجع [ملف README الخاص بالملحق](../../code/09.UpdateSamples/Aug/vscode/phiext/README.md) لتشغيل مشارك Copilot Chat الكامل.
 
 ## REST
 
-### تشغيل مثال كود أساسي
+للاستدلال السحابي، استخدم رمز Entra مميزًا قصير العمر افتراضيًا. في bash، بعد تثبيت Azure CLI وتسجيل الدخول:
 
-الصق التالي في نافذة shell:
-
-```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
+```bash
+TOKEN="$(az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv)"
+curl --fail-with-body "${FOUNDRY_ENDPOINT%/}/chat/completions" \
     -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            }
-        ],
-        "model": "Phi-3-small-8k-instruct"
-    }'
-```  
-### إجراء محادثة متعددة الأدوار
-
-اتصل بواجهة برمجة تطبيقات إكمال الدردشة ومرر سجل المحادثة:
-
-```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            },
-            {
-                "role": "assistant",
-                "content": "The capital of France is Paris."
-            },
-            {
-                "role": "user",
-                "content": "What about Spain?"
-            }
-        ],
-        "model": "Phi-3-small-8k-instruct"
-    }'
-```  
-### بث المخرجات
-
-هذا مثال على استدعاء نقطة النهاية وبث الاستجابة.
-
-```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "Give me 5 good reasons why I should exercise every day."
-            }
-        ],
-        "stream": true,
-        "model": "Phi-3-small-8k-instruct"
-    }'
+    -H "Authorization: Bearer $TOKEN" \
+    -d "{\"model\":\"$FOUNDRY_MODEL_DEPLOYMENT\",\"messages\":[{\"role\":\"user\",\"content\":\"What is the capital of France?\"}]}"
+unset TOKEN
 ```
 
-## الاستخدام المجاني وحدود المعدل لنماذج GitHub
+للمحادثة متعددة الأدوار، أرسل رسائل المستخدم والمساعد في المحادثة كما هو موضح في مثال Python. للبث، أضف `"stream": true` إلى نص JSON واستخدم `curl --no-buffer`.
 
-![Model Catalog](../../../../translated_images/ar/GitHub_Model.ca6c125cb3117d0e.webp)
+لاستخدام مفتاح API كخيار احتياطي صريح، استبدل ترويسة الحامل بـ `-H "api-key: $FOUNDRY_API_KEY"`. لا تطبع الرموز المميزة أو تفعّل تتبع الصدفة. للاستدلال المحلي، استخدم `FOUNDRY_LOCAL_ENDPOINT` و`FOUNDRY_LOCAL_MODEL`، واحذف ترويسة المصادقة بالكامل.
 
-[حدود المعدل لمساحة التجربة والاستخدام المجاني لواجهة برمجة التطبيقات](https://docs.github.com/en/github-models/prototyping-with-ai-models#rate-limits) تهدف إلى مساعدتك في تجربة النماذج وتصميم تطبيقات الذكاء الاصطناعي الخاصة بك. لاستخدام يتجاوز هذه الحدود، ولتوسيع تطبيقك، يجب أن توفر موارد من حساب Azure، وتوثق من هناك بدلاً من رمز الوصول الشخصي الخاص بـ GitHub. لا تحتاج إلى تغيير أي شيء آخر في كودك. استخدم هذا الرابط لاكتشاف كيفية تجاوز حدود الطبقة المجانية في Azure AI.
+## الاستخدام المسؤول والمراجع
 
-### الإفصاحات
+قد تكون مخرجات النموذج غير صحيحة. راجع المحتوى المُنشأ وهيّئ عوامل تصفية المحتوى لعملية النشر السحابية بما يناسب متطلباتك.
 
-تذكر عند التفاعل مع نموذج أنك تجرب الذكاء الاصطناعي، لذا قد تحدث أخطاء في المحتوى.
+- [أنماط الترحيل الحالية إلى OpenAI SDK](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
+- [نقطة النهاية وإدارة الإصدارات ونطاق الرمز المميز وRBAC](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle).
+- [أمر الرمز المميز في Azure CLI](https://learn.microsoft.com/cli/azure/account#az-account-get-access-token).
+- [أوامر Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli).
 
-الميزة تخضع لقيود مختلفة (بما في ذلك الطلبات في الدقيقة، الطلبات في اليوم، الرموز في الطلب، والطلبات المتزامنة) وليست مصممة للاستخدام في بيئات الإنتاج.
+---
 
-نماذج GitHub تستخدم Azure AI Content Safety. لا يمكن إيقاف هذه الفلاتر كجزء من تجربة نماذج GitHub. إذا قررت استخدام النماذج عبر خدمة مدفوعة، يرجى ضبط فلاتر المحتوى لتلبية متطلباتك.
-
-هذه الخدمة تخضع لشروط الإصدار المسبق الخاصة بـ GitHub.
-
-**إخلاء المسؤولية**:  
-تمت ترجمة هذا المستند باستخدام خدمة الترجمة الآلية [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى لتحقيق الدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الموثوق به. للمعلومات الهامة، يُنصح بالاعتماد على الترجمة البشرية المهنية. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

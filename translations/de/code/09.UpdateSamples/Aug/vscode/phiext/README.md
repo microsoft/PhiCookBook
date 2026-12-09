@@ -1,74 +1,65 @@
-# phiext README
+# Phi-Coding-Assistent für Visual Studio Code
 
-Dies ist die README für deine Erweiterung "phiext". Nach einer kurzen Beschreibung empfehlen wir, die folgenden Abschnitte aufzunehmen.
+Erstellen Sie einen Copilot Chat-Teilnehmer, der Code aus Text oder einem Diagrammbild generiert. Microsoft Foundry Models ist der Standardanbieter; Microsoft Foundry Local ist der optionale Anbieter für die Ausführung auf dem Gerät.
 
-## Features
+Dieses Beispiel verwendete zuvor GitHub Models, das im Juli 2026 eingestellt wurde.
 
-Beschreibe die speziellen Funktionen deiner Erweiterung, inklusive Screenshots, die deine Erweiterung in Aktion zeigen. Die Bildpfade sind relativ zu dieser README-Datei.
+## Voraussetzungen
 
-Zum Beispiel, wenn es einen Unterordner „images“ im Projektordner deiner Erweiterung gibt:
+Installieren Sie Node.js 22 LTS, npm und Visual Studio Code 1.102 oder höher mit Zugriff auf GitHub Copilot Chat. Die auf feste Versionen festgelegten SDKs erfordern Node.js 22, auch im Erweiterungshost. Der Befehl `/help` verwendet ein Copilot-Modell; die Befehle `/gen` und `/image` verwenden den von Ihnen ausgewählten Foundry-Anbieter.
 
-\!\[feature X\]\(images/feature-x.png\)
+Für die Cloudinferenz benötigen Sie ein Azure-Abonnement, eine Foundry-Ressource und ein Foundry-Projekt, kompatible Bereitstellungen für Text- und Vision-Modelle, Azure CLI sowie Zugriff auf **Cognitive Services OpenAI User** für die Ressource. Folgen Sie der [gemeinsamen Foundry-Einrichtungsanleitung](../../../../README-foundry.md) für Anweisungen zu Bereitstellung, RBAC, Entra ID-Authentifizierung, Modellzuordnungen, lokaler Installation, Hardware und Codespaces.
 
-> Tip: Viele beliebte Erweiterungen nutzen Animationen. Das ist eine großartige Möglichkeit, deine Erweiterung zu präsentieren! Wir empfehlen kurze, fokussierte Animationen, die leicht nachzuvollziehen sind.
+## Konfigurieren und ausführen
 
-## Requirements
+1. Öffnen Sie in einem Terminal diesen Ordner aus Ihrem ausgecheckten Repository:
 
-Falls du Anforderungen oder Abhängigkeiten hast, füge einen Abschnitt hinzu, der diese beschreibt und erklärt, wie man sie installiert und konfiguriert.
+   ```powershell
+   cd .\code\09.UpdateSamples\Aug\vscode\phiext
+   npm ci
+   Copy-Item .env.sample .env
+   ```
 
-## Extension Settings
+2. Bearbeiten Sie `.env` und tragen Sie den Endpunkt Ihrer Ressource und die Namen Ihrer Bereitstellungen ein. Behalten Sie `MODEL_PROVIDER=foundry` und `FOUNDRY_AUTH=entra` bei. Melden Sie sich in dieser Umgebung mit `az login` an. Der Debugger liest `.env`; Schlüssel werden nicht in den Einstellungen von VS Code gespeichert. Der v1-Endpunkt erfordert keine datierte API-Versionseinstellung.
+3. Öffnen Sie diesen Ordner in VS Code. Führen Sie `npm run compile` aus und drücken Sie anschließend **F5**, um Extension Development Host zu starten.
+4. Öffnen Sie im neuen Fenster Copilot Chat und probieren Sie `@phicoding /help`, `@phicoding /gen Write a Python sorting function` und `@phicoding /image https://YOUR-HOST/chart.png` aus. Verwenden Sie eine erreichbare PNG- oder JPG-URL mit nicht vertraulichen Beispieldaten.
 
-Füge diesen Abschnitt hinzu, wenn deine Erweiterung VS Code-Einstellungen über den `contributes.configuration` Erweiterungspunkt hinzufügt.
+Nur wenn eine Schlüsselauthentifizierung erforderlich ist, legen Sie `FOUNDRY_AUTH=api-key` und `FOUNDRY_API_KEY` explizit in Ihrer ignorierten Datei `.env` fest. Committen Sie die Datei niemals.
 
-Zum Beispiel:
+## Foundry Local verwenden
 
-Diese Erweiterung trägt folgende Einstellungen bei:
+Installieren Sie die CLI und prüfen Sie den Katalog wie in der [lokalen Einrichtungsanleitung](../../../../README-foundry.md#set-up-local-inference) beschrieben. Führen Sie `foundry server start`, `foundry model load phi-4-mini`, `foundry server status` und `foundry model list --loaded --verbose` aus. Aktualisieren Sie `.env`:
 
-* `myExtension.enable`: Aktiviert/deaktiviert diese Erweiterung.
-* `myExtension.thing`: Auf `blah` setzen, um etwas zu tun.
+```dotenv
+MODEL_PROVIDER=foundry-local
+FOUNDRY_LOCAL_ENDPOINT=http://127.0.0.1:PORT/v1/
+FOUNDRY_LOCAL_MODEL=YOUR-LOADED-MODEL-ID
+```
 
-## Known Issues
+Ersetzen Sie `PORT` und die Modell-ID durch die CLI-Ausgabe und starten Sie Extension Development Host anschließend neu. Phi-4-mini unterstützt nur Text. Laden Sie für `/image` ein Modell, dessen `foundry model info`-Ausgabe Vision-Unterstützung bestätigt, beispielsweise `qwen3.5-9b`, sofern verfügbar, und setzen Sie `FOUNDRY_LOCAL_VISION_MODEL` auf dessen vollständige ID im geladenen Zustand. Ohne diese Einstellung meldet der Befehl eine fehlende Konfiguration, statt Bilder an ein Textmodell oder die Cloud zu senden.
 
-Bekannte Probleme zu benennen kann helfen, dass Nutzer keine doppelten Issues für deine Erweiterung eröffnen.
+## Beispiel überprüfen
 
-## Release Notes
+```powershell
+npm run test:unit
+npm run lint
+npm run package
+```
 
-Nutzer schätzen Release Notes, wenn du deine Erweiterung aktualisierst.
+Die Komponententests prüfen die Factory und alle drei Befehlshandler mit einem simulierten lokalen HTTP-Endpunkt und einer simulierten VS Code-API. Sie belegen weder eine tatsächliche Modellinferenz noch eine tatsächliche Copilot-Sitzung. Führen Sie alle drei oben genannten Befehle manuell mit Ihren Bereitstellungen und lokalen Modellen aus, um die generierte Ausgabe zu prüfen. `/gen` und `/image` geben Code zurück; sie führen keine generierten Funktionen aus.
 
-### 1.0.0
+[SCREENSHOT ERFORDERLICH: Entra-authentifizierte Foundry-Konfiguration und /gen-Ausgabe.]
 
-Erstveröffentlichung von ...
+[SCREENSHOT ERFORDERLICH: Konfiguration des Foundry Local-Vision-Modells und /image-Ausgabe.]
 
-### 1.0.1
+## Implementierung und Referenzen
 
-Problem # behoben.
+[extension.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/extension.ts) enthält weiterhin die Befehle und Prompts. [modelClient.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) bündelt die Anbieterauswahl, Anmeldeinformationen und Modellnamen. Die alten Tokeneinstellungen wurden entfernt.
 
-### 1.1.0
-
-Funktionen X, Y und Z hinzugefügt.
+Weitere Informationen finden Sie im [OpenAI SDK-Migrationsleitfaden](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration), in der [Referenz zur v1-Authentifizierung](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle), in der [Foundry Local CLI-Referenz](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli) und in der [VS Code Chat API](https://code.visualstudio.com/api/extension-guides/chat).
 
 ---
 
-## Following extension guidelines
-
-Stelle sicher, dass du die Erweiterungsrichtlinien gelesen hast und die Best Practices für die Erstellung deiner Erweiterung befolgst.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-Du kannst deine README mit Visual Studio Code verfassen. Hier sind einige nützliche Tastenkombinationen im Editor:
-
-* Editor teilen (`Cmd+\` auf macOS oder `Ctrl+\` auf Windows und Linux).
-* Vorschau umschalten (`Shift+Cmd+V` auf macOS oder `Shift+Ctrl+V` auf Windows und Linux).
-* Drücke `Ctrl+Space` (Windows, Linux, macOS), um eine Liste von Markdown-Snippets zu sehen.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Viel Spaß!**
-
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache ist als maßgebliche Quelle zu betrachten. Für wichtige Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Nutzung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**: Diese Übersetzung wurde mit KI-Unterstützung erstellt. Bei Abweichungen gilt das englische Original.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

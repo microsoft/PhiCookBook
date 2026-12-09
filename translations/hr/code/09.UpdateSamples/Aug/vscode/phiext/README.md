@@ -1,74 +1,66 @@
-# phiext README
+# Phi pomoćnik za programiranje za Visual Studio Code
 
-Ovo je README za vašu ekstenziju "phiext". Nakon kratkog opisa, preporučujemo da uključite sljedeće odjeljke.
+Stvorite sudionika za Copilot Chat koji generira kod iz teksta ili slike grafikona. Microsoft Foundry Models zadani je pružatelj; Microsoft Foundry Local neobavezni je pružatelj na uređaju.
 
-## Features
+Ovaj je primjer prethodno koristio GitHub Models, koji je povučen iz upotrebe u srpnju 2026.
 
-Opišite specifične značajke vaše ekstenzije uključujući snimke zaslona vaše ekstenzije u akciji. Putanje do slika su relativne u odnosu na ovaj README fajl.
+## Preduvjeti
 
-Na primjer, ako postoji podmapa za slike unutar radnog prostora vašeg projekta ekstenzije:
+Instalirajte Node.js 22 LTS, npm i Visual Studio Code 1.102 ili noviji s pristupom GitHub Copilot Chatu. Prikvačeni SDK-ovi zahtijevaju Node.js 22, uključujući i u hostu proširenja. Naredba `/help` koristi model Copilot; naredbe `/gen` i `/image` koriste vaš odabrani pružatelj Foundry.
 
-\!\[feature X\]\(images/feature-x.png\)
+Za zaključivanje u oblaku potreban vam je Azure pretplatnički račun, resurs i projekt Foundry, kompatibilne implementacije tekstualnih i vizualnih modela, Azure CLI i pristup **Cognitive Services OpenAI User** na resursu. Slijedite [zajedničke upute za postavljanje Foundryja](../../../../README-foundry.md) za upute o implementaciji, RBAC-u, provjeri autentičnosti Entra ID-a, mapiranju modela, lokalnoj instalaciji, hardveru i Codespacesu.
 
-> Tip: Mnoge popularne ekstenzije koriste animacije. To je izvrstan način da pokažete svoju ekstenziju! Preporučujemo kratke, fokusirane animacije koje je lako pratiti.
+## Konfiguriranje i pokretanje
 
-## Requirements
+1. U terminalu otvorite ovu mapu iz svojeg lokalnog repozitorija:
 
-Ako imate bilo kakve zahtjeve ili ovisnosti, dodajte odjeljak koji ih opisuje te kako ih instalirati i konfigurirati.
+   ```powershell
+   cd .\code\09.UpdateSamples\Aug\vscode\phiext
+   npm ci
+   Copy-Item .env.sample .env
+   ```
 
-## Extension Settings
+2. Uredite `.env` s krajnjom točkom resursa i nazivima implementacija. Zadržite `MODEL_PROVIDER=foundry` i `FOUNDRY_AUTH=entra`. Prijavite se pomoću `az login` u ovom okruženju. Program za ispravljanje pogrešaka čita `.env`; ključevi se ne pohranjuju u postavkama VS Codea. Krajnja točka v1 ne zahtijeva postavku verzije API-ja s datumom.
+3. Otvorite ovu mapu u VS Codeu. Pokrenite `npm run compile`, a zatim pritisnite **F5** da biste pokrenuli Extension Development Host.
+4. U novom prozoru otvorite Copilot Chat i isprobajte `@phicoding /help`, `@phicoding /gen Write a Python sorting function` i `@phicoding /image https://YOUR-HOST/chart.png`. Upotrijebite dostupni URL PNG ili JPG slike s neosjetljivim oglednim podacima.
 
-Uključite ako vaša ekstenzija dodaje bilo kakve VS Code postavke putem `contributes.configuration` točke proširenja.
+Za provjeru autentičnosti ključem, samo kada je potrebna, izričito postavite `FOUNDRY_AUTH=api-key` i `FOUNDRY_API_KEY` u zanemarenu datoteku `.env`. Nikad nemojte predati tu datoteku u repozitorij.
 
-Na primjer:
+## Korištenje Foundry Local
 
-Ova ekstenzija dodaje sljedeće postavke:
+Instalirajte CLI i pregledajte katalog prema uputama u [lokalnim uputama za postavljanje](../../../../README-foundry.md#set-up-local-inference). Pokrenite `foundry server start`, `foundry model load phi-4-mini`, `foundry server status` i `foundry model list --loaded --verbose`. Ažurirajte `.env`:
 
-* `myExtension.enable`: Omogući/onemogući ovu ekstenziju.
-* `myExtension.thing`: Postavite na `blah` da biste nešto napravili.
+```dotenv
+MODEL_PROVIDER=foundry-local
+FOUNDRY_LOCAL_ENDPOINT=http://127.0.0.1:PORT/v1/
+FOUNDRY_LOCAL_MODEL=YOUR-LOADED-MODEL-ID
+```
 
-## Known Issues
+Zamijenite `PORT` i ID modela izlazom CLI-ja, a zatim ponovno pokrenite Extension Development Host. Phi-4-mini podržava samo tekst. Za `/image` učitajte model čiji izlaz naredbe `foundry model info` potvrđuje podršku za vizualne podatke, primjerice `qwen3.5-9b` ako je dostupan, i postavite `FOUNDRY_LOCAL_VISION_MODEL` na njegov puni učitani ID. Bez toga naredba prijavljuje nedostajuću konfiguraciju umjesto da šalje slike tekstualnom modelu ili u oblak.
 
-Isticanje poznatih problema može pomoći u smanjenju broja korisničkih prijava istih problema za vašu ekstenziju.
+## Provjera primjera
 
-## Release Notes
+```powershell
+npm run test:unit
+npm run lint
+npm run package
+```
 
-Korisnici cijene bilješke o izdanjima dok ažurirate svoju ekstenziju.
+Jedinični testovi provjeravaju tvornicu i sva tri rukovatelja naredbi s lažnom lokalnom HTTP krajnjom točkom i lažnim API-jem VS Codea. Oni nisu dokaz stvarnog zaključivanja modela ni stvarne Copilot sesije. Ručno pokrenite sve tri prethodne naredbe za svoje implementacije i lokalne modele kako biste provjerili generirani izlaz. `/gen` i `/image` vraćaju kod; ne izvršavaju generirane funkcije.
 
-### 1.0.0
+[POTREBAN SNIMAK ZASLONA: Konfiguracija Foundryja s provjerom autentičnosti Entra i izlazom naredbe /gen.]
 
-Početno izdanje ...
+[POTREBAN SNIMAK ZASLONA: Konfiguracija vizualnog modela Foundry Local i izlaz naredbe /image.]
 
-### 1.0.1
+## Implementacija i reference
 
-Ispravljen problem #.
+[extension.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/extension.ts) zadržava naredbe i upite. [modelClient.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) objedinjuje odabir pružatelja, vjerodajnice i nazive modela. Stare postavke tokena uklonjene su.
 
-### 1.1.0
-
-Dodane značajke X, Y i Z.
+Pogledajte [vodič za migraciju OpenAI SDK-a](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration), [referencu za provjeru autentičnosti v1](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle), [referencu za CLI Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli) i [VS Code Chat API](https://code.visualstudio.com/api/extension-guides/chat).
 
 ---
 
-## Following extension guidelines
-
-Pobrinite se da ste pročitali smjernice za ekstenzije i slijedite najbolje prakse za izradu vaše ekstenzije.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-README možete pisati koristeći Visual Studio Code. Evo nekoliko korisnih prečaca na tipkovnici za uređivač:
-
-* Podijelite uređivač (`Cmd+\` na macOS-u ili `Ctrl+\` na Windows i Linuxu).
-* Uključite/isključite pregled (`Shift+Cmd+V` na macOS-u ili `Shift+Ctrl+V` na Windows i Linuxu).
-* Pritisnite `Ctrl+Space` (Windows, Linux, macOS) za prikaz liste Markdown isječaka.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Uživajte!**
-
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden korištenjem AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo postići točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za kritične informacije preporučuje se profesionalni ljudski prijevod. Ne snosimo odgovornost za bilo kakve nesporazume ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

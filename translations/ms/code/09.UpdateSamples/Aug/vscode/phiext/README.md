@@ -1,74 +1,65 @@
-# phiext README
+# Pembantu pengekodan Phi untuk Visual Studio Code
 
-Ini adalah README untuk sambungan anda "phiext". Selepas menulis penerangan ringkas, kami mengesyorkan untuk memasukkan bahagian-bahagian berikut.
+Cipta peserta Copilot Chat yang menjana kod daripada teks atau imej carta. Microsoft Foundry Models ialah penyedia lalai; Microsoft Foundry Local ialah penyedia pilihan pada peranti.
 
-## Ciri-ciri
+Sampel ini sebelum ini menggunakan GitHub Models, yang telah ditamatkan pada Julai 2026.
 
-Terangkan ciri-ciri khusus sambungan anda termasuk tangkapan skrin sambungan anda sedang berfungsi. Laluan imej adalah relatif kepada fail README ini.
+## Prasyarat
 
-Sebagai contoh jika terdapat subfolder imej di bawah ruang kerja projek sambungan anda:
+Pasang Node.js 22 LTS, npm dan Visual Studio Code 1.102 atau lebih baharu dengan akses GitHub Copilot Chat. SDK yang dipinkan memerlukan Node.js 22, termasuk dalam hos sambungan. Perintah `/help` menggunakan model Copilot; perintah `/gen` dan `/image` menggunakan penyedia Foundry yang anda pilih.
 
-\!\[feature X\]\(images/feature-x.png\)
+Untuk inferens awan, anda memerlukan langganan Azure, sumber dan projek Foundry, penggunaan model teks dan visi yang serasi, Azure CLI, serta akses **Cognitive Services OpenAI User** pada sumber tersebut. Ikuti [panduan persediaan Foundry bersama](../../../../README-foundry.md) untuk arahan penggunaan, RBAC, pengesahan Entra ID, pemetaan model, pemasangan setempat, perkakasan dan Codespaces.
 
-> Tip: Ramai sambungan popular menggunakan animasi. Ini adalah cara yang sangat baik untuk mempamerkan sambungan anda! Kami mengesyorkan animasi pendek dan fokus yang mudah diikuti.
+## Konfigurasikan dan jalankan
 
-## Keperluan
+1. Dalam terminal, buka folder ini daripada salinan repositori anda:
 
-Jika anda mempunyai sebarang keperluan atau pergantungan, tambahkan bahagian yang menerangkan perkara tersebut serta cara memasang dan mengkonfigurasinya.
+   ```powershell
+   cd .\code\09.UpdateSamples\Aug\vscode\phiext
+   npm ci
+   Copy-Item .env.sample .env
+   ```
 
-## Tetapan Sambungan
+2. Edit `.env` dengan titik akhir sumber dan nama penggunaan anda. Kekalkan `MODEL_PROVIDER=foundry` dan `FOUNDRY_AUTH=entra`. Daftar masuk dengan `az login` dalam persekitaran ini. Penyahpepijat membaca `.env`; kunci tidak disimpan dalam tetapan VS Code. Titik akhir v1 tidak memerlukan tetapan versi API bertarikh.
+3. Buka folder ini dalam VS Code. Jalankan `npm run compile`, kemudian tekan **F5** untuk melancarkan Extension Development Host.
+4. Dalam tetingkap baharu, buka Copilot Chat dan cuba `@phicoding /help`, `@phicoding /gen Write a Python sorting function` dan `@phicoding /image https://YOUR-HOST/chart.png`. Gunakan URL PNG atau JPG yang boleh dicapai dan mengandungi data sampel yang tidak sensitif.
 
-Sertakan jika sambungan anda menambah sebarang tetapan VS Code melalui titik sambungan `contributes.configuration`.
+Untuk pengesahan kunci hanya apabila diperlukan, tetapkan `FOUNDRY_AUTH=api-key` dan `FOUNDRY_API_KEY` secara eksplisit dalam `.env` anda yang diabaikan oleh kawalan sumber. Jangan sekali-kali membuat komit fail tersebut.
 
-Sebagai contoh:
+## Gunakan Foundry Local
 
-Sambungan ini menyumbang tetapan berikut:
+Pasang CLI dan periksa katalog seperti yang diterangkan dalam [panduan persediaan setempat](../../../../README-foundry.md#set-up-local-inference). Jalankan `foundry server start`, `foundry model load phi-4-mini`, `foundry server status` dan `foundry model list --loaded --verbose`. Kemas kini `.env`:
 
-* `myExtension.enable`: Aktifkan/lumpuhkan sambungan ini.
-* `myExtension.thing`: Tetapkan kepada `blah` untuk melakukan sesuatu.
+```dotenv
+MODEL_PROVIDER=foundry-local
+FOUNDRY_LOCAL_ENDPOINT=http://127.0.0.1:PORT/v1/
+FOUNDRY_LOCAL_MODEL=YOUR-LOADED-MODEL-ID
+```
 
-## Isu Dikenali
+Gantikan `PORT` dan ID model dengan output CLI, kemudian mulakan semula Extension Development Host. Phi-4-mini hanya menyokong teks. Untuk `/image`, muatkan model yang output `foundry model info`-nya mengesahkan sokongan visi, contohnya `qwen3.5-9b` jika tersedia, dan tetapkan `FOUNDRY_LOCAL_VISION_MODEL` kepada ID penuh model yang dimuatkan. Tanpanya, perintah akan melaporkan konfigurasi yang tiada dan bukannya menghantar imej kepada model teks atau ke awan.
 
-Menyenaraikan isu yang diketahui boleh membantu mengurangkan pengguna membuka isu pendua terhadap sambungan anda.
+## Semak sampel
 
-## Nota Keluaran
+```powershell
+npm run test:unit
+npm run lint
+npm run package
+```
 
-Pengguna menghargai nota keluaran apabila anda mengemas kini sambungan anda.
+Ujian unit menguji kilang dan ketiga-tiga pengendali perintah dengan titik akhir HTTP setempat olok-olok dan API VS Code olok-olok. Ujian ini bukan bukti inferens model sebenar atau sesi Copilot sebenar. Jalankan ketiga-tiga perintah di atas secara manual terhadap penggunaan dan model setempat anda untuk menyemak output yang dijana. `/gen` dan `/image` mengembalikan kod; kedua-duanya tidak melaksanakan fungsi yang dijana.
 
-### 1.0.0
+[TANGKAP LAYAR DIPERLUKAN: Konfigurasi Foundry yang disahkan dengan Entra dan output /gen.]
 
-Keluaran awal ...
+[TANGKAP LAYAR DIPERLUKAN: Konfigurasi model visi Foundry Local dan output /image.]
 
-### 1.0.1
+## Pelaksanaan dan rujukan
 
-Isu # telah diperbaiki.
+[extension.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/extension.ts) mengekalkan perintah dan gesaan. [modelClient.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) memusatkan pemilihan penyedia, kelayakan dan nama model. Tetapan token lama telah dialih keluar.
 
-### 1.1.0
-
-Menambah ciri X, Y, dan Z.
+Lihat [panduan migrasi OpenAI SDK](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration), [rujukan pengesahan v1](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle), [rujukan CLI Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli) dan [API Chat VS Code](https://code.visualstudio.com/api/extension-guides/chat).
 
 ---
 
-## Mengikuti garis panduan sambungan
-
-Pastikan anda telah membaca garis panduan sambungan dan mengikuti amalan terbaik untuk mencipta sambungan anda.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Bekerja dengan Markdown
-
-Anda boleh menulis README anda menggunakan Visual Studio Code. Berikut adalah beberapa pintasan papan kekunci editor yang berguna:
-
-* Bahagikan editor (`Cmd+\` pada macOS atau `Ctrl+\` pada Windows dan Linux).
-* Togol pratonton (`Shift+Cmd+V` pada macOS atau `Shift+Ctrl+V` pada Windows dan Linux).
-* Tekan `Ctrl+Space` (Windows, Linux, macOS) untuk melihat senarai snippet Markdown.
-
-## Untuk maklumat lanjut
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Selamat mencuba!**
-
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan profesional oleh manusia adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**: Terjemahan ini disediakan dengan bantuan AI. Jika terdapat perbezaan, rujuk dokumen asal dalam bahasa Inggeris.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

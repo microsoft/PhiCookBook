@@ -29,7 +29,7 @@
 
 ### 🌐 బహుభాషా మద్దతు
 
-#### GitHub యాక్షన్ ద్వారా మద్దతు (ఆటోమేటెడ్ & ఎప్పుడూ తాజా)
+#### [Co-op Translator](https://github.com/Azure/co-op-translator)తో నిర్వహించబడుతున్న అనువాదాలు
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
 [Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](./README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
@@ -65,12 +65,11 @@
   - [ఫై హార్డ్‌వేర్ మద్దతు](./md/01.Introduction/01/01.Hardwaresupport.md)
   - [ఫై మోడల్స్ & వేదికలు మీద అందుబాటు](./md/01.Introduction/01/01.Edgeandcloud.md)
   - [Guidance-ai మరియు ఫై ఉపయోగించడం](./md/01.Introduction/01/01.Guidance.md)
-  - [GitHub మార్కెట్‌ప్లేస్ మోడల్స్](https://github.com/marketplace/models)
   - [Azure AI మోడల్ క్యాటలాగ్](https://ai.azure.com)
 
 - వివిధ పరిసరాల్లో ఫై ఇన్ఫరెన్స్
     -  [Hugging face](./md/01.Introduction/02/01.HF.md)
-    -  [GitHub మోడల్స్](./md/01.Introduction/02/02.GitHubModel.md)
+    -  [OpenAI SDK మరియు Microsoft Foundryతో Phi](./md/01.Introduction/02/02.GitHubModel.md)
     -  [Microsoft Foundry మోడల్ క్యాటలాగ్](./md/01.Introduction/02/03.AzureAIFoundry.md)
     -  [Ollama](./md/01.Introduction/02/04.Ollama.md)
     -  [AI టూల్‌కిట్ VSCode (AITK)](./md/01.Introduction/02/05.AITK.md)
@@ -128,20 +127,21 @@
       - [Q&A .NET ఉదాహరణ, Microsoft.ML.OnnxRuntime ఉపయోగించి లోకల్ ONNX Phi-3 మోడల్ ఉపయోగించి](../../md/04.HOL/dotnet/src/LabsPhi301)
       - [సెమాంటిక్ కర్నల్ మరియు Phi-3తో కన్సోల్ చాట్ .NET యాప్](../../md/04.HOL/dotnet/src/LabsPhi302)
 
-  - Azure AI ఇన్ఫరెన్స్ SDK కోడ్ ఆధారిత నమూనాలు
+  - కోడ్ ఆధారిత నమూనాలు
     - Phi-4 నమూనాలు
       - [📓] [Phi-4-multimodal ఉపయోగించి ప్రాజెక్ట్ కోడ్ సృష్టించడం](./md/02.Application/02.Code/Phi4/GenProjectCode/README.md)
     - Phi-3 / 3.5 నమూనాలు
       - [Microsoft Phi-3 కుటుంబంతో మీ స్వంత Visual Studio Code GitHub Copilot చాట్ నిర్మించండి](./md/02.Application/02.Code/Phi3/VSCodeExt/README.md)
-      - [GitHub మోడల్స్‌తో Phi-3.5 ఉపయోగించి మీ స్వంత Visual Studio Code చాట్ కోపిలట్ ఏజెంట్ సృష్టించండి](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
+      - [Phi మరియు Microsoft Foundryతో Visual Studio Code Copilot Chat ఏజెంట్‌ను సృష్టించండి](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
 
   - అభివృద్ధి(reasoning) నమూనాలు
     - Phi-4 నమూనాలు
       - [📓] [Phi-4-mini-reasoning లేదా Phi-4-reasoning నమూనాలు](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/README.md)
       - [📓] [Microsoft Olive తో Phi-4-mini-reasoning ఫైన్-ట్యూనింగ్](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/olive_ft_phi_4_reasoning_with_medicaldata.ipynb)
       - [📓] [Apple MLXతో Phi-4-mini-reasoning ఫైన్-ట్యూనింగ్](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/mlx_ft_phi_4_reasoning_with_medicaldata.ipynb)
-      - [📓] [GitHub మోడల్స్ తో Phi-4-mini-reasoning](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
+      - [📓] [OpenAI SDK మరియు Microsoft Foundryతో Phi-4-mini-reasoning](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
       - [📓] [Microsoft Foundry మోడల్స్ తో Phi-4-mini-reasoning](./md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb)
+      - [📓] [Phi-4-mini-reasoningతో నిగమన మరియు అభ్యుపగమన తార్కికతను మూల్యాంకనం చేయడం](md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md)
   - డెమోలు
       - [Hugging Face Spacesలో హోస్ట్ చేసిన Phi-4-mini డెమోలు](https://huggingface.co/spaces/microsoft/phi-4-mini?WT.mc_id=aiml-137032-kinfeylo)
       - [Hugginge Face Spacesలో హోస్ట్ చేసిన Phi-4-multimodal డెమోలు](https://huggingface.co/spaces/microsoft/phi-4-multimodal?WT.mc_id=aiml-137032-kinfeylo)
@@ -227,6 +227,8 @@
 
 ## Phi నమూనాలను ఉపయోగించడం
 
+<a id="phi-on-microsoft-foundry" name="phi-on-microsoft-foundry"></a>
+
 ### Microsoft Foundry లో Phi
 
 మీరు Microsoft Phi ఎలా ఉపయోగించాలో మరియు మీ వివిధ హార్డ్‌వేర్ పరికరాల్లో E2E పరిష్కారాలను ఎలా నిర్మించాలో నేర్చుకోవచ్చు. Phi ను ప్రత్యక్షంగా అనుభవించడానికి, నమూనాలతో ఆడడం మరియు మీ పరిస్తితుల కోసం Phi ను అనుకూలీకరించడం మొదలుపెట్టండి [Microsoft Foundry Azure AI మోడల్ క్యాటలాగ్](https://aka.ms/phi3-azure-ai) ఉపయోగించండి, మీరు [Microsoft Foundry](/md/02.QuickStart/AzureAIFoundry_QuickStart.md) తో ప్రారంభించడంపై మరింత తెలుసుకోండి
@@ -234,12 +236,9 @@
 **ప్లేగ్రౌండ్**
 ప్రతి నమూనాకు నమూనాని పరీక్షించడానికి ప్రత్యేకమైన ప్లేగ్రౌండ్ ఉంది [Azure AI Playground](https://aka.ms/try-phi3).
 
-### GitHub Models లో Phi
+### OpenAI SDKతో Phi
 
-మీరు Microsoft Phi ఎలా ఉపయోగించాలో మరియు మీ వివిధ హార్డ్‌వేర్ పరికరాల్లో E2E పరిష్కారాలను ఎలా నిర్మించాలో నేర్చుకోవచ్చు. Phi ను ప్రత్యక్షంగా అనుభవించడానికి, నమూనాతో ఆడడం మరియు మీ పరిస్తితుల కోసం Phi ను అనుకూలీకరించడం మొదలుపెట్టండి [GitHub Model క్యాటలాగ్](https://github.com/marketplace/models?WT.mc_id=aiml-137032-kinfeylo) ఉపయోగించండి, మీరు [GitHub Model క్యాటలాగ్](/md/02.QuickStart/GitHubModel_QuickStart.md) తో ప్రారంభించడంపై మరింత తెలుసుకోండి
-
-**ప్లేగ్రౌండ్**
-ప్రతి నమూనాకు [ఉదాహరణ కోసం ఒక ప్లేగ్రౌండ్](/md/02.QuickStart/GitHubModel_QuickStart.md) ఉంది.
+ఈ నమూనాలు గతంలో GitHub Modelsను ఉపయోగించేవి; అది జూలై 2026లో నిలిపివేయబడింది. [Microsoft Foundry](#phi-on-microsoft-foundry) లేదా [Foundry Local](md/01.Introduction/02/07.FoundryLocal.md)తో [OpenAI SDK త్వరిత ప్రారంభ మార్గదర్శిని](/md/02.QuickStart/GitHubModel_QuickStart.md) ఉపయోగించండి. [సాధారణ సెటప్](code/README-foundry.md)లో Entra ID ప్రామాణీకరణ మరియు స్థానిక కాన్ఫిగరేషన్ వివరాలు ఉన్నాయి.
 
 ### Hugging Face లో Phi
 

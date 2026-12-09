@@ -29,7 +29,7 @@ Phi를 클라우드 또는 엣지 디바이스에 배포할 수 있으며, 제�
 
 ### 🌐 다국어 지원
 
-#### GitHub Action을 통한 지원 (자동화 및 항상 최신 상태 유지)
+#### 번역은 [Co-op Translator](https://github.com/Azure/co-op-translator)로 최신 상태를 유지합니다
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
 [Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](./README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
@@ -65,12 +65,11 @@ Phi를 클라우드 또는 엣지 디바이스에 배포할 수 있으며, 제�
   - [Phi 하드웨어 지원](./md/01.Introduction/01/01.Hardwaresupport.md)
   - [Phi 모델 및 플랫폼별 가용성](./md/01.Introduction/01/01.Edgeandcloud.md)
   - [Guidance-ai 및 Phi 사용하기](./md/01.Introduction/01/01.Guidance.md)
-  - [GitHub 마켓플레이스 모델](https://github.com/marketplace/models)
   - [Azure AI 모델 카탈로그](https://ai.azure.com)
 
 - 다양한 환경에서 Phi 추론하기
     -  [Hugging face](./md/01.Introduction/02/01.HF.md)
-    -  [GitHub 모델](./md/01.Introduction/02/02.GitHubModel.md)
+    -  [OpenAI SDK와 Microsoft Foundry를 사용한 Phi](./md/01.Introduction/02/02.GitHubModel.md)
     -  [Microsoft Foundry 모델 카탈로그](./md/01.Introduction/02/03.AzureAIFoundry.md)
     -  [Ollama](./md/01.Introduction/02/04.Ollama.md)
     -  [AI Toolkit VSCode (AITK)](./md/01.Introduction/02/05.AITK.md)
@@ -128,20 +127,21 @@ Phi를 클라우드 또는 엣지 디바이스에 배포할 수 있으며, 제�
       - [Microsoft.ML.OnnxRuntime를 사용한 로컬 ONNX Phi-3 모델을 활용한 Q&A .NET 예제](../../md/04.HOL/dotnet/src/LabsPhi301)
       - [Semantic Kernel과 Phi-3를 사용한 콘솔 챗 .NET 앱](../../md/04.HOL/dotnet/src/LabsPhi302)
 
-  - Azure AI Inference SDK 코드 기반 샘플
+  - 코드 기반 샘플
     - Phi-4 샘플
       - [📓] [Phi-4-multimodal을 사용하여 프로젝트 코드 생성](./md/02.Application/02.Code/Phi4/GenProjectCode/README.md)
     - Phi-3 / 3.5 샘플
       - [Microsoft Phi-3 패밀리로 자신만의 Visual Studio Code GitHub Copilot 챗 빌드하기](./md/02.Application/02.Code/Phi3/VSCodeExt/README.md)
-      - [GitHub 모델로 Phi-3.5와 함께 자신만의 Visual Studio Code 챗 코파일럿 에이전트 만들기](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
+      - [Phi와 Microsoft Foundry를 사용하여 Visual Studio Code Copilot Chat 에이전트 만들기](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
 
   - 고급 추론 샘플
     - Phi-4 샘플
       - [📓] [Phi-4-mini-reasoning 또는 Phi-4-reasoning 샘플](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/README.md)
       - [📓] [Microsoft Olive로 Phi-4-mini-reasoning 미세 조정하기](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/olive_ft_phi_4_reasoning_with_medicaldata.ipynb)
       - [📓] [Apple MLX로 Phi-4-mini-reasoning 미세 조정하기](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/mlx_ft_phi_4_reasoning_with_medicaldata.ipynb)
-      - [📓] [GitHub 모델로 Phi-4-mini-reasoning](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
+      - [📓] [OpenAI SDK와 Microsoft Foundry를 사용한 Phi-4-mini-reasoning](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
       - [📓] [Microsoft Foundry 모델로 Phi-4-mini-reasoning](./md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb)
+      - [📓] [Phi-4-mini-reasoning을 사용한 연역 및 가추 추론 평가](../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md)
   - 데모
       - [Hugging Face Spaces에서 호스팅하는 Phi-4-mini 데모](https://huggingface.co/spaces/microsoft/phi-4-mini?WT.mc_id=aiml-137032-kinfeylo)
       - [Hugginge Face Spaces에서 호스팅하는 Phi-4-multimodal 데모](https://huggingface.co/spaces/microsoft/phi-4-multimodal?WT.mc_id=aiml-137032-kinfeylo)
@@ -227,6 +227,8 @@ Phi를 클라우드 또는 엣지 디바이스에 배포할 수 있으며, 제�
 
 ## Phi 모델 사용하기
 
+<a id="phi-on-microsoft-foundry" name="phi-on-microsoft-foundry"></a>
+
 ### Microsoft Foundry에서 Phi 사용하기
 
 Microsoft Phi를 사용하고 다양한 하드웨어 장치에서 E2E 솔루션을 구축하는 방법을 배울 수 있습니다. Phi를 직접 경험하려면 모델을 사용해 보고 여러분의 시나리오에 맞게 Phi를 맞춤 설정해 보세요. [Microsoft Foundry Azure AI Model Catalog](https://aka.ms/phi3-azure-ai)에서 시작할 수 있습니다. 자세한 내용은 [Microsoft Foundry 시작하기](/md/02.QuickStart/AzureAIFoundry_QuickStart.md)에서 확인하세요.
@@ -234,12 +236,9 @@ Microsoft Phi를 사용하고 다양한 하드웨어 장치에서 E2E 솔루션�
 <strong>플레이그라운드</strong>
 각 모델마다 전용 테스트 공간인 [Azure AI Playground](https://aka.ms/try-phi3)가 있습니다.
 
-### GitHub 모델에서 Phi 사용하기
+### OpenAI SDK를 사용한 Phi
 
-Microsoft Phi를 사용하고 여러분의 다양한 하드웨어 장치에서 E2E 솔루션을 구축하는 방법을 배울 수 있습니다. Phi를 직접 경험하려면 모델을 사용해 보고 시나리오에 맞게 Phi를 맞춤 설정하세요. [GitHub Model Catalog](https://github.com/marketplace/models?WT.mc_id=aiml-137032-kinfeylo)에서 시작하며, 자세한 내용은 [GitHub Model Catalog 시작하기](/md/02.QuickStart/GitHubModel_QuickStart.md)에서 확인하세요.
-
-<strong>플레이그라운드</strong>
-각 모델에는 전용 [모델 테스트 플레이그라운드](/md/02.QuickStart/GitHubModel_QuickStart.md)가 있습니다.
+이 샘플은 이전에 2026년 7월에 종료된 GitHub Models를 사용했습니다. [Microsoft Foundry](#phi-on-microsoft-foundry) 또는 [Foundry Local](./md/01.Introduction/02/07.FoundryLocal.md)과 함께 [OpenAI SDK 빠른 시작](/md/02.QuickStart/GitHubModel_QuickStart.md)을 사용하세요. [공통 설정](./code/README-foundry.md)에서는 Entra ID 인증과 로컬 구성을 다룹니다.
 
 ### Hugging Face에서 Phi 사용하기
 

@@ -1,74 +1,65 @@
-# phiext README
+# Phi-codeassistent voor Visual Studio Code
 
-Dit is de README voor je extensie "phiext". Na een korte beschrijving raden we aan om de volgende secties toe te voegen.
+Maak een Copilot Chat-deelnemer die code genereert op basis van tekst of een grafiekafbeelding. Microsoft Foundry Models is de standaardprovider; Microsoft Foundry Local is de optionele provider op het apparaat.
 
-## Features
+Dit voorbeeld gebruikte eerder GitHub Models, dat in juli 2026 is beëindigd.
 
-Beschrijf specifieke functies van je extensie, inclusief screenshots van je extensie in actie. Afbeeldingspaden zijn relatief ten opzichte van dit README-bestand.
+## Vereisten
 
-Als er bijvoorbeeld een afbeeldingssubmap is binnen je extensieproject:
+Installeer Node.js 22 LTS, npm en Visual Studio Code 1.102 of hoger met toegang tot GitHub Copilot Chat. De vastgepinde SDK's vereisen Node.js 22, ook in de extensiehost. De opdracht `/help` gebruikt een Copilot-model; de opdrachten `/gen` en `/image` gebruiken de door jou geselecteerde Foundry-provider.
 
-\!\[feature X\]\(images/feature-x.png\)
+Voor deductie in de cloud heb je een Azure-abonnement, een Foundry-resource en -project, compatibele implementaties van tekst- en vision-modellen, de Azure CLI en toegang tot **Cognitive Services OpenAI User** op de resource nodig. Volg de [gedeelde Foundry-installatiehandleiding](../../../../README-foundry.md) voor instructies over implementatie, RBAC, Entra ID-verificatie, modeltoewijzingen, lokale installatie, hardware en Codespaces.
 
-> Tip: Veel populaire extensies maken gebruik van animaties. Dit is een uitstekende manier om je extensie te laten zien! We raden korte, gerichte animaties aan die makkelijk te volgen zijn.
+## Configureren en uitvoeren
 
-## Requirements
+1. Open in een terminal deze map vanuit je lokale kopie van de repository:
 
-Als je vereisten of afhankelijkheden hebt, voeg dan een sectie toe waarin je deze beschrijft en uitlegt hoe je ze installeert en configureert.
+   ```powershell
+   cd .\code\09.UpdateSamples\Aug\vscode\phiext
+   npm ci
+   Copy-Item .env.sample .env
+   ```
 
-## Extension Settings
+2. Bewerk `.env` met het eindpunt van je resource en je implementatienamen. Behoud `MODEL_PROVIDER=foundry` en `FOUNDRY_AUTH=entra`. Meld je in deze omgeving aan met `az login`. De debugger leest `.env`; sleutels worden niet opgeslagen in de instellingen van VS Code. Voor het v1-eindpunt is geen gedateerde API-versie-instelling nodig.
+3. Open deze map in VS Code. Voer `npm run compile` uit en druk vervolgens op **F5** om de Extension Development Host te starten.
+4. Open in het nieuwe venster Copilot Chat en probeer `@phicoding /help`, `@phicoding /gen Write a Python sorting function` en `@phicoding /image https://YOUR-HOST/chart.png`. Gebruik een bereikbare PNG- of JPG-URL met niet-gevoelige voorbeeldgegevens.
 
-Voeg dit toe als je extensie VS Code-instellingen toevoegt via het `contributes.configuration` extensiepunt.
+Alleen als sleutelverificatie vereist is, stel je `FOUNDRY_AUTH=api-key` en `FOUNDRY_API_KEY` expliciet in je genegeerde `.env` in. Commit het bestand nooit.
 
-Bijvoorbeeld:
+## Foundry Local gebruiken
 
-Deze extensie draagt de volgende instellingen bij:
+Installeer de CLI en bekijk de catalogus zoals beschreven in de [lokale installatiehandleiding](../../../../README-foundry.md#set-up-local-inference). Voer `foundry server start`, `foundry model load phi-4-mini`, `foundry server status` en `foundry model list --loaded --verbose` uit. Werk `.env` bij:
 
-* `myExtension.enable`: Schakel deze extensie in of uit.
-* `myExtension.thing`: Stel in op `blah` om iets te doen.
+```dotenv
+MODEL_PROVIDER=foundry-local
+FOUNDRY_LOCAL_ENDPOINT=http://127.0.0.1:PORT/v1/
+FOUNDRY_LOCAL_MODEL=YOUR-LOADED-MODEL-ID
+```
 
-## Known Issues
+Vervang `PORT` en de model-ID door de uitvoer van de CLI en start vervolgens de Extension Development Host opnieuw. Phi-4-mini ondersteunt alleen tekst. Laad voor `/image` een model waarvan de uitvoer van `foundry model info` vision-ondersteuning bevestigt, bijvoorbeeld `qwen3.5-9b` waar beschikbaar, en stel `FOUNDRY_LOCAL_VISION_MODEL` in op de volledige ID van het geladen model. Zonder deze instelling meldt de opdracht dat een configuratie ontbreekt, in plaats van afbeeldingen naar een tekstmodel of de cloud te sturen.
 
-Het benoemen van bekende problemen kan helpen voorkomen dat gebruikers dubbele issues aanmaken voor je extensie.
+## Het voorbeeld controleren
 
-## Release Notes
+```powershell
+npm run test:unit
+npm run lint
+npm run package
+```
 
-Gebruikers waarderen release notes wanneer je je extensie bijwerkt.
+De unittests testen de factory en alle drie de opdrachtafhandelaars met een nagebootst lokaal HTTP-eindpunt en een nagebootste VS Code-API. Ze vormen geen bewijs van echte modelinferentie of een echte Copilot-sessie. Voer alle drie bovenstaande opdrachten handmatig uit met je implementaties en lokale modellen om de gegenereerde uitvoer te controleren. `/gen` en `/image` retourneren code; ze voeren gegenereerde functies niet uit.
 
-### 1.0.0
+[SCHERMAFBEELDING NODIG: Foundry-configuratie met Entra-verificatie en uitvoer van /gen.]
 
-Eerste release van ...
+[SCHERMAFBEELDING NODIG: configuratie van het vision-model Foundry Local en uitvoer van /image.]
 
-### 1.0.1
+## Implementatie en referenties
 
-Probleem # opgelost.
+[extension.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/extension.ts) bevat nog steeds de opdrachten en prompts. [modelClient.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) centraliseert de providerselectie, referenties en modelnamen. De oude tokeninstellingen zijn verwijderd.
 
-### 1.1.0
-
-Functies X, Y en Z toegevoegd.
+Zie de [migratiehandleiding voor de OpenAI SDK](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration), de [referentie voor v1-verificatie](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle), de [CLI-referentie voor Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli) en de [VS Code Chat API](https://code.visualstudio.com/api/extension-guides/chat).
 
 ---
 
-## Following extension guidelines
-
-Zorg ervoor dat je de richtlijnen voor extensies hebt gelezen en de beste praktijken volgt bij het maken van je extensie.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-Je kunt je README schrijven met Visual Studio Code. Hier zijn enkele handige sneltoetsen voor de editor:
-
-* Editor splitsen (`Cmd+\` op macOS of `Ctrl+\` op Windows en Linux).
-* Voorbeeld in- of uitschakelen (`Shift+Cmd+V` op macOS of `Shift+Ctrl+V` op Windows en Linux).
-* Druk op `Ctrl+Space` (Windows, Linux, macOS) om een lijst met Markdown-sjablonen te zien.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Veel plezier!**
-
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsdienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet als de gezaghebbende bron worden beschouwd. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**: Deze vertaling is met hulp van AI gemaakt. Bij verschillen is het Engelse origineel leidend.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

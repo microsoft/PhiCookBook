@@ -1,437 +1,152 @@
-## GitHub Models - Beta Publik Terbatas
+# Panduan mulai cepat Phi dengan Microsoft Foundry dan OpenAI SDK
 
-Selamat datang di [GitHub Models](https://github.com/marketplace/models)! Kami sudah menyiapkan semuanya agar Anda bisa menjelajahi Model AI yang dihosting di Azure AI.
+Buat permintaan chat dasar, multi-giliran, dan streaming dengan Microsoft Foundry Models, atau gunakan Microsoft Foundry Local di perangkat Anda.
 
-![GitHubModel](../../../../translated_images/id/GitHub_ModelCatalog.aa43c51c36454747.webp)
+Contoh-contoh ini sebelumnya menggunakan GitHub Models, yang dihentikan pada Juli 2026.
 
-Untuk informasi lebih lanjut tentang Model yang tersedia di GitHub Models, lihat [GitHub Model Marketplace](https://github.com/marketplace/models)
+## Siapkan penyedia
 
-## Model yang Tersedia
+Selesaikan [penyiapan Foundry bersama](../../code/README-foundry.md) terlebih dahulu. Panduan tersebut mencakup prasyarat langganan dan proyek Azure, deployment, RBAC **Cognitive Services OpenAI User**, `az login`, instalasi lokal, dan perangkat keras. Tetapkan `MODEL_PROVIDER`, `FOUNDRY_ENDPOINT`, dan variabel deployment dalam lingkungan proses sebelum memulai contoh.
 
-Setiap model memiliki playground khusus dan contoh kode
+Gunakan endpoint sumber daya `/openai/v1/` untuk inferensi cloud. Versi API ini merupakan bagian dari URL; jangan tambahkan parameter kueri `api-version` bertanggal. Untuk inferensi lokal, salin endpoint `/v1/` publik dan ID lengkap model yang dimuat dari CLI.
 
-![Phi-3Model_Github](../../../../imgs/01/02/02/GitHub_ModelPlay.png)
+## Python
 
-### Model Phi-3 di Katalog Model GitHub
+Dari direktori akar repositori, instal dependensi yang versinya ditetapkan dan buat fungsi pembantu bersama dapat diimpor:
 
-[Phi-3-Medium-128k-Instruct](https://github.com/marketplace/models/azureml/Phi-3-medium-128k-instruct)
-
-[Phi-3-medium-4k-instruct](https://github.com/marketplace/models/azureml/Phi-3-medium-4k-instruct)
-
-[Phi-3-mini-128k-instruct](https://github.com/marketplace/models/azureml/Phi-3-mini-128k-instruct)
-
-[Phi-3-mini-4k-instruct](https://github.com/marketplace/models/azureml/Phi-3-mini-4k-instruct)
-
-[Phi-3-small-128k-instruct](https://github.com/marketplace/models/azureml/Phi-3-small-128k-instruct)
-
-[Phi-3-small-8k-instruct](https://github.com/marketplace/models/azureml/Phi-3-small-8k-instruct)
-
-## Memulai
-
-Ada beberapa contoh dasar yang siap untuk Anda jalankan. Anda bisa menemukannya di direktori samples. Jika ingin langsung ke bahasa favorit Anda, contoh-contoh tersebut tersedia dalam bahasa berikut:
-
-- Python
-- JavaScript
-- cURL
-
-Tersedia juga lingkungan Codespaces khusus untuk menjalankan contoh dan model.
-
-![Getting Started](../../../../translated_images/id/GitHub_ModelGetStarted.150220a802da6fb6.webp)
-
-## Contoh Kode
-
-Berikut adalah potongan kode contoh untuk beberapa kasus penggunaan. Untuk informasi lebih lengkap tentang Azure AI Inference SDK, lihat dokumentasi dan contoh lengkap.
-
-## Setup
-
-1. Buat personal access token  
-Anda tidak perlu memberikan izin apapun pada token tersebut. Perlu diingat token akan dikirim ke layanan Microsoft.
-
-Untuk menggunakan potongan kode di bawah, buat variabel lingkungan untuk menyimpan token Anda sebagai kunci untuk kode klien.
-
-Jika menggunakan bash:  
+```powershell
+python -m pip install -r .\code\requirements-foundry.txt
+$env:PYTHONPATH = (Resolve-Path .\code).Path
 ```
-export GITHUB_TOKEN="<your-github-token-goes-here>"
-```  
-Jika menggunakan powershell:  
 
-```
-$Env:GITHUB_TOKEN="<your-github-token-goes-here>"
-```  
+Di bash, gunakan `export PYTHONPATH="$PWD/code"`. Simpan setiap cuplikan sebagai `sample.py` dan jalankan `python sample.py` dari terminal ini.
 
-Jika menggunakan command prompt Windows:  
+### Buat permintaan dasar
 
-```
-set GITHUB_TOKEN=<your-github-token-goes-here>
-```  
+```python
+from foundry_client import create_model_client
 
-## Contoh Python
-
-### Instal dependensi  
-Instal Azure AI Inference SDK menggunakan pip (Memerlukan: Python >=3.8):
-
-```
-pip install azure-ai-inference
-```  
-### Jalankan contoh kode dasar
-
-Contoh ini menunjukkan panggilan dasar ke API chat completion. Ini menggunakan endpoint inferensi model AI GitHub dan token GitHub Anda. Panggilan ini bersifat sinkron.
-
-```
-import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
-
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name 
-model_name = "Phi-3-small-8k-instruct"
-token = os.environ["GITHUB_TOKEN"]
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
-)
-
-response = client.complete(
+client, model = create_model_client()
+response = client.chat.completions.create(
+    model=model,
     messages=[
-        SystemMessage(content="You are a helpful assistant."),
-        UserMessage(content="What is the capital of France?"),
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": "What is the capital of France?"},
     ],
-    model=model_name,
-    temperature=1.,
+    temperature=1.0,
     max_tokens=1000,
-    top_p=1.
+    top_p=1.0,
 )
-
 print(response.choices[0].message.content)
-```
-
-### Jalankan percakapan multi-giliran
-
-Contoh ini menunjukkan percakapan multi-giliran dengan API chat completion. Saat menggunakan model untuk aplikasi chat, Anda perlu mengelola riwayat percakapan dan mengirim pesan terbaru ke model.
-
-```
-import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import AssistantMessage, SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
-
-token = os.environ["GITHUB_TOKEN"]
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name
-model_name = "Phi-3-small-8k-instruct"
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
-)
-
-messages = [
-    SystemMessage(content="You are a helpful assistant."),
-    UserMessage(content="What is the capital of France?"),
-    AssistantMessage(content="The capital of France is Paris."),
-    UserMessage(content="What about Spain?"),
-]
-
-response = client.complete(messages=messages, model=model_name)
-
-print(response.choices[0].message.content)
-```
-
-### Streaming output
-
-Untuk pengalaman pengguna yang lebih baik, Anda ingin melakukan streaming respons model agar token pertama muncul lebih cepat dan menghindari menunggu respons yang lama.
-
-```
-import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
-
-token = os.environ["GITHUB_TOKEN"]
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name
-model_name = "Phi-3-small-8k-instruct"
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
-)
-
-response = client.complete(
-    stream=True,
-    messages=[
-        SystemMessage(content="You are a helpful assistant."),
-        UserMessage(content="Give me 5 good reasons why I should exercise every day."),
-    ],
-    model=model_name,
-)
-
-for update in response:
-    if update.choices:
-        print(update.choices[0].delta.content or "", end="")
-
 client.close()
 ```
 
-## JavaScript
+### Lanjutkan percakapan
 
-### Instal dependensi
+```python
+from foundry_client import create_model_client
 
-Instal Node.js.
-
-Salin baris teks berikut dan simpan sebagai file package.json di dalam folder Anda.
-
-```
-{
-  "type": "module",
-  "dependencies": {
-    "@azure-rest/ai-inference": "latest",
-    "@azure/core-auth": "latest",
-    "@azure/core-sse": "latest"
-  }
-}
+client, model = create_model_client()
+messages = [
+    {"role": "system", "content": "You are a helpful assistant."},
+    {"role": "user", "content": "What is the capital of France?"},
+    {"role": "assistant", "content": "The capital of France is Paris."},
+    {"role": "user", "content": "What about Spain?"},
+]
+response = client.chat.completions.create(model=model, messages=messages)
+print(response.choices[0].message.content)
+client.close()
 ```
 
-Catatan: @azure/core-sse hanya diperlukan saat Anda melakukan streaming respons chat completions.
+### Terima respons secara streaming
 
-Buka terminal di folder ini dan jalankan npm install.
+```python
+from foundry_client import create_model_client
 
-Untuk setiap potongan kode di bawah, salin isinya ke file sample.js dan jalankan dengan node sample.js.
-
-### Jalankan contoh kode dasar
-
-Contoh ini menunjukkan panggilan dasar ke API chat completion. Ini menggunakan endpoint inferensi model AI GitHub dan token GitHub Anda. Panggilan ini bersifat sinkron.
-
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
-
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
-
-export async function main() {
-
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
-        { role:"system", content: "You are a helpful assistant." },
-        { role:"user", content: "What is the capital of France?" }
-      ],
-      model: modelName,
-      temperature: 1.,
-      max_tokens: 1000,
-      top_p: 1.
-    }
-  });
-
-  if (response.status !== "200") {
-    throw response.body.error;
-  }
-  console.log(response.body.choices[0].message.content);
-}
-
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
-});
+client, model = create_model_client()
+response = client.chat.completions.create(
+    model=model,
+    stream=True,
+    messages=[{"role": "user", "content": "Give me 5 good reasons why I should exercise every day."}],
+)
+for update in response:
+    if update.choices:
+        print(update.choices[0].delta.content or "", end="")
+client.close()
 ```
 
-### Jalankan percakapan multi-giliran
+## JavaScript dan TypeScript
 
-Contoh ini menunjukkan percakapan multi-giliran dengan API chat completion. Saat menggunakan model untuk aplikasi chat, Anda perlu mengelola riwayat percakapan dan mengirim pesan terbaru ke model.
+Gunakan [factory klien TypeScript](../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) yang telah diuji untuk pemilihan penyedia dan autentikasi yang sama. Di [folder ekstensi](../../../../code/09.UpdateSamples/Aug/vscode/phiext/), jalankan:
 
+```powershell
+npm ci
+npm run compile-tests
 ```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
 
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
+Simpan contoh JavaScript ini sebagai `sample.cjs` di folder tersebut dan jalankan `node sample.cjs` dari terminal tempat Anda mengonfigurasi variabel lingkungan:
 
-export async function main() {
+```javascript
+const { createModelClient } = require("./out/modelClient.js");
 
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
+async function main() {
+    const { client, model } = createModelClient();
+    const messages = [
         { role: "system", content: "You are a helpful assistant." },
         { role: "user", content: "What is the capital of France?" },
-        { role: "assistant", content: "The capital of France is Paris." },
-        { role: "user", content: "What about Spain?" },
-      ],
-      model: modelName,
+    ];
+    const response = await client.chat.completions.create({ model, messages });
+    const answer = response.choices[0]?.message.content;
+    if (!answer) {
+        throw new Error("The model returned no answer.");
     }
-  });
+    console.log(answer);
 
-  if (response.status !== "200") {
-    throw response.body.error;
-  }
-
-  for (const choice of response.body.choices) {
-    console.log(choice.message.content);
-  }
+    messages.push({ role: "assistant", content: answer });
+    messages.push({ role: "user", content: "What about Spain?" });
+    const stream = await client.chat.completions.create({ model, messages, stream: true });
+    for await (const chunk of stream) {
+        process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
+    }
 }
 
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
+main().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
 });
 ```
 
-### Streaming output  
-Untuk pengalaman pengguna yang lebih baik, Anda ingin melakukan streaming respons model agar token pertama muncul lebih cepat dan menghindari menunggu respons yang lama.
-
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
-import { createSseStream } from "@azure/core-sse";
-
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
-
-export async function main() {
-
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
-        { role: "system", content: "You are a helpful assistant." },
-        { role: "user", content: "Give me 5 good reasons why I should exercise every day." },
-      ],
-      model: modelName,
-      stream: true
-    }
-  }).asNodeStream();
-
-  const stream = response.body;
-  if (!stream) {
-    throw new Error("The response stream is undefined");
-  }
-
-  if (response.status !== "200") {
-    stream.destroy();
-    throw new Error(`Failed to get chat completions, http operation failed with ${response.status} code`);
-  }
-
-  const sseStream = createSseStream(stream);
-
-  for await (const event of sseStream) {
-    if (event.data === "[DONE]") {
-      return;
-    }
-    for (const choice of (JSON.parse(event.data)).choices) {
-        process.stdout.write(choice.delta?.content ?? ``);
-    }
-  }
-}
-
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
-});
-```
+Factory menggunakan paket `openai` dan `@azure/identity` yang versinya ditetapkan. Factory tidak memuat `.env` secara otomatis di luar debugger VS Code. Lihat [README ekstensi](../../code/09.UpdateSamples/Aug/vscode/phiext/README.md) untuk menjalankan peserta Copilot Chat secara lengkap.
 
 ## REST
 
-### Jalankan contoh kode dasar
+Untuk inferensi cloud, gunakan token Entra berumur pendek secara default. Di bash dengan Azure CLI yang telah diinstal dan digunakan untuk masuk:
 
-Tempelkan berikut ini ke shell:
-
-```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
+```bash
+TOKEN="$(az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv)"
+curl --fail-with-body "${FOUNDRY_ENDPOINT%/}/chat/completions" \
     -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            }
-        ],
-        "model": "Phi-3-small-8k-instruct"
-    }'
-```  
-### Jalankan percakapan multi-giliran
-
-Panggil API chat completion dan kirim riwayat chat:
-
-```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            },
-            {
-                "role": "assistant",
-                "content": "The capital of France is Paris."
-            },
-            {
-                "role": "user",
-                "content": "What about Spain?"
-            }
-        ],
-        "model": "Phi-3-small-8k-instruct"
-    }'
-```  
-### Streaming output
-
-Ini adalah contoh pemanggilan endpoint dan streaming respons.
-
-```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "Give me 5 good reasons why I should exercise every day."
-            }
-        ],
-        "stream": true,
-        "model": "Phi-3-small-8k-instruct"
-    }'
+    -H "Authorization: Bearer $TOKEN" \
+    -d "{\"model\":\"$FOUNDRY_MODEL_DEPLOYMENT\",\"messages\":[{\"role\":\"user\",\"content\":\"What is the capital of France?\"}]}"
+unset TOKEN
 ```
 
-## Penggunaan GRATIS dan Batasan Rate untuk GitHub Models
+Untuk chat multi-giliran, kirim pesan pengguna dan asisten dalam percakapan seperti yang ditunjukkan pada contoh Python. Untuk streaming, tambahkan `"stream": true` ke isi JSON dan gunakan `curl --no-buffer`.
 
-![Model Catalog](../../../../translated_images/id/GitHub_Model.ca6c125cb3117d0e.webp)
+Untuk menggunakan kunci API sebagai opsi cadangan secara eksplisit, ganti header bearer dengan `-H "api-key: $FOUNDRY_API_KEY"`. Jangan cetak token atau aktifkan pelacakan shell. Untuk inferensi lokal, gunakan `FOUNDRY_LOCAL_ENDPOINT` dan `FOUNDRY_LOCAL_MODEL`, dan hilangkan seluruh header autentikasi.
 
-[Batasan rate untuk playground dan penggunaan API gratis](https://docs.github.com/en/github-models/prototyping-with-ai-models#rate-limits) dimaksudkan untuk membantu Anda bereksperimen dengan model dan membuat prototipe aplikasi AI Anda. Untuk penggunaan di luar batas tersebut, dan untuk membawa aplikasi Anda ke skala yang lebih besar, Anda harus menyediakan sumber daya dari akun Azure, dan melakukan autentikasi dari sana, bukan menggunakan personal access token GitHub Anda. Anda tidak perlu mengubah apapun di kode Anda. Gunakan tautan ini untuk mengetahui cara melewati batasan free tier di Azure AI.
+## Penggunaan yang bertanggung jawab dan referensi
 
-### Pengungkapan
+Output model dapat keliru. Tinjau konten yang dihasilkan dan konfigurasikan filter konten deployment cloud sesuai kebutuhan Anda.
 
-Ingatlah saat berinteraksi dengan model Anda sedang bereksperimen dengan AI, sehingga kesalahan konten mungkin terjadi.
+- [Pola migrasi OpenAI SDK saat ini](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration).
+- [Endpoint, pengelolaan versi, cakupan token, dan RBAC](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle).
+- [Perintah token Azure CLI](https://learn.microsoft.com/cli/azure/account#az-account-get-access-token).
+- [Perintah Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli).
 
-Fitur ini memiliki berbagai batasan (termasuk permintaan per menit, permintaan per hari, token per permintaan, dan permintaan bersamaan) dan tidak dirancang untuk kasus penggunaan produksi.
+---
 
-GitHub Models menggunakan Azure AI Content Safety. Filter ini tidak dapat dimatikan sebagai bagian dari pengalaman GitHub Models. Jika Anda memutuskan menggunakan model melalui layanan berbayar, harap konfigurasikan filter konten Anda sesuai kebutuhan.
-
-Layanan ini berada di bawah Ketentuan Pra-rilis GitHub.
-
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sahih. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

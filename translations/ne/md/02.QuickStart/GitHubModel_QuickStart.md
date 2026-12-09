@@ -1,437 +1,153 @@
-## GitHub मोडेलहरू - सीमित सार्वजनिक बीटा
+# Microsoft Foundry र OpenAI SDK सँग Phi छिटो सुरुवात
 
-[GitHub Models](https://github.com/marketplace/models) मा स्वागत छ! हामीले Azure AI मा होस्ट गरिएका AI मोडेलहरू अन्वेषण गर्न तपाईंका लागि सबै तयारी गरिसकेका छौं।
+Microsoft Foundry मोडेलहरूसँग आधारभूत, बहु-पटक र स्ट्रिमिङ च्याट अनुरोधहरू बनाउनुहोस्, वा तपाईंको उपकरणमा Microsoft Foundry Local प्रयोग गर्नुहोस्।
 
-![GitHubModel](../../../../translated_images/ne/GitHub_ModelCatalog.aa43c51c36454747.webp)
+यी नमूनाहरू पहिले GitHub मोडेलहरू प्रयोग गर्थे, जुन जुलाई २०२६ मा बन्द गरियो।
 
-GitHub Models मा उपलब्ध मोडेलहरूको थप जानकारीका लागि, [GitHub Model Marketplace](https://github.com/marketplace/models) हेर्नुहोस्।
+## प्रदायक सेट अप गर्नुहोस्
 
-## उपलब्ध मोडेलहरू
+पहिले [सेयर गरिएको Foundry सेटअप](../../code/README-foundry.md) पूरा गर्नुहोस्। यसले Azure सदस्यता र परियोजना पूर्वआवश्यकताहरू, परिनियोजनहरू, **Cognitive Services OpenAI User** RBAC, `az login`, स्थानीय स्थापना र हार्डवेयर समेट्छ। उदाहरणहरू सुरु गर्नुभन्दा पहिले प्रक्रिया वातावरणमा `MODEL_PROVIDER`, `FOUNDRY_ENDPOINT` र परिनियोजन भेरिएबलहरू सेट गर्नुहोस्।
 
-प्रत्येक मोडेलसँग समर्पित प्लेग्राउन्ड र नमूना कोड उपलब्ध छ।
+क्लाउड अनुमा लागि `/openai/v1/` स्रोत अन्त बिन्दु प्रयोग गर्नुहोस्। यो API संस्करण URL को हिस्सा हो; मिति भएको `api-version` क्वेरी प्यारामिटर थप्नुहोस्ैन। स्थानीय अनुमा लागि, CLI बाट सार्वजनिक `/v1/` अन्त बिन्दु र पूर्ण लोड गरिएको मोडेल ID कपी गर्नुहोस्।
 
-![Phi-3Model_Github](../../../../imgs/01/02/02/GitHub_ModelPlay.png)
+## Python
 
-### GitHub Model Catalog मा Phi-3 मोडेलहरू
+भण्डार मूल बाट, निश्चित निर्भरता स्थापना गर्नुहोस् र साझेदार सहयोगी आयात योग्य बनाउनुहोस्:
 
-[Phi-3-Medium-128k-Instruct](https://github.com/marketplace/models/azureml/Phi-3-medium-128k-instruct)
-
-[Phi-3-medium-4k-instruct](https://github.com/marketplace/models/azureml/Phi-3-medium-4k-instruct)
-
-[Phi-3-mini-128k-instruct](https://github.com/marketplace/models/azureml/Phi-3-mini-128k-instruct)
-
-[Phi-3-mini-4k-instruct](https://github.com/marketplace/models/azureml/Phi-3-mini-4k-instruct)
-
-[Phi-3-small-128k-instruct](https://github.com/marketplace/models/azureml/Phi-3-small-128k-instruct)
-
-[Phi-3-small-8k-instruct](https://github.com/marketplace/models/azureml/Phi-3-small-8k-instruct)
-
-## सुरु गर्ने तरिका
-
-तपाईंले चलाउन सक्ने केही आधारभूत उदाहरणहरू तयार छन्। ती तपाईं samples डाइरेक्टरीमा फेला पार्न सक्नुहुन्छ। यदि तपाईं आफ्नो मनपर्ने भाषामा सिधै जान चाहनुहुन्छ भने, निम्न भाषाहरूमा उदाहरणहरू उपलब्ध छन्:
-
-- Python
-- JavaScript
-- cURL
-
-नमूना र मोडेलहरू चलाउनको लागि समर्पित Codespaces Environment पनि उपलब्ध छ।
-
-![Getting Started](../../../../translated_images/ne/GitHub_ModelGetStarted.150220a802da6fb6.webp)
-
-## नमूना कोड
-
-तल केही प्रयोगका लागि उदाहरण कोड स्निपेटहरू छन्। Azure AI Inference SDK को थप जानकारीका लागि पूर्ण कागजात र नमूनाहरू हेर्नुहोस्।
-
-## सेटअप
-
-1. व्यक्तिगत पहुँच टोकन बनाउनुहोस्  
-टोकनलाई कुनै अनुमति दिन आवश्यक छैन। ध्यान दिनुहोस् कि टोकन Microsoft सेवामा पठाइनेछ।
-
-तलका कोड स्निपेटहरू प्रयोग गर्न, आफ्नो टोकनलाई क्लाइन्ट कोडको लागि कुञ्जीको रूपमा सेट गर्न वातावरण चर बनाउनुहोस्।
-
-यदि तपाईं bash प्रयोग गर्दै हुनुहुन्छ:  
+```powershell
+python -m pip install -r .\code\requirements-foundry.txt
+$env:PYTHONPATH = (Resolve-Path .\code).Path
 ```
-export GITHUB_TOKEN="<your-github-token-goes-here>"
-```  
-यदि तपाईं powershell मा हुनुहुन्छ:  
 
-```
-$Env:GITHUB_TOKEN="<your-github-token-goes-here>"
-```  
+bash मा, `export PYTHONPATH="$PWD/code"` प्रयोग गर्नुहोस्। प्रत्येक स्निपेटलाई `sample.py` को रूपमा बचत गर्नुहोस् र यस टर्मिनलबाट `python sample.py` चलाउनुहोस्।
 
-यदि तपाईं Windows command prompt मा हुनुहुन्छ:  
+### एक आधारभूत अनुरोध गर्नुहोस्
 
-```
-set GITHUB_TOKEN=<your-github-token-goes-here>
-```  
+```python
+from foundry_client import create_model_client
 
-## Python नमूना
-
-### निर्भरता स्थापना गर्नुहोस्  
-pip मार्फत Azure AI Inference SDK स्थापना गर्नुहोस् (आवश्यक: Python >=3.8):
-
-```
-pip install azure-ai-inference
-```  
-### आधारभूत कोड नमूना चलाउनुहोस्
-
-यो नमूनाले chat completion API को आधारभूत कल देखाउँछ। यसले GitHub AI मोडेल inference endpoint र तपाईंको GitHub टोकन प्रयोग गरिरहेको छ। कल synchronous छ।
-
-```
-import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
-
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name 
-model_name = "Phi-3-small-8k-instruct"
-token = os.environ["GITHUB_TOKEN"]
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
-)
-
-response = client.complete(
+client, model = create_model_client()
+response = client.chat.completions.create(
+    model=model,
     messages=[
-        SystemMessage(content="You are a helpful assistant."),
-        UserMessage(content="What is the capital of France?"),
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": "What is the capital of France?"},
     ],
-    model=model_name,
-    temperature=1.,
+    temperature=1.0,
     max_tokens=1000,
-    top_p=1.
+    top_p=1.0,
 )
-
 print(response.choices[0].message.content)
+client.close()
 ```
 
-### बहु-चरण संवाद चलाउनुहोस्
+### वार्ता जारी राख्नुहोस्
 
-यो नमूनाले chat completion API सँग बहु-चरण संवाद देखाउँछ। च्याट एप्लिकेसनमा मोडेल प्रयोग गर्दा, तपाईंले संवादको इतिहास व्यवस्थापन गर्नुपर्नेछ र मोडेललाई पछिल्लो सन्देशहरू पठाउनुपर्नेछ।
+```python
+from foundry_client import create_model_client
 
-```
-import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import AssistantMessage, SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
-
-token = os.environ["GITHUB_TOKEN"]
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name
-model_name = "Phi-3-small-8k-instruct"
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
-)
-
+client, model = create_model_client()
 messages = [
-    SystemMessage(content="You are a helpful assistant."),
-    UserMessage(content="What is the capital of France?"),
-    AssistantMessage(content="The capital of France is Paris."),
-    UserMessage(content="What about Spain?"),
+    {"role": "system", "content": "You are a helpful assistant."},
+    {"role": "user", "content": "What is the capital of France?"},
+    {"role": "assistant", "content": "The capital of France is Paris."},
+    {"role": "user", "content": "What about Spain?"},
 ]
-
-response = client.complete(messages=messages, model=model_name)
-
+response = client.chat.completions.create(model=model, messages=messages)
 print(response.choices[0].message.content)
+client.close()
 ```
 
-### आउटपुट स्ट्रिम गर्नुहोस्
+### प्रतिक्रिया स्ट्रिम गर्नुहोस्
 
-उपयोगकर्ताको अनुभव सुधार गर्न, तपाईंले मोडेलको प्रतिक्रिया स्ट्रिम गर्न चाहनुहुनेछ ताकि पहिलो टोकन छिटो देखियोस् र लामो प्रतिक्रियाको लागि पर्खन नपरोस्।
+```python
+from foundry_client import create_model_client
 
-```
-import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage
-from azure.core.credentials import AzureKeyCredential
-
-token = os.environ["GITHUB_TOKEN"]
-endpoint = "https://models.inference.ai.azure.com"
-# Replace Model_Name
-model_name = "Phi-3-small-8k-instruct"
-
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
-)
-
-response = client.complete(
+client, model = create_model_client()
+response = client.chat.completions.create(
+    model=model,
     stream=True,
-    messages=[
-        SystemMessage(content="You are a helpful assistant."),
-        UserMessage(content="Give me 5 good reasons why I should exercise every day."),
-    ],
-    model=model_name,
+    messages=[{"role": "user", "content": "Give me 5 good reasons why I should exercise every day."}],
 )
-
 for update in response:
     if update.choices:
         print(update.choices[0].delta.content or "", end="")
-
 client.close()
-```  
-## JavaScript
-
-### निर्भरता स्थापना गर्नुहोस्
-
-Node.js स्थापना गर्नुहोस्।
-
-तलका लाइनहरू कपी गरेर आफ्नो फोल्डरमा package.json नामक फाइलमा सुरक्षित गर्नुहोस्।
-
-```
-{
-  "type": "module",
-  "dependencies": {
-    "@azure-rest/ai-inference": "latest",
-    "@azure/core-auth": "latest",
-    "@azure/core-sse": "latest"
-  }
-}
 ```
 
-सूचना: @azure/core-sse केवल तब आवश्यक हुन्छ जब तपाईं च्याट कम्प्लिशनको प्रतिक्रिया स्ट्रिम गर्नुहुन्छ।
+## JavaScript र TypeScript
 
-यस फोल्डरमा टर्मिनल खोल्नुहोस् र npm install चलाउनुहोस्।
+त्यहि प्रदायक चयन र प्रमाणीकरणको लागि परीक्षण गरिएको [TypeScript क्लाइन्ट फैक्ट्री](../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) प्रयोग गर्नुहोस्। [एक्सटेन्सन फोल्डर](../../../../code/09.UpdateSamples/Aug/vscode/phiext/) मा, चलाउनुहोस्:
 
-तलका प्रत्येक कोड स्निपेटलाई sample.js फाइलमा कपी गरी node sample.js चलाउनुहोस्।
-
-### आधारभूत कोड नमूना चलाउनुहोस्
-
-यो नमूनाले chat completion API को आधारभूत कल देखाउँछ। यसले GitHub AI मोडेल inference endpoint र तपाईंको GitHub टोकन प्रयोग गरिरहेको छ। कल synchronous छ।
-
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
-
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
-
-export async function main() {
-
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
-        { role:"system", content: "You are a helpful assistant." },
-        { role:"user", content: "What is the capital of France?" }
-      ],
-      model: modelName,
-      temperature: 1.,
-      max_tokens: 1000,
-      top_p: 1.
-    }
-  });
-
-  if (response.status !== "200") {
-    throw response.body.error;
-  }
-  console.log(response.body.choices[0].message.content);
-}
-
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
-});
+```powershell
+npm ci
+npm run compile-tests
 ```
 
-### बहु-चरण संवाद चलाउनुहोस्
+यो JavaScript उदाहरणलाई उक्त फोल्डरमा `sample.cjs` को रूपमा बचत गर्नुहोस् र वातावरण भेरिएबलहरू कन्फिगर गरेको टर्मिनलबाट `node sample.cjs` चलाउनुहोस्:
 
-यो नमूनाले chat completion API सँग बहु-चरण संवाद देखाउँछ। च्याट एप्लिकेसनमा मोडेल प्रयोग गर्दा, तपाईंले संवादको इतिहास व्यवस्थापन गर्नुपर्नेछ र मोडेललाई पछिल्लो सन्देशहरू पठाउनुपर्नेछ।
+```javascript
+const { createModelClient } = require("./out/modelClient.js");
 
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
-
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
-
-export async function main() {
-
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
+async function main() {
+    const { client, model } = createModelClient();
+    const messages = [
         { role: "system", content: "You are a helpful assistant." },
         { role: "user", content: "What is the capital of France?" },
-        { role: "assistant", content: "The capital of France is Paris." },
-        { role: "user", content: "What about Spain?" },
-      ],
-      model: modelName,
+    ];
+    const response = await client.chat.completions.create({ model, messages });
+    const answer = response.choices[0]?.message.content;
+    if (!answer) {
+        throw new Error("The model returned no answer.");
     }
-  });
+    console.log(answer);
 
-  if (response.status !== "200") {
-    throw response.body.error;
-  }
-
-  for (const choice of response.body.choices) {
-    console.log(choice.message.content);
-  }
+    messages.push({ role: "assistant", content: answer });
+    messages.push({ role: "user", content: "What about Spain?" });
+    const stream = await client.chat.completions.create({ model, messages, stream: true });
+    for await (const chunk of stream) {
+        process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
+    }
 }
 
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
+main().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
 });
 ```
 
-### आउटपुट स्ट्रिम गर्नुहोस्
-
-उपयोगकर्ताको अनुभव सुधार गर्न, तपाईंले मोडेलको प्रतिक्रिया स्ट्रिम गर्न चाहनुहुनेछ ताकि पहिलो टोकन छिटो देखियोस् र लामो प्रतिक्रियाको लागि पर्खन नपरोस्।
-
-```
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
-import { createSseStream } from "@azure/core-sse";
-
-const token = process.env["GITHUB_TOKEN"];
-const endpoint = "https://models.inference.ai.azure.com";
-// Update your modelname
-const modelName = "Phi-3-small-8k-instruct";
-
-export async function main() {
-
-  const client = new ModelClient(endpoint, new AzureKeyCredential(token));
-
-  const response = await client.path("/chat/completions").post({
-    body: {
-      messages: [
-        { role: "system", content: "You are a helpful assistant." },
-        { role: "user", content: "Give me 5 good reasons why I should exercise every day." },
-      ],
-      model: modelName,
-      stream: true
-    }
-  }).asNodeStream();
-
-  const stream = response.body;
-  if (!stream) {
-    throw new Error("The response stream is undefined");
-  }
-
-  if (response.status !== "200") {
-    stream.destroy();
-    throw new Error(`Failed to get chat completions, http operation failed with ${response.status} code`);
-  }
-
-  const sseStream = createSseStream(stream);
-
-  for await (const event of sseStream) {
-    if (event.data === "[DONE]") {
-      return;
-    }
-    for (const choice of (JSON.parse(event.data)).choices) {
-        process.stdout.write(choice.delta?.content ?? ``);
-    }
-  }
-}
-
-main().catch((err) => {
-  console.error("The sample encountered an error:", err);
-});
-```
+फैक्ट्रीले निश्चित गरिएको `openai` र `@azure/identity` प्याकेजहरू प्रयोग गर्दछ। VS Code डिबगर बाहिर `.env` स्वचालित रूपमा लोड गर्दैन। पूर्ण Copilot Chat सहभागी चलाउन [एक्सटेन्सन README](../../code/09.UpdateSamples/Aug/vscode/phiext/README.md) हेर्नुहोस्।
 
 ## REST
 
-### आधारभूत कोड नमूना चलाउनुहोस्
+क्लाउड अनुमा लागि, डिफल्ट रूपमा छोटो अवधिको Entra टोकन प्रयोग गर्नुहोस्। Azure CLI इन्स्टल गरेर साइन इन गरिएको bash मा:
 
-तलको सामग्री shell मा पेस्ट गर्नुहोस्:
-
-```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
+```bash
+TOKEN="$(az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv)"
+curl --fail-with-body "${FOUNDRY_ENDPOINT%/}/chat/completions" \
     -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            }
-        ],
-        "model": "Phi-3-small-8k-instruct"
-    }'
-```  
-### बहु-चरण संवाद चलाउनुहोस्
-
-chat completion API कल गर्नुहोस् र च्याट इतिहास पठाउनुहोस्:
-
-```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "What is the capital of France?"
-            },
-            {
-                "role": "assistant",
-                "content": "The capital of France is Paris."
-            },
-            {
-                "role": "user",
-                "content": "What about Spain?"
-            }
-        ],
-        "model": "Phi-3-small-8k-instruct"
-    }'
-```  
-### आउटपुट स्ट्रिम गर्नुहोस्
-
-यो endpoint कल गरेर प्रतिक्रिया स्ट्रिम गर्ने उदाहरण हो।
-
-```
-curl -X POST "https://models.inference.ai.azure.com/chat/completions" \
-    -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $GITHUB_TOKEN" \
-    -d '{
-        "messages": [
-            {
-                "role": "system",
-                "content": "You are a helpful assistant."
-            },
-            {
-                "role": "user",
-                "content": "Give me 5 good reasons why I should exercise every day."
-            }
-        ],
-        "stream": true,
-        "model": "Phi-3-small-8k-instruct"
-    }'
+    -H "Authorization: Bearer $TOKEN" \
+    -d "{\"model\":\"$FOUNDRY_MODEL_DEPLOYMENT\",\"messages\":[{\"role\":\"user\",\"content\":\"What is the capital of France?\"}]}"
+unset TOKEN
 ```
 
-## GitHub मोडेलहरूको निःशुल्क प्रयोग र दर सीमाहरू
+बहु-पटक च्याटका लागि, Python उदाहरणमा देखाइएझैं वार्ताको प्रयोगकर्ता र सहायक सन्देशहरू पठाउनुहोस्। स्ट्रिम गर्न JSON बडीमा `"stream": true` थप्नुहोस् र `curl --no-buffer` प्रयोग गर्नुहोस्।
 
-![Model Catalog](../../../../translated_images/ne/GitHub_Model.ca6c125cb3117d0e.webp)
+स्पष्ट API-कुंजी फलब्याकको लागि, बेयरर हेडरलाई `-H "api-key: $FOUNDRY_API_KEY"` सँग प्रतिस्थापन गर्नुहोस्। टोकनहरू प्रिन्ट नगर्नुहोस् वा शेल ट्रेसिङ सक्षम नगर्नुहोस्। स्थानीय अनुमा लागि, `FOUNDRY_LOCAL_ENDPOINT` र `FOUNDRY_LOCAL_MODEL` प्रयोग गर्नुहोस् र प्रमाणीकरण हेडर पूर्ण रूपमा छोड्नुहोस्।
 
-[प्लेग्राउन्ड र निःशुल्क API प्रयोगका लागि दर सीमाहरू](https://docs.github.com/en/github-models/prototyping-with-ai-models#rate-limits) तपाईंलाई मोडेलहरू परीक्षण गर्न र AI एप्लिकेसन प्रोटोटाइप बनाउन मद्दत गर्न बनाइएको हो। ती सीमाहरू भन्दा बढी प्रयोगका लागि, र तपाईंको एप्लिकेसनलाई स्केलमा ल्याउन, तपाईंले Azure खाताबाट स्रोतहरू प्रावधान गर्नुपर्नेछ र त्यहाँबाट प्रमाणिकरण गर्नुपर्नेछ, तपाईंको GitHub व्यक्तिगत पहुँच टोकनको सट्टा। तपाईंले आफ्नो कोडमा अरू केही परिवर्तन गर्न आवश्यक छैन। Azure AI मा निःशुल्क स्तर सीमाहरू पार गर्ने तरिका जान्न यो लिंक प्रयोग गर्नुहोस्।
+## उत्तरदायी प्रयोग र सन्दर्भहरू
 
-### खुलासा
+मोडेलको आउटपुट गलत हुन सक्छ। उत्पादन गरिएको सामग्री समीक्षा गर्नुहोस् र तपाईंका आवश्यकताहरू अनुसार क्लाउड परिनियोजनको सामग्री फिल्टरहरू कन्फिगर गर्नुहोस्।
 
-मोडेलसँग अन्तरक्रिया गर्दा तपाईं AI सँग प्रयोग गर्दै हुनुहुन्छ भन्ने सम्झनुहोस्, त्यसैले सामग्रीमा त्रुटिहरू हुन सक्छन्।
+- [हालको OpenAI SDK माइग्रेशन ढाँचाहरू](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration)।
+- [एन्डपोइन्ट, संस्करण, टोकन दायरा र RBAC](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)।
+- [Azure CLI टोकन कमान्ड](https://learn.microsoft.com/cli/azure/account#az-account-get-access-token)।
+- [Foundry Local कमान्डहरू](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)।
 
-यो सुविधा विभिन्न सीमाहरू (जस्तै प्रति मिनेट अनुरोध, प्रति दिन अनुरोध, प्रति अनुरोध टोकन, र समवर्ती अनुरोधहरू) अन्तर्गत छ र उत्पादन प्रयोगका लागि डिजाइन गरिएको छैन।
 
-GitHub Models ले Azure AI Content Safety प्रयोग गर्दछ। यी फिल्टरहरू GitHub Models अनुभवको भागको रूपमा बन्द गर्न सकिँदैन। यदि तपाईंले तिर्ने सेवाबाट मोडेलहरू प्रयोग गर्ने निर्णय गर्नुभयो भने, कृपया आफ्नो सामग्री फिल्टरहरू तपाईंको आवश्यकताअनुसार कन्फिगर गर्नुहोस्।
+---
 
-यो सेवा GitHub को प्रि-रिलिज सर्तहरू अन्तर्गत छ।
-
-**अस्वीकरण**:  
-यो दस्तावेज AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) प्रयोग गरी अनुवाद गरिएको हो। हामी शुद्धताका लागि प्रयासरत छौं, तर कृपया ध्यान दिनुहोस् कि स्वचालित अनुवादमा त्रुटि वा अशुद्धता हुन सक्छ। मूल दस्तावेज यसको मूल भाषामा नै अधिकारिक स्रोत मानिनु पर्छ। महत्वपूर्ण जानकारीका लागि व्यावसायिक मानव अनुवाद सिफारिस गरिन्छ। यस अनुवादको प्रयोगबाट उत्पन्न कुनै पनि गलतफहमी वा गलत व्याख्याका लागि हामी जिम्मेवार छैनौं।
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+यो दस्तावेज़ AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) प्रयोग गरेर अनुवाद गरिएको हो। हामी सही हुन प्रयास गर्छौं, तर कृपया जानकार हुनुस् कि स्वचालित अनुवादमा त्रुटिहरू वा अशुद्धताहरू हुन सक्छन्। मूल दस्तावेज़ यसको मूल भाषामा आधिकारिक स्रोत मानिनुपर्छ। महत्वपूर्ण जानकारीका लागि व्यावसायिक मानव अनुवाद सिफारिस गरिन्छ। यस अनुवादको प्रयोगबाट उत्पन्न कुनै पनि गलत बुझाइ वा त्रुटिको लागि हामी जिम्मेवार छैनौं।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

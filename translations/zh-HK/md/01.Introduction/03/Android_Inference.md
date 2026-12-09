@@ -39,6 +39,10 @@ PARAMETER num_ctx 4096
 2. 下載 APK 檔案（148MB）並安裝到你的裝置。
 3. 啟動 MLC Chat 應用程式，你會看到包含 Phi-3-mini 在內的 AI 模型列表。
 
+### 使用 LiteRT-LM 執行 Phi-4-mini-reasoning
+
+[Phi-4-mini-reasoning](https://huggingface.co/litert-community/Phi-4-mini-reasoning) 提供由社群轉換的 int4 `.litertlm` 套件，可在 Google 的 [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) 裝置端執行環境使用。在 Android 上，你可以透過 [Google AI Edge Gallery](https://github.com/google-ai-edge/gallery) 應用程式（在應用程式內從 Hugging Face 匯入套件）或 LiteRT-LM Kotlin API，在 CPU 或 GPU 上執行模型。同一個套件亦可在 iOS、macOS、Linux 和 Windows 上執行。模型卡列出了實測速度和執行指令。
+
 總結來說，Phi-3-mini 為邊緣裝置上的生成式 AI 帶來了令人興奮的可能性，你可以開始在 Android 上探索它的功能。
 
 **免責聲明**：  

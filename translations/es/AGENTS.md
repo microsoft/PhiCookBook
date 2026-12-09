@@ -5,10 +5,10 @@
 PhiCookBook es un repositorio completo de libros de cocina que contiene ejemplos prácticos, tutoriales y documentación para trabajar con la familia Phi de Modelos de Lenguaje Pequeños (SLMs) de Microsoft. El repositorio demuestra varios casos de uso incluyendo inferencia, ajuste fino, cuantización, implementaciones RAG y aplicaciones multimodales en diferentes plataformas y marcos.
 
 **Tecnologías Clave:**
-- **Lenguajes:** Python, C#/.NET, JavaScript/Node.js
+- **Idiomas:** Python, C#/.NET, JavaScript/Node.js
 - **Frameworks:** ONNX Runtime, PyTorch, Transformers, MLX, OpenVINO, Semantic Kernel
-- **Plataformas:** Microsoft Foundry, GitHub Models, Hugging Face, Ollama
-- **Tipos de Modelos:** Phi-3, Phi-3.5, Phi-4 (variantes de texto, visión, multimodal, razonamiento)
+- **Plataformas:** Microsoft Foundry, Foundry Local, Hugging Face, Ollama
+- **Tipos de modelo:** Phi-3, Phi-3.5, Phi-4 (variantes de texto, visión, multimodal, razonamiento)
 
 **Estructura del Repositorio:**
 - `/code/` - Ejemplos de código funcional y implementaciones de muestra
@@ -80,7 +80,7 @@ npm run build  # Construir para producción
 
 - **01.Introduction/** - Guías introductorias, configuración del entorno, guías de plataforma
 - **02.Application/** - Ejemplos de aplicaciones organizados por tipo (Texto, Código, Visión, Audio, etc.)
-- **02.QuickStart/** - Guías rápidas para Microsoft Foundry y GitHub Models
+- **02.QuickStart/** - Guías de inicio rápido para Microsoft Foundry y el SDK de OpenAI (`GitHubModel_QuickStart.md` se migró después de que se retiraran los Modelos de GitHub)
 - **03.FineTuning/** - Documentación y tutoriales de ajuste fino
 - **04.HOL/** - Laboratorios prácticos (incluye ejemplos en .NET)
 
@@ -230,8 +230,8 @@ Ejemplos:
 
 **Carga del Modelo:**
 - Los ejemplos usan varios frameworks: Transformers, ONNX Runtime, MLX, OpenVINO
-- Los modelos suelen descargarse desde Hugging Face, Azure o GitHub Models
-- Verifica compatibilidad del modelo con tu hardware (CPU, GPU, NPU)
+- Los modelos suelen descargarse de Hugging Face o Azure, o ejecutarse localmente con Foundry Local
+- Verifique la compatibilidad del modelo con su hardware (CPU, GPU, NPU)
 
 **Patrones de Inferencia:**
 - Generación de texto: la mayoría usa variantes chat/instruction
@@ -245,9 +245,10 @@ Ejemplos:
 - Requiere suscripción Azure y claves API
 - Ver `/md/02.QuickStart/AzureAIFoundry_QuickStart.md`
 
-**GitHub Models:**
-- Nivel gratuito disponible para pruebas
-- Ver `/md/02.QuickStart/GitHubModel_QuickStart.md`
+**Modelos de GitHub (retirados):**
+- GitHub Models se retiró el 30 de julio de 2026, y el SDK beta `azure-ai-inference` el 26 de agosto de 2026; no agregue nuevas muestras que los utilicen
+- Use el SDK `openai` con un Microsoft Foundry (`https://<resource>.openai.azure.com/openai/v1/`) o un endpoint Foundry Local en su lugar
+- Vea `/md/02.QuickStart/GitHubModel_QuickStart.md`
 
 **Inferencia Local:**
 - ONNX Runtime: Inferencia multiplataforma optimizada
@@ -326,6 +327,6 @@ Elige el lenguaje que mejor se adapte a tu caso de uso y objetivo de despliegue.
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Aviso legal**:
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de ningún malentendido o interpretación errónea derivada del uso de esta traducción.
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

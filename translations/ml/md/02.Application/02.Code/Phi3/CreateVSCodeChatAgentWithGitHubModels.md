@@ -1,388 +1,60 @@
-# **GitHub Models-ൽ നിന്ന് Phi-3.5 ഉപയോഗിച്ച് നിങ്ങളുടെ സ്വന്തം Visual Studio Code Chat Copilot ഏജന്റ് സൃഷ്ടിക്കുക**
+# Phi-യും Microsoft Foundry-യും ഉപയോഗിച്ച് ഒരു Visual Studio Code Copilot Chat ഏജന്റ് സൃഷ്ടിക്കുക
 
-നിങ്ങൾ Visual Studio Code Copilot ഉപയോഗിക്കുന്നുണ്ടോ? പ്രത്യേകിച്ച് Chat-ൽ, പ്രോജക്ടുകൾ Visual Studio Code-ൽ സൃഷ്ടിക്കാനും എഴുതാനുമായി പരിപാലിക്കാനും കഴിവ് കൂട്ടാൻ വ്യത്യസ്ത ഏജന്റുകൾ ഉപയോഗിക്കാൻ കഴിയും. Visual Studio Code സ്ഥാപനങ്ങൾക്ക്‌ക്കും വ്യക്തികൾക്കും അവരുടെ ബിസിനസിനെ അടിസ്ഥാനമാക്കി വിവിധ ഏജന്റുകൾ സൃഷ്ടിക്കാൻ അനുവദിക്കുന്ന ഒരു API നൽകുന്നു, ഇത് വ്യത്യസ്ത പൈരറ്റ്‍ട്രറി ഫീൽഡ്‌കളിൽ അവരുടെ കഴിവുകൾ വിപുലീകരിക്കാൻ സഹായിക്കുന്നു. ഈ ലേഖനത്തിൽ, GitHub Models-ലെ **Phi-3.5-mini-instruct (128k)** மற்றும் **Phi-3.5-vision-instruct (128k)** ഉപയോഗിച്ച് നിങ്ങളുടെ സ്വന്തം Visual Studio Code ഏജന്റ് സൃഷ്ടിക്കലിലാണ് നാം ശ്രദ്ധ കേന്ദ്രീകരിക്കുന്നത്.
+സ്വാഭാവിക ഭാഷയിലുള്ള പ്രോംപ്റ്റിൽ നിന്നോ ചാർട്ട് ചിത്രത്തിൽ നിന്നോ കോഡ് സൃഷ്ടിക്കുന്ന പങ്കാളിയായ `@phicoding` ഉപയോഗിച്ച് Copilot Chat വിപുലീകരിക്കുക. ക്ലൗഡ് ഇൻഫറൻസിനായി Microsoft Foundry Models-ഓ ഉപകരണത്തിലെ ഇൻഫറൻസിനായി Microsoft Foundry Local-ഓ ഉപയോഗിക്കുക.
 
-## **GitHub Models-ൽ Phi-3.5 സംബന്ധിച്ച്**
+ഈ സാമ്പിൾ മുമ്പ് GitHub Models ഉപയോഗിച്ചിരുന്നു; അത് 2026 ജൂലൈയിൽ നിർത്തലാക്കി.
 
-നമുക്ക് معلومമാണ് Phi-3/3.5-mini-instruct Phi-3/3.5 ഫാമിലിയിലെ കോഡ് മനസ്സിലാക്കലിലും ജനറേഷൻ കഴിവുകളിലും ശക്തമായി നിലകൊള്ളുന്നതെന്നും, ഇത് Gemma-2-9b and Mistral-Nemo-12B-instruct-2407 ന് മേല്‍ ചില നേട്ടങ്ങൾ ഉണ്ട് എന്നും.
+## കമാൻഡുകൾ പരിചയപ്പെടുക
 
-![codegen](../../../../../../translated_images/ml/codegen.53be1150ee54d969.webp)
+| കമാൻഡ് | പ്രവർത്തനം |
+|---|---|
+| `@phicoding /help` | VS Code Copilot ഭാഷാ മോഡൽ API വഴി അസിസ്റ്റന്റിനെ പരിചയപ്പെടുത്തുന്നു. Copilot ആക്‌സസ് ആവശ്യമാണ്. |
+| `@phicoding /gen <prompt>` | കോൺഫിഗർ ചെയ്ത ടെക്സ്റ്റ് മോഡൽ ഉപയോഗിച്ച് കോഡ് സൃഷ്ടിക്കുന്നു. |
+| `@phicoding /image <url>` | വിഷൻ ശേഷിയുള്ള മോഡലും PNG അല്ലെങ്കിൽ JPG URL-ഉം ഉപയോഗിച്ച് ചാർട്ട് പുനഃസൃഷ്ടിക്കാനുള്ള കോഡ് സൃഷ്ടിക്കുന്നു. |
 
-The latest GitHub Models already provide access to the Phi-3.5-mini-instruct (128k) and Phi-3.5-vision-instruct (128k) models. Developers can access them through the OpenAI SDK, Azure AI Inference SDK, and REST API.
+പങ്കാളിയുടെ രജിസ്‌ട്രേഷൻ, പ്രോംപ്റ്റുകൾ, ജനറേഷൻ പാരാമീറ്ററുകൾ എന്നിവ [extension.ts](../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/extension.ts)-ൽ തുടരുന്നു. ഈ കമാൻഡുകൾ സൃഷ്ടിച്ച ടെക്സ്റ്റാണ് നൽകുന്നത്; പ്രവർത്തിപ്പിക്കാവുന്ന ടൂൾ കോളുകളല്ല. സൃഷ്ടിച്ച കോഡ് പ്രവർത്തിപ്പിക്കുന്നതിന് മുമ്പ് പരിശോധിക്കുക.
 
-![gh](../../../../../../translated_images/ml/gh.459640c7ceba01d5.webp)
+## മോഡലുകൾ സജ്ജമാക്കുക
 
-***കുറിപ്പ്:*** ഇവിടെയാണ് Azure AI Inference SDK ഉപയോഗിക്കുന്നത് ശുപാർശ ചെയ്യപ്പെടുന്നത്, കാരണം പ്രൊഡക്ഷൻ ortam-ൽ Azure Model Catalog-ഉടനുള്ള സ്വിച്ച്‌ ചെയ്യലുകൾ മികച്ചതാകും
+[Foundry സജ്ജീകരണവും മോഡൽ മാപ്പിങ്ങുകളും](../../../../code/README-foundry.md) പിന്തുടരുക. ക്ലൗഡിനുള്ള മുൻവ്യവസ്ഥകൾ: ഒരു Azure സബ്‌സ്‌ക്രിപ്‌ഷൻ, Foundry റിസോഴ്‌സും പ്രോജക്റ്റും, അനുയോജ്യമായ ടെക്സ്റ്റ്, ചിത്ര മോഡൽ ഡിപ്ലോയ്‌മെന്റുകൾ, OpenAI v1 എൻഡ്‌പോയിന്റിനായി റിസോഴ്‌സിൽ **Cognitive Services OpenAI User** ആക്‌സസ്. `az login` ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക. Entra ID ആണ് ഡിഫോൾട്ട്; API കീ വ്യക്തമായി തിരഞ്ഞെടുക്കാവുന്ന പകരമാണ്.
 
-താഴെ GitHub Models-നോട് ഡോക്കിംഗ് ചെയ്ത് കോഡ് ജനറേഷൻ സീനാറിയോയിൽ **Phi-3.5-mini-instruct (128k)** ۽ **Phi-3.5-vision-instruct (128k)** ന്റെ ഫലങ്ങളാണ് കാണിക്കുന്നത്, കൂടാതെ താഴെ വരുന്ന ഉദാഹരണങ്ങൾക്ക് ഒരുക്കം ചെയ്യുന്നു
+മുമ്പത്തെ `Phi-3.5-mini-instruct` മോഡൽ `Phi-4-mini-instruct` പോലുള്ള ഒരു ടെക്സ്റ്റ് ഡിപ്ലോയ്‌മെന്റിലേക്ക് മാപ്പ് ചെയ്യുന്നു. മുമ്പത്തെ `Phi-3.5-vision-instruct`, `Phi-4-multimodal-instruct` പോലുള്ള ചിത്രങ്ങൾ കൈകാര്യം ചെയ്യാൻ കഴിയുന്ന ഡിപ്ലോയ്‌മെന്റിലേക്ക് മാപ്പ് ചെയ്യുന്നു. നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന ഡിപ്ലോയ്‌മെന്റിന്റെ പ്രാദേശിക ലഭ്യതയും v1 എൻഡ്‌പോയിന്റ് പിന്തുണയും പരിശോധിക്കുക; കോൺഫിഗർ ചെയ്യുന്ന മൂല്യം നിങ്ങളുടെ ഡിപ്ലോയ്‌മെന്റ് പേരാണ്, പ്രൊവൈഡർ പ്രിഫിക്സുള്ള മോഡൽ ID അല്ല.
 
-**Demo: GitHub Models Phi-3.5-mini-instruct (128k) generate code from Prompt** ([click this link](../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_instruct_demo.ipynb))
+ലോക്കൽ ഉപയോഗത്തിനായി Foundry Local ഇൻസ്റ്റാൾ ചെയ്ത് അതിന്റെ കാറ്റലോഗ് പരിശോധിക്കുക. ടെക്സ്റ്റിനായി `foundry model load phi-4-mini` ഉപയോഗിച്ച് തുടങ്ങുക. ചിത്രങ്ങൾക്കായി വിഷൻ പിന്തുണ വ്യക്തമായി സൂചിപ്പിക്കുന്ന ഒരു മോഡൽ തിരഞ്ഞെടുക്കുക; ഉദാഹരണത്തിന് ലഭ്യമാണെങ്കിൽ `qwen3.5-9b` ഉപയോഗിക്കുക. ഹാർഡ്‌വെയർ, ഡൗൺലോഡ് ആവശ്യകതകൾ പൊതുവായ സജ്ജീകരണത്തിൽ വിവരിച്ചിട്ടുണ്ട്; `/image`-ന് പകരം ടെക്സ്റ്റ് മാത്രം കൈകാര്യം ചെയ്യുന്ന മോഡൽ ഉപയോഗിക്കരുത്.
 
-**Demo: GitHub Models Phi-3.5-vision-instruct (128k) generate code from Image** ([click this link](../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_vision_demo.ipynb))
+## എക്സ്റ്റൻഷൻ പ്രവർത്തിപ്പിക്കുക
 
+1. ഈ റിപ്പോസിറ്ററി ക്ലോൺ ചെയ്ത് Visual Studio Code-ൽ [എക്സ്റ്റൻഷൻ ഫോൾഡർ](../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/) തുറക്കുക.
+2. Node.js 22 LTS-ഉം npm-ഉം ഇൻസ്റ്റാൾ ചെയ്യുക. എക്സ്റ്റൻഷൻ ഫോൾഡറിൽ `npm ci` പ്രവർത്തിപ്പിക്കുക.
+3. `.env.sample` പകർത്തി `.env` ആക്കുക. `FOUNDRY_ENDPOINT`, `FOUNDRY_MODEL_DEPLOYMENT`, `FOUNDRY_VISION_DEPLOYMENT` എന്നിവ സജ്ജമാക്കുക; അല്ലെങ്കിൽ `MODEL_PROVIDER=foundry-local` തിരഞ്ഞെടുത്ത് ലോക്കൽ എൻഡ്‌പോയിന്റും ലോഡ് ചെയ്ത പൂർണ്ണ മോഡൽ ID-കളും കോൺഫിഗർ ചെയ്യുക.
+4. `npm run compile` പ്രവർത്തിപ്പിച്ച ശേഷം **F5** അമർത്തുക. Extension Development Host-ൽ Copilot Chat തുറന്ന് മുകളിലെ മൂന്ന് കമാൻഡുകളും പരീക്ഷിക്കുക.
 
-## **GitHub Copilot Chat Agent గురించి**
+[സാമ്പിൾ README](../../../../code/09.UpdateSamples/Aug/vscode/phiext/README.md)-ൽ പൂർണ്ണമായ കോൺഫിഗറേഷൻ, പരിശോധന ഘട്ടങ്ങൾ അടങ്ങിയിരിക്കുന്നു. ഡീബഗ്ഗർ അവഗണിക്കപ്പെടുന്ന `.env` വായിക്കുന്നു; സീക്രട്ടുകൾ ഇനി VS Code ക്രമീകരണങ്ങളിൽ സൂക്ഷിക്കരുത്.
 
-GitHub Copilot Chat Agent കോഡ് അടിസ്ഥാനമാക്കി വിവിധ പ്രോജക്ട് സീനാരികളിൽ വ്യത്യസ്ത ജോലികൾ പൂർത്തിയാക്കാൻ കഴിയും. സിസ്റ്റത്തിലുണ്ട് നാല് ഏജന്റുകൾ: workspace, github, terminal, vscode
+## ക്ലയന്റ് മനസ്സിലാക്കുക
 
-![agent](../../../../../../translated_images/ml/agent.3dbb06228f9a6189.webp)
+[modelClient.ts](../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) ആണ് ഏക പ്രൊവൈഡർ ഫാക്ടറി. ക്ലൗഡ് ഇൻഫറൻസിനായി ഇത് OpenAI SDK-യും ടോക്കൺ പുതുക്കുന്ന പ്രൊവൈഡറിനൊപ്പം `DefaultAzureCredential`-യും ഉപയോഗിക്കുന്നു. ലോക്കൽ ഇൻഫറൻസ് OpenAI-യുമായി പൊരുത്തപ്പെടുന്ന loopback എൻഡ്‌പോയിന്റ് ഉപയോഗിക്കുന്നു; ക്ലൗഡ് ക്രെഡൻഷ്യലുകൾ ഉപയോഗിക്കുന്നില്ല. ആവശ്യമായ ക്രമീകരണങ്ങൾ ഇല്ലെങ്കിൽ ഫാക്ടറി അഭ്യർത്ഥന നിരസിക്കുന്നു; പ്രൊവൈഡർമാർക്കിടയിൽ അറിയിക്കാതെ മാറുകയുമില്ല.
 
-ഏജന്റിന്റെ പേരിന് ‘@’ ചേർക്കുന്നതിലൂടെ, നിങ്ങൾ ആ പ്രസക്ത ജോലികൾ ദ്രുതഗതിയിൽ പൂർത്തിയാക്കാം. എന്റർപ്രൈസുകൾക്കായി, നിങ്ങൾ നിങ്ങളുടെ ബിസിനസ്-സംബന്ധമായ ഉള്ളടക്കങ്ങൾ (ഉദാഹരണത്തിന് ആവശ്യകതകൾ, കോഡിംഗ്, ടെസ്റ്റ് പ്രത്യേകണങ്ങൾ, റിലീസ് മുതലായവ) ചേർത്ത് GitHub Copilot അടിസ്ഥാനമാക്കിയുള്ള കൂടുതൽ ശക്തമായ എന്റർപ്രൈസ് പ്രൈവറ്റ് ഫംഗ്ഷനുകൾ കൈവശമാക്കാം.
+v1 ക്ലൗഡ് എൻഡ്‌പോയിന്റ് `/openai/v1/`-ൽ അവസാനിക്കുന്നു; തീയതിയുള്ള `api-version` പാരാമീറ്റർ ആവശ്യമില്ല. [ഔദ്യോഗിക മൈഗ്രേഷൻ ഗൈഡും](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration) [v1 പ്രാമാണീകരണ റഫറൻസും](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle) കാണുക.
 
-Visua Studio Code Chat Agent ഇപ്പോൾ ഔപചാരികമായി അതിന്റെ API പുറത്തിറക്കി, ഇത് എന്റർപ്രൈസുകൾക്കും എന്റർപ്രൈസ് വികസകരോടും വിവിധ സോഫ്‌റ്റ്‌വെയർ ബിസിനസ് ഇക്കോസിസ്റ്റങ്ങളിലേയ്ക്ക് അധിഷ്ഠിതമായി ഏജന്റുകൾ വികസിപ്പിക്കാൻ അനുവദിക്കുന്നു. Visual Studio Code Extension Development എന്ന വികസന രീതിയെ അടിസ്ഥാനമാക്കി, നിങ്ങൾക്ക് Visua Studio Code Chat Agent API ഇന്റർഫേസ് എളുപ്പത്തിൽ ആക്സസ് ചെയ്യാനാകും. നാം താഴെ കാണുന്ന പ്രക്രിയയെ അടിസ്ഥാനമാക്കി വികസിപ്പിക്കാം
+ബന്ധപ്പെട്ട Python ഡെമോകൾ പരീക്ഷിക്കുക:
 
-![diagram](../../../../../../translated_images/ml/diagram.ca70d2866762f115.webp)
+- [ഒരു പ്രോംപ്റ്റിൽ നിന്ന് കോഡ് സൃഷ്ടിക്കുക](../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_instruct_demo.ipynb).
+- [ഒരു ചാർട്ട് ചിത്രത്തിൽ നിന്ന് കോഡ് സൃഷ്ടിക്കുക](../../../../code/09.UpdateSamples/Aug/ghmodel_phi35_vision_demo.ipynb).
 
-വികസന സീനാരിയോയിൽ മൂന്നാം പാർട്ടി മോഡൽ APIs (ഉദാഹരണത്തിന് GitHub Models, Azure Model Catalog, open source മോഡലുകൾ അടിസ്ഥാനമാക്കി സ്വയം നിർമ്മിച്ച സേവനങ്ങൾ) ആക്സസ് ചെയ്യാനുള്ള പിന്തുണ ഉണ്ടായിരുന്നു, കൂടാതെ GitHub Copilot നൽകുന്ന gpt-35-turbo, gpt-4, gpt-4o മോഡലുകളും ഉപയോഗിക്കാം.
+## സ്‌ക്രീൻഷോട്ടുകളും അവലംബങ്ങളും
 
-## **Phi-3.5 അടിസ്ഥാനമാക്കിയുള്ള @phicoding ഏജന്റ് ചേർക്കുക**
+പഴയ പ്രൊവൈഡറിന്റെ സ്‌ക്രീൻഷോട്ടുകൾ നിലവിലെ സജ്ജീകരണത്തെ വിവരിക്കുന്നില്ല; അതിനാൽ ഇവിടെ കാണിക്കുന്നില്ല.
 
-നാം Phi-3.5-ന്റെ പ്രോഗ്രാമിംഗ് ശേഷികൾ സംയോജിപ്പിച്ച് കോഡ് എഴുതൽ, ഇമേജ് ജനറേഷൻ കോഡ് എന്നിവ പൂർത്തിയാക്കാൻ ശ്രമിക്കുന്നു. Phi-3.5 ചുറ്റും നിർദ്ദിഷ്ടമായി റികവസ്റ്റ് രൂപപ്പെടുത്തിയ ഒരു ഏജന്റ് - @PHI സൃഷ്ടിക്കുക, താഴെ ചില ഫംഗ്ഷനുകൾ ലഭ്യമാണ്
+[സ്‌ക്രീൻഷോട്ട് ആവശ്യമാണ്: Foundry ഡിപ്ലോയ്‌മെന്റ് എൻഡ്‌പോയിന്റും Entra ഉപയോഗിച്ച് പ്രാമാണീകരിച്ച എക്സ്റ്റൻഷൻ കോൺഫിഗറേഷനും.]
 
-1. GitHub Copilot നൽകരുന്ന GPT-4o അടിസ്ഥാനമാക്കി **@phicoding /help** കമാൻഡിലൂടെ സ്വയം പരിചയപ്പെടുത്തൽ (self-introduction) ജനറേറ്റ് ചെയ്യുക
+[സ്‌ക്രീൻഷോട്ട് ആവശ്യമാണ്: Extension Development Host-ലെ @phicoding /help, /gen.]
 
-2. **Phi-3.5-mini-instruct (128k)** ഉപയോഗിച്ച് വിവിധ പ്രോഗ്രാമിംഗ് ഭാഷകളുടെ കോഡ് ജനറേറ്റ് ചെയ്യാൻ **@phicoding /gen** കമാൻഡ് ഉപയോഗിക്കുക
+[സ്‌ക്രീൻഷോട്ട് ആവശ്യമാണ്: വിഷൻ ശേഷിയുള്ള Foundry Local മോഡൽ ഉപയോഗിക്കുന്ന @phicoding /image.]
 
-3. **Phi-3.5-vision-instruct (128k)** അധിഷ്ഠിതമായി ചിത്രം ഉപയോഗിച്ച് കോഡ് ജനറേറ്റ് ചെയ്യാനും ഇമേജ് പൂർത്തീകരണവും **@phicoding /image** കമാൻഡ് വഴി ചെയ്യുക
-
-![arch](../../../../../../translated_images/ml/arch.5a58a0adfa959a2d.webp)
-
-## **ബന്ധപ്പെട്ട നടപടികൾ**
-
-1. npm ഉപയോഗിച്ച് Visual Studio Code Extension development support ഇൻസ്റ്റാൾ ചെയ്യുക
-
-```bash
-
-npm install --global yo generator-code 
-
-```
-2. Create a Visual Studio Code Extension plugin (using Typescript development mode, named phiext)
-
-
-```bash
-
-yo code 
-
-```
-
-3. സൃഷ്ടിച്ച പ്രോജക്റ്റ് തുറന്ന് package.json മാറ്റങ്ങൾ വരുത്തുക. ഇതാ ബന്ധപ്പെട്ട നിർദേശങ്ങളും കോൺഫിഗറേഷനുകളും, കൂടെ GitHub Models-ന്റെ കോൺഫിഗറേഷനും. ശ്രദ്ധിക്കുക, ഇവിടെ നിങ്ങളുടെ GitHub Models ടോക്കൺ ചേർക്കേണ്ടതുണ്ട്.
-
-
-```json
-
-{
-  "name": "phiext",
-  "displayName": "phiext",
-  "description": "",
-  "version": "0.0.1",
-  "engines": {
-    "vscode": "^1.93.0"
-  },
-  "categories": [
-    "AI",
-    "Chat"
-  ],
-  "activationEvents": [],
-  "enabledApiProposals": [
-      "chatVariableResolver"
-  ],
-  "main": "./dist/extension.js",
-  "contributes": {
-    "chatParticipants": [
-        {
-            "id": "chat.phicoding",
-            "name": "phicoding",
-            "description": "Hey! I am Microsoft Phi-3.5, She can help me with coding problems, such as generation code with your natural language, or even generation code about chart from images. Just ask me anything!",
-            "isSticky": true,
-            "commands": [
-                {
-                    "name": "help",
-                    "description": "Introduce myself to you"
-                },
-                {
-                    "name": "gen",
-                    "description": "Generate code for you with Microsoft Phi-3.5-mini-instruct"
-                },
-                {
-                    "name": "image",
-                    "description": "Generate code for chart from image(png or jpg) with Microsoft Phi-3.5-vision-instruct, please add image url like this : https://ajaytech.co/wp-content/uploads/2019/09/index.png"
-                }
-            ]
-        }
-    ],
-    "commands": [
-        {
-            "command": "phicoding.namesInEditor",
-            "title": "Use Microsoft Phi 3.5 in Editor"
-        }
-    ],
-    "configuration": {
-      "type": "object",
-      "title": "githubmodels",
-      "properties": {
-        "githubmodels.endpoint": {
-          "type": "string",
-          "default": "https://models.inference.ai.azure.com",
-          "description": "Your GitHub Models Endpoint",
-          "order": 0
-        },
-        "githubmodels.api_key": {
-          "type": "string",
-          "default": "Your GitHub Models Token",
-          "description": "Your GitHub Models Token",
-          "order": 1
-        },
-        "githubmodels.phi35instruct": {
-          "type": "string",
-          "default": "Phi-3.5-mini-instruct",
-          "description": "Your Phi-35-Instruct Model",
-          "order": 2
-        },
-        "githubmodels.phi35vision": {
-          "type": "string",
-          "default": "Phi-3.5-vision-instruct",
-          "description": "Your Phi-35-Vision Model",
-          "order": 3
-        }
-      }
-    }
-  },
-  "scripts": {
-    "vscode:prepublish": "npm run package",
-    "compile": "webpack",
-    "watch": "webpack --watch",
-    "package": "webpack --mode production --devtool hidden-source-map",
-    "compile-tests": "tsc -p . --outDir out",
-    "watch-tests": "tsc -p . -w --outDir out",
-    "pretest": "npm run compile-tests && npm run compile && npm run lint",
-    "lint": "eslint src",
-    "test": "vscode-test"
-  },
-  "devDependencies": {
-    "@types/vscode": "^1.93.0",
-    "@types/mocha": "^10.0.7",
-    "@types/node": "20.x",
-    "@typescript-eslint/eslint-plugin": "^8.3.0",
-    "@typescript-eslint/parser": "^8.3.0",
-    "eslint": "^9.9.1",
-    "typescript": "^5.5.4",
-    "ts-loader": "^9.5.1",
-    "webpack": "^5.94.0",
-    "webpack-cli": "^5.1.4",
-    "@vscode/test-cli": "^0.0.10",
-    "@vscode/test-electron": "^2.4.1"
-  },
-  "dependencies": {
-    "@types/node-fetch": "^2.6.11",
-    "node-fetch": "^3.3.2",
-    "@azure-rest/ai-inference": "latest",
-    "@azure/core-auth": "latest",
-    "@azure/core-sse": "latest"
-  }
-}
-
-
-```
-
-4. Modify src/extension.ts
-
-
-```typescript
-
-// 'vscode' മോഡ്യൂളിൽ VS Code എക്സ്റ്റൻഷൻ API ഉൾക്കൊള്ളുന്നു
-// താഴെയുള്ള നിങ്ങളുടെ കോഡിൽ ആ മോഡ്യൂൾ ഇറക്കുമതി ചെയ്ത് vscode എന്ന ഉപനാമത്തോടെ ഉപയോഗിക്കുക
-import * as vscode from 'vscode';
-import ModelClient from "@azure-rest/ai-inference";
-import { AzureKeyCredential } from "@azure/core-auth";
-
-
-interface IPhiChatResult extends vscode.ChatResult {
-    metadata: {
-        command: string;
-    };
-}
-
-
-const MODEL_SELECTOR: vscode.LanguageModelChatSelector = { vendor: 'copilot', family: 'gpt-4o' };
-
-function isValidImageUrl(url: string): boolean {
-    const regex = /^(https?:\/\/.*\.(?:png|jpg))$/i;
-    return regex.test(url);
-}
-  
-
-// നിങ്ങളുടെ എക്സ്റ്റൻഷൻ സജീവമാകുമ്പോൾ ഈ മെതഡ് വിളിക്കപ്പെടും
-// ആ കമാൻഡ് ആദ്യമായി നിർവഹിക്കപ്പെടുമ്പോഴാണ് നിങ്ങളുടെ എക്സ്റ്റൻഷൻ സജീവമാകുന്നത്
-export function activate(context: vscode.ExtensionContext) {
-
-    const codinghandler: vscode.ChatRequestHandler = async (request: vscode.ChatRequest, context: vscode.ChatContext, stream: vscode.ChatResponseStream, token: vscode.CancellationToken): Promise<IPhiChatResult> => {
-
-
-        const config : any = vscode.workspace.getConfiguration('githubmodels');
-        const endPoint: string = config.get('endpoint');
-        const apiKey: string = config.get('api_key');
-        const phi35instruct: string = config.get('phi35instruct');
-        const phi35vision: string = config.get('phi35vision');
-        
-        if (request.command === 'help') {
-
-            const content = "Welcome to Coding assistant with Microsoft Phi-3.5"; 
-            stream.progress(content);
-
-
-            try {
-                const [model] = await vscode.lm.selectChatModels(MODEL_SELECTOR);
-                if (model) {
-                    const messages = [
-                        vscode.LanguageModelChatMessage.User("Please help me express this content in a humorous way: I am a programming assistant who can help you convert natural language into code and generate code based on the charts in the images. output format like this : Hey I am Phi ......")
-                    ];
-                    const chatResponse = await model.sendRequest(messages, {}, token);
-                    for await (const fragment of chatResponse.text) {
-                        stream.markdown(fragment);
-                    }
-                }
-            } catch(err) {
-                console.log(err);
-            }
-
-
-            return { metadata: { command: 'help' } };
-
-        }
-
-        
-        if (request.command === 'gen') {
-
-            const content = "Welcome to use phi-3.5 to generate code";
-
-            stream.progress(content);
-
-            const client = new ModelClient(endPoint, new AzureKeyCredential(apiKey));
-
-            const response = await client.path("/chat/completions").post({
-              body: {
-                messages: [
-                  { role:"system", content: "You are a coding assistant.Help answer all code generation questions." },
-                  { role:"user", content: request.prompt }
-                ],
-                model: phi35instruct,
-                temperature: 0.4,
-                max_tokens: 1000,
-                top_p: 1.
-              }
-            });
-
-            stream.markdown(response.body.choices[0].message.content);
-
-            return { metadata: { command: 'gen' } };
-
-        }
-
-
-
-        
-        if (request.command === 'image') {
-
-
-            const content = "Welcome to use phi-3.5 to generate code from image(png or jpg),image url like this:https://ajaytech.co/wp-content/uploads/2019/09/index.png";
-
-            stream.progress(content);
-
-            if (!isValidImageUrl(request.prompt)) {
-                stream.markdown('Please provide a valid image URL');
-                return { metadata: { command: 'image' } };
-            }
-            else
-            {
-
-                const client = new ModelClient(endPoint, new AzureKeyCredential(apiKey));
-    
-                const response = await client.path("/chat/completions").post({
-                    body: {
-                      messages: [
-                        { role: "system", content: "You are a helpful assistant that describes images in details." },
-                        { role: "user", content: [
-                            { type: "text", text: "Please generate code according to the chart in the picture according to the following requirements\n1. Keep all information in the chart, including data and text\n2. Do not generate additional information that is not included in the chart\n3. Please extract data from the picture, do not generate it from csv\n4. Please save the regenerated chart as a chart and save it to ./output/demo.png"},
-                            { type: "image_url", image_url: {url: request.prompt}
-                            }
-                          ]
-                        }
-                      ],
-                      model: phi35vision,
-                      temperature: 0.4,
-                      max_tokens: 2048,
-                      top_p: 1.
-                    }
-                  });
-    
-                
-                stream.markdown(response.body.choices[0].message.content);
-    
-                return { metadata: { command: 'image' } };
-            }
-
-
-
-        }
-
-
-        return { metadata: { command: '' } };
-    };
-
-
-    const phi_ext = vscode.chat.createChatParticipant("chat.phicoding", codinghandler);
-
-    phi_ext.iconPath = new vscode.ThemeIcon('sparkle');
-
-
-    phi_ext.followupProvider = {
-        provideFollowups(result: IPhiChatResult, context: vscode.ChatContext, token: vscode.CancellationToken) {
-            return [{
-                prompt: 'Let us coding with Phi-3.5 😋😋😋😋',
-                label: vscode.l10n.t('Enjoy coding with Phi-3.5'),
-                command: 'help'
-            } satisfies vscode.ChatFollowup];
-        }
-    };
-
-    context.subscriptions.push(phi_ext);
-}
-
-// നിങ്ങളുടെ എക്സ്റ്റൻഷൻ നിഷ്ക്രിയമാകുമ്പോൾ ഈ മെതഡ് വിളിക്കപ്പെടും
-export function deactivate() {}
-
-
-```
-
-6. ഓടിക്കൽ
-
-***/help***
-
-![help](../../../../../../translated_images/ml/help.04c134d2bf9a9541.webp)
-
-***@phicoding /help***
-
-![agenthelp](../../../../../../translated_images/ml/agenthelp.60c68767c941a3fe.webp)
-
-***@phicoding /gen***
-
-![agentgen](../../../../../../translated_images/ml/agentgen.a16e7735790f764b.webp)
-
-
-***@phicoding /image***
-
-![agentimage](../../../../../../translated_images/ml/agentimage.f5cb52b45ab7d0d1.webp)
-
-
-You can download sample code :[ക്ലിക്ക് ചെയ്യുക](../../../../../../code/09.UpdateSamples/Aug/vscode)
-
-## **സ്രോതസുകൾ**
-
-1. GitHub Models-ൽ സൈൻ അപ്പ് ചെയ്യുക [https://gh.io/models](https://gh.io/models)
-
-2. Visual Studio Code Extension Development പഠിക്കുക [https://code.visualstudio.com/api/get-started/your-first-extension](https://code.visualstudio.com/api/get-started/your-first-extension)
-
-3. Visual Studio Code Coilot Chat API ഇതിനെക്കുറിച്ച് പഠിക്കുക [https://code.visualstudio.com/api/extension-guides/chat](https://code.visualstudio.com/api/extension-guides/chat)
+- [Foundry Local CLI റഫറൻസ്](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli).
+- [ഒരു VS Code എക്സ്റ്റൻഷൻ സൃഷ്ടിക്കുക](https://code.visualstudio.com/api/get-started/your-first-extension).
+- [VS Code Chat API](https://code.visualstudio.com/api/extension-guides/chat).
 
 ---
 

@@ -1,74 +1,66 @@
-# phiext README
+# Assistente de codificação Phi para Visual Studio Code
 
-Este é o README da sua extensão "phiext". Após escrever uma breve descrição, recomendamos incluir as seguintes seções.
+Crie um participante Copilot Chat que gera código a partir de texto ou imagem de gráfico. Microsoft Foundry Models é o provedor padrão; Microsoft Foundry Local é o provedor opcional local.
 
-## Features
+Este exemplo usava anteriormente GitHub Models, que foi descontinuado em julho de 2026.
 
-Descreva as funcionalidades específicas da sua extensão, incluindo capturas de tela da sua extensão em ação. Os caminhos das imagens são relativos a este arquivo README.
+## Pré-requisitos
 
-Por exemplo, se houver uma subpasta de imagens dentro do espaço de trabalho do seu projeto de extensão:
+Instale Node.js 22 LTS, npm e Visual Studio Code 1.102 ou posterior com acesso GitHub Copilot Chat. Os SDKs fixados exigem Node.js 22, incluindo no host da extensão. O comando `/help` usa um modelo Copilot; os comandos `/gen` e `/image` usam o provedor Foundry selecionado.
 
-\!\[feature X\]\(images/feature-x.png\)
+Para inferência na nuvem, você precisa de uma assinatura Azure, um recurso e projeto Foundry, implantações de modelo de texto e visão compatíveis, Azure CLI e acesso **Cognitive Services OpenAI User** no recurso. Siga o [setup compartilhado do Foundry](../../../../README-foundry.md) para implantação, RBAC, autenticação Entra ID, mapeamentos de modelo, instalação local, hardware e instruções Codespaces.
 
-> Tip: Muitas extensões populares utilizam animações. Essa é uma ótima forma de mostrar sua extensão! Recomendamos animações curtas e focadas, que sejam fáceis de acompanhar.
+## Configurar e executar
 
-## Requirements
+1. No terminal, abra esta pasta do seu checkout:
 
-Se você tiver algum requisito ou dependência, adicione uma seção descrevendo-os e como instalá-los e configurá-los.
+   ```powershell
+   cd .\code\09.UpdateSamples\Aug\vscode\phiext
+   npm ci
+   Copy-Item .env.sample .env
+   ```
 
-## Extension Settings
+2. Edite `.env` com seu endpoint de recurso e nomes de implantação. Mantenha `MODEL_PROVIDER=foundry` e `FOUNDRY_AUTH=entra`. Autentique-se com `az login` neste ambiente. O depurador lê `.env`; as chaves não são armazenadas nas configurações VS Code. O endpoint v1 não requer configuração de versão da API datada.
+3. Abra esta pasta no VS Code. Execute `npm run compile`, depois pressione **F5** para abrir o Extension Development Host.
+4. Na nova janela, abra Copilot Chat e experimente `@phicoding /help`, `@phicoding /gen Write a Python sorting function` e `@phicoding /image https://YOUR-HOST/chart.png`. Use uma URL PNG ou JPG acessível contendo dados de amostra não sensíveis.
 
-Inclua esta seção se sua extensão adicionar alguma configuração do VS Code através do ponto de extensão `contributes.configuration`.
+Para autenticação por chave somente quando necessário, defina explicitamente `FOUNDRY_AUTH=api-key` e `FOUNDRY_API_KEY` no seu `.env` ignorado. Nunca faça commit desse arquivo.
 
-Por exemplo:
+## Use Foundry Local
 
-Esta extensão contribui com as seguintes configurações:
+Instale o CLI e inspecione o catálogo como descrito no [setup local](../../../../README-foundry.md#configure-a-inferência-local). Execute `foundry server start`, `foundry model load phi-4-mini`, `foundry server status` e `foundry model list --loaded --verbose`. Atualize `.env`:
 
-* `myExtension.enable`: Ativa/desativa esta extensão.
-* `myExtension.thing`: Defina como `blah` para realizar algo.
+```dotenv
+MODEL_PROVIDER=foundry-local
+FOUNDRY_LOCAL_ENDPOINT=http://127.0.0.1:PORT/v1/
+FOUNDRY_LOCAL_MODEL=YOUR-LOADED-MODEL-ID
+```
 
-## Known Issues
+Substitua `PORT` e o ID do modelo pela saída do CLI, então reinicie o Extension Development Host. Phi-4-mini é somente texto. Para `/image`, carregue um modelo cujo output `foundry model info` confirme suporte à visão, por exemplo, `qwen3.5-9b` onde disponível, e defina `FOUNDRY_LOCAL_VISION_MODEL` para seu ID completo carregado. Sem isso, o comando indica configuração ausente em vez de enviar imagens para um modelo de texto ou para a nuvem.
 
-Apontar problemas conhecidos pode ajudar a evitar que usuários abram issues duplicadas para sua extensão.
+## Verifique o exemplo
 
-## Release Notes
+```powershell
+npm run test:unit
+npm run lint
+npm run package
+```
 
-Os usuários apreciam notas de lançamento conforme você atualiza sua extensão.
+Os testes unitários exercitam a fábrica e os três manipuladores de comando com um endpoint HTTP local simulado e uma API VS Code simulada. Eles não confirmam inferência real de modelo ou uma sessão Copilot real. Execute manualmente os três comandos acima nas suas implantações e modelos locais para verificar a saída gerada. `/gen` e `/image` retornam código; não executam funções geradas.
 
-### 1.0.0
+[CAPTURA DE TELA NECESSÁRIA: configuração Foundry autenticada pelo Entra e saída do /gen.]
 
-Lançamento inicial de ...
+[CAPTURA DE TELA NECESSÁRIA: configuração do modelo de visão Foundry Local e saída /image.]
 
-### 1.0.1
+## Implementação e referências
 
-Corrigido o problema #.
+[extension.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/extension.ts) mantém os comandos e prompts. [modelClient.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) centraliza a seleção do provedor, credenciais e nomes de modelo. As antigas configurações de token foram removidas.
 
-### 1.1.0
-
-Adicionadas as funcionalidades X, Y e Z.
+Veja o [guia de migração SDK OpenAI](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration), [referência de autenticação v1](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle), [referência do CLI Foundry Local](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli) e [API de chat VS Code](https://code.visualstudio.com/api/extension-guides/chat).
 
 ---
 
-## Following extension guidelines
-
-Certifique-se de que você leu as diretrizes para extensões e siga as melhores práticas para criar sua extensão.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-Você pode criar seu README usando o Visual Studio Code. Aqui estão alguns atalhos úteis do editor:
-
-* Dividir o editor (`Cmd+\` no macOS ou `Ctrl+\` no Windows e Linux).
-* Alternar visualização (`Shift+Cmd+V` no macOS ou `Shift+Ctrl+V` no Windows e Linux).
-* Pressione `Ctrl+Space` (Windows, Linux, macOS) para ver uma lista de snippets de Markdown.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Aproveite!**
-
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

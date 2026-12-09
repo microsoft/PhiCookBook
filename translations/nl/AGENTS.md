@@ -2,38 +2,38 @@
 
 ## Projectoverzicht
 
-PhiCookBook is een uitgebreide kookboekrepository die praktische voorbeelden, tutorials en documentatie bevat voor het werken met Microsofts Phi-familie van kleine taalmodellen (SLM's). De repository demonstreert verschillende use-cases, waaronder inferentie, fine-tuning, kwantisatie, RAG-implementaties en multimodale toepassingen op verschillende platforms en frameworks.
+PhiCookBook is een uitgebreide kookboekrepository met praktische voorbeelden, tutorials en documentatie voor het werken met Microsofts Phi-familie van Kleine Taalmodellen (SLM's). De repository toont verschillende gebruiksscenario's, waaronder inferentie, fine-tuning, kwantisatie, RAG-implementaties en multimodale toepassingen op diverse platforms en frameworks.
 
 **Belangrijke technologieën:**
 - **Talen:** Python, C#/.NET, JavaScript/Node.js
 - **Frameworks:** ONNX Runtime, PyTorch, Transformers, MLX, OpenVINO, Semantic Kernel
-- **Platforms:** Microsoft Foundry, GitHub Models, Hugging Face, Ollama
-- **Modeltypen:** Phi-3, Phi-3.5, Phi-4 (tekst-, vision-, multimodaal-, reasoningvarianten)
+- **Platforms:** Microsoft Foundry, Foundry Local, Hugging Face, Ollama
+- **Modeltypen:** Phi-3, Phi-3.5, Phi-4 (tekst, visie, multimodaal, redeneervarianten)
 
-**Repositorystructuur:**
+**Structuur van de repository:**
 - `/code/` - Werkende codevoorbeelden en voorbeeldimplementaties
-- `/md/` - Gedetailleerde documentatie, tutorials en how-to guides  
-- `/translations/` - Meertalige vertalingen (50+ talen via geautomatiseerde workflow)
+- `/md/` - Gedetailleerde documentatie, tutorials en handleidingen  
+- `/translations/` - Vertalingen in meerdere talen (50+ talen via geautomatiseerde workflow)
 - `/.devcontainer/` - Dev containerconfiguratie (Python 3.12 met Ollama)
 
-## Ontwikkelomgeving Installatie
+## Ontwikkelomgeving instellen
 
 ### Gebruik van GitHub Codespaces of Dev Containers (aanbevolen)
 
 1. Open in GitHub Codespaces (snelste):
    - Klik op de badge "Open in GitHub Codespaces" in de README
-   - Container configureert automatisch met Python 3.12 en Ollama met Phi-3
+   - Container configureert zichzelf automatisch met Python 3.12 en Ollama met Phi-3
 
 2. Open in VS Code Dev Containers:
    - Gebruik de badge "Open in Dev Containers" uit de README
-   - Container vereist minimaal 16GB hostgeheugen
+   - Container vereist minimaal 16GB werkgeheugen van de host
 
-### Lokale Installatie
+### Lokale installatie
 
 **Vereisten:**
 - Python 3.12 of hoger
-- .NET 8.0 SDK (voor C# voorbeelden)
-- Node.js 18+ en npm (voor JavaScript voorbeelden)
+- .NET 8.0 SDK (voor C#-voorbeelden)
+- Node.js 18+ en npm (voor JavaScript-voorbeelden)
 - Minimaal 16GB RAM aanbevolen
 
 **Installatie:**
@@ -42,68 +42,68 @@ git clone https://github.com/microsoft/PhiCookBook.git
 cd PhiCookBook
 ```
 
-**Voor Python Voorbeelden:**
-Navigeer naar specifieke mapjes met voorbeelden en installeer dependencies:
+**Voor Python-voorbeelden:**
+Navigeer naar specifieke voorbeeldmappen en installeer afhankelijkheden:
 ```bash
 cd code/<example-directory>
-pip install -r requirements.txt  # als requirements.txt bestaat
+pip install -r requirements.txt  # if requirements.txt exists
 ```
 
-**Voor .NET Voorbeelden:**
+**Voor .NET-voorbeelden:**
 ```bash
 cd md/04.HOL/dotnet/src
 dotnet restore LabsPhi.sln
 dotnet build LabsPhi.sln
 ```
 
-**Voor JavaScript/Web Voorbeelden:**
+**Voor JavaScript/Web-voorbeelden:**
 ```bash
 cd code/08.RAG/rag_webgpu_chat
 npm install
-npm run dev  # Start de ontwikkelserver
-npm run build  # Bouw voor productie
+npm run dev  # Start development server
+npm run build  # Build for production
 ```
 
-## Repository Organisatie
+## Organisatie van de repository
 
 ### Codevoorbeelden (`/code/`)
 
-- **01.Introduce/** - Basisintroducties en opstartvoorbeelden
-- **03.Finetuning/** en **04.Finetuning/** - Voorbeelden van fine-tuning met verschillende methoden
-- **03.Inference/** - Inferentievoorbeelden op verschillende hardware (AIPC, MLX)
-- **06.E2E/** - End-to-end toepassingsvoorbeelden
+- **01.Introduce/** - Basisintroducties en startvoorbeelden
+- **03.Finetuning/** en **04.Finetuning/** - Fine-tuning voorbeelden met diverse methodes
+- **03.Inference/** - Inference-voorbeelden op verschillende hardware (AIPC, MLX)
+- **06.E2E/** - End-to-end applicatievoorbeelden
 - **07.Lab/** - Laboratorium-/experimentele implementaties
 - **08.RAG/** - Retrieval-Augmented Generation voorbeelden
-- **09.UpdateSamples/** - Laatst geüpdatete voorbeelden
+- **09.UpdateSamples/** - Recent bijgewerkte voorbeelden
 
 ### Documentatie (`/md/`)
 
-- **01.Introduction/** - Introductiegidsen, omgevingsinstellingen, platformgidsen
-- **02.Application/** - Toepassingsvoorbeelden georganiseerd per type (Tekst, Code, Vision, Audio, etc.)
-- **02.QuickStart/** - Snelle startgidsen voor Microsoft Foundry en GitHub Models
+- **01.Introduction/** - Introductiegidsen, omgeving-instelling, platformgidsen
+- **02.Application/** - Applicatievoorbeelden gebaseerd op type (Tekst, Code, Visie, Audio, enz.)
+- **02.QuickStart/** - Snelstartgidsen voor Microsoft Foundry en OpenAI SDK (`GitHubModel_QuickStart.md` werd gemigreerd na het stopzetten van GitHub Models)
 - **03.FineTuning/** - Documentatie en tutorials voor fine-tuning
-- **04.HOL/** - Hands-on labs (inclusief .NET voorbeelden)
+- **04.HOL/** - Hands-on labs (inclusief .NET-voorbeelden)
 
 ### Bestandsformaten
 
-- **Jupyter Notebooks (`.ipynb`)** - Interactieve Python tutorials gemarkeerd met 📓 in README
-- **Python Scripts (`.py`)** - Standalone Python voorbeelden
-- **C# Projecten (`.csproj`, `.sln`)** - .NET applicaties en voorbeelden
-- **JavaScript (`.js`, `package.json`)** - Webgebaseerde en Node.js voorbeelden
+- **Jupyter Notebooks (`.ipynb`)** - Interactieve Python-tutorials gemarkeerd met 📓 in README
+- **Python-scripts (`.py`)** - Losstaande Python-voorbeelden
+- **C# Projecten (`.csproj`, `.sln`)** - .NET-applicaties en voorbeelden
+- **JavaScript (`.js`, `package.json`)** - Web- en Node.js-voorbeelden
 - **Markdown (`.md`)** - Documentatie en handleidingen
 
-## Werken met Voorbeelden
+## Werken met voorbeelden
 
 ### Jupyter Notebooks uitvoeren
 
-De meeste voorbeelden zijn beschikbaar als Jupyter notebooks:
+De meeste voorbeelden zijn beschikbaar als Jupyter-notebooks:
 ```bash
 pip install jupyter notebook
-jupyter notebook  # Opent browserinterface
-# Navigeer naar het gewenste .ipynb-bestand
+jupyter notebook  # Opens browser interface
+# Navigate to desired .ipynb file
 ```
 
-### Python Scripts uitvoeren
+### Python-scripts uitvoeren
 
 ```bash
 cd code/<example-directory>
@@ -111,177 +111,178 @@ pip install -r requirements.txt
 python <script-name>.py
 ```
 
-### .NET Voorbeelden uitvoeren
+### .NET-voorbeelden uitvoeren
 
 ```bash
 cd md/04.HOL/dotnet/src/<project-name>
 dotnet run
 ```
 
-Of bouw de hele oplossing:
+Of de volledige solution bouwen:
 ```bash
 cd md/04.HOL/dotnet/src
 dotnet run --project <project-name>
 ```
 
-### JavaScript/Web Voorbeelden uitvoeren
+### JavaScript/Web-voorbeelden uitvoeren
 
 ```bash
 cd code/08.RAG/rag_webgpu_chat
 npm install
-npm run dev  # Ontwikkeling met hot reload
+npm run dev  # Development with hot reload
 ```
 
 ## Testen
 
-Deze repository bevat voorbeeldcode en tutorials in plaats van een traditioneel softwareproject met unittests. Validatie gebeurt meestal door:
+Deze repository bevat voorbeeldcode en tutorials in plaats van een traditioneel softwareproject met unittests. Validatie wordt meestal gedaan door:
 
-1. **Voorbeelden uitvoeren** - Elk voorbeeld moet zonder fouten draaien
-2. **Outputs verifiëren** - Controleren of modelantwoorden passend zijn
-3. **Tutorials volgen** - Stapsgewijze gidsen moeten werken zoals beschreven
+1. **De voorbeelden uit te voeren** - Elk voorbeeld moet foutloos draaien
+2. **Output te verifiëren** - Controleren of modelantwoorden passend zijn
+3. **Tutorials te volgen** - Stap-voor-stap gidsen moeten zoals gedocumenteerd werken
 
-**Veelgebruikte validatieaanpak:**
-- Voorbeelden testen in de doelsysteemomgeving
-- Controleren of dependencies correct installeren
-- Controleren of modellen succesvol downloaden/laden
-- Bevestigen dat het verwachte gedrag overeenkomt met documentatie
+**Veelgebruikte validatiemethode:**
+- Test de uitvoering van voorbeelden in de doelomgeving
+- Controleer of afhankelijkheden correct worden geïnstalleerd
+- Controleer of modeldownloads/-ladingen succesvol zijn
+- Bevestig dat verwacht gedrag overeenkomt met documentatie
 
-## Code Stijl en Conventies
+## Code stijl en conventies
 
-### Algemene Richtlijnen
+### Algemene richtlijnen
 
-- Voorbeelden moeten duidelijk, goed van commentaar voorzien en educatief zijn
-- Volg taalspecifieke conventies (PEP 8 voor Python, C# standaarden voor .NET)
-- Houd voorbeelden gefocust op het demonstreren van specifieke Phi modelcapaciteiten
-- Voeg commentaren toe die sleutelconcepten en modelspecifieke parameters uitleggen
+- Voorbeelden moeten duidelijk, goed becommentarieerd en educatief zijn
+- Volg taal-specifieke conventies (PEP 8 voor Python, C# standaarden voor .NET)
+- Houd voorbeelden gefocust op het demonstreren van specifieke Phi-modelmogelijkheden
+- Voeg opmerkingen toe met uitleg van kernconcepten en modelspecifieke parameters
 
 ### Documentatiestandaarden
 
-**URL-formatering:**
-- Gebruik het formaat `[tekst](../../url)` zonder extra spaties
-- Relatieve links: Gebruik `./` voor huidige map, `../` voor bovenliggende map
-- Geen taalspecifieke locaties in URLs (vermijd `/en-us/`, `/en/`)
+**URL-formattering:**
+- Gebruik `[text](../../url)` formaat zonder extra spaties
+- Relatieve links: gebruik `./` voor huidige map, `../` voor bovenliggende
+- Geen landspecifieke locale in URLs (vermijd `/en-us/`, `/en/`)
 
 **Afbeeldingen:**
-- Bewaar alle afbeeldingen in de map `/imgs/`
-- Gebruik beschrijvende namen met Engelse letters, cijfers en koppeltekens
+- Bewaar alle afbeeldingen in de `/imgs/` map
+- Gebruik beschrijvende namen met Engelse karakters, cijfers en koppeltekens
 - Voorbeeld: `phi-3-architecture.png`
 
 **Markdown-bestanden:**
-- Verwijs naar werkende voorbeelden in `/code/`
-- Houd documentatie synchroon met codewijzigingen
-- Gebruik 📓 emoji om Jupyter notebook-links in README te markeren
+- Verwijs naar werkende voorbeelden in de `/code/` map
+- Houd documentatie gesynchroniseerd met codewijzigingen
+- Gebruik 📓 emoji om Jupyter-notebooklinks in README te markeren
 
 ### Bestandsorganisatie
 
-- Codevoorbeelden in `/code/` georganiseerd per onderwerp/functie
-- Documentatie in `/md/` weerspiegelt de codestructuur waar mogelijk
-- Houd gerelateerde bestanden (notebooks, scripts, configs) samen in submappen
+- Codevoorbeelden in `/code/` gestructureerd per onderwerp/functionaliteit
+- Documentatie in `/md/` weerspiegelt de codestructuur indien van toepassing
+- Houd gerelateerde bestanden (notebooks, scripts, configuraties) samen in submappen
 
-## Richtlijnen voor Pull Requests
+## Pull Request Richtlijnen
 
-### Voor indienen
+### Voor het indienen
 
 1. **Fork de repository** naar je eigen account
-2. **Scheid PR's op type:**
-   - Bugfixes in aparte PR
-   - Documentatie-updates in een andere PR
+2. **Scheid PR's per type:**
+   - Bugfixes in één PR
+   - Documentatie-updates in een andere
    - Nieuwe voorbeelden in aparte PR's
-   - Typfouten kunnen gecombineerd
+   - Typfouten mogen worden gecombineerd
 
-3. **Omgaan met mergeconflicten:**
-   - Werk je lokale `main` branch bij vóór wijzigingen
+3. **Los mergeconflicten op:**
+   - Werk je lokale `main` branch bij voordat je wijzigingen maakt
    - Synchroniseer regelmatig met upstream
 
-4. **Vertalingen-PR's:**
-   - Moeten vertalingen bevatten voor ALLE bestanden in de map
-   - Behoud consistente structuur met originele taal
+4. **Vertaal-PR's:**
+   - Moeten vertalingen voor ALLE bestanden in de map bevatten
+   - Houd structuur consistent met de originele taal
 
 ### Vereiste controles
 
-PR's draaien automatisch GitHub workflows om te valideren:
+PR's voeren automatisch GitHub-workflows uit ter validatie:
 
-1. **Relatieve padvalidatie** - Alle interne links moeten werken
-   - Test links lokaal: Ctrl+klik in VS Code
-   - Gebruik padvoorstellen uit VS Code (`./` of `../`)
+1. **Validatie van relatieve paden** - Alle interne links moeten werken
+   - Test links lokaal: Ctrl+Klik in VS Code
+   - Gebruik pad-suggesties van VS Code (`./` of `../`)
 
-2. **URL locale check** - Web-URLs mogen geen land- of taalcodes bevatten
+2. **Controle op URL-locale** - Web-URL's mogen geen landspecifieke locale bevatten
    - Verwijder `/en-us/`, `/en/` of andere taalcodes
-   - Gebruik generieke internationale URLs
+   - Gebruik generieke internationale URL's
 
-3. **Broken URL check** - Alle URLs moeten status 200 teruggeven
-   - Controleer links op toegankelijkheid vóór indienen
-   - Opmerking: sommige fouten kunnen door netwerkrestricties komen
+3. **Controle op gebroken URL's** - Alle URL's moeten status 200 teruggeven
+   - Verifieer dat links toegankelijk zijn vóór het indienen
+   - Let op: sommige fouten kunnen door netwerkbeperkingen komen
 
-### PR Titel Formaat
+### Formaat PR-titel
 
 ```
 [component] Brief description
 ```
 
 Voorbeelden:
-- `[docs] Voeg Phi-4 inferentie tutorial toe`
-- `[code] Fix ONNX Runtime integratie voorbeeld`
-- `[translation] Voeg Japanse vertaling toe voor intro guides`
+- `[docs] Add Phi-4 inference tutorial`
+- `[code] Fix ONNX Runtime integration example`
+- `[translation] Add Japanese translation for intro guides`
 
-## Veelvoorkomende Ontwikkelpatronen
+## Veelvoorkomende ontwikkelpatronen
 
-### Werken met Phi Modellen
+### Werken met Phi-modellen
 
-**Model Laden:**
-- Voorbeelden gebruiken verschillende frameworks: Transformers, ONNX Runtime, MLX, OpenVINO
-- Modellen worden meestal gedownload van Hugging Face, Azure of GitHub Models
+**Modelloading:**
+- Voorbeelden gebruiken diverse frameworks: Transformers, ONNX Runtime, MLX, OpenVINO
+- Modellen worden meestal gedownload van Hugging Face of Azure, of lokaal uitgevoerd met Foundry Local
 - Controleer modelcompatibiliteit met je hardware (CPU, GPU, NPU)
 
 **Inferentiepatronen:**
-- Tekstgeneratie: De meeste voorbeelden gebruiken chat-/instruct-varianten
-- Vision: Phi-3-vision en Phi-4-multimodal voor beeldbegrip
-- Audio: Phi-4-multimodal ondersteunt audio-inputs
-- Reasoning: Phi-4-reasoning varianten voor geavanceerde redeneertaken
+- Tekstgeneratie: de meeste voorbeelden gebruiken chat-/instruct-varianten
+- Visie: Phi-3-visie en Phi-4-multimodaal voor beeldbegrip
+- Audio: Phi-4-multimodaal ondersteunt audio-input
+- Redeneren: Phi-4-redeningsvarianten voor geavanceerde redeneertaken
 
-### Platformspecifieke Notities
+### Platformspecifieke notities
 
 **Microsoft Foundry:**
-- Vereist Azure-abonnement en API keys
+- Vereist Azure-abonnement en API-sleutels
 - Zie `/md/02.QuickStart/AzureAIFoundry_QuickStart.md`
 
-**GitHub Models:**
-- Gratis laag beschikbaar voor testen
+**GitHub Models (uitgefaseerd):**
+- GitHub Models werd uitgefaseerd op 30 juli 2026, en de `azure-ai-inference` beta SDK op 26 augustus 2026; voeg geen nieuwe voorbeelden toe die deze gebruiken
+- Gebruik de `openai` SDK met een Microsoft Foundry (`https://<resource>.openai.azure.com/openai/v1/`) of Foundry Local endpoint in plaats daarvan
 - Zie `/md/02.QuickStart/GitHubModel_QuickStart.md`
 
-**Lokale Inferentie:**
+**Lokale inferentie:**
 - ONNX Runtime: Cross-platform, geoptimaliseerde inferentie
-- Ollama: Makkelijk lokaal modelbeheer (voorgeconfigureerd in dev container)
+- Ollama: Gemakkelijk lokaal modelbeheer (vooraf geconfigureerd in dev container)
 - Apple MLX: Geoptimaliseerd voor Apple Silicon
 
 ## Problemen oplossen
 
-### Veelvoorkomende Problemen
+### Veelvoorkomende problemen
 
 **Geheugenproblemen:**
-- Phi modellen vereisen veel RAM (vooral vision/multimodaal varianten)
-- Gebruik gequantiseerde modellen in omgevingen met beperkte middelen
+- Phi-modellen vereisen aanzienlijk RAM (vooral visie/multimodale varianten)
+- Gebruik gekwantiseerde modellen voor omgevingen met beperkte resources
 - Zie `/md/01.Introduction/04/QuantifyingPhi.md`
 
-**Dependencyconflicten:**
-- Python voorbeelden kunnen specifieke versievereisten hebben
-- Gebruik virtuele omgevingen per voorbeeld
+**Afhankelijkheidsconflicten:**
+- Python-voorbeelden kunnen specifieke versievereisten hebben
+- Gebruik virtuele omgevingen voor elk voorbeeld
 - Controleer individuele `requirements.txt` bestanden
 
-**Model Download Problemen:**
-- Grote modellen kunnen timeout geven bij langzame verbindingen
-- Overweeg cloudomgevingen te gebruiken (Codespaces, Azure)
+**Model downloadfouten:**
+- Grote modellen kunnen time-outs krijgen op trage verbindingen
+- Overweeg gebruik van cloudomgevingen (Codespaces, Azure)
 - Controleer Hugging Face cache: `~/.cache/huggingface/`
 
-**.NET Projectproblemen:**
-- Zorg dat .NET 8.0 SDK geïnstalleerd is
-- Gebruik `dotnet restore` vóór builden
+**.NET-projectproblemen:**
+- Zorg dat .NET 8.0 SDK is geïnstalleerd
+- Gebruik `dotnet restore` vóór het bouwen
 - Sommige projecten hebben CUDA-specifieke configuraties (Debug_Cuda)
 
-**JavaScript/Web Voorbeelden:**
+**JavaScript/Web-voorbeelden:**
 - Gebruik Node.js 18+ voor compatibiliteit
-- Verwijder `node_modules` en installeer opnieuw bij problemen
-- Controleer browserconsole op WebGPU compatibiliteitsproblemen
+- Maak `node_modules` leeg en installeer opnieuw als problemen blijven
+- Controleer browserconsole op WebGPU-compatibiliteitsproblemen
 
 ### Hulp krijgen
 
@@ -289,43 +290,43 @@ Voorbeelden:
 - **GitHub Issues:** Meld bugs en problemen in de repository
 - **GitHub Discussions:** Stel vragen en deel kennis
 
-## Aanvullende Context
+## Extra context
 
 ### Verantwoordelijke AI
 
-Alle Phi modelgebruik moet voldoen aan Microsofts Responsible AI principes:
+Het gebruik van alle Phi-modellen moet voldoen aan Microsoft's principes voor Verantwoordelijke AI:
 - Eerlijkheid, betrouwbaarheid, veiligheid
 - Privacy en beveiliging  
 - Inclusiviteit, transparantie, verantwoordelijkheid
-- Gebruik Azure AI Content Safety voor productieapplicaties
+- Gebruik Azure AI Content Safety voor productie-applicaties
 - Zie `/md/01.Introduction/01/01.AISafety.md`
 
 ### Vertalingen
 
 - 50+ talen ondersteund via geautomatiseerde GitHub Action
-- Vertalingen in map `/translations/`
-- Beheerd door co-op-translator workflow
-- Vertaalde bestanden niet handmatig aanpassen (automatisch gegenereerd)
+- Vertalingen in `/translations/` map
+- Onderhouden door co-op-translator workflow
+- Bewerk vertaalde bestanden niet handmatig (automatisch gegenereerd)
 
 ### Bijdragen
 
 - Volg richtlijnen in `CONTRIBUTING.md`
 - Stem in met Contributor License Agreement (CLA)
-- Houd je aan Microsoft Open Source Gedragscode
-- Houd beveiliging en inloggegevens uit commits
+- Houd je aan Microsoft Open Source Code of Conduct
+- Houd beveiligings- en inloggegevens uit commits
 
-### Meertalige Ondersteuning
+### Meertalige ondersteuning
 
 Dit is een polyglot repository met voorbeelden in:
-- **Python** - ML/AI workflows, Jupyter notebooks, fine-tuning
-- **C#/.NET** - Enterprise applicaties, ONNX Runtime integratie
-- **JavaScript** - Webgebaseerde AI, browserinferentie met WebGPU
+- **Python** - ML/AI-workflows, Jupyter notebooks, fine-tuning
+- **C#/.NET** - Enterprise-applicaties, ONNX Runtime-integratie
+- **JavaScript** - Webgebaseerde AI, browserinference met WebGPU
 
-Kies de taal die het beste past bij je use-case en doelsysteem.
+Kies de taal die het beste past bij je gebruiksscenario en doeldistributie.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, kan een automatische vertaling fouten of onnauwkeurigheden bevatten. Het oorspronkelijke document in de oorspronkelijke taal moet als gezaghebbende bron worden beschouwd. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

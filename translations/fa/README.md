@@ -29,7 +29,7 @@ Phi در حال حاضر قدرتمندترین و مقرون به صرفه‌ت
 
 ### 🌐 پشتیبانی چندزبانه
 
-#### پشتیبانی از طریق فعل و انفعال GitHub (خودکار و همواره به‌روز)
+#### ترجمه‌ها با [Co-op Translator](https://github.com/Azure/co-op-translator) به‌روز نگه داشته می‌شوند
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
 [عربی](../ar/README.md) | [بنگالی](../bn/README.md) | [بلغاری](../bg/README.md) | [برمه‌ای (میانمار)](../my/README.md) | [چینی (ساده‌شده)](../zh-CN/README.md) | [چینی (سنتی، هنگ‌کنگ)](../zh-HK/README.md) | [چینی (سنتی، ماکائو)](../zh-MO/README.md) | [چینی (سنتی، تایوان)](../zh-TW/README.md) | [کرواسی](../hr/README.md) | [چکی](../cs/README.md) | [دانمارکی](../da/README.md) | [هلندی](../nl/README.md) | [استونیایی](../et/README.md) | [فنلاندی](../fi/README.md) | [فرانسوی](../fr/README.md) | [آلمانی](../de/README.md) | [یونانی](../el/README.md) | [عبری](../he/README.md) | [هندی](../hi/README.md) | [مجارستانی](../hu/README.md) | [اندونزیایی](../id/README.md) | [ایتالیایی](../it/README.md) | [ژاپنی](../ja/README.md) | [کنادا](../kn/README.md) | [خمری](../km/README.md) | [کره‌ای](../ko/README.md) | [لیتوانیایی](../lt/README.md) | [مالایی](../ms/README.md) | [مالایالامی](../ml/README.md) | [مراتی](../mr/README.md) | [نپالی](../ne/README.md) | [پیدگین نیجریه‌ای](../pcm/README.md) | [نروژی](../no/README.md) | [فارسی (Farsi)](./README.md) | [لهستانی](../pl/README.md) | [پرتغالی (برزیل)](../pt-BR/README.md) | [پرتغالی (پرتغال)](../pt-PT/README.md) | [پنجابی (Gurmukhi)](../pa/README.md) | [رومانیایی](../ro/README.md) | [روسی](../ru/README.md) | [صرب (سیریلیک)](../sr/README.md) | [اسلواکی](../sk/README.md) | [اسلوونیایی](../sl/README.md) | [اسپانیایی](../es/README.md) | [سواحیلی](../sw/README.md) | [سوئدی](../sv/README.md) | [تاگالوگ (فیلیپینی)](../tl/README.md) | [تامیل](../ta/README.md) | [تلگو](../te/README.md) | [تایلندی](../th/README.md) | [ترکی](../tr/README.md) | [اوکراینی](../uk/README.md) | [اردو](../ur/README.md) | [ویتنامی](../vi/README.md)
@@ -65,12 +65,11 @@ Phi در حال حاضر قدرتمندترین و مقرون به صرفه‌ت
   - [پشتیبانی سخت‌افزاری Phi](./md/01.Introduction/01/01.Hardwaresupport.md)
   - [مدل‌های Phi و در دسترس بودن در پلتفرم‌ها](./md/01.Introduction/01/01.Edgeandcloud.md)
   - [استفاده از Guidance-ai و Phi](./md/01.Introduction/01/01.Guidance.md)
-  - [مدل‌های بازار GitHub](https://github.com/marketplace/models)
   - [کاتالوگ مدل‌های AI Azure](https://ai.azure.com)
 
 - استنتاج Phi در محیط‌های مختلف
     -  [Hugging face](./md/01.Introduction/02/01.HF.md)
-    -  [مدل‌های GitHub](./md/01.Introduction/02/02.GitHubModel.md)
+    -  [استفاده از Phi با OpenAI SDK و Microsoft Foundry](./md/01.Introduction/02/02.GitHubModel.md)
     -  [کاتالوگ مدل مایکروسافت فاندری](./md/01.Introduction/02/03.AzureAIFoundry.md)
     -  [Ollama](./md/01.Introduction/02/04.Ollama.md)
     -  [ابزار هوش مصنوعی VSCode (AITK)](./md/01.Introduction/02/05.AITK.md)
@@ -128,20 +127,21 @@ Phi در حال حاضر قدرتمندترین و مقرون به صرفه‌ت
       - [نمونه Q&A دات‌نت با استفاده از مدل محلی ONNX Phi-3 با Microsoft.ML.OnnxRuntime](../../md/04.HOL/dotnet/src/LabsPhi301)
       - [اپلیکیشن کنسول چت دات‌نت با Semantic Kernel و Phi-3](../../md/04.HOL/dotnet/src/LabsPhi302)
 
-  - نمونه‌های مبتنی بر کد Azure AI Inference SDK
+  - نمونه‌های مبتنی بر کد
     - نمونه‌های فی-4
       - [📓] [تولید کد پروژه با استفاده از Phi-4-multimodal](./md/02.Application/02.Code/Phi4/GenProjectCode/README.md)
     - نمونه‌های فی-3 / 3.5
       - [ساخت چت GitHub Copilot برای ویژوال استودیو کد با خانواده Phi-3 مایکروسافت](./md/02.Application/02.Code/Phi3/VSCodeExt/README.md)
-      - [ساخت نماینده چت GitHub Copilot برای ویژوال استودیو کد با Phi-3.5 توسط مدل‌های GitHub](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
+      - [ساخت عامل Copilot Chat در Visual Studio Code با Phi و Microsoft Foundry](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
 
   - نمونه‌های استدلال پیشرفته
     - نمونه‌های فی-4
       - [📓] [نمونه‌های Phi-4-mini-reasoning یا Phi-4-reasoning](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/README.md)
       - [📓] [فاین‌تیون Phi-4-mini-reasoning با Microsoft Olive](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/olive_ft_phi_4_reasoning_with_medicaldata.ipynb)
       - [📓] [فاین‌تیون Phi-4-mini-reasoning با Apple MLX](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/mlx_ft_phi_4_reasoning_with_medicaldata.ipynb)
-      - [📓] [Phi-4-mini-reasoning با مدل‌های GitHub](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
+      - [📓] [استفاده از Phi-4-mini-reasoning با OpenAI SDK و Microsoft Foundry](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
       - [📓] [Phi-4-mini-reasoning با مدل‌های Microsoft Foundry](./md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb)
+      - [📓] [ارزیابی استدلال قیاسی و ربایشی با Phi-4-mini-reasoning](../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md)
   - دموها
       - [دموهای Phi-4-mini میزبانی شده در Hugging Face Spaces](https://huggingface.co/spaces/microsoft/phi-4-mini?WT.mc_id=aiml-137032-kinfeylo)
       - [دموهای Phi-4-multimodal میزبانی شده در Hugging Face Spaces](https://huggingface.co/spaces/microsoft/phi-4-multimodal?WT.mc_id=aiml-137032-kinfeylo)
@@ -227,6 +227,8 @@ Phi در حال حاضر قدرتمندترین و مقرون به صرفه‌ت
 
 ## استفاده از مدل‌های Phi
 
+<a id="phi-on-microsoft-foundry" name="phi-on-microsoft-foundry"></a>
+
 ### Phi در Microsoft Foundry
 
 شما می‌توانید بیاموزید چگونه از Microsoft Phi استفاده کنید و چگونه راهکارهای پایان به پایان را در دستگاه‌های سخت‌افزاری مختلف خود بسازید. برای تجربه Phi خودتان، با آزمایش مدل‌ها و سفارشی‌سازی Phi برای سناریوهای خودتان شروع کنید با استفاده از [کاتالوگ مدل‌های Azure AI در Microsoft Foundry](https://aka.ms/phi3-azure-ai). می‌توانید اطلاعات بیشتری در شروع کار با [Microsoft Foundry](/md/02.QuickStart/AzureAIFoundry_QuickStart.md) کسب کنید.
@@ -234,12 +236,9 @@ Phi در حال حاضر قدرتمندترین و مقرون به صرفه‌ت
 **محیط آزمایش**
 هر مدل دارای محیط آزمایشی اختصاصی برای تست مدل است [Azure AI Playground](https://aka.ms/try-phi3).
 
-### Phi در مدل‌های GitHub
+### استفاده از Phi با OpenAI SDK
 
-شما می‌توانید بیاموزید چگونه از Microsoft Phi استفاده کنید و چگونه راهکارهای پایان به پایان را در دستگاه‌های سخت‌افزاری مختلف خود بسازید. برای تجربه Phi خودتان، با آزمایش مدل و سفارشی‌سازی Phi برای سناریوهای خودتان شروع کنید با استفاده از [کاتالوگ مدل GitHub](https://github.com/marketplace/models?WT.mc_id=aiml-137032-kinfeylo). می‌توانید اطلاعات بیشتری در شروع کار با [کاتالوگ مدل GitHub](/md/02.QuickStart/GitHubModel_QuickStart.md) کسب کنید.
-
-**محیط آزمایش**
-هر مدل دارای [محیط آزمایشی اختصاصی برای تست مدل](/md/02.QuickStart/GitHubModel_QuickStart.md) است.
+این نمونه‌ها پیش‌تر از GitHub Models استفاده می‌کردند. این سرویس در ژوئیهٔ ۲۰۲۶ متوقف شد. از [راهنمای شروع سریع OpenAI SDK](/md/02.QuickStart/GitHubModel_QuickStart.md) با [Microsoft Foundry](#phi-on-microsoft-foundry) یا [Foundry Local](./md/01.Introduction/02/07.FoundryLocal.md) استفاده کنید. [راهنمای تنظیمات مشترک](./code/README-foundry.md) احراز هویت Entra ID و پیکربندی محلی را توضیح می‌دهد.
 
 ### Phi در Hugging Face
 

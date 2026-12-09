@@ -29,7 +29,7 @@ Phi 目前是最強大且具成本效益的小型語言模型（SLM），在多�
 
 ### 🌐 多語言支援
 
-#### 透過 GitHub Action 支援（自動且持續更新）
+#### 翻譯維持由 [Co-op Translator](https://github.com/Azure/co-op-translator)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
 [阿拉伯語](../ar/README.md) | [孟加拉語](../bn/README.md) | [保加利亞語](../bg/README.md) | [緬甸語](../my/README.md) | [中文（簡體）](../zh-CN/README.md) | [中文（繁體，香港）](./README.md) | [中文（繁體，澳門）](../zh-MO/README.md) | [中文（繁體，台灣）](../zh-TW/README.md) | [克羅埃西亞語](../hr/README.md) | [捷克語](../cs/README.md) | [丹麥語](../da/README.md) | [荷蘭語](../nl/README.md) | [愛沙尼亞語](../et/README.md) | [芬蘭語](../fi/README.md) | [法語](../fr/README.md) | [德語](../de/README.md) | [希臘語](../el/README.md) | [希伯來語](../he/README.md) | [印地語](../hi/README.md) | [匈牙利語](../hu/README.md) | [印尼語](../id/README.md) | [義大利語](../it/README.md) | [日語](../ja/README.md) | [卡納達語](../kn/README.md) | [高棉語](../km/README.md) | [韓語](../ko/README.md) | [立陶宛語](../lt/README.md) | [馬來語](../ms/README.md) | [馬拉雅拉姆語](../ml/README.md) | [馬拉地語](../mr/README.md) | [尼泊爾語](../ne/README.md) | [奈及利亞皮欽語](../pcm/README.md) | [挪威語](../no/README.md) | [波斯語（法爾西語）](../fa/README.md) | [波蘭語](../pl/README.md) | [葡萄牙語（巴西）](../pt-BR/README.md) | [葡萄牙語（葡萄牙）](../pt-PT/README.md) | [旁遮普語（古爾穆奇文）](../pa/README.md) | [羅馬尼亞語](../ro/README.md) | [俄語](../ru/README.md) | [塞爾維亞語（西里爾字母）](../sr/README.md) | [斯洛伐克語](../sk/README.md) | [斯洛維尼亞語](../sl/README.md) | [西班牙語](../es/README.md) | [史瓦希里語](../sw/README.md) | [瑞典語](../sv/README.md) | [他加祿語（菲律賓語）](../tl/README.md) | [泰米爾語](../ta/README.md) | [泰盧固語](../te/README.md) | [泰語](../th/README.md) | [土耳其語](../tr/README.md) | [烏克蘭語](../uk/README.md) | [烏爾都語](../ur/README.md) | [越南語](../vi/README.md)
@@ -65,12 +65,11 @@ Phi 目前是最強大且具成本效益的小型語言模型（SLM），在多�
   - [Phi 硬體支援](./md/01.Introduction/01/01.Hardwaresupport.md)
   - [Phi 模型及跨平台可用性](./md/01.Introduction/01/01.Edgeandcloud.md)
   - [使用 Guidance-ai 與 Phi](./md/01.Introduction/01/01.Guidance.md)
-  - [GitHub 市集模型](https://github.com/marketplace/models)
   - [Azure AI 模型目錄](https://ai.azure.com)
 
 - 不同環境下的 Phi 推論
     -  [Hugging Face](./md/01.Introduction/02/01.HF.md)
-    -  [GitHub 模型](./md/01.Introduction/02/02.GitHubModel.md)
+    -  [使用 OpenAI SDK 及 Microsoft Foundry 的 Phi](./md/01.Introduction/02/02.GitHubModel.md)
     -  [Microsoft Foundry 模型目錄](./md/01.Introduction/02/03.AzureAIFoundry.md)
     -  [Ollama](./md/01.Introduction/02/04.Ollama.md)
     -  [AI 工具包 VSCode (AITK)](./md/01.Introduction/02/05.AITK.md)
@@ -128,20 +127,21 @@ Phi 目前是最強大且具成本效益的小型語言模型（SLM），在多�
       - [使用 Microsoft.ML.OnnxRuntime 利用本地 ONNX Phi-3 模型的問答 .NET 範例](../../md/04.HOL/dotnet/src/LabsPhi301)
       - [結合 Semantic Kernel 與 Phi-3 的控制臺聊天 .NET 應用程式](../../md/04.HOL/dotnet/src/LabsPhi302)
 
-  - Azure AI 推理 SDK 程式碼範例 
+  - 基於代碼的範例
     - Phi-4 範例 
       - [📓] [使用 Phi-4-multimodal 生成專案程式碼](./md/02.Application/02.Code/Phi4/GenProjectCode/README.md)
     - Phi-3 / 3.5 範例
       - [使用 Microsoft Phi-3 系列打造您自己的 Visual Studio Code GitHub Copilot 聊天助理](./md/02.Application/02.Code/Phi3/VSCodeExt/README.md)
-      - [利用 GitHub 模型及 Phi-3.5 建立您自己的 Visual Studio Code 聊天助理代理人](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
+      - [使用 Phi 與 Microsoft Foundry 建立 Visual Studio Code Copilot Chat 代理](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
 
   - 進階推理範例
     - Phi-4 範例 
       - [📓] [Phi-4-mini-reasoning 或 Phi-4-reasoning 範例](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/README.md)
       - [📓] [使用 Microsoft Olive 微調 Phi-4-mini-reasoning](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/olive_ft_phi_4_reasoning_with_medicaldata.ipynb)
       - [📓] [使用 Apple MLX 微調 Phi-4-mini-reasoning](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/mlx_ft_phi_4_reasoning_with_medicaldata.ipynb)
-      - [📓] [使用 GitHub 模型的 Phi-4-mini-reasoning](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
+      - [📓] [使用 OpenAI SDK 及 Microsoft Foundry 的 Phi-4-mini-reasoning](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
       - [📓] [使用 Microsoft Foundry 模型的 Phi-4-mini-reasoning](./md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb)
+      - [📓] [使用 Phi-4-mini-reasoning 評估演繹及溯因推理](../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md)
   - 示範
       - [Phi-4-mini 示範，托管於 Hugging Face Spaces](https://huggingface.co/spaces/microsoft/phi-4-mini?WT.mc_id=aiml-137032-kinfeylo)
       - [Phi-4-multimodal 示範，托管於 Hugging Face Spaces](https://huggingface.co/spaces/microsoft/phi-4-multimodal?WT.mc_id=aiml-137032-kinfeylo)
@@ -227,6 +227,8 @@ Phi 目前是最強大且具成本效益的小型語言模型（SLM），在多�
 
 ## 使用 Phi 模型
 
+<a id="phi-on-microsoft-foundry" name="phi-on-microsoft-foundry"></a>
+
 ### 在 Microsoft Foundry 上使用 Phi
 
 你可以學習如何使用 Microsoft Phi 以及如何在不同硬件設備上構建端到端解決方案。若想親自體驗 Phi，請先試用模型並根據你的場景自訂 Phi，使用 [Microsoft Foundry Azure AI Model Catalog](https://aka.ms/phi3-azure-ai) ，也可以在 [Microsoft Foundry 入門指南](/md/02.QuickStart/AzureAIFoundry_QuickStart.md) 學習更多。
@@ -234,12 +236,9 @@ Phi 目前是最強大且具成本效益的小型語言模型（SLM），在多�
 <strong>遊樂場</strong>
 每個模型都有專屬的遊樂場來測試模型，[Azure AI 遊樂場](https://aka.ms/try-phi3)。
 
-### 在 GitHub 模型庫上使用 Phi
+### 使用 OpenAI SDK 的 Phi
 
-你可以學習如何使用 Microsoft Phi 以及如何在不同硬件設備上構建端到端解決方案。若想親自體驗 Phi，請先試用模型並根據你的場景自訂 Phi，使用 [GitHub 模型庫](https://github.com/marketplace/models?WT.mc_id=aiml-137032-kinfeylo) ，也可以在 [GitHub 模型庫入門指南](/md/02.QuickStart/GitHubModel_QuickStart.md) 學習更多。
-
-<strong>遊樂場</strong>
-每個模型都有專屬的[遊樂場來測試模型](/md/02.QuickStart/GitHubModel_QuickStart.md)。
+這些範例先前使用 GitHub Models，該服務已於 2026 年 7 月退役。請使用 [OpenAI SDK 快速入門](/md/02.QuickStart/GitHubModel_QuickStart.md) 配合 [Microsoft Foundry](#phi-on-microsoft-foundry) 或 [Foundry Local](./md/01.Introduction/02/07.FoundryLocal.md)。[共用設定](./code/README-foundry.md)涵蓋 Entra ID 身份驗證及本地配置。
 
 ### 在 Hugging Face 上使用 Phi
 

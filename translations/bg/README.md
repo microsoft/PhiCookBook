@@ -65,12 +65,11 @@ Phi е серия от отворени AI модели, разработени 
   - [Поддръжка на хардуера Phi](./md/01.Introduction/01/01.Hardwaresupport.md)
   - [Phi модели и достъпност в различни платформи](./md/01.Introduction/01/01.Edgeandcloud.md)
   - [Използване на Guidance-ai и Phi](./md/01.Introduction/01/01.Guidance.md)
-  - [Модели в GitHub Marketplace](https://github.com/marketplace/models)
   - [Каталог на модели в Azure AI](https://ai.azure.com)
 
 - Извеждане на Phi във различни среди
     -  [Hugging face](./md/01.Introduction/02/01.HF.md)
-    -  [GitHub модели](./md/01.Introduction/02/02.GitHubModel.md)
+    -  [Phi с OpenAI SDK и Microsoft Foundry](./md/01.Introduction/02/02.GitHubModel.md)
     -  [Microsoft Foundry каталог с модели](./md/01.Introduction/02/03.AzureAIFoundry.md)
     -  [Ollama](./md/01.Introduction/02/04.Ollama.md)
     -  [AI Toolkit VSCode (AITK)](./md/01.Introduction/02/05.AITK.md)
@@ -127,20 +126,21 @@ Phi е серия от отворени AI модели, разработени 
       - [Q&A .NET пример, използващ локален ONNX модел Phi-3 с Microsoft.ML.OnnxRuntime](../../md/04.HOL/dotnet/src/LabsPhi301)
       - [Конзолно чат приложение .NET с Semantic Kernel и Phi-3](../../md/04.HOL/dotnet/src/LabsPhi302)
 
-  - Azure AI Inference SDK примери с код
+  - Примерен код
     - Примери с Phi-4 
       - [📓] [Генериране на проектен код с Phi-4-multimodal](./md/02.Application/02.Code/Phi4/GenProjectCode/README.md)
     - Примери с Phi-3 / 3.5
       - [Създайте собствен Visual Studio Code GitHub Copilot Chat с Microsoft Phi-3 фамилията](./md/02.Application/02.Code/Phi3/VSCodeExt/README.md)
-      - [Създайте собствен Visual Studio Code чат Copilot агент с Phi-3.5 от GitHub модели](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
+      - [Създаване на Copilot Chat агент за Visual Studio Code с Phi и Microsoft Foundry](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
 
   - Примери за усъвършенствано разсъждение
     - Примери с Phi-4 
       - [📓] [Примери за Phi-4-mini-reasoning или Phi-4-reasoning](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/README.md)
       - [📓] [Фина настройка на Phi-4-mini-reasoning с Microsoft Olive](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/olive_ft_phi_4_reasoning_with_medicaldata.ipynb)
       - [📓] [Фина настройка на Phi-4-mini-reasoning с Apple MLX](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/mlx_ft_phi_4_reasoning_with_medicaldata.ipynb)
-      - [📓] [Phi-4-mini-reasoning с GitHub модели](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
+      - [📓] [Phi-4-mini-reasoning с OpenAI SDK и Microsoft Foundry](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
       - [📓] [Phi-4-mini-reasoning с модели Microsoft Foundry](./md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb)
+      - [📓] [Оценка на дедуктивно и абдуктивно разсъждение с Phi-4-mini-reasoning](../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md)
   - Демонстрации
       - [Phi-4-mini демонстрации хоствани в Hugging Face Spaces](https://huggingface.co/spaces/microsoft/phi-4-mini?WT.mc_id=aiml-137032-kinfeylo)
       - [Phi-4-мултимодални демонстрации хоствани в Hugging Face Spaces](https://huggingface.co/spaces/microsoft/phi-4-multimodal?WT.mc_id=aiml-137032-kinfeylo)
@@ -225,6 +225,8 @@ Phi е серия от отворени AI модели, разработени 
 
 ## Използване на Phi модели
 
+<a id="phi-on-microsoft-foundry" name="phi-on-microsoft-foundry"></a>
+
 ### Phi на Microsoft Foundry
 
 Можете да научите как да използвате Microsoft Phi и как да изграждате E2E решения на различните си хардуерни устройства. За да изпитате Phi сами, започнете да експериментирате с моделите и да персонализирате Phi за вашите сценарии, използвайки [Каталог на модели Microsoft Foundry Azure AI](https://aka.ms/phi3-azure-ai). Можете да научите повече в Започване с [Microsoft Foundry](/md/02.QuickStart/AzureAIFoundry_QuickStart.md)
@@ -232,12 +234,9 @@ Phi е серия от отворени AI модели, разработени 
 **Пясъчник**
 Всеки модел има посветен пясъчник за тестване на модела [Azure AI Playground](https://aka.ms/try-phi3).
 
-### Phi на GitHub Модели
+### Phi с OpenAI SDK
 
-Можете да научите как да използвате Microsoft Phi и как да изграждате E2E решения на различните си хардуерни устройства. За да изпитате Phi сами, започнете да експериментирате с модела и да персонализирате Phi за вашите сценарии, използвайки [Каталог на модели GitHub](https://github.com/marketplace/models?WT.mc_id=aiml-137032-kinfeylo). Можете да научите повече в Започване с [Каталог на модели GitHub](/md/02.QuickStart/GitHubModel_QuickStart.md)
-
-**Пясъчник**
-Всеки модел има посветен [пясъчник за тестване на модела](/md/02.QuickStart/GitHubModel_QuickStart.md).
+Тези примери преди това използваха GitHub Models, който беше прекратен през юли 2026 г. Използвайте [ръководството за бърз старт с OpenAI SDK](/md/02.QuickStart/GitHubModel_QuickStart.md) с [Microsoft Foundry](#phi-on-microsoft-foundry) или [Foundry Local](./md/01.Introduction/02/07.FoundryLocal.md). [Общата настройка](./code/README-foundry.md) включва удостоверяване с Entra ID и локална конфигурация.
 
 ### Phi на Hugging Face
 

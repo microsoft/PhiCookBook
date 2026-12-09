@@ -1,74 +1,66 @@
-# phiext README
+# Помощник за кодиране Phi за Visual Studio Code
 
-Това е README файлът за вашето разширение "phiext". След кратко описание, препоръчваме да включите следните секции.
+Създайте Copilot Chat участник, който генерира код от текст или изображение на диаграма. Microsoft Foundry Models е по подразбиране; Microsoft Foundry Local е опционален доставчик на устройството.
 
-## Features
+Този пример преди това използваше GitHub Models, която беше прекратена през юли 2026.
 
-Опишете конкретните функции на вашето разширение, включително и екранни снимки на разширението в действие. Пътищата към изображенията са относителни спрямо този README файл.
+## Предварителни изисквания
 
-Например, ако има подпапка images в работната директория на проекта на разширението:
+Инсталирайте Node.js 22 LTS, npm и Visual Studio Code 1.102 или по-нова версия с достъп до GitHub Copilot Chat. Закованите SDK изискват Node.js 22, включително в хоста на разширението. Командата `/help` използва модел Copilot; командите `/gen` и `/image` използват избрания от вас доставчик Foundry.
 
-\!\[feature X\]\(images/feature-x.png\)
+За облачно изчисление е необходим абонамент за Azure, ресурс и проект Foundry, съвместими внедрявания на модели за текст и визия, Azure CLI и достъп **Cognitive Services OpenAI User** на ресурса. Следвайте [споделената настройка на Foundry](../../../../README-foundry.md) за внедряване, RBAC, удостоверяване Entra ID, съпоставки на модели, локална инсталация, хардуер и инструкции за Codespaces.
 
-> Tip: Много популярни разширения използват анимации. Това е отличен начин да покажете вашето разширение! Препоръчваме кратки, фокусирани анимации, които са лесни за следване.
+## Конфигуриране и стартиране
 
-## Requirements
+1. В терминал отворете тази папка от вашата локална версия:
 
-Ако имате изисквания или зависимости, добавете секция, описваща ги и как да се инсталират и конфигурират.
+   ```powershell
+   cd .\code\09.UpdateSamples\Aug\vscode\phiext
+   npm ci
+   Copy-Item .env.sample .env
+   ```
 
-## Extension Settings
+2. Редактирайте `.env` с крайна точка на ресурса и имена на внедрявания. Запазете `MODEL_PROVIDER=foundry` и `FOUNDRY_AUTH=entra`. Впишете се с `az login` в тази среда. Отстраняващият грешки чете `.env`; ключовете не се съхраняват в настройките на VS Code. Крайната точка v1 не изисква зададена версия на API с дата.
+3. Отворете тази папка в VS Code. Стартирайте `npm run compile`, след това натиснете **F5**, за да стартирате Extension Development Host.
+4. В новия прозорец отворете Copilot Chat и изпробвайте `@phicoding /help`, `@phicoding /gen Write a Python sorting function` и `@phicoding /image https://YOUR-HOST/chart.png`. Използвайте достъпен PNG или JPG URL с неповърхностни примерни данни.
 
-Включете, ако вашето разширение добавя настройки в VS Code чрез точката на разширение `contributes.configuration`.
+За автентикация с ключ само когато е необходима, изрично задайте `FOUNDRY_AUTH=api-key` и `FOUNDRY_API_KEY` в пренебрегвания от вас `.env`. Никога не качвайте файла в хранилището.
 
-Например:
+## Използване на Foundry Local
 
-Това разширение добавя следните настройки:
+Инсталирайте CLI и проучете каталога според [локалната настройка](../../../../README-foundry.md#настройте-местна-обработка). Стартирайте `foundry server start`, `foundry model load phi-4-mini`, `foundry server status` и `foundry model list --loaded --verbose`. Актуализирайте `.env`:
 
-* `myExtension.enable`: Активиране/деактивиране на това разширение.
-* `myExtension.thing`: Задайте на `blah`, за да направите нещо.
+```dotenv
+MODEL_PROVIDER=foundry-local
+FOUNDRY_LOCAL_ENDPOINT=http://127.0.0.1:PORT/v1/
+FOUNDRY_LOCAL_MODEL=YOUR-LOADED-MODEL-ID
+```
 
-## Known Issues
+Заменете `PORT` и ID на модела с изхода от CLI, след което рестартирайте Extension Development Host. Phi-4-mini е само за текст. За `/image`, заредете модел, чийто изход `foundry model info` потвърждава поддръжка на визия, например `qwen3.5-9b` където е наличен, и задайте `FOUNDRY_LOCAL_VISION_MODEL` на пълния му зареден ID. Без него командата докладва липсваща конфигурация, вместо да изпраща изображения към текстов модел или облака.
 
-Посочването на известни проблеми може да помогне да се намали броят на дублиращите се доклади за проблеми с вашето разширение.
+## Проверка на примерния код
 
-## Release Notes
+```powershell
+npm run test:unit
+npm run lint
+npm run package
+```
 
-Потребителите оценяват бележките за издания при актуализации на разширението.
+Юнит тестовете тестват фабриката и всички три обработващи команди с мок локален HTTP крайна точка и мок VS Code API. Те не доказват реално моделиране или реална Copilot сесия. Стартирайте ръчно трите команди срещу вашите внедрявания и локални модели, за да проверите генерирания изход. `/gen` и `/image` връщат код; не изпълняват генерираните функции.
 
-### 1.0.0
+[НУЖЕН Е ЕКРАННА СНИМКА: Конфигурация Foundry с удостоверяване чрез Entra и изходът на /gen.]
 
-Първо издание на ...
+[НУЖЕН Е ЕКРАННА СНИМКА: Конфигурация на модел за визия Foundry Local и изходът на /image.]
 
-### 1.0.1
+## Изпълнение и препратки
 
-Отстранен проблем #.
+[extension.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/extension.ts) запазва командите и подканите. [modelClient.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) централно управлява избора на доставчик, удостоверяване и имена на модели. Старите настройки за токени са премахнати.
 
-### 1.1.0
-
-Добавени функции X, Y и Z.
+Вижте [ръководството за миграция на OpenAI SDK](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration), [референция за удостоверяване v1](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle), [референция на Foundry Local CLI](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli) и [VS Code Chat API](https://code.visualstudio.com/api/extension-guides/chat).
 
 ---
 
-## Following extension guidelines
-
-Уверете се, че сте прочели указанията за разширения и следвате най-добрите практики при създаването на вашето разширение.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-Можете да създавате README файла си с Visual Studio Code. Ето някои полезни клавишни комбинации за редактора:
-
-* Разделяне на редактора (`Cmd+\` на macOS или `Ctrl+\` на Windows и Linux).
-* Превключване на визуализацията (`Shift+Cmd+V` на macOS или `Shift+Ctrl+V` на Windows и Linux).
-* Натиснете `Ctrl+Space` (Windows, Linux, macOS), за да видите списък с Markdown шаблони.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Приятно ползване!**
-
-**Отказ от отговорност**:  
-Този документ е преведен с помощта на AI преводаческа услуга [Co-op Translator](https://github.com/Azure/co-op-translator). Въпреки че се стремим към точност, моля, имайте предвид, че автоматизираните преводи могат да съдържат грешки или неточности. Оригиналният документ на неговия роден език трябва да се счита за авторитетен източник. За критична информация се препоръчва професионален човешки превод. Ние не носим отговорност за каквито и да е недоразумения или неправилни тълкувания, произтичащи от използването на този превод.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Отказ от отговорност**:
+Този документ е преведен с помощта на AI преводачески услуга [Co-op Translator](https://github.com/Azure/co-op-translator). Въпреки че се стремим към точност, моля имайте предвид, че автоматизираните преводи могат да съдържат грешки или неточности. Оригиналният документ на неговия роден език трябва да се счита за авторитетен източник. За критична информация се препоръчва професионален човешки превод. Ние не носим отговорност за каквито и да е недоразумения или неправилни тълкувания, произтичащи от използването на този превод.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

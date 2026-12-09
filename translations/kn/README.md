@@ -29,7 +29,7 @@
 
 ### 🌐 ಬಹುಭಾಷಾ ಬೆಂಬಲ
 
-#### GitHub ಕ್ರಿಯೆ ಮೂಲಕ ಬೆಂಬಲಿಸಲಾಗುತ್ತದೆ (ಸ್ವಯಂಚಾಲಿತ ಮತ್ತು எப்போதும் ನವೀಕರಿಸಿಬರುತ್ತಾನೆ)
+#### ಅನುವಾದಗಳನ್ನು [Co-op Translator](https://github.com/Azure/co-op-translator) ಬಳಸಿ ನಿರ್ವಹಿಸಲಾಗುತ್ತದೆ
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
 [Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](./README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
@@ -65,12 +65,11 @@
   - [ಫೈ ಹಾರ್ಡ್‌ವೇರ್ ಬೆಂಬಲ](./md/01.Introduction/01/01.Hardwaresupport.md)
   - [ಫೈ ಮಾದರಿಗಳು ಮತ್ತು ವೇದಿಕೆಗಳ ವ್ಯಾಪಕ ಲಭ್ಯತೆ](./md/01.Introduction/01/01.Edgeandcloud.md)
   - [Guidance-ai ಮತ್ತು ಫೈ ಬಳಕೆ](./md/01.Introduction/01/01.Guidance.md)
-  - [GitHub ಮಾರುಕಟ್ಟೆ Models](https://github.com/marketplace/models)
   - [ಅಜೂರ್ AI ಮಾದರಿ ಕ್ಯಾಟಲೋಗ್](https://ai.azure.com)
 
 - ವಿವಿಧ ಪರಿಸರಗಳಲ್ಲಿ ಫೈ ಇನ್ಫರೆನ್ಸ್
     -  [ಹಗಿಂಗ್ ಫೇಸ್](./md/01.Introduction/02/01.HF.md)
-    -  [GitHub ಮಾದರಿಗಳು](./md/01.Introduction/02/02.GitHubModel.md)
+    -  [OpenAI SDK ಮತ್ತು Microsoft Foundry ಜೊತೆಗೆ Phi](./md/01.Introduction/02/02.GitHubModel.md)
     -  [Microsoft Foundry ಮಾದರಿ ಕ್ಯಾಟಲೋಗ್](./md/01.Introduction/02/03.AzureAIFoundry.md)
     -  [ಒಳ್ಳಾಮಾ](./md/01.Introduction/02/04.Ollama.md)
     -  [AI ಟೂಲ್ಕಿಟ್ VSCode (AITK)](./md/01.Introduction/02/05.AITK.md)
@@ -128,20 +127,21 @@
       - [ಪ್ರಶ್ನೋತ್ತರ .NET ಉದಾಹರಣೆ ಸ್ಥಳೀಯ ONNX ಫೈ-3 ಮಾದರಿಯನ್ನು Microsoft.ML.OnnxRuntime ಬಳಸಿ](../../md/04.HOL/dotnet/src/LabsPhi301)
       - [ಕಾನ್ಸೋಲ್ ಚಾಟ್ .NET ಅಪ್ ಸೆಮ್ಯಾಂಟಿಕ್ ಕರ್ಣಲ್ ಮತ್ತು ಫೈ-3 ಜೊತೆಗೆ](../../md/04.HOL/dotnet/src/LabsPhi302)
 
-  - ಅಜೂರ್ AI ಇನ್ಫರೆನ್ಸ್ SDK ಕೋಡ್ ಆಧಾರಿತ ಮಾದರಿಗಳು
+  - ಕೋಡ್ ಆಧಾರಿತ ಮಾದರಿಗಳು
     - ಫೈ-4 ಮಾದರಿಗಳು
       - [📓] [ಫೈ-4-ಮಲ್ಟಿಮೋಡಲ್ ಬಳಸಿ ಪ್ರಾಜೆಕ್ಟ್ ಕೋಡ್ ತಯಾರಿಕೆ](./md/02.Application/02.Code/Phi4/GenProjectCode/README.md)
     - ಫೈ-3 / 3.5 ಮಾದರಿಗಳು
       - [ಮೈಕ್ರೋಸಾಫ್ಟ್ ಫೈ-3 ಕುಟುಂಬದೊಂದಿಗೆ ನೀವು ನಿಮ್ಮ ಸ್ವಂತ ವೀಸಿಯಲ್ ಸ್ಟುಡಿಯೋ ಕೋಡ್ GitHub ಕೊಪಿಲಟ್ ಚಾಟ್ ನಿರ್ಮಿಸಿ](./md/02.Application/02.Code/Phi3/VSCodeExt/README.md)
-      - [GitHub ಮಾದರಿಗಳೊಂದಿಗೆ ಫೈ-3.5 ಬಳಸಿ ನಿಮ್ಮ ಸ್ವಂತ ವೀಸಿಯಲ್ ಸ್ಟುಡಿಯೋ ಕೋಡ್ ಚಾಟ್ ಕೊಪಿಲಟ್ ಏಜೆಂಟ್ ಸೃಷ್ಟಿ](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
+      - [Phi ಮತ್ತು Microsoft Foundry ಬಳಸಿ Visual Studio Code Copilot Chat ಏಜೆಂಟ್ ರಚಿಸಿ](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
 
   - ಮುಂದಿನ ಮಟ್ಟದ ತಾರ್ಕಿಕತೆ ಮಾದರಿಗಳು
     - ಫೈ-4 ಮಾದರಿಗಳು
       - [📓] [ಫೈ-4-ಮಿನಿ-ತಾರ್ಕಿಕತೆ ಅಥವಾ ಫೈ-4-ತಾರ್ಕಿಕತೆ ಮಾದರಿಗಳು](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/README.md)
       - [📓] [ಮೈಕ್ರೋಸಾಫ್ಟ್ Olive ಬಳಸಿ ಫೈ-4-ಮಿನಿ-ತಾರ್ಕಿಕತೆ ಫೈನ್-ಟ್ಯೂನಿಂಗ್](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/olive_ft_phi_4_reasoning_with_medicaldata.ipynb)
       - [📓] [ಆಪಲ್ MLX ಬಳಸಿ ಫೈ-4-ಮಿನಿ-ತಾರ್ಕಿಕತೆಗೆ ಫೈನ್-ಟ್ಯೂನಿಂಗ್](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/mlx_ft_phi_4_reasoning_with_medicaldata.ipynb)
-      - [📓] [GitHub ಮಾದರಿಗಳೊಂದಿಗೆ ಫೈ-4-ಮಿನಿ-ತಾರ್ಕಿಕೆ](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
+      - [📓] [OpenAI SDK ಮತ್ತು Microsoft Foundry ಜೊತೆಗೆ Phi-4-mini-reasoning](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
       - [📓] [ಮೈಕ್ರೋಸಾಫ್ಟ್ ಫೌಂಡ್ರಿ ಮಾದರಿಗಳೊಂದಿಗೆ ಫೈ-4-ಮಿನಿ-ತಾರ್ಕಿಕೆ](./md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb)
+      - [📓] [Phi-4-mini-reasoning ಬಳಸಿ ನಿಗಮನಾತ್ಮಕ ಮತ್ತು ಅಪಹರಣಾತ್ಮಕ ತಾರ್ಕಿಕತೆಯನ್ನು ಮೌಲ್ಯಮಾಪನ ಮಾಡುವುದು](md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md)
   - ಡೆಮೋಗಳು
       - [ಹಗ್ಗಿಂಗ್ ಫೇಸ್ ಸ್ಪೇಸಸ್‌ನಲ್ಲಿ ಫೈ-4-ಮಿನಿ ಡೆಮೋಗಳು](https://huggingface.co/spaces/microsoft/phi-4-mini?WT.mc_id=aiml-137032-kinfeylo)
       - [ಹಗ್ಗಿಂಗ್ ಫೇಸ್ ಸ್ಪೇಸಸ್‌ನಲ್ಲಿ ಫೈ-4-ಮಲ್ಟಿಮೋಡಲ್ ಡೆಮೋಗಳು](https://huggingface.co/spaces/microsoft/phi-4-multimodal?WT.mc_id=aiml-137032-kinfeylo)
@@ -227,6 +227,8 @@
 
 ## ಫೈ ಮಾದರಿಗಳನ್ನು ಬಳಸುವುದು
 
+<a id="phi-on-microsoft-foundry" name="phi-on-microsoft-foundry"></a>
+
 ### ಮೈಕ್ರೋಸಾಫ್ಟ್ ಫೌಂಡ್ರಿಯಲ್ಲಿ ಫೈ
 
 ನೀವು ಮೈಕ್ರೋಸಾಫ್ಟ್ ಫೈ ಅನ್ನು ಹೇಗೆ ಬಳಸುವುದು ಮತ್ತು ನಿಮ್ಮ ವಿಭಿನ್ನ ಹಾರ್ಡ್‌ವೇರ್ ಸಾಧನಗಳಲ್ಲಿ E2E ಪರಿಹಾರಗಳನ್ನು ಹೇಗೆ ನಿರ್ಮಿಸುವುದು ಎಂಬುದನ್ನು ಕಲಿಯಬಹುದು. ಫೈ ಅನ್ನು ಸ್ವತಃ ಅನುಭವಿಸಲು, ಮಾದರಿಗಳ ಜೊತೆ ಆಟವಾಡುವುದರಿಂದ ಮತ್ತು ನಿಮ್ಮ ಸಂದರ್ಭಗಳಿಗೆ ಫೈ ಅನ್ನು ವೈಯಕ್ತೀಕರಿಸುವುದರಿಂದ ಪ್ರಾರಂಭಿಸಬಹುದು. [Microsoft Foundry Azure AI Model Catalog](https://aka.ms/phi3-azure-ai) ಬಳಸಿ ನೀವು [Microsoft Foundry](/md/02.QuickStart/AzureAIFoundry_QuickStart.md) ಮೂಲಕ ಹೆಚ್ಚಿನ ಮಾಹಿತಿಯನ್ನು ಪಡೆಯಬಹುದು.
@@ -234,12 +236,9 @@
 **ಪ್ಲೇಗ್ರೌಂಡ್**
 ಪ್ರತಿ ಮಾದರಿಯು ಮಾದರಿಯನ್ನು ಪರೀಕ್ಷಿಸಲು ಸಮರ್ಪಿತ ಪ್ಲೇಗ್ರೌಂಡ್ನೊಂದಿಗೆ ಬರುತ್ತದೆ [Azure AI Playground](https://aka.ms/try-phi3).
 
-### GitHub ಮಾದರಿಗಳಲ್ಲಿ ಫೈ
+### OpenAI SDK ಜೊತೆಗೆ Phi
 
-ನೀವು Microsoft Phi ಅನ್ನು ಹೇಗೆ ಬಳಸುವುದು ಮತ್ತು ನಿಮ್ಮ ವಿಭಿನ್ನ ಹಾರ್ಡ್‌ವೇರ್ ಸಾಧನಗಳಲ್ಲಿ E2E ಪರಿಹಾರಗಳನ್ನು ಹೇಗೆ ನಿರ್ಮಿಸುವುದು ಎಂಬುದನ್ನು ಕಲಿಯಬಹುದು. ಫೈ ಅನ್ನು ಅನುಭವಿಸಲು, ಮಾದರಿಯನ್ನು ಬಳಸಿಕೊಂಡು ಹಾಗೂ ನಿಮ್ಮ ಸಂದರ್ಭಗಳಿಗೆ ಫೈ ಅನ್ನು ಕಸ್ಟಮೈಸ್ ಮಾಡಿಕೊಳ್ಳುವುದರಿಂದ ಪ್ರಾರಂಭಿಸಿ [GitHub Model Catalog](https://github.com/marketplace/models?WT.mc_id=aiml-137032-kinfeylo) ಬಳಸಿ ನೀವು [GitHub Model Catalog](/md/02.QuickStart/GitHubModel_QuickStart.md) ಮೂಲಕ ಹೆಚ್ಚಿನ ವಿಷಯವನ್ನು ತಿಳಿದುಕೊಳ್ಳಬಹುದು.
-
-**ಪ್ಲೇಗ್ರೌಂಡ್**
-ಪ್ರತಿ ಮಾದರಿಯು ಪರೀಕ್ಷಿಸಲು ಸಮರ್ಪಿತ [ಪ್ಲೇಗ್ರೌಂಡ್](/md/02.QuickStart/GitHubModel_QuickStart.md) ಹೊಂದಿದೆ.
+ಈ ಮಾದರಿಗಳು ಹಿಂದೆ GitHub Models ಅನ್ನು ಬಳಸುತ್ತಿದ್ದವು; ಆ ಸೇವೆಯನ್ನು ಜುಲೈ 2026ರಲ್ಲಿ ನಿವೃತ್ತಿಗೊಳಿಸಲಾಯಿತು. [Microsoft Foundry](#phi-on-microsoft-foundry) ಅಥವಾ [Foundry Local](md/01.Introduction/02/07.FoundryLocal.md) ಜೊತೆಗೆ [OpenAI SDK ತ್ವರಿತ ಮಾರ್ಗದರ್ಶಿ](/md/02.QuickStart/GitHubModel_QuickStart.md) ಬಳಸಿ. [ಹಂಚಿಕೆಯ ಸೆಟಪ್](code/README-foundry.md) Entra ID ದೃಢೀಕರಣ ಮತ್ತು ಸ್ಥಳೀಯ ಸಂರಚನೆಯನ್ನು ಒಳಗೊಂಡಿದೆ.
 
 ### Hugging Face ನಲ್ಲಿ ಫೈ
 

@@ -39,6 +39,10 @@ Bulutta ve kenar cihazlarda aynı anda `.gguf` dosyalarını kullanmak istiyorsa
 2. APK dosyasını (148MB) indirip cihazınıza kurun.  
 3. MLC Chat uygulamasını başlatın. Phi-3-mini dahil AI modellerinin bir listesini göreceksiniz.
 
+### Phi-4-mini-reasoning modelini LiteRT-LM ile çalıştırma
+
+[Phi-4-mini-reasoning](https://huggingface.co/litert-community/Phi-4-mini-reasoning), topluluğun Google’ın cihaz üzerinde çalışan [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) çalışma zamanı için dönüştürdüğü int4 biçiminde bir `.litertlm` paketi olarak sunulur. Model, Android’de CPU veya GPU üzerinde [Google AI Edge Gallery](https://github.com/google-ai-edge/gallery) uygulamasıyla ya da LiteRT-LM Kotlin API’siyle çalıştırılabilir. Uygulamayı kullanıyorsanız paketi uygulama içinden Hugging Face’den içe aktarın. Aynı paket iOS, macOS, Linux ve Windows’ta da çalışır. Model kartında ölçülen hızlar ve çalıştırma komutları yer alır.
+
 Özetle, Phi-3-mini, kenar cihazlarda üretken yapay zeka için heyecan verici olanaklar sunuyor ve Android üzerinde yeteneklerini keşfetmeye başlayabilirsiniz.
 
 **Feragatname**:  

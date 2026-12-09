@@ -29,7 +29,7 @@ Fuata hatua hizi kuanza kutumia rasilimali hizi:
 
 ### 🌐 Msaada wa Lugha Nyingi
 
-#### Tafsiri zinahifadhiwa na [Mtafsiri wa Jumuiya](https://github.com/Azure/co-op-translator)
+#### Tafsiri zinahifadhiwa na [Co-op Translator](https://github.com/Azure/co-op-translator)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
 [Kiarabu](../ar/README.md) | [Kibengali](../bn/README.md) | [Kibulgaria](../bg/README.md) | [Kiburma (Myanma)](../my/README.md) | [Kichina (Rahisi)](../zh-CN/README.md) | [Kichina (Kiasili, Hong Kong)](../zh-HK/README.md) | [Kichina (Kiasili, Macau)](../zh-MO/README.md) | [Kichina (Kiasili, Taiwan)](../zh-TW/README.md) | [Kroatia](../hr/README.md) | [Kicheki](../cs/README.md) | [Kidenmaki](../da/README.md) | [Kiholanzi](../nl/README.md) | [Kiestoniani](../et/README.md) | [Kifini](../fi/README.md) | [Kifaransa](../fr/README.md) | [Kijerumani](../de/README.md) | [Kigreki](../el/README.md) | [Kiebrania](../he/README.md) | [Kihindi](../hi/README.md) | [Kihungari](../hu/README.md) | [Kiindonesian](../id/README.md) | [Kiitaliano](../it/README.md) | [Kijapani](../ja/README.md) | [Kikannada](../kn/README.md) | [Kikhemeri](../km/README.md) | [Kikorea](../ko/README.md) | [Kilitwania](../lt/README.md) | [Kimelayu](../ms/README.md) | [Kimalayalam](../ml/README.md) | [Kimarathi](../mr/README.md) | [Kinepali](../ne/README.md) | [Pijini la Nijeria](../pcm/README.md) | [Kinorwe](../no/README.md) | [Kiajemi (Farsi)](../fa/README.md) | [Kipolandi](../pl/README.md) | [Kireno (Brazil)](../pt-BR/README.md) | [Kireno (Ureno)](../pt-PT/README.md) | [Kipunja (Gurmukhi)](../pa/README.md) | [Kiromania](../ro/README.md) | [Kirusi](../ru/README.md) | [Kiserbienia (Cyrillic)](../sr/README.md) | [Kislovakia](../sk/README.md) | [Kislovenia](../sl/README.md) | [Kihispania](../es/README.md) | [Kiswahili](./README.md) | [Kiswidi](../sv/README.md) | [Kitagalogi (Kifilipino)](../tl/README.md) | [Kitamili](../ta/README.md) | [Kitelugu](../te/README.md) | [Kithai](../th/README.md) | [Kituruki](../tr/README.md) | [Kiukraini](../uk/README.md) | [Kiurdu](../ur/README.md) | [Kivietinamu](../vi/README.md)
@@ -65,12 +65,11 @@ Fuata hatua hizi kuanza kutumia rasilimali hizi:
   - [Msaada wa Vifaa vya Phi](./md/01.Introduction/01/01.Hardwaresupport.md)
   - [Modeli za Phi & Upatikanaji katika majukwaa](./md/01.Introduction/01/01.Edgeandcloud.md)
   - [Kutumia Guidance-ai na Phi](./md/01.Introduction/01/01.Guidance.md)
-  - [Modeli za Soko la GitHub](https://github.com/marketplace/models)
   - [Katalogi ya Azure AI Model](https://ai.azure.com)
 
 - Kutumia Phi kwa mazingira tofauti
     -  [Hugging face](./md/01.Introduction/02/01.HF.md)
-    -  [Modeli za GitHub](./md/01.Introduction/02/02.GitHubModel.md)
+    -  [Phi na OpenAI SDK na Microsoft Foundry](./md/01.Introduction/02/02.GitHubModel.md)
     -  [Katalogi ya Modeli ya Microsoft Foundry](./md/01.Introduction/02/03.AzureAIFoundry.md)
     -  [Ollama](./md/01.Introduction/02/04.Ollama.md)
     -  [AI Toolkit VSCode (AITK)](./md/01.Introduction/02/05.AITK.md)
@@ -127,20 +126,21 @@ Fuata hatua hizi kuanza kutumia rasilimali hizi:
       - [Mfano wa Maswali na Majibu .NET ukitumia mfano wa ONNX wa Phi-3 lokal kwa kutumia Microsoft.ML.OnnxRuntime](../../md/04.HOL/dotnet/src/LabsPhi301)
       - [Programu ya Mazungumzo ya Console .NET na Semantic Kernel na Phi-3](../../md/04.HOL/dotnet/src/LabsPhi302)
 
-  - Mifano ya Msimbo wa Azure AI Inference SDK
+  - Mifano Inayotegemea Msimbo
     - Mifano ya Phi-4 
       - [📓] [Tengeneza msimbo wa mradi ukitumia Phi-4-multimodal](./md/02.Application/02.Code/Phi4/GenProjectCode/README.md)
     - Mifano ya Phi-3 / 3.5
       - [Jenga Visual Studio Code GitHub Copilot Chat yako mwenyewe na Familia ya Microsoft Phi-3](./md/02.Application/02.Code/Phi3/VSCodeExt/README.md)
-      - [Tengeneza Wakili wa Mazungumzo wa Visual Studio Code kupitia GitHub Models na Phi-3.5](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
+      - [Tengeneza wakala wa Visual Studio Code Copilot Chat kwa kutumia Phi na Microsoft Foundry](/md/02.Application/02.Code/Phi3/CreateVSCodeChatAgentWithGitHubModels.md)
 
   - Mifano ya Ufikiri wa Juu
     - Mifano ya Phi-4 
       - [📓] [Mfano za Phi-4-mini-kuhisi au Phi-4-kuhisi](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/README.md)
       - [📓] [Kurekebisha Phi-4-mini-kuhisi na Microsoft Olive](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/olive_ft_phi_4_reasoning_with_medicaldata.ipynb)
       - [📓] [Kurekebisha Phi-4-mini-kuhisi na Apple MLX](./md/02.Application/03.AdvancedReasoning/Phi4/AdvancedResoningPhi4mini/mlx_ft_phi_4_reasoning_with_medicaldata.ipynb)
-      - [📓] [Phi-4-mini-kuhisi na Modeli za GitHub](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
+      - [📓] [Phi-4-mini-reasoning kwa OpenAI SDK na Microsoft Foundry](./md/02.Application/02.Code/Phi4r/github_models_inference.ipynb)
       - [📓] [Phi-4-mini-kuhisi na Modeli za Microsoft Foundry](./md/02.Application/02.Code/Phi4r/azure_models_inference.ipynb)
+      - [📓] [Kutathmini hoja za deduktivu na abduktivu kwa Phi-4-mini-reasoning](../../md/02.Application/03.AdvancedReasoning/Phi4/LogicalReasoningEval/README.md)
   - Maonyesho
       - [Maonyesho ya Phi-4-mini yaliyohudumiwa kwenye Hugging Face Spaces](https://huggingface.co/spaces/microsoft/phi-4-mini?WT.mc_id=aiml-137032-kinfeylo)
       - [Maonyesho ya Phi-4-multimodal yaliyohudumiwa kwenye Hugginge Face Spaces](https://huggingface.co/spaces/microsoft/phi-4-multimodal?WT.mc_id=aiml-137032-kinfeylo)
@@ -225,6 +225,8 @@ Fuata hatua hizi kuanza kutumia rasilimali hizi:
 
 ## Kutumia Modeli za Phi
 
+<a id="phi-on-microsoft-foundry" name="phi-on-microsoft-foundry"></a>
+
 ### Phi kwenye Microsoft Foundry
 
 Unaweza kujifunza jinsi ya kutumia Microsoft Phi na jinsi ya kujenga suluhisho za E2E katika vifaa vyako tofauti vya vifaa. Ili kupata uzoefu wa Phi kwa ajili yako mwenyewe, anza kwa kucheza na modeli na kufanyia marekebisho Phi kwa mazingira yako ukitumia [Microsoft Foundry Azure AI Model Catalog](https://aka.ms/phi3-azure-ai) unaweza kujifunza zaidi kwenye Kujifunza Mwanzo na [Microsoft Foundry](/md/02.QuickStart/AzureAIFoundry_QuickStart.md)
@@ -232,12 +234,9 @@ Unaweza kujifunza jinsi ya kutumia Microsoft Phi na jinsi ya kujenga suluhisho z
 **Uwanja wa Mchezo**
 Kila mfano una uwanja uliotengwa wa kujaribu mfano [Azure AI Playground](https://aka.ms/try-phi3).
 
-### Phi kwenye Modeli za GitHub
+### Phi na OpenAI SDK
 
-Unaweza kujifunza jinsi ya kutumia Microsoft Phi na jinsi ya kujenga suluhisho za E2E katika vifaa vyako tofauti vya vifaa. Ili kupata uzoefu wa Phi kwa ajili yako mwenyewe, anza kwa kucheza na mfano na kufanyia marekebisho Phi kwa mazingira yako ukitumia [GitHub Model Catalog](https://github.com/marketplace/models?WT.mc_id=aiml-137032-kinfeylo) unaweza kujifunza zaidi katika Kujifunza Mwanzo na [GitHub Model Catalog](/md/02.QuickStart/GitHubModel_QuickStart.md)
-
-**Uwanja wa Mchezo**
-Kila mfano una [uwanja wa kujaribu mfano](/md/02.QuickStart/GitHubModel_QuickStart.md) uliotengwa.
+Mifano hii ilitumia GitHub Models awali. Huduma hiyo ilisitishwa Julai 2026. Tumia [mwongozo mfupi wa OpenAI SDK](/md/02.QuickStart/GitHubModel_QuickStart.md) kwa [Microsoft Foundry](#phi-on-microsoft-foundry) au [Foundry Local](./md/01.Introduction/02/07.FoundryLocal.md). [mpangilio wa pamoja](./code/README-foundry.md) unajumuisha uthibitishaji wa Entra ID na usanidi wa ndani.
 
 ### Phi kwenye Hugging Face
 

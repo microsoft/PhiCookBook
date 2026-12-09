@@ -1,74 +1,66 @@
-# phiext README
+# Asystent kodowania Phi dla Visual Studio Code
 
-To jest plik README dla Twojego rozszerzenia "phiext". Po krótkim opisie zalecamy dodanie następujących sekcji.
+Utwórz uczestnika Copilot Chat, który generuje kod na podstawie tekstu lub obrazu wykresu. Microsoft Foundry Models jest domyślnym dostawcą; Microsoft Foundry Local to opcjonalny dostawca na urządzeniu.
 
-## Features
+Ten przykład używał wcześniej GitHub Models, który został wycofany w lipcu 2026.
 
-Opisz konkretne funkcje swojego rozszerzenia, w tym zrzuty ekranu pokazujące rozszerzenie w akcji. Ścieżki do obrazów są względne względem tego pliku README.
+## Wymagania wstępne
 
-Na przykład, jeśli w Twoim projekcie rozszerzenia znajduje się podfolder z obrazami:
+Zainstaluj Node.js 22 LTS, npm oraz Visual Studio Code 1.102 lub nowszą wersję z dostępem do GitHub Copilot Chat. Przypięte SDK wymagają Node.js 22, w tym w hoście rozszerzeń. Polecenie `/help` korzysta z modelu Copilot; polecenia `/gen` i `/image` korzystają z wybranego dostawcy Foundry.
 
-\!\[feature X\]\(images/feature-x.png\)
+Do wykonywania w chmurze potrzebujesz subskrypcji Azure, zasobu i projektu Foundry, kompatybilnych wdrożeń modeli tekstowych i wizualnych, Azure CLI oraz dostępu **Cognitive Services OpenAI User** do zasobu. Postępuj zgodnie z [wspólną konfiguracją Foundry](../../../../README-foundry.md) dla wdrożenia, RBAC, uwierzytelniania Entra ID, mapowania modeli, instalacji lokalnej, sprzętu i instrukcji Codespaces.
 
-> Tip: Wiele popularnych rozszerzeń korzysta z animacji. To świetny sposób, aby zaprezentować swoje rozszerzenie! Zalecamy krótkie, skoncentrowane animacje, które są łatwe do śledzenia.
+## Konfiguracja i uruchomienie
 
-## Requirements
+1. W terminalu otwórz ten folder z twojego repozytorium:
 
-Jeśli masz jakieś wymagania lub zależności, dodaj sekcję opisującą je oraz sposób ich instalacji i konfiguracji.
+   ```powershell
+   cd .\code\09.UpdateSamples\Aug\vscode\phiext
+   npm ci
+   Copy-Item .env.sample .env
+   ```
 
-## Extension Settings
+2. Edytuj `.env` z punktami końcowymi zasobów i nazwami wdrożeń. Zachowaj `MODEL_PROVIDER=foundry` i `FOUNDRY_AUTH=entra`. Zaloguj się za pomocą `az login` w tym środowisku. Debugger odczytuje `.env`; klucze nie są przechowywane w ustawieniach VS Code. Punkt końcowy v1 nie wymaga ustawienia wersji API z datą.
+3. Otwórz ten folder w VS Code. Uruchom `npm run compile`, następnie naciśnij **F5**, aby uruchomić Extension Development Host.
+4. W nowym oknie otwórz Copilot Chat i wypróbuj `@phicoding /help`, `@phicoding /gen Write a Python sorting function` oraz `@phicoding /image https://YOUR-HOST/chart.png`. Użyj dostępnego URL PNG lub JPG zawierającego niepoufne przykładowe dane.
 
-Dodaj tę sekcję, jeśli Twoje rozszerzenie dodaje ustawienia VS Code za pomocą punktu rozszerzenia `contributes.configuration`.
+Dla uwierzytelniania kluczem tylko gdy to wymagane, jawnie ustaw `FOUNDRY_AUTH=api-key` i `FOUNDRY_API_KEY` w ignorowanym pliku `.env`. Nigdy nie zatwierdzaj tego pliku.
 
-Na przykład:
+## Używanie Foundry Local
 
-To rozszerzenie dodaje następujące ustawienia:
+Zainstaluj CLI i sprawdź katalog zgodnie z [lokalną konfiguracją](../../../../README-foundry.md#skonfiguruj-inferencję-lokalną). Uruchom `foundry server start`, `foundry model load phi-4-mini`, `foundry server status` i `foundry model list --loaded --verbose`. Zaktualizuj `.env`:
 
-* `myExtension.enable`: Włącz/wyłącz to rozszerzenie.
-* `myExtension.thing`: Ustaw na `blah`, aby coś zrobić.
+```dotenv
+MODEL_PROVIDER=foundry-local
+FOUNDRY_LOCAL_ENDPOINT=http://127.0.0.1:PORT/v1/
+FOUNDRY_LOCAL_MODEL=YOUR-LOADED-MODEL-ID
+```
 
-## Known Issues
+Zamień `PORT` i identyfikator modelu zgodnie z wyjściem CLI, następnie zrestartuj Extension Development Host. Phi-4-mini obsługuje tylko tekst. Dla `/image` załaduj model, którego wyjście `foundry model info` potwierdza wsparcie wizji, na przykład `qwen3.5-9b` tam, gdzie jest dostępny, i ustaw `FOUNDRY_LOCAL_VISION_MODEL` na jego pełny załadowany identyfikator. Bez tego polecenie zgłosi brak konfiguracji zamiast wysyłać obrazy do modelu tekstowego lub chmury.
 
-Wskazanie znanych problemów może pomóc ograniczyć zgłaszanie przez użytkowników duplikatów problemów dotyczących Twojego rozszerzenia.
+## Sprawdź przykład
 
-## Release Notes
+```powershell
+npm run test:unit
+npm run lint
+npm run package
+```
 
-Użytkownicy doceniają notatki o wydaniach podczas aktualizacji rozszerzenia.
+Testy jednostkowe sprawdzają fabrykę i wszystkie trzy obsługi poleceń za pomocą lokalnego fałszywego endpointu HTTP i fałszywego API VS Code. Nie są dowodem rzeczywistego wnioskowania modelu ani rzeczywistej sesji Copilot. Ręcznie uruchom powyższe trzy polecenia na swoich wdrożeniach i modelach lokalnych, aby sprawdzić wygenerowane wyniki. `/gen` i `/image` zwracają kod; nie wykonują generowanych funkcji.
 
-### 1.0.0
+[WYMAGANE ZDJĘCIE EKRANU: Konfiguracja Foundry z uwierzytelnieniem Entra i wyjście /gen.]
 
-Pierwsze wydanie ...
+[WYMAGANE ZDJĘCIE EKRANU: Konfiguracja modelu wizji Foundry Local i wyjście /image.]
 
-### 1.0.1
+## Implementacja i odniesienia
 
-Naprawiono problem #.
+[extension.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/extension.ts) zachowuje polecenia i podpowiedzi. [modelClient.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) centralizuje wybór dostawcy, dane uwierzytelniające i nazwy modeli. Stare ustawienia tokenów zostały usunięte.
 
-### 1.1.0
-
-Dodano funkcje X, Y i Z.
+Zobacz [przewodnik migracji SDK OpenAI](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration), [referencję uwierzytelniania v1](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle), [referencję Foundry Local CLI](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli) oraz [API czatu VS Code](https://code.visualstudio.com/api/extension-guides/chat).
 
 ---
 
-## Following extension guidelines
-
-Upewnij się, że przeczytałeś wytyczne dotyczące rozszerzeń i stosujesz najlepsze praktyki przy tworzeniu swojego rozszerzenia.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-Możesz tworzyć swój README za pomocą Visual Studio Code. Oto kilka przydatnych skrótów klawiaturowych edytora:
-
-* Podziel edytor (`Cmd+\` na macOS lub `Ctrl+\` na Windows i Linux).
-* Przełącz podgląd (`Shift+Cmd+V` na macOS lub `Shift+Ctrl+V` na Windows i Linux).
-* Naciśnij `Ctrl+Space` (Windows, Linux, macOS), aby zobaczyć listę fragmentów Markdown.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Miłej pracy!**
-
-**Zastrzeżenie**:  
-Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mimo że dążymy do dokładności, prosimy mieć na uwadze, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w języku źródłowym powinien być uznawany za źródło autorytatywne. W przypadku informacji o kluczowym znaczeniu zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

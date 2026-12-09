@@ -1,74 +1,66 @@
-# phiext README
+# Visual Studio Code 用の Phi コーディングアシスタント
 
-これは拡張機能「phiext」のREADMEです。簡単な説明を書いた後、以下のセクションを含めることをおすすめします。
+テキストやグラフ画像からコードを生成する Copilot Chat のチャット参加機能を作成します。既定のプロバイダーは Microsoft Foundry Models です。デバイス上で実行する場合は Microsoft Foundry Local を選べます。
 
-## Features
+このサンプルでは、2026 年 7 月に提供を終了した GitHub Models を以前使用していました。
 
-拡張機能の具体的な特徴を説明し、動作中のスクリーンショットを掲載してください。画像のパスはこのREADMEファイルからの相対パスです。
+## 前提条件
 
-例えば、拡張機能のプロジェクトワークスペース内にimagesというサブフォルダーがある場合：
+Node.js 22 LTS、npm、Visual Studio Code 1.102 以降をインストールし、GitHub Copilot Chat へのアクセスを用意します。バージョンを固定した SDK は、拡張機能ホストを含めて Node.js 22 を必要とします。`/help` コマンドは Copilot モデルを使い、`/gen` と `/image` は選択した Foundry プロバイダーを使います。
 
-\!\[feature X\]\(images/feature-x.png\)
+クラウドで推論するには、Azure サブスクリプション、Foundry のリソースとプロジェクト、互換性のあるテキストモデルと画像モデルのデプロイ、Azure CLI、リソース上の **Cognitive Services OpenAI User** 権限が必要です。デプロイ、RBAC、Entra ID 認証、対応モデル、ローカルへのインストール、ハードウェア、Codespaces の手順は [共通の Foundry セットアップ](../../../../README-foundry.md)を参照します。
 
-> Tip: 多くの人気拡張機能はアニメーションを活用しています。拡張機能をアピールするのにとても効果的です！短くてわかりやすいアニメーションをおすすめします。
+## 設定と実行
 
-## Requirements
+1. ターミナルでチェックアウトしたリポジトリ内のこのフォルダーを開きます。
 
-もし依存関係や必要条件があれば、それらの説明とインストール・設定方法を記載してください。
+   ```powershell
+   cd .\code\09.UpdateSamples\Aug\vscode\phiext
+   npm ci
+   Copy-Item .env.sample .env
+   ```
 
-## Extension Settings
+2. `.env` にリソースのエンドポイントとデプロイ名を設定します。`MODEL_PROVIDER=foundry` と `FOUNDRY_AUTH=entra` はそのままにします。この環境で `az login` を使ってサインインします。デバッガーは `.env` を読み込みます。キーを VS Code の設定に保存しません。v1 エンドポイントに日付付きの API バージョン設定は不要です。
+3. VS Code でこのフォルダーを開きます。`npm run compile` を実行してから **F5** を押すと、Extension Development Host が起動します。
+4. 新しいウィンドウで Copilot Chat を開き、`@phicoding /help`、`@phicoding /gen Write a Python sorting function`、`@phicoding /image https://YOUR-HOST/chart.png` を試します。機密情報を含まないサンプルデータの PNG または JPG にアクセスできる URL を使ってください。
 
-拡張機能が`contributes.configuration`拡張ポイントを通じてVS Codeの設定を追加する場合はここに記載してください。
+キーでの認証が必要な場合に限り、Git の除外対象となっている `.env` に `FOUNDRY_AUTH=api-key` と `FOUNDRY_API_KEY` を明示的に設定します。このファイルをコミットしないでください。
 
-例：
+## Foundry Local を使う
 
-この拡張機能は以下の設定を提供します：
+[ローカルセットアップ](../../../../README-foundry.md#ローカル推論を設定する)の説明に従って CLI をインストールし、カタログを確認します。`foundry server start`、`foundry model load phi-4-mini`、`foundry server status`、`foundry model list --loaded --verbose` を実行します。`.env` を更新します。
 
-* `myExtension.enable`: この拡張機能の有効/無効を切り替えます。
-* `myExtension.thing`: `blah`に設定すると何かが実行されます。
+```dotenv
+MODEL_PROVIDER=foundry-local
+FOUNDRY_LOCAL_ENDPOINT=http://127.0.0.1:PORT/v1/
+FOUNDRY_LOCAL_MODEL=YOUR-LOADED-MODEL-ID
+```
 
-## Known Issues
+CLI の出力を使って `PORT` とモデル ID を置き換え、Extension Development Host を再起動します。Phi-4-mini はテキスト専用です。`/image` を使うには、利用できる場合は `qwen3.5-9b` など、`foundry model info` の出力で画像対応を確認できるモデルを読み込み、`FOUNDRY_LOCAL_VISION_MODEL` にその完全な ID を設定します。これを設定しないと、画像をテキストモデルやクラウドに送ることなく、コマンドが設定不足のエラーを返します。
 
-既知の問題を挙げることで、ユーザーが同じ問題で重複したIssueを投稿するのを防げます。
+## サンプルを確認する
 
-## Release Notes
+```powershell
+npm run test:unit
+npm run lint
+npm run package
+```
 
-拡張機能を更新する際にリリースノートを提供するとユーザーに喜ばれます。
+単体テストでは、モックのローカル HTTP エンドポイントとモックの VS Code API を使ってファクトリと 3 つのコマンドハンドラーを検証します。実際のモデル推論や Copilot セッションはテストの対象外です。構成したデプロイとローカルモデルで上記の 3 つのコマンドを手動で試し、生成された出力を確認してください。`/gen` と `/image` はコードを返します。生成された関数は実行しません。
 
-### 1.0.0
+[スクリーンショットが必要: Entra 認証を使った Foundry 設定と /gen の出力。]
 
-初回リリース...
+[スクリーンショットが必要: Foundry Local の画像対応モデル設定と /image の出力。]
 
-### 1.0.1
+## 実装と参考資料
 
-問題#を修正しました。
+コマンドとプロンプトは [extension.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/extension.ts) にあります。[modelClient.ts](../../../../../../../code/09.UpdateSamples/Aug/vscode/phiext/src/modelClient.ts) はプロバイダーの選択、認証情報、モデル名を一元管理します。旧トークン設定は削除されました。
 
-### 1.1.0
-
-機能X、Y、Zを追加しました。
+[OpenAI SDK 移行ガイド](https://learn.microsoft.com/azure/foundry/how-to/model-inference-to-openai-migration)、[v1 認証リファレンス](https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle)、[Foundry Local CLI リファレンス](https://learn.microsoft.com/azure/foundry-local/reference/reference-cli)、[VS Code Chat API](https://code.visualstudio.com/api/extension-guides/chat)を参照してください。
 
 ---
 
-## Following extension guidelines
-
-拡張機能のガイドラインをよく読み、ベストプラクティスに従って拡張機能を作成してください。
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-Visual Studio Codeを使ってREADMEを作成できます。便利なエディタのキーボードショートカットをいくつか紹介します：
-
-* エディタを分割する（macOSでは`Cmd+\`、Windows/Linuxでは`Ctrl+\`）。
-* プレビューを切り替える（macOSでは`Shift+Cmd+V`、Windows/Linuxでは`Shift+Ctrl+V`）。
-* `Ctrl+Space`（Windows、Linux、macOS）を押すとMarkdownスニペットの一覧が表示されます。
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**お楽しみください！**
-
-**免責事項**：  
-本書類はAI翻訳サービス「[Co-op Translator](https://github.com/Azure/co-op-translator)」を使用して翻訳されました。正確性を期しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があります。原文の言語による文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じた誤解や誤訳について、当方は一切の責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

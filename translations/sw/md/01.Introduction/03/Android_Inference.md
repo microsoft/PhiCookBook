@@ -39,6 +39,10 @@ Ikiwa unataka kutumia faili za `.gguf` kwenye wingu na vifaa vya edge kwa wakati
 2. Pakua faili la APK (148MB) na liweke kwenye kifaa chako.  
 3. Fungua app ya MLC Chat. Utaona orodha ya modeli za AI, ikiwa ni pamoja na Phi-3-mini.
 
+### Endesha Phi-4-mini-reasoning kwa kutumia LiteRT-LM
+
+[Phi-4-mini-reasoning](https://huggingface.co/litert-community/Phi-4-mini-reasoning) inapatikana kama kifurushi cha int4 cha `.litertlm` kilichobadilishwa na jumuiya kwa ajili ya [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM), mazingira ya utekelezaji ya Google yanayofanya kazi kwenye kifaa chenyewe. Kwenye Android, modeli huendeshwa kwenye CPU au GPU kupitia programu ya [Google AI Edge Gallery](https://github.com/google-ai-edge/gallery) (ingiza kifurushi kutoka Hugging Face ukiwa ndani ya programu) au kupitia API ya Kotlin ya LiteRT-LM. Kifurushi hicho pia huendeshwa kwenye iOS, macOS, Linux na Windows. Kadi ya modeli inaorodhesha kasi zilizopimwa na amri za kuiendesha.
+
 Kwa muhtasari, Phi-3-mini hutoa fursa za kusisimua kwa AI ya kizazi kwenye vifaa vya edge, na unaweza kuanza kuchunguza uwezo wake kwenye Android.
 
 **Kiarifu cha Kutotegemea**:  
