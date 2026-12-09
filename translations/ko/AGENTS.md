@@ -1,40 +1,40 @@
 # AGENTS.md
 
-## Project Overview
+## 프로젝트 개요
 
-PhiCookBook은 Microsoft의 Phi 계열 소규모 언어 모델(SLM)을 다루는 실습 예제, 튜토리얼 및 문서가 포함된 종합 요리책 저장소입니다. 이 저장소는 추론, 미세 조정, 양자화, RAG 구현 및 다양한 플랫폼과 프레임워크에서의 멀티모달 응용 프로그램 등 다양한 사용 사례를 보여줍니다.
+PhiCookBook은 Microsoft Phi 계열 소형 언어 모델을 사용하기 위한 실습 예제, 튜토리얼, 문서를 담은 종합 쿡북 저장소입니다 (SLM)이 저장소는 다양한 플랫폼과 프레임워크에서 추론, 미세 조정, 양자화, RAG 구현, 멀티모달 애플리케이션 등 여러 사용 사례를 보여 줍니다.
 
 **주요 기술:**
 - **언어:** Python, C#/.NET, JavaScript/Node.js
 - **프레임워크:** ONNX Runtime, PyTorch, Transformers, MLX, OpenVINO, Semantic Kernel
-- **플랫폼:** Microsoft Foundry, GitHub Models, Hugging Face, Ollama
-- **모델 유형:** Phi-3, Phi-3.5, Phi-4 (텍스트, 비전, 멀티모달, 추론 변종)
+- **플랫폼:** Microsoft Foundry, Foundry Local, Hugging Face, Ollama
+- **모델 유형:** Phi-3, Phi-3.5, Phi-4 (텍스트, 비전, 멀티모달, 추론 변형)
 
 **저장소 구조:**
-- `/code/` - 실제 동작 코드 예제 및 샘플 구현
-- `/md/` - 상세 문서, 튜토리얼, 사용 방법 가이드  
-- `/translations/` - 다국어 번역 (자동화 워크플로우로 50개 이상 언어)
-- `/.devcontainer/` - 개발 컨테이너 구성 (Python 3.12 및 Ollama 포함)
+- `/code/` - 작동하는 코드 예제 및 샘플 구현
+- `/md/` - 상세 문서, 튜토리얼, 사용 방법 안내  
+- `/translations/` - 다국어 번역 (자동화된 워크플로를 통해 50개 이상의 언어 지원)
+- `/.devcontainer/` - 개발 컨테이너 구성 (Ollama가 포함된 Python 3.12)
 
-## Development Environment Setup
+## 개발 환경 설정
 
-### Using GitHub Codespaces or Dev Containers (Recommended)
+### GitHub Codespaces 또는 Dev Containers 사용 (권장)
 
 1. GitHub Codespaces에서 열기 (가장 빠름):
-   - README의 "Open in GitHub Codespaces" 뱃지 클릭
-   - Python 3.12와 Ollama가 Phi-3과 함께 자동 구성
+   - README의 "GitHub Codespaces에서 열기" 배지를 클릭합니다
+   - 컨테이너는 Python 3.12 및 Phi-3가 포함된 Ollama로 자동 구성됩니다
 
 2. VS Code Dev Containers에서 열기:
-   - README의 "Open in Dev Containers" 뱃지 사용
-   - 최소 16GB 호스트 메모리 필요
+   - README의 "Dev Containers에서 열기" 배지를 사용합니다
+   - 컨테이너를 사용하려면 호스트 메모리가 최소 16GB 필요합니다
 
-### Local Setup
+### 로컬 설정
 
-**필수 사항:**
+**필수 조건:**
 - Python 3.12 이상
-- .NET 8.0 SDK (C# 예제용)
+- .NET 8.0 SDK (용# 예제)
 - Node.js 18 이상 및 npm (JavaScript 예제용)
-- 최소 16GB RAM 권장
+- 권장 최소 RAM: 16GB
 
 **설치:**
 ```bash
@@ -42,68 +42,68 @@ git clone https://github.com/microsoft/PhiCookBook.git
 cd PhiCookBook
 ```
 
-**Python 예제용:**
-특정 예제 디렉터리로 이동하여 종속성 설치:
+**Python 예제의 경우:**
+해당 예제 디렉터리로 이동하여 종속성을 설치합니다:
 ```bash
 cd code/<example-directory>
-pip install -r requirements.txt  # requirements.txt 파일이 존재하는 경우
+pip install -r requirements.txt  # if requirements.txt exists
 ```
 
-**.NET 예제용:**
+**.NET 예제의 경우:**
 ```bash
 cd md/04.HOL/dotnet/src
 dotnet restore LabsPhi.sln
 dotnet build LabsPhi.sln
 ```
 
-**JavaScript/웹 예제용:**
+**JavaScript/웹 예제:**
 ```bash
 cd code/08.RAG/rag_webgpu_chat
 npm install
-npm run dev  # 개발 서버 시작
-npm run build  # 프로덕션 빌드
+npm run dev  # Start development server
+npm run build  # Build for production
 ```
 
-## Repository Organization
+## 저장소 구성
 
-### Code Examples (`/code/`)
+### 코드 예제 (`/code/`)
 
-- **01.Introduce/** - 기본 소개 및 시작 샘플
-- **03.Finetuning/** 및 **04.Finetuning/** - 다양한 방법의 미세 조정 예제
-- **03.Inference/** - 다양한 하드웨어 (AIPC, MLX)에서의 추론 예제
-- **06.E2E/** - 엔드 투 엔드 애플리케이션 샘플
-- **07.Lab/** - 실험실/시험적 구현
-- **08.RAG/** - Retrieval-Augmented Generation 샘플
+- **01.Introduce/** - 기본 소개 및 시작하기 샘플
+- **03.Finetuning/** 및 **04.Finetuning/** - 다양한 방법을 사용한 미세 조정 예제
+- **03.Inference/** - 다양한 하드웨어에서의 추론 예제 (AIPC, MLX)
+- **06.E2E/** - 엔드투엔드 애플리케이션 샘플
+- **07.Lab/** - 실험실/실험적 구현
+- **08.RAG/** - 검색 증강 생성 샘플
 - **09.UpdateSamples/** - 최신 업데이트 샘플
 
-### Documentation (`/md/`)
+### 문서 (`/md/`)
 
-- **01.Introduction/** - 소개 가이드, 환경 설정, 플랫폼 안내
-- **02.Application/** - 유형별 애플리케이션 샘플 (텍스트, 코드, 비전, 오디오 등)
-- **02.QuickStart/** - Microsoft Foundry 및 GitHub Models 빠른 시작 가이드
+- **01.Introduction/** - 소개 가이드, 환경 설정, 플랫폼 가이드
+- **02.Application/** - 유형별로 구성된 애플리케이션 샘플 (텍스트, 코드, 비전, 오디오 등)
+- **02.QuickStart/** - Microsoft Foundry 및 OpenAI SDK 빠른 시작 가이드 (`GitHubModel_QuickStart.md` GitHub Models가 종료된 후 이전되었습니다)
 - **03.FineTuning/** - 미세 조정 문서 및 튜토리얼
-- **04.HOL/** - 실습 실험실 (.NET 예제 포함)
+- **04.HOL/** - 실습 랩 (.NET 예제 포함)
 
-### File Formats
+### 파일 형식
 
-- **Jupyter Notebooks (`.ipynb`)** - README에 📓 표시된 대화형 Python 튜토리얼
-- **Python Scripts (`.py`)** - 독립 실행형 Python 예제
-- **C# Projects (`.csproj`, `.sln`)** - .NET 애플리케이션 및 샘플
-- **JavaScript (`.js`, `package.json`)** - 웹 및 Node.js 기반 예제
+- **Jupyter 노트북 (`.ipynb`)** - README에서 📓로 표시된 대화형 Python 튜토리얼
+- **Python 스크립트 (`.py`)** - 독립 실행형 Python 예제
+- **C# 프로젝트 (`.csproj`, `.sln`)** - .NET 애플리케이션 및 샘플
+- **JavaScript (`.js`, `package.json`)** - 웹 기반 및 Node.js 예제
 - **Markdown (`.md`)** - 문서 및 가이드
 
-## Working with Examples
+## 예제 사용
 
-### Running Jupyter Notebooks
+### Jupyter 노트북 실행
 
-대부분의 예제가 Jupyter 노트북 형태로 제공됩니다:
+대부분의 예제는 Jupyter 노트북으로 제공됩니다:
 ```bash
 pip install jupyter notebook
-jupyter notebook  # 브라우저 인터페이스를 엽니다
-# 원하는 .ipynb 파일로 이동합니다
+jupyter notebook  # Opens browser interface
+# Navigate to desired .ipynb file
 ```
 
-### Running Python Scripts
+### Python 스크립트 실행
 
 ```bash
 cd code/<example-directory>
@@ -111,221 +111,222 @@ pip install -r requirements.txt
 python <script-name>.py
 ```
 
-### Running .NET Examples
+### .NET 예제 실행
 
 ```bash
 cd md/04.HOL/dotnet/src/<project-name>
 dotnet run
 ```
 
-또는 전체 솔루션 빌드:
+또는 전체 솔루션을 빌드합니다:
 ```bash
 cd md/04.HOL/dotnet/src
 dotnet run --project <project-name>
 ```
 
-### Running JavaScript/Web Examples
+### JavaScript 실행/웹 예제
 
 ```bash
 cd code/08.RAG/rag_webgpu_chat
 npm install
-npm run dev  # 핫 리로드 개발
+npm run dev  # Development with hot reload
 ```
 
-## Testing
+## 테스트
 
-이 저장소는 전통적 소프트웨어 프로젝트의 단위 테스트보다는 예제 코드 및 튜토리얼 중심입니다. 검증 방법은 일반적으로 다음과 같습니다:
+이 저장소에는 전통적인 단위 테스트를 갖춘 소프트웨어 프로젝트가 아니라 예제 코드와 튜토리얼이 포함되어 있습니다. 일반적으로 다음과 같은 방법으로 검증합니다:
 
-1. **예제 실행** – 각 예제가 오류 없이 실행되어야 함
-2. **출력 검증** – 모델 응답이 적절한지 확인
-3. **튜토리얼 따르기** – 단계별 가이드가 문서대로 작동해야 함
+1. **예제 실행** - 각 예제가 오류 없이 실행되어야 합니다
+2. **출력 확인** - 모델 응답이 적절한지 확인합니다
+3. **튜토리얼 진행** - 단계별 안내가 문서에 설명된 대로 작동해야 합니다
 
 **일반적인 검증 방법:**
 - 대상 환경에서 예제 실행 테스트
-- 종속성 올바르게 설치 확인
-- 모델 다운로드/로딩 성공 여부 확인
-- 기대되는 동작이 문서와 일치하는지 확인
+- 종속성이 올바르게 설치되는지 확인
+- 모델 다운로드가/성공적으로 로드되는지 확인
+- 예상 동작이 문서와 일치하는지 확인
 
-## Code Style and Conventions
+## 코드 스타일 및 규칙
 
-### General Guidelines
+### 일반 지침
 
-- 예제는 명확하고 주석이 잘 달려 있어 교육적이어야 함
-- 언어별 코딩 관례 준수 (Python은 PEP 8, .NET은 C# 표준)
-- 특정 Phi 모델 기능을 보여주는 데 집중
-- 주요 개념과 모델별 매개변수를 설명하는 주석 포함
+- 예제는 이해하기 쉽고 주석이 충분하며 교육적이어야 합니다
+- 언어별 규칙을 따릅니다 (Python의 PEP 8, C# .NET 표준)
+- 특정 Phi 모델 기능을 보여 주는 데 초점을 맞춰 예제를 구성합니다
+- 핵심 개념과 모델별 매개변수를 설명하는 주석을 포함합니다
 
-### Documentation Standards
+### 문서 작성 표준
 
 **URL 형식:**
-- `[text](../../url)` 형식을 사용하며 추가 공백 없음
-- 상대 링크: 현재 디렉터리는 `./`, 상위는 `../` 사용
-- 국가별 로케일 포함 URL 금지 (`/en-us/`, `/en/` 등)
+- 사용 `[text](../../url)` 불필요한 공백이 없는 형식
+- 상대 링크: 사용 `./` 현재 디렉터리용 `../` 상위 디렉터리용
+- URL에 특정 국가 로캘을 사용하지 않습니다 (피합니다 `/en-us/`, `/en/`)
 
 **이미지:**
-- 모든 이미지는 `/imgs/` 디렉터리에 저장
-- 영어 문자, 숫자, 대시 사용하여 설명적 이름 부여
+- 모든 이미지를 다음 디렉터리에 저장합니다 `/imgs/` 디렉터리
+- 영문자, 숫자, 대시를 사용하여 알기 쉬운 이름을 지정합니다
 - 예: `phi-3-architecture.png`
 
 **Markdown 파일:**
-- 실제 동작하는 `/code/` 예제 참조
-- 문서와 코드 변경을 동기화 유지
-- README에서 Jupyter 노트북 링크는 📓 이모지로 표시
+- 실제로 작동하는 예제를 다음 디렉터리에 참조합니다 `/code/` 디렉터리
+- 문서를 코드 변경 사항과 동기화합니다
+- README에서 Jupyter 노트북 링크를 표시할 때 📓 이모지를 사용합니다
 
-### File Organization
+### 파일 구성
 
-- 주제/기능별로 `/code/` 내 코드 예제 구성
-- 문서는 적용 시 코드 구조를 `/md/`에서 반영
-- 관련 파일(노트북, 스크립트, 구성 등)은 하위 디렉터리에 함께 배치
+- 코드 예제를 다음 위치에 둡니다 `/code/` 주제별로 구성합니다/기능
+- 문서는 다음 위치에 둡니다 `/md/` 가능한 경우 코드 구조와 동일하게 구성합니다
+- 관련 파일을 함께 (노트북, 스크립트, 구성 파일) 하위 디렉터리에 정리합니다
 
-## Pull Request Guidelines
+## 풀 리퀘스트 지침
 
-### Before Submitting
+### 제출 전 확인 사항
 
-1. 자신의 계정으로 저장소 포크
-2. PR 유형 분리:
-   - 버그 수정은 별도 PR
-   - 문서 업데이트는 별도 PR
-   - 신규 예제는 각각 별도 PR
-   - 오타 수정은 합쳐도 무방
+1. **저장소를 포크합니다** 내 계정으로
+2. **유형별로 PR을 분리합니다:**
+   - 버그 수정은 별도의 PR로 제출합니다
+   - 문서 업데이트는 다른 PR로 제출합니다
+   - 새 예제는 별도의 PR로 제출합니다
+   - 오타 수정은 함께 제출할 수 있습니다
 
-3. 병합 충돌 처리:
-   - 변경 전 로컬 `main` 브랜치 최신 상태 유지
-   - 자주 업스트림과 동기화
+3. **병합 충돌 처리:**
+   - 변경하기 전에 로컬 `main` 브랜치를 업데이트합니다
+   - 업스트림과 자주 동기화합니다
 
-4. 번역 PR:
-   - 해당 폴더의 모든 파일 번역 포함 필수
-   - 원본 구조 일관성 유지
+4. **번역 PR:**
+   - 폴더 내 모든 파일의 번역을 포함해야 합니다
+   - 원본 언어와 일관된 구조를 유지합니다
 
-### Required Checks
+### 필수 검사
 
-PR 제출 시 GitHub 워크플로우가 자동으로 검증 수행:
+PR 제출 시 GitHub 워크플로가 자동으로 실행되어 다음을 검증합니다:
 
-1. **상대 경로 검증** – 내부 링크 모두 작동해야 함
-   - VS Code에서 Ctrl+클릭으로 로컬 링크 테스트
-   - VS Code 경로 제안(`./`, `../`) 활용
+1. **상대 경로 검증** - 모든 내부 링크가 작동해야 합니다
+   - 로컬에서 링크 테스트: VS Code에서 Ctrl+클릭
+   - VS Code의 경로 제안을 사용합니다 (`./` 또는 `../`)
 
-2. **URL 로케일 체크** – 국가별 로케일 포함 URL 없음
-   - `/en-us/`, `/en/` 등 제거
-   - 일반 국제 URL 사용
+2. **URL 로캘 확인** - 웹 URL에 국가 로캘이 포함되면 안 됩니다
+   - 제거합니다 `/en-us/`, `/en/`또는 다른 언어 코드
+   - 국제적으로 통용되는 일반 URL을 사용합니다
 
-3. **깨진 URL 검사** – 모든 URL이 200 상태 반환
-   - 제출 전 링크 접근 가능 확인
-   - 일부 실패는 네트워크 제한 탓일 수 있음
+3. **끊어진 URL 확인** - 모든 URL이 상태 코드 200을 반환해야 합니다
+   - 제출 전에 링크에 접근할 수 있는지 확인합니다
+   - 참고: 일부 실패는 네트워크 제한으로 인해 발생할 수 있습니다
 
-### PR Title Format
+### PR 제목 형식
 
 ```
 [component] Brief description
 ```
 
-예시:
-- `[docs] Phi-4 추론 튜토리얼 추가`
-- `[code] ONNX Runtime 연동 예제 수정`
-- `[translation] 소개 가이드 일본어 번역 추가`
+예:
+- `[docs] Add Phi-4 inference tutorial`
+- `[code] Fix ONNX Runtime integration example`
+- `[translation] Add Japanese translation for intro guides`
 
-## Common Development Patterns
+## 일반적인 개발 패턴
 
-### Working with Phi Models
+### Phi 모델 사용
 
 **모델 로드:**
-- Transformers, ONNX Runtime, MLX, OpenVINO 등 다양한 프레임워크 활용
-- 모델은 주로 Hugging Face, Azure, GitHub Models에서 다운로드
-- 하드웨어(CPU, GPU, NPU)와 모델 호환성 확인 필수
+- 예제에서는 Transformers, ONNX Runtime, MLX, OpenVINO 등 다양한 프레임워크를 사용합니다
+- 일반적으로 Hugging Face 또는 Azure에서 모델을 다운로드하거나 Foundry Local을 사용하여 로컬에서 실행합니다
+- 하드웨어와 모델의 호환성을 확인합니다 (CPU, GPU, NPU)
 
 **추론 패턴:**
-- 텍스트 생성: 대부분 챗/지침 변종 사용
-- 비전: Phi-3-vision, Phi-4-multimodal로 이미지 이해
-- 오디오: Phi-4-multimodal로 오디오 입력 지원
-- 추론: Phi-4-reasoning 변종으로 고급 추론 작업
+- 텍스트 생성: 대부분의 예제는 채팅/인스트럭트 변형을 사용합니다
+- 비전: 이미지 이해에는 Phi-3-vision 및 Phi-4-multimodal을 사용합니다
+- 오디오: Phi-4-multimodal은 오디오 입력을 지원합니다
+- 추론: 고급 추론 작업에는 Phi-4-reasoning 변형을 사용합니다
 
-### Platform-Specific Notes
+### 플랫폼별 참고 사항
 
 **Microsoft Foundry:**
-- Azure 구독 및 API 키 필요
-- `/md/02.QuickStart/AzureAIFoundry_QuickStart.md` 참조
+- Azure 구독 및 API 키가 필요합니다
+- 참조 `/md/02.QuickStart/AzureAIFoundry_QuickStart.md`
 
-**GitHub Models:**
-- 테스트용 무료 플랜 제공
-- `/md/02.QuickStart/GitHubModel_QuickStart.md` 참조
+**GitHub Models (종료됨):**
+- GitHub Models는 2026년 7월 30일에 종료되었고, `azure-ai-inference` 베타 SDK는 2026년 8월 26일에 종료되었습니다. 이를 사용하는 새 샘플을 추가하지 마세요
+- 사용 `openai` Microsoft Foundry가 포함된 SDK (`https://<resource>.openai.azure.com/openai/v1/`) 또는 대신 Foundry Local 엔드포인트
+- 참조 `/md/02.QuickStart/GitHubModel_QuickStart.md`
 
 **로컬 추론:**
-- ONNX Runtime: 크로스 플랫폼, 최적화된 추론
-- Ollama: 쉬운 로컬 모델 관리 (개발 컨테이너에 사전 구성)
-- Apple MLX: Apple Silicon 최적화
+- ONNX Runtime: 크로스 플랫폼 최적화 추론
+- Ollama: 간편한 로컬 모델 관리 (개발 컨테이너에 사전 구성됨)
+- Apple MLX: Apple Silicon에 최적화됨
 
-## Troubleshooting
+## 문제 해결
 
-### Common Issues
+### 일반적인 문제
 
 **메모리 문제:**
-- Phi 모델은 많은 RAM 필요 (특히 비전/멀티모달 변종)
-- 자원이 제한된 환경에서는 양자화 모델 사용 권장
-- `/md/01.Introduction/04/QuantifyingPhi.md` 참고
+- Phi 모델에는 상당한 RAM이 필요합니다 (특히 비전/멀티모달 변형의 경우)
+- 리소스가 제한된 환경에서는 양자화된 모델을 사용합니다
+- 참조 `/md/01.Introduction/04/QuantifyingPhi.md`
 
 **종속성 충돌:**
-- Python 예제는 특정 버전 요구 가능성 있음
-- 각 예제 별 가상 환경 사용 권장
-- 개별 `requirements.txt` 파일 확인
+- Python 예제에는 특정 버전 요구 사항이 있을 수 있습니다
+- 각 예제마다 가상 환경을 사용합니다
+- 개별 `requirements.txt` 파일을 확인합니다
 
 **모델 다운로드 실패:**
-- 대형 모델은 느린 연결에서 시간 초과 가능성
-- 클라우드 환경(Codespaces, Azure) 사용 고려
-- Hugging Face 캐시 경로: `~/.cache/huggingface/`
+- 연결 속도가 느리면 대용량 모델의 다운로드가 시간 초과될 수 있습니다
+- 클라우드 환경 사용을 고려합니다 (Codespaces, Azure)
+- Hugging Face 캐시 확인: `~/.cache/huggingface/`
 
-**.NET 프로젝트 문제:**
-- .NET 8.0 SDK 설치 확인
-- 빌드 전에 `dotnet restore` 실행
-- 일부 프로젝트는 CUDA 전용 설정 포함(Debug_Cuda)
+**..NET 프로젝트 문제:**
+- .NET 8.0 SDK가 설치되어 있는지 확인합니다
+- 사용 `dotnet restore` 빌드하기 전에
+- 일부 프로젝트에는 CUDA 전용 구성이 있습니다 (Debug_Cuda)
 
 **JavaScript/웹 예제:**
-- Node.js 18 이상 필요
-- 문제 발생 시 `node_modules` 삭제 후 재설치
-- 브라우저 콘솔에서 WebGPU 호환성 문제 확인
+- 호환성을 위해 Node.js 18 이상을 사용합니다
+- 지웁니다 `node_modules` 문제가 지속되면 다시 설치합니다
+- WebGPU 호환성 문제는 브라우저 콘솔에서 확인합니다
 
-### Getting Help
+### 도움 받기
 
-- **Discord:** Microsoft Foundry 커뮤니티 Discord 참여
-- **GitHub Issues:** 버그 및 문제 보고
-- **GitHub Discussions:** 질문 및 정보 공유
+- **Discord:** Microsoft Foundry 커뮤니티 Discord에 참여하세요
+- **GitHub 이슈:** 저장소의 버그 및 문제를 보고하세요
+- **GitHub 토론:** 질문하고 지식을 공유하세요
 
-## Additional Context
+## 추가 정보
 
-### Responsible AI
+### 책임 있는 AI
 
-모든 Phi 모델 사용은 Microsoft 책임감 있는 AI 원칙 준수:
+모든 Phi 모델 사용은 Microsoft의 책임 있는 AI 원칙을 따라야 합니다:
 - 공정성, 신뢰성, 안전성
 - 개인정보 보호 및 보안  
-- 포괄성, 투명성, 책임성
-- 프로덕션 애플리케이션에 Azure AI 콘텐츠 안전성 사용
-- `/md/01.Introduction/01/01.AISafety.md` 참고
+- 포용성, 투명성, 책임성
+- 프로덕션 애플리케이션에는 Azure AI Content Safety를 사용합니다
+- 참조 `/md/01.Introduction/01/01.AISafety.md`
 
-### Translations
+### 번역
 
-- 50개 이상 언어 자동 GitHub Action 지원
-- 번역 파일은 `/translations/` 디렉터리에 위치
-- 공동 번역자 워크플로우로 유지 관리
-- 번역 파일은 수동 수정 금지 (자동 생성됨)
+- 자동화된 GitHub Action으로 50개 이상의 언어 지원
+- 번역은 다음 위치에 있습니다 `/translations/` 디렉터리
+- co-op-translator 워크플로에서 관리합니다
+- 번역된 파일을 직접 수정하지 마세요 (자동 생성됨)
 
-### Contributing
+### 기여
 
-- `CONTRIBUTING.md` 가이드라인 준수
-- 기여자 라이선스 계약(CLA) 동의 필수
-- Microsoft 오픈 소스 행동 강령 준수
-- 커밋에는 보안 정보 및 인증 정보 포함 금지
+- 다음의 지침을 따릅니다 `CONTRIBUTING.md`
+- 기여자 사용권 계약에 동의합니다 (CLA)
+- Microsoft 오픈 소스 행동 강령을 준수합니다
+- 보안 정보와 자격 증명을 커밋에 포함하지 않습니다
 
-### Multi-Language Support
+### 다국어 지원
 
-이 저장소는 다음 언어로 된 예제를 포함하는 다중 언어 저장소입니다:
-- **Python** - ML/AI 워크플로우, Jupyter 노트북, 미세 조정
+이 저장소는 다음 언어로 된 예제를 포함하는 다언어 저장소입니다:
+- **Python** - ML/AI 워크플로, Jupyter 노트북, 미세 조정
 - **C#/.NET** - 엔터프라이즈 애플리케이션, ONNX Runtime 통합
 - **JavaScript** - 웹 기반 AI, WebGPU를 사용한 브라우저 추론
 
-사용 사례 및 배포 대상에 가장 적합한 언어를 선택하세요.
+사용 사례와 배포 대상에 가장 적합한 언어를 선택하세요.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**면책 조항**:  
-이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 위해 최선을 다하고 있지만, 자동 번역에는 오류나 부정확성이 포함될 수 있음을 유의하시기 바랍니다. 원본 문서는 해당 언어로 된 원문이 권위 있는 출처로 간주되어야 합니다. 중요한 정보의 경우 전문 인간 번역을 권장합니다. 본 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
+**면책 조항**:
+이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 기하기 위해 노력하고 있으나, 자동 번역은 오류나 부정확한 부분이 있을 수 있음을 유의하시기 바랍니다. 원본 문서의 원어본이 권위 있는 자료로 간주되어야 합니다. 중요한 정보의 경우, 전문가의 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
