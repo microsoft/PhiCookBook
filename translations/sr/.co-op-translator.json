@@ -23,19 +23,6 @@
     "source_file": "SECURITY.md",
     "language_code": "sr"
   },
-  "__translation_failures__": {
-    "md/01.Introduction/02/05.AITK.md": {
-      "original_hash": "120fcc75cf8881a634dc91543249c88d",
-      "source_file": "md/01.Introduction/02/05.AITK.md",
-      "language_code": "sr",
-      "failure_date": "2026-12-06T02:01:59+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 1 of '05.AITK.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of '05.AITK.md' did not safely preserve protected placeholders (preserved 24 of 24 protected placeholders; first mismatch is @@LINK_DESTINATION_13@@ on source line 100).",
-      "translator_version": "0.24.2",
-      "failure_policy_version": 1
-    }
-  },
   "code/03.Finetuning/olive-lab/readme.md": {
     "original_hash": "6bbe47de3b974df7eea29dfeccf6032b",
     "translation_date": "2025-07-16T15:58:54+00:00",
@@ -223,8 +210,8 @@
     "language_code": "sr"
   },
   "md/01.Introduction/02/05.AITK.md": {
-    "original_hash": "2544cf9df11c315e301d2f3796b63153",
-    "translation_date": "2026-03-29T09:25:36+00:00",
+    "original_hash": "120fcc75cf8881a634dc91543249c88d",
+    "translation_date": "2026-12-09T17:21:58+00:00",
     "source_file": "md/01.Introduction/02/05.AITK.md",
     "language_code": "sr"
   },
