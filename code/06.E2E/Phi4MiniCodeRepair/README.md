@@ -162,9 +162,35 @@ is retained separately from the subsequent image-pinning fix. Its SHA-256 is
 `9ef1b55dc419cccb2dee2ed7fc8671545033e1e6ea76d7c00149e5f320dc230c` with
 Windows CRLF endings, or
 `0d0bad1ccb2366352db5ee8bcf2fff6c2d60341822c0b9829dc8124f3cf98853` with
-Git's normalized LF endings. The follow-up changes only checker image pinning,
-not prompting, sampling, budgets, or selection. Fixture runs recorded the image
-ID at startup; public-subset runs explicitly passed the immutable image ID.
+Git's normalized LF endings. The first follow-up changed only checker image
+pinning, not prompting, sampling, budgets, or selection. Fixture runs recorded
+the image ID at startup; public-subset runs explicitly passed the immutable image
+ID.
+
+### Rerun with the argument-preservation rule
+
+A later change made the sandbox's argument-mutation check type-sensitive. It
+also states the scored rule in both prompts: arguments must not be modified,
+unless every test opts out with `preserve_args=false`. Because the prompts
+changed, the frozen numbers above no longer describe the current source. The
+same pinned model and runtime were rerun on a shared 8-vCPU Linux VM. Four runs
+shared the CPU, so the seconds column is not comparable with the tables above.
+
+| Task set | Policy | All hidden/withheld tests pass | Mean tokens | Mean visible executions | Mean generation + visible-check seconds |
+|---|---|---:|---:|---:|---:|
+| Fixtures, seeds 7/17/29 | Independent sampling | 11/36 (30.6%) | 1,475.5 | 3.33 | 306.8 |
+| Fixtures, seeds 7/17/29 | Plan and repair | 6/36 (16.7%) | 1,525.3 | 1.97 | 286.9 |
+| MBPP subset, seed 7 | Independent sampling | 10/30 (33.3%) | 921.1 | 3.13 | 149.5 |
+| MBPP subset, seed 7 | Plan and repair | 5/30 (16.7%) | 1,254.4 | 1.93 | 193.7 |
+
+On the fixtures, baseline success per seed was 2/12, 3/12, and 6/12;
+plan-and-repair success was 1/12, 3/12, and 2/12. Among the fixture pairs, three
+passed with both policies, eight only with baseline, three only with
+plan-and-repair, and 22 with neither. On MBPP the corresponding counts were four,
+six, one, and 19. All 132 rows completed with a selected candidate. The MBPP rerun
+used the same 30-task file (SHA-256 `6ed40f18...`). Seeds 17 and 29 were not
+rerun. The conclusion is unchanged: **plan-and-repair did not improve
+either task set.**
 
 Each JSONL record retains candidate code, visible and hidden verdicts, prompt
 and output token counts, generation limits, seeds, and elapsed generation plus
