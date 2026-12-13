@@ -64,6 +64,21 @@ class RepairTest(unittest.TestCase):
         self.assertNotIn("algorithm plan in Python comments", baseline.prompts[0])
         self.assertEqual(baseline.seeds, [7, 8])
 
+    def test_both_policies_state_the_scored_argument_preservation_rule(self):
+        check = lambda *args: {"passed": 1, "total": 1, "details": []}
+        for policy in ("baseline", "feedback"):
+            preserved, mutable = FakeEngine(), FakeEngine()
+            solve(self.task, preserved, check, policy, 40, 8, 1, 7)
+            self.assertIn("Do not modify the input arguments", preserved.prompts[0])
+            opt_out = {**self.task, "hidden_tests": [
+                {**test, "preserve_args": False} for test in self.task["hidden_tests"]
+            ], "visible_tests": [
+                {**test, "preserve_args": False} for test in self.task["visible_tests"]
+            ]}
+            solve(opt_out, mutable, check, policy, 40, 8, 1, 7)
+            self.assertIn("may modify its input arguments", mutable.prompts[0])
+            self.assertNotIn("Do not modify", mutable.prompts[0])
+
     def test_selection_does_not_replace_a_better_candidate_or_query_hidden_tests(self):
         calls = []
         verdicts = iter([{"passed": 1, "total": 2}, {"passed": 0, "total": 2}])
@@ -132,6 +147,12 @@ class RepairTest(unittest.TestCase):
             ("def f(x):\n x.append(2)\n return 2",
              {"args": [[1]], "expected": 2}, 10, 0, None),
             ("def f(x):\n x.append(2)\n return 2",
+             {"args": [[1]], "expected": 2, "preserve_args": False}, 10, 1, None),
+            ("def f(x):\n x[0] = 1.0\n return 2",
+             {"args": [[1]], "expected": 2}, 10, 0, None),
+            ("def f(x):\n x['k'] = True\n raise ValueError()",
+             {"args": [{"k": 1}], "expected_error": "ValueError"}, 10, 0, None),
+            ("def f(x):\n x[0] = 1.0\n return 2",
              {"args": [[1]], "expected": 2, "preserve_args": False}, 10, 1, None),
         ]
         created_ids = []

@@ -83,6 +83,23 @@ import json
 data = json.loads({payload!r})
 namespace = {{}}
 results = []
+_missing = object()
+
+
+def same(left, right):
+    # Python equality treats 1 == 1.0 == True; mutation checks must not.
+    if type(left) is not type(right):
+        return False
+    if isinstance(left, dict):
+        right_keys = {{key: key for key in right}}
+        return len(left) == len(right) and all(
+            same(key, right_keys.get(key, _missing)) and same(value, right[key])
+            for key, value in left.items()
+        )
+    if isinstance(left, (list, tuple)):
+        return len(left) == len(right) and all(map(same, left, right))
+    return left == right or (left != left and right != right)
+
 try:
     exec(compile(data["code"], "<candidate>", "exec"), namespace)
     function = namespace[data["entry_point"]]
@@ -91,7 +108,7 @@ try:
         try:
             actual = function(*test["args"], **test.get("kwargs", {{}}))
         except Exception as exc:
-            unchanged = (test["args"], test.get("kwargs", {{}})) == arguments_before
+            unchanged = same((test["args"], test.get("kwargs", {{}})), arguments_before)
             results.append({{"passed": (type(exc).__name__ == test.get("expected_error")
                                        and (unchanged or not test.get("preserve_args", True))),
                              "arguments_unchanged": unchanged,
@@ -100,7 +117,7 @@ try:
             if "expected" not in test and "expected_error" not in test:
                 raise ValueError("A test requires expected or expected_error")
             expected = test.get("expected")
-            unchanged = (test["args"], test.get("kwargs", {{}})) == arguments_before
+            unchanged = same((test["args"], test.get("kwargs", {{}})), arguments_before)
             passed = (actual == expected and "expected_error" not in test
                       and (unchanged or not test.get("preserve_args", True)))
             results.append({{"passed": bool(passed), "actual": repr(actual)[:300],
@@ -184,6 +201,14 @@ def prompt_for(task: dict, previous: dict | None, plan: bool = False) -> str:
         f"{task['prompt']}\nVisible examples:\n"
         f"{json.dumps(task['visible_tests'], ensure_ascii=True)}"
     )
+    if task.get("preserve_args", True):
+        request += (
+            "\nDo not modify the input arguments: every argument, including nested "
+            "lists and dictionaries, must keep its original values, element types, "
+            "and order after the call, even when an exception is raised."
+        )
+    else:
+        request += "\nThe function may modify its input arguments."
     if previous is not None:
         request += (
             "\nThe previous implementation is incorrect. Write a complete corrected "
@@ -222,6 +247,12 @@ def solve(
     stop_reason = "attempt_limit"
     # Only visible tests can affect prompting, selection, or early stopping.
     public_task = {key: task[key] for key in ("entry_point", "prompt", "visible_tests")}
+    # The argument-preservation rule is a scored requirement, so both policies
+    # receive it; it reveals no hidden inputs or expected values.
+    public_task["preserve_args"] = any(
+        test.get("preserve_args", True)
+        for test in task["visible_tests"] + task["hidden_tests"]
+    )
     for attempt in range(attempts):
         previous = records[-1] if records and policy == "feedback" else None
         prompt = prompt_for(public_task, previous, plan=policy == "feedback")
