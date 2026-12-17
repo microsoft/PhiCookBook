@@ -30,7 +30,7 @@ Here is an overview of this E2E sample.
     - [Fine-tune the Phi-3 model](#fine-tune-the-phi-3-model)
     - [Deploy the fine-tuned Phi-3 model](#deploy-the-fine-tuned-phi-3-model)
 
-1. **[Scenario 3: Integrate with Prompt flow and Chat with your custom model in Microsoft Foundry](#scenario-3-integrate-with-prompt-flow-and-chat-with-your-custom-model-in-azure-ai-studio)**
+1. **[Scenario 3: Integrate with Prompt flow and Chat with your custom model in Microsoft Foundry](#scenario-3-integrate-with-prompt-flow-and-chat-with-your-custom-model-in-microsoft-foundry)**
     - [Integrate the custom Phi-3 model with Prompt flow](#integrate-the-custom-phi-3-model-with-prompt-flow)
     - [Chat with your custom Phi-3 model](#chat-with-your-custom-phi-3-model)
 
