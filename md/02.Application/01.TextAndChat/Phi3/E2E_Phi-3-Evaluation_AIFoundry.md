@@ -27,16 +27,16 @@ Here is an Microsoft Foundry's evaluation process.
 
 ### Table of Contents
 
-1. [**Scenario 1: Introduction to Microsoft Foundry's Prompt flow evaluation**](#scenario-1-introduction-to-azure-ai-studios-prompt-flow-evaluation)
+1. [**Scenario 1: Introduction to Microsoft Foundry's Prompt flow evaluation**](#scenario-1-introduction-to-microsoft-foundrys-prompt-flow-evaluation)
 
     - [Introduction to safety evaluation](#introduction-to-safety-evaluation)
     - [Introduction to performance evaluation](#introduction-to-performance-evaluation)
 
-1. [**Scenario 2: Evaluating the Phi-3 / Phi-3.5 model in Microsoft Foundry**](#scenario-2-evaluating-the-phi-3--phi-35-model-in-azure-ai-studio)
+1. [**Scenario 2: Evaluating the Phi-3 / Phi-3.5 model in Microsoft Foundry**](#scenario-2-evaluating-the-phi-3--phi-35-model-in-microsoft-foundry)
 
     - [Before you begin](#before-you-begin)
     - [Deploy Azure OpenAI to evaluate the Phi-3 / Phi-3.5 model](#deploy-azure-openai-to-evaluate-the-phi-3--phi-35-model)
-    - [Evaluate the fine-tuned Phi-3 / Phi-3.5 model using Microsoft Foundry's Prompt flow evaluation](#evaluate-the-fine-tuned-phi-3--phi-35-model-using-azure-ai-studios-prompt-flow-evaluation)
+    - [Evaluate the fine-tuned Phi-3 / Phi-3.5 model using Microsoft Foundry's Prompt flow evaluation](#evaluate-the-fine-tuned-phi-3--phi-35-model-using-microsoft-foundrys-prompt-flow-evaluation)
 
 1. [Congratulations!](#congratulations)
 
