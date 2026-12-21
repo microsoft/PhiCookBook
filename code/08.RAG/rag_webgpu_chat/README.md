@@ -118,7 +118,7 @@ If your demo involves a web server, Codespaces will provide a URL to access it. 
 **Note:** The model needs to be cached in the browser, so it may take some time to load. 
 
 ### RAG Demo
-Upload the markdown file `intro_rag.md` to complete the RAG solution. If using codespaces you can download the file located in `01.InferencePhi3/docs/`
+Download [FineTuning_vs_RAG.md](../../../md/03.FineTuning/FineTuning_vs_RAG.md) to try the demo. You can also use your own Markdown file.
 
 ### Select Your File:
 Click on the button that says “Choose File” to pick the document you want to upload.
